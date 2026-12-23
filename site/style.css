@@ -255,8 +255,8 @@ nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin-left:auto;font-size:1rem
 .fahrt:has(#z-check:checked) #k-check,.fahrt:has(#z-schulung:checked) #k-schulung,.fahrt:has(#z-auto:checked) #k-auto,.fahrt:has(#z-wissen:checked) #k-wissen,.fahrt:has(#z-chat:checked) #k-chat,.fahrt:has(#z-projekt:checked) #k-projekt,.fahrt:has(#z-eingang:checked) #k-eingang{display:block}
 
 [data-film]{position:relative;display:block;overflow:hidden}
-img.film{position:absolute;inset:0;transition:opacity .35s ease-out}
-img.film.aus{opacity:0}
+.film{position:absolute;inset:0;transition:opacity .35s ease-out}
+.film.aus{opacity:0}
 
 /* Selbsttest unter dem Sternenhimmel */
 .sterne{position:relative;isolation:isolate;overflow:hidden;min-height:max(100svh,58.4vw);background:linear-gradient(var(--nacht),#0c1833 60%);display:flex}

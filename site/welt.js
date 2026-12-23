@@ -204,8 +204,9 @@
   function film(p){
     if(!bewegt||!p)return;var n=p.getAttribute('data-film');p.spielt=(p.spielt||0)+1;var nr=p.spielt;
     hole(n).then(function(b){
-      if(nr!==p.spielt)return;var u=URL.createObjectURL(b),i=new Image(),alt=$('.film',p);i.className='film';i.alt='';
-      i.onload=function(){if(nr!==p.spielt)return;p.appendChild(i);if(alt)alt.remove();setTimeout(function(){i.classList.add('aus');setTimeout(function(){i.remove();URL.revokeObjectURL(u)},400)},2900)};
+      if(nr!==p.spielt)return;var u=URL.createObjectURL(b),i=new Image(),w=document.createElement('span'),alt=$('.film',p);w.className='film';i.alt='';w.appendChild(i);
+      // Hülle um das Bild: Direkt in <picture> würde der Browser wieder das Standbild laden
+      i.onload=function(){i.onload=null;if(nr!==p.spielt)return URL.revokeObjectURL(u);p.appendChild(w);if(alt)alt.remove();setTimeout(function(){w.classList.add('aus');setTimeout(function(){w.remove();URL.revokeObjectURL(u)},400)},2900)};
       i.onerror=function(){URL.revokeObjectURL(u)};i.src=u}).catch(function(){});
   }
   if(haus)(function(){
