@@ -131,7 +131,7 @@ if q in('morgen','morgenp'):
         if abs(x-X0)<.8: continue
         ball(x,y,h+.18,.05,mat(R.choice(['#f6f1e4',AM,'#f4c8b4',WH]),.6),seg=8); tube([(x,y,h-.1),(x,y,h+.16)],.008,mat('#3f7a44',.8))
     if p: kamera((-3,-21,6.0),(-3,0,6.0),46,(0,.06),dof=15,blende=1.4); paket(q,F(1000),F(1250),S,w,.05,near=6,far=170,was='lit tiefe')
-    else: kamera((0,-21,6.0),(0,0,6.0),35,(0,.0096),dof=15,blende=1.4); paket(q,F(2400),F(1520),S,w,.05,near=6,far=170,was='lit')
+    else: kamera((0,-21,6.0),(0,0,6.0),35,(0,.0096),dof=15,blende=1.4); paket(q,F(2400),F(1520),S,w,.05,near=6,far=170,was='lit tiefe')
 def klein_szene(w_=2.6):
     cyl(0,0,-.16,w_,.16,mat('#efe4cc',.8,bump=.1),seg=72,bev=.04)
     return morgen()
