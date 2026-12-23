@@ -62,6 +62,15 @@ var KONTAKT = {
     location.href='mailto:'+K.email+'?subject='+encodeURIComponent('Anfrage über JenAiSystems: '+g('f-topic'))+'&body='+encodeURIComponent(body);
     n.className='f-note';n.textContent='Ihr E-Mail-Programm sollte sich jetzt öffnen. Falls nicht, schreiben Sie direkt an '+K.email+'.';
   }
+  // Nach dem Senden: Die kleine Julian-Figur winkt, das Formular macht Platz
+  function danke(){
+    var d=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p'),i=new Image(),k=document.createElement('button');
+    d.className='danke';d.setAttribute('role','status');h.tabIndex=-1;h.textContent='Danke, ist angekommen.';p.textContent='Ihre Nachricht liegt jetzt in meinem Postfach. Ich melde mich persönlich bei Ihnen.';
+    i.src='img/welt/jwink-320.webp';i.alt='';i.width=320;i.height=450;k.type='button';k.className='zurueck';k.textContent='Noch eine Nachricht schreiben';
+    k.addEventListener('click',function(){d.remove();f.classList.remove('gesendet');n.className='f-note';n.textContent='Ihre Nachricht wird direkt an mich gesendet.';document.getElementById('f-name').focus()});
+    d.append(i,h,p,k);f.appendChild(d);f.classList.add('gesendet');h.focus({preventScroll:true});
+    if(d.getBoundingClientRect().top<70)f.scrollIntoView({block:'center'});
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var leer=[];if(!g('f-name'))leer.push('f-name');if(!/^\S+@\S+\.\S+$/.test(g('f-mail')))leer.push('f-mail');
@@ -71,11 +80,12 @@ var KONTAKT = {
     if(f.botcheck.checked)return; // Spam-Falle: echte Besucher sehen dieses Feld nicht
     if(!aktiv||!window.fetch){mailto();return}
     var data={access_key:K.formular.accessKey,subject:'Anfrage über JenAiSystems: '+g('f-topic'),from_name:'JenAiSystems Website',name:g('f-name'),betrieb:g('f-firma'),email:g('f-mail'),telefon:g('f-tel'),thema:g('f-topic'),nachricht:g('f-msg'),botcheck:f.botcheck.checked};
-    n.className='f-note';n.textContent='Wird gesendet …';
+    var k=f.querySelector('[type=submit]'),kt=k.textContent;function frei(){k.disabled=false;k.textContent=kt}
+    k.disabled=true;k.textContent='Wird gesendet …';n.className='f-note';n.textContent='';
     fetch(K.formular.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.success===false)throw 0})})
-      .then(function(){f.reset();n.textContent='Danke! Ihre Nachricht ist angekommen – ich melde mich persönlich bei Ihnen.'})
-      .catch(function(){n.className='f-note err';n.textContent='Das Senden hat leider nicht geklappt. Ich öffne stattdessen Ihr E-Mail-Programm …';setTimeout(mailto,1200)});
+      .then(function(){frei();f.reset();danke()})
+      .catch(function(){frei();n.className='f-note err';n.textContent='Das Senden hat leider nicht geklappt. Ich öffne stattdessen Ihr E-Mail-Programm …';setTimeout(mailto,1200)});
   });
 })();
 
@@ -93,11 +103,4 @@ var KONTAKT = {
   }
   data.szenarien.forEach(function(sc){var b=document.createElement('button');b.type='button';b.className='tel-tab';b.dataset.id=sc.id;b.textContent=sc.titel;b.addEventListener('click',function(){show(sc,true)});tabs.appendChild(b)});
   show(data.szenarien[0],false);
-})();
-
-// Bewegung: Zeichnungen und Beispiele laufen einmal an, wenn sie ins Bild kommen (Stile: style.css, Klassen .vor und .an)
-(function(){
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.remove('vor');e.target.classList.add('an')})},{threshold:.35});
-  [].forEach.call(document.querySelectorAll('.bewegt,.raumbild,.szene,.haus'),function(el){el.classList.add('vor');io.observe(el)});
 })();

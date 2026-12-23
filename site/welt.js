@@ -42,18 +42,18 @@
       zeichne:function(){g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0)}}
   }
   function lade(src){return fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return createImageBitmap(b,{colorSpaceConversion:'none'})})}
-  function quelle(pic){var i=$('img',pic);return i.currentSrc||i.src}
+  function quelle(i){return i.currentSrc?Promise.resolve(i.currentSrc):i.decode().then(function(){return i.currentSrc})}
 
   /* Kopfbild: Die Lichter gehen an. Danach folgt ein warmer Lichtschein dem Zeiger, ein Tippen schickt eine Welle durch die Stadt. */
   var held=$('.buehne:not(.sub)');
   if(held&&!ruhig)(function(){
     var c=$('.b-licht',held),b=c&&Bild(c),hell=$('.b-hell',held),dunkel=$('.b-dunkel',held),hoch=matchMedia('(max-aspect-ratio: 4/5)');
-    function ende(){H.classList.remove('abend');H.classList.add('hell');if(c)c.remove()}
+    function ende(){H.classList.remove('abend');H.classList.add('an');if(c)c.remove()}
     if(!b)return ende();
     var fertig=false,not=setTimeout(function(){if(!fertig){fertig=true;ende()}},4500);
     function start(){
       var p=hoch.matches,d=(p?c.dataset.hoch:c.dataset.quer).split(',').map(Number);
-      return Promise.all([lade(quelle(hell)),lade(quelle(dunkel)),lade(p?c.dataset.karteHoch:c.dataset.karteQuer)]).then(function(x){return{t:x.map(b.textur),av:x[0].width/x[0].height,v:[-2*d[0],-2*d[1]*(x[0].width>x[0].height?x[0].width/x[0].height:1)],k:d[2],q:[1/d[3]-1/d[4],1/d[4]],pos:[d[5],d[6]],p:p,g:x[0].width}});
+      return Promise.all([quelle(hell).then(lade),quelle(dunkel).then(lade),lade(p?c.dataset.karteHoch:c.dataset.karteQuer)]).then(function(x){return{t:x.map(b.textur),av:x[0].width/x[0].height,v:[-2*d[0],-2*d[1]*(x[0].width>x[0].height?x[0].width/x[0].height:1)],k:d[2],q:[1/d[3]-1/d[4],1/d[4]],pos:[d[5],d[6]],p:p,g:x[0].width}});
     }
     var B,g=b.g,U=b.U,Z=0,t0=0,ziel=[0,0],ist=[0,0],licht=[.5,.5,0],lz=0,welle=[0,0,-1],wt=0,laeuft=false,sicht=true;
     function male(jetzt){
@@ -73,7 +73,7 @@
       var w=c.width,h=c.height;g.viewport(Math.round(o[0]*w/2),Math.round(o[1]*h/2),w,h)}
     function los(){if(!laeuft&&sicht&&B){laeuft=true;requestAnimationFrame(male)}}
     start().then(function(x){if(fertig)return;fertig=true;clearTimeout(not);B=x;H.classList.add('faengt-an');los();
-      setTimeout(function(){H.classList.add('hell')},1500);
+      setTimeout(function(){H.classList.add('an')},1500);
       new IntersectionObserver(function(e){sicht=e[0].isIntersecting;los()}).observe(held);
       addEventListener('resize',function(){if(hoch.matches!==B.p){var alt=B;start().then(function(n){alt.t.forEach(function(t){g.deleteTexture(t)});B=n;los()})}else los()});
       function ort(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=1-(e.clientY-r.top)/r.height;return[((x*2-1-b.o[0])/b.s[0]+1)/2,((y*2-1-b.o[1])/b.s[1]+1)/2,x,y]}
@@ -83,7 +83,7 @@
       held.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var q=ort(e);welle=[q[0],q[1],0];wt=performance.now();los()});
     }).catch(function(){if(!fertig){fertig=true;clearTimeout(not);ende()}});
   })();
-  else H.classList.add('hell');
+  else H.classList.add('an');
 
   /* Kamerafahrt durch die Gasse bis vor das Firmenhaus. Zwischen den gerenderten Standorten rechnet die Grafikkarte die Bewegung aus den Tiefenkarten. */
   var fahrt=$('.fahrt');

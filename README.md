@@ -27,7 +27,8 @@ Nur der Ordner `site/` wird veröffentlicht (GitHub Pages, Workflow `.github/wor
 - **Preise:** nur in `content/preise.json` ändern, dann `npm run preise`. Das setzt sie auf allen Seiten, in Meta-Angaben, strukturierten Daten und im Chat-Wissen
   (dort als `{{preis:…}}`). Ein Test prüft, dass nirgends ein anderer Betrag steht.
 - **Kopf, Kontaktbereich, Fuß:** liegen einmal in `site-teile/` und werden mit `npm run build:seiten` in alle Seiten eingesetzt.
-- **Zeichnungen:** `site-teile/bild_*.html` (reines SVG, keine Bilddateien) werden genauso eingesetzt. Die Räume in `bild_raeume.html` (`r-check`, `r-schulung`, `r-chat`, `r-auto`, `r-wissen`, `r-projekt`) lassen sich überall mit `<use href="#r-…"/>` zeigen. Bewegung läuft einmal beim Sichtbarwerden (`.vor`/`.an` in `main.js` und `style.css`) und entfällt bei reduzierter Bewegung.
+- **Bilder:** Alle Szenen stammen aus einer eigenen 3D-Miniaturwelt. Die Blender-Skripte liegen in `werkstatt/` (dort steht auch, wie man neu rendert), die fertigen Bilder in `site/img/welt/`.
+- **Bewegung:** `site/start.js` entscheidet vor dem ersten Bild, ob bewegt wird. `site/welt.js` lässt im Kopfbild die Lichter angehen, fährt die Kamera zum Firmenhaus und steuert Zimmer, Selbsttest, Zeitrechner und Schieberegler. Ohne WebGL, ohne JavaScript oder bei reduzierter Bewegung bleiben Standbilder stehen, alle Inhalte sind trotzdem da.
 - **Chat:** Geändertes Wissen gilt auf der Website erst, wenn der Worker neu veröffentlicht ist (`npx wrangler deploy` in `assistant/worker`).
 
 ### Vor dem offiziellen Start (Launch-Liste)
