@@ -30,8 +30,8 @@ const CHAT = [
   angebot('KI-Assistent für die bestehende Website – Betrieb', 'Laufender Betrieb und Pflege des Chat-Assistenten. Pro Monat.', 'ki_website_monat', { monat: true, url: `${K}#website-assistent` }),
 ];
 const KI = [
-  angebot('KI-Check', 'Bis zu drei Abläufe ansehen, schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Wird bei anschließender Umsetzung angerechnet.', 'ki_check', { ab: false, url: `${K}#ki-check` }),
-  angebot('KI-Schulung fürs Team', 'Halber Tag, bis 10 Personen, online oder vor Ort in Jena und Umgebung.', 'ki_schulung', { url: `${K}#schulung` }),
+  angebot('KI-Check', 'Bis zu drei Abläufe ansehen, schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Wird 6 Monate lang auf eine anschließende Umsetzung angerechnet, nicht auf Website-Assistent und laufende Betreuung. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.', 'ki_check', { ab: false, url: `${K}#ki-check` }),
+  angebot('KI-Schulung fürs Team', `Halber Tag, online oder vor Ort. ${preisText('ki_schulung')} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.`, 'ki_schulung', { url: `${K}#schulung` }),
   ...CHAT,
   angebot('KI-Automatisierung für einen Ablauf', 'Die KI bereitet einen wiederkehrenden Arbeitsschritt vor, ein Mensch gibt frei.', 'ki_automatisierung', { url: `${K}#automatisierung` }),
   angebot('Interner Wissensassistent', 'Beantwortet Fragen aus freigegebenen Handbüchern, Anleitungen und Vorlagen mit Quellenangabe.', 'ki_wissen', { url: `${K}#wissensassistent` }),

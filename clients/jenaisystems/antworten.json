@@ -48,13 +48,13 @@
       "name": "KI-Check",
       "beschreibung": "Der Einstieg für Unternehmen: Julian Köbele sieht sich bis zu drei Abläufe an und liefert eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten",
       "preis": "{{preis:ki_check}} einmalig",
-      "hinweis": "Wird angerechnet, wenn danach die Umsetzung beauftragt wird"
+      "hinweis": "Anrechnung: Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt."
     },
     {
       "name": "KI-Schulung fürs Team",
-      "beschreibung": "Halber Tag, bis 10 Personen, online oder vor Ort in Jena und Umgebung, Übungen an eigenen Aufgaben, Teilnahmebestätigung",
+      "beschreibung": "Halber Tag, Gruppe bis 10 Personen, online oder vor Ort, Übungen an eigenen Aufgaben, Teilnahmebestätigung",
       "preis": "ab {{preis:ki_schulung}}",
-      "hinweis": "auch ohne KI-Check buchbar; eine bestimmte Schulung ist gesetzlich nicht vorgeschrieben"
+      "hinweis": "{{preis:ki_schulung}} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt. Auch ohne KI-Check buchbar; eine bestimmte Schulung ist gesetzlich nicht vorgeschrieben"
     },
     {
       "name": "KI-Assistent für die bestehende Website (Chat)",
@@ -274,11 +274,23 @@
     },
     {
       "frage": "Was ist der KI-Check?",
-      "antwort": "Julian Köbele sieht sich bis zu drei Abläufe in Ihrer Firma an. Danach bekommen Sie eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Der KI-Check kostet {{preis:ki_check}} einmalig und wird angerechnet, wenn Sie danach die Umsetzung beauftragen."
+      "antwort": "Julian Köbele sieht sich bis zu drei Abläufe in Ihrer Firma an. Danach bekommen Sie eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Der KI-Check kostet {{preis:ki_check}} einmalig. Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht."
+    },
+    {
+      "frage": "Wird der KI-Check angerechnet, auch auf den Website-Assistenten?",
+      "antwort": "Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht."
+    },
+    {
+      "frage": "Kommen Sie für KI-Check und KI-Schulung auch vor Ort, zum Beispiel nach Erfurt, und was kostet die Anfahrt?",
+      "antwort": "Bei KI-Check und KI-Schulung ist die Anfahrt bis 30 km ab Jena enthalten. Darüber wird der Betrag vorab genannt. Diese Regel gilt nur für KI-Check und KI-Schulung."
+    },
+    {
+      "frage": "Was kostet die KI-Schulung für 10 Personen?",
+      "antwort": "{{preis:ki_schulung}} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt."
     },
     {
       "frage": "Wie führe ich KI in meiner Firma ein?",
-      "antwort": "Am besten mit dem KI-Check für {{preis:ki_check}}: erst klären, welcher Ablauf sich lohnt, dann einen davon umsetzen und testen. Eine Schulung fürs Team gibt es ab {{preis:ki_schulung}}, auch ohne KI-Check."
+      "antwort": "Am besten mit dem KI-Check für {{preis:ki_check}}: erst klären, welcher Ablauf sich lohnt, dann einen davon umsetzen und testen. Eine Schulung fürs Team kostet {{preis:ki_schulung}} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Sie ist auch ohne KI-Check buchbar."
     },
     {
       "frage": "Muss meine Website für den KI-Assistenten neu gebaut werden?",

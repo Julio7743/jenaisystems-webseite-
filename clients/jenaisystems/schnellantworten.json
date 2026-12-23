@@ -256,7 +256,7 @@
         "kann",
         "kannst"
       ],
-      "answer": "Im KI-Check sieht sich Julian Köbele bis zu drei Abläufe in Ihrer Firma an. Sie bekommen eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Er kostet {{preis:ki_check}} einmalig (ohne Umsatzsteuer, Kleinunternehmer nach § 19 UStG) und wird angerechnet, wenn Sie danach die Umsetzung beauftragen. Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular."
+      "answer": "Im KI-Check sieht sich Julian Köbele bis zu drei Abläufe in Ihrer Firma an. Sie bekommen eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Er kostet {{preis:ki_check}} einmalig (ohne Umsatzsteuer, Kleinunternehmer nach § 19 UStG). Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt. Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular."
     },
     {
       "id": "datenschutz-chat",
@@ -367,7 +367,7 @@
         "check*",
         "rabatt*"
       ],
-      "answer": "JenAiSystems hat zwei Bereiche: „Website & Sichtbarkeit“ für kleine Betriebe (Website ab {{preis:website_start}} einmalig, Betreuung ab {{preis:rundum_betreut}} pro Monat, dazu Google-Profil, Fotos und Werbung) und „KI für Unternehmen“ (KI-Check für {{preis:ki_check}}, Schulung ab {{preis:ki_schulung}}, KI-Assistent für die Website, Automatisierung und Wissensassistent). Alle Preise ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG. Anfragen gern an info@jenaisystems.com."
+      "answer": "JenAiSystems hat zwei Bereiche: „Website & Sichtbarkeit“ für kleine Betriebe (Website ab {{preis:website_start}} einmalig, Betreuung ab {{preis:rundum_betreut}} pro Monat, dazu Google-Profil, Fotos und Werbung) und „KI für Unternehmen“ (KI-Check für {{preis:ki_check}}, Schulung ab {{preis:ki_schulung}} für eine Gruppe bis 10 Personen, KI-Assistent für die Website, Automatisierung und Wissensassistent). Alle Preise ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG. Anfragen gern an info@jenaisystems.com."
     },
     {
       "id": "mensch-oder-ki",

@@ -127,6 +127,9 @@ nav#menu{display:flex;gap:clamp(16px,2.2vw,30px);margin-left:auto;font-size:.96r
 .bigprice b{font-size:clamp(3.2rem,5.4vw,4.6rem);font-stretch:78%;font-weight:760;letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .bigprice span:not([data-preis]){color:var(--muted);line-height:1.4;max-width:34ch}
 .bigprice+.btn{margin-top:26px}
+.kond{margin-top:14px;max-width:56ch;line-height:1.45}
+.kond+.btn{margin-top:26px}
+.kachel p:not(.price)+p{margin-top:10px}
 .ticks{display:grid;gap:12px;margin-top:8px;font-size:1.1rem}
 .ticks li,.plan li,.kachel li,.gross li,.gets li{display:flex;gap:11px;align-items:flex-start;line-height:1.4}
 .ticks svg,.plan li svg,.kachel li svg,.gross li svg,.gets svg{width:20px;height:20px;flex:none;margin-top:.16em;color:var(--saale)}
@@ -232,6 +235,8 @@ nav#menu{display:flex;gap:clamp(16px,2.2vw,30px);margin-left:auto;font-size:.96r
 .lines a{display:flex;align-items:baseline;justify-content:space-between;gap:4px 24px;padding:15px 12px;border-bottom:1.5px solid rgba(20,28,40,.25);text-decoration:none;border-radius:0;transition:background-color .15s,padding .2s var(--aus)}
 .lines li:last-child a{border:0}
 .lines b{font-size:1.2rem;font-stretch:90%}
+.lines small{display:block;font-size:1rem;font-stretch:100%;font-weight:450;line-height:1.35}
+.ticket+.kond{margin-top:20px}
 .lines i{font-style:normal;font-weight:650;white-space:nowrap}
 @media (hover:hover){.ticket:hover{transform:translateY(-3px);background:#203044}.lines a:hover{background:rgba(255,250,235,.45)}}
 #ki:has([data-raum="check"]:is(:hover,:focus-visible)) .haus .raum:not([data-raum="check"]){opacity:.28}
