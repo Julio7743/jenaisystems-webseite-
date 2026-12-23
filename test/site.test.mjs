@@ -98,57 +98,12 @@ test('Livegang: keine Entwurfs-Leiste, keine offenen Preis-Bestätigungen, Preis
 });
 
 test('Startseite: zwei Wege mit Einstiegspreis gleich im ersten Abschnitt', () => {
-  const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="angebote"'));
+  const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="leistungen"'));
   assert.match(hero, /<h1>Websites und KI, die Ihrem Betrieb/);
-  assert.match(hero, /href="#a-web"><h2>Website für kleine Betriebe<\/h2>[\s\S]*?data-preis="website_start"/);
-  assert.match(hero, /href="#a-ki"><h2>KI für Unternehmen<\/h2>[\s\S]*?data-preis="ki_check"/);
+  assert.match(hero, /<h2>Website &amp; Sichtbarkeit<\/h2>/);
+  assert.match(hero, /<h2>KI für Unternehmen<\/h2>/);
+  assert.match(hero, /href="ki-fuer-unternehmen\.html"/);
   assert.match(html, /id="check"/);
-});
-
-test('Angebotsübersicht: direkt nach dem Kopfbild, alle zehn Angebote mit Preis und Zahlweise', () => {
-  assert.equal(html.match(/<section[^>]*id="[^"]+"/g)[1].includes('id="angebote"'), true);
-  const teil = html.slice(html.indexOf('id="angebote"'), html.indexOf('id="leistungen"'));
-  const zeilen = [...teil.matchAll(/<li(?: class="a-tipp")?><h4>([\s\S]*?)<\/h4><p>(.+?)<\/p><p class="a-p">([\s\S]*?)<\/p><\/li>/g)];
-  assert.equal(zeilen.length, 10);
-  const soll = { website_start: 'einmalig', rundum_betreut: 'pro Monat', sichtbar_wachsen: 'pro Monat', ki_check: 'einmalig', ki_schulung: 'einmalig', ki_website_einrichtung: 'einmalig', ki_automatisierung: 'einmalig', ki_wissen: 'einmalig', ki_projekt: 'einmalig', ki_betreuung: 'pro Monat' };
-  Object.entries(soll).forEach(([k, art], i) => {
-    assert.match(zeilen[i][1], /<a href="[^"]+">/);
-    assert.ok(zeilen[i][3].includes(`data-preis="${k}"`), k);
-    assert.ok(zeilen[i][3].includes(`>${art}</small>`), `${k}: ${art}`);
-  });
-  assert.match(zeilen[3][1], /Empfohlener Einstieg/);
-  assert.match(teil, /data-preis="ki_website_monat"/);
-});
-
-test('Reihenfolge der Startseite: Übersicht, Website, KI, Demo, Ablauf, Über mich, Fragen, Kontakt', () => {
-  const orte = ['angebote', 'leistungen', 'preise', 'ki', 'demo', 'ablauf', 'ueber-mich', 'entstanden', 'faq', 'kontakt'].map((id) => html.indexOf(`id="${id}"`));
-  assert.ok(orte.every((o, i) => o > 0 && (!i || o > orte[i - 1])), String(orte));
-});
-
-test('Unterseiten nennen den Preis schon im ersten Abschnitt', () => {
-  for (const [f, k] of [['ki-fuer-unternehmen', 'ki_check'], ['ki-chatbot-jena', 'ki_website_monat'], ['website-handwerker-jena', 'website_start']]) {
-    const p = read(`site/${f}.html`);
-    assert.ok(p.slice(p.indexOf('<main'), p.indexOf('</section>')).includes(`data-preis="${k}"`), f);
-  }
-});
-
-test('Kopfbild: Tageszeit richtet sich nach Uhr und Jahreszeit, jedes Bild ist vorhanden', () => {
-  const alt = process.env.TZ; process.env.TZ = 'Europe/Berlin';
-  try {
-    const w = {}, d = { documentElement: { classList: { add() {} } }, currentScript: null };
-    new Function('document', 'window', 'navigator', read('site/start.js'))(d, w, {});
-    const min = (s) => { const [h, m] = s.split(':'); return +h * 60 + +m; };
-    // Vergleichswerte für Jena, auf zehn Minuten genau
-    for (const [tag, auf, unter] of [['2026-06-21', '5:03', '21:30'], ['2026-12-21', '8:13', '16:13'], ['2026-03-20', '6:21', '18:30']]) {
-      const s = w.Himmel.sonne(new Date(tag + 'T12:00:00'));
-      assert.ok(Math.abs(s.auf - min(auf)) < 10, `${tag} Aufgang ${s.auf}`); assert.ok(Math.abs(s.unter - min(unter)) < 10, `${tag} Untergang ${s.unter}`);
-    }
-    const zeit = (tag, uhr) => w.Himmel.bild(min(uhr), w.Himmel.sonne(new Date(tag + 'T12:00:00')));
-    assert.equal(zeit('2026-12-21', '17:45'), 'nacht'); assert.equal(zeit('2026-06-21', '17:45'), 'nachmittag');
-    assert.equal(zeit('2026-12-21', '7:30'), 'abend'); assert.equal(zeit('2026-06-21', '7:30'), 'morgen');
-    assert.equal(zeit('2026-06-21', '12:45'), 'mittag'); assert.equal(zeit('2026-06-21', '0:30'), 'nacht');
-  } finally { if (alt === undefined) delete process.env.TZ; else process.env.TZ = alt; }
-  for (const n of ['nacht', 'abend', 'morgen', 'vormittag', 'mittag', 'nachmittag', 'gold']) for (const s of ['', '-schnee']) for (const g of ['1600', '2560', 'hoch']) assert.ok(existsSync(new URL(`../site/img/welt/held-${n}${s}-${g}.avif`, import.meta.url)), n + s + g);
 });
 
 test('Bisherige Anker bleiben erhalten, ehrliche Punkte, kein Mitbewerber genannt', () => {

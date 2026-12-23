@@ -18,13 +18,6 @@ Die kleinen Bewegungen kommen aus `leben.py` und `filme.py`:
     ./los.sh heldl '' leben.py && python filme.py heldl                 # Winken und Katze im Kopfbild, heldlp = Handy
     ./runde4.sh                                                         # alles aus Runde 4 nacheinander
 
-### Kopfbild der Startseite
-
-Das Kopfbild ist ein fertiges Standbild je Tageszeit (`held-<zeit>[-schnee]-1600|2560|hoch.avif`). Welche Zeit gezeigt wird, rechnet `site/start.js` vor dem ersten Bild aus. Aufgenommen werden die Bilder aus der früheren Zeichenfläche. Die gerenderten Ebenen (`zeit-*`, `schnee-*`, `heldl*`) und die Seite dazu liegen im Stand `e44fb8f`. Dort in `welt.js` eine kleine Schnittstelle `BK` ergänzen (`t(zeit)` zeichnet, `da()` meldet fertig), dann:
-
-    git worktree add out/alt e44fb8f && python -m http.server 8791 -d out/alt/site
-    node kopfbild-js/backen.mjs && python kopfbild-js/ausgeben.py
-
 Kopfbild, Tageszeiten, Schnee und Planetarium kommen aus `runde5.py` und `kuppel5.py`. In `kette6.sh` steht, wie eine ganze Reihe gerendert wird:
 
     ./kette6.sh h5:runde5 h5p:runde5 l5:runde5 l5p:runde5 tag:runde5 tagp:runde5 schnee:runde5 schneep:runde5 p1:leben laden:mehr rundum:kuppel5 …

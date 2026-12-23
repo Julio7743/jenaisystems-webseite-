@@ -1,6 +1,6 @@
 /* Planetarium von innen. Wird erst geladen, wenn jemand die Kuppel betritt.
-   Selbst geschrieben: Sterne und Staub in echter Tiefe, Milchstraße, Projektorstrahl, Leistungen als Sternbilder.
-   Speichert und sendet nichts. Ohne WebGL bleiben Standbild und Liste nutzbar. */
+   Selbst geschrieben: Sterne und Staub in echter Tiefe, Milchstraße, Projektorstrahl, Leistungen als Sternbilder, dazu der Selbsttest.
+   Speichert und sendet nichts. Ohne WebGL bleiben Standbild, Liste und Selbsttest nutzbar. */
 window.Kuppel=(function(){
   var ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches,R=Math.PI/180;
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -20,8 +20,41 @@ window.Kuppel=(function(){
     turm:['Leuchtturm',[[130,140],[170,140],[162,62],[138,62],[150,34],[86,26],[214,26]],'01 12 23 30 34 42 45 46'],
     rohr:['Fernrohr',[[84,66],[206,28],[218,62],[96,100],[150,82],[112,142],[188,142]],'01 12 23 30 45 46'],
     tasse:['Tasse',[[96,52],[110,132],[170,132],[184,52],[220,66],[212,102],[177,96]],'01 12 23 30 34 45 56']};
+  var WEG=[[52,122],[118,58],[182,104],[248,40]];
   function richtung(az,h){az*=R;h*=R;return[Math.sin(az)*Math.cos(h),Math.sin(h),-Math.cos(az)*Math.cos(h)]}
   function platz(p,b){var y=(86-p[1])/60*9.2;return richtung(b.az+(p[0]-150)/60*9.2/Math.cos((b.h+y)*R),b.h+y)}
+
+  /* ---- Selbsttest: vier Fragen, ehrliche Empfehlung ---- */
+  var F={
+    wo:['Was kostet Sie gerade die meisten Nerven?',[['web','Online findet uns kaum jemand'],['auto','Im Büro wiederholt sich dauernd dasselbe'],['wissen','Wissen steckt in Ordnern und Köpfen'],['chat','Kundschaft fragt immer das Gleiche'],['neu','Nichts Bestimmtes, ich bin neugierig']]],
+    seite:['Haben Sie schon eine Website?',[['ja','Ja'],['alt','Ja, aber sie ist alt'],['nein','Nein']]],
+    oft:['Wie oft kommt das vor?',[['tag','Jeden Tag'],['woche','Ein paar Mal pro Woche'],['selten','Eher selten']]],
+    team:['Wie viele Leute arbeiten bei Ihnen?',[['klein','1 bis 4'],['mittel','5 bis 20'],['gross','Mehr als 20']]],
+    ki:['Arbeitet Ihr Team schon mit KI?',[['ja','Ja, regelmäßig'],['probiert','Ausprobiert, mehr nicht'],['nein','Noch gar nicht']]]
+  };
+  var T={erst:'Kostenloses Erstgespräch',check:'KI-Check',wcheck:'Kostenloser Website-Check',web:'Neue Website',schul:'KI-Schulung fürs Team',chat:'KI-Assistent für die Website',auto:'KI-Automatisierung für einen Ablauf',wissen:'Interner Wissensassistent'};
+  function wegF(a){return a.wo==='web'?['wo','seite','team','ki']:a.wo==='neu'?['wo','team','ki']:['wo','oft','team','ki']}
+  // [Überschrift, Begründung, Knopf, Thema, Link, Linktext]
+  function rat(a){
+    if(a.wo==='web')return a.seite==='nein'
+      ?['Erst die Website, dann der Rest.','Solange Sie online niemand findet, hilft auch der beste KI-Assistent nicht. Mit einer kleinen, schnellen Seite und einem gepflegten Google-Profil fangen Sie an der richtigen Stelle an.','Website anfragen',T.web,'#preise','Preise ansehen']
+      :['Lassen Sie mich erst draufschauen.','Vielleicht brauchen Sie gar keine neue Website, sondern fünf Verbesserungen an der alten. Der Check kostet nichts. Danach wissen Sie, woran es liegt.','Website-Check anfordern',T.wcheck,'#check','Was ich mir ansehe'];
+    if(a.wo==='neu')return a.team==='klein'
+      ?['Kaufen Sie erst mal nichts.','Ohne konkrete Aufgabe lohnt sich KI eher nicht. Erzählen Sie mir am Telefon, wie Ihr Tag aussieht. Fällt uns dabei nichts ein, war es ein nettes Gespräch.','Erstgespräch vereinbaren',T.erst,'#faq','Häufige Fragen']
+      :a.ki==='ja'?['Ein Blick auf Ihre Abläufe.','Ihr Team kann schon mit KI umgehen, es fehlt die passende Aufgabe. Genau dafür ist der KI-Check da: bis zu drei Abläufe, danach eine Liste mit Prioritäten.','KI-Check anfragen',T.check,'ki-fuer-unternehmen.html#ki-check','Mehr zum KI-Check']
+      :['Fangen Sie mit den Leuten an.','Bevor Sie Technik kaufen, sollte Ihr Team wissen, was KI kann und was nicht. An einem halben Tag üben alle an eigenen Aufgaben. Oft kommen die besten Ideen dabei von selbst.','Schulung anfragen',T.schul,'ki-fuer-unternehmen.html#schulung','Mehr zur Schulung'];
+    if(a.oft==='selten')return['KI lohnt sich hier eher nicht.','Was nur selten vorkommt, rechtfertigt keine eigene Lösung. Eine gute Vorlage oder eine Checkliste bringt Ihnen mehr und kostet fast nichts. Wenn Sie unsicher sind, fragen Sie mich trotzdem.','Kurz nachfragen',T.erst,'#faq','Häufige Fragen',1];
+    if(a.wo==='chat')return a.oft==='tag'
+      ?['Ein KI-Assistent für Ihre Website.','Fragen, die täglich kommen, kann er mit Ihren freigegebenen Angaben beantworten. Alles andere leitet er an Sie weiter. Ihre Website muss dafür nicht neu gebaut werden.','Assistent anfragen',T.chat,'#demo','Demo ausprobieren']
+      :['Schreiben Sie die Antworten erst auf.','Bei ein paar Fragen pro Woche reicht oft eine gute Fragen-Seite auf Ihrer Website. Ich schaue mir kostenlos an, was dort fehlt. Den Assistenten können Sie später immer noch ergänzen.','Website-Check anfordern',T.wcheck,'#demo','Assistent trotzdem testen'];
+    if(a.wo==='wissen')return a.team==='klein'
+      ?['Räumen Sie zuerst den Ordner auf.','Bei bis zu vier Leuten ist ein eigener Wissensassistent meistens zu viel. Eine klare Ablage bringt mehr. Wenn es dann noch hakt, reden wir.','Erstgespräch vereinbaren',T.erst,'ki-fuer-unternehmen.html#wissensassistent','So arbeitet der Assistent',1]
+      :['Erst prüfen, dann bauen.','Ein Wissensassistent könnte passen. Ob Ihre Unterlagen dafür taugen, zeigt der KI-Check. Sein Preis wird 6 Monate lang auf die Umsetzung angerechnet.','KI-Check anfragen',T.check,'ki-fuer-unternehmen.html#wissensassistent','Mehr zum Wissensassistenten'];
+    return a.team==='klein'
+      ?['Erst telefonieren, dann rechnen.','Bei kleinen Teams reicht manchmal eine Einstellung in Programmen, die Sie schon haben. Das finden wir am Telefon heraus. Den KI-Check empfehle ich nur, wenn mehr dahintersteckt.','Erstgespräch vereinbaren',T.erst,'ki-fuer-unternehmen.html#ki-check','Mehr zum KI-Check']
+      :['Der KI-Check passt.','Wiederkehrende Arbeit in einem Team Ihrer Größe ist genau der Fall, den ich mir ansehe. Sie bekommen schriftlich, was sich lohnt und was Sie besser lassen.'+(a.ki==='nein'?' Eine kurze Schulung vorher kann helfen, damit alle mitreden.':''),'KI-Check anfragen',T.check,'ki-fuer-unternehmen.html#ki-check','Mehr zum KI-Check'];
+  }
+  var ZIEL={};ZIEL[T.erst]='tasse';ZIEL[T.check]='lupe';ZIEL[T.wcheck]='rohr';ZIEL[T.web]='haus';ZIEL[T.schul]='hut';ZIEL[T.chat]='blase';ZIEL[T.auto]='brief';ZIEL[T.wissen]='buch';
 
   /* ---- Zeichnen ---- */
   var KOPF='#version 300 es\nprecision highp float;\n',PROJ='uniform vec3 auge;uniform mat3 dreh;uniform vec2 opt;vec4 pr(vec3 p){vec3 q=dreh*p;return vec4(q.xy*opt,-q.z*.5,-q.z);}\n';
@@ -63,7 +96,7 @@ window.Kuppel=(function(){
       try{alle.forEach(function(f,i){if(!(i%2))f()})}catch(e){if(window.console)console.warn(e);b=null}fertig(b)},eilig?0:260,0);
   }
 
-  var eilig=false,D,offen=false,B,Z={},SB=[],karte,liste,zurueck,opener,yaw=0,pitch=26,yz=0,pz=26,vy=0,fov=62,hell=0,wahl=-1,alt=-1,zieht=null,laeuft=false,zeit=0,vor=0,eigen=true,zaeh=0,fein=1,bereit,pub,pro,pn=-1,mass=[1,1],zeigt=0;
+  var eilig=false,D,offen=false,B,Z={},SB=[],karte,liste,zurueck,opener,yaw=0,pitch=26,yz=0,pz=26,vy=0,fov=62,hell=0,wahl=-1,alt=-1,zieht=null,laeuft=false,zeit=0,vor=0,test=null,weg={n:0,z:0,b:{az:0,h:40}},eigen=true,zaeh=0,fein=1,bereit,pub,pro,pn=-1,mass=[1,1],zeigt=0;
 
   function bau(){
     D=document.createElement('dialog');D.className='kuppel';D.setAttribute('aria-labelledby','ku-h');
@@ -73,9 +106,9 @@ window.Kuppel=(function(){
     var k=el('div','ku-kopf'),h=el('h2','','Planetarium');h.id='ku-h';h.tabIndex=-1;k.appendChild(h);k.appendChild(el('p','','Ziehen Sie den Himmel. Jedes Sternbild ist eine Leistung.'));D.appendChild(k);
     var zu=el('button','ku-zu');zu.type='button';zu.setAttribute('aria-label','Planetarium verlassen');zu.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span aria-hidden="true">Verlassen</span>';zu.addEventListener('click',schliessen);D.appendChild(zu);
     karte=el('div','ku-karte');karte.setAttribute('aria-live','polite');karte.hidden=true;D.appendChild(karte);
-    var fu=fuss=el('div','ku-fuss'),l=el('button','ku-pfeil'),r=el('button','ku-pfeil');[l,r].forEach(function(b){b.type='button';fu.appendChild(b)});
+    var fu=fuss=el('div','ku-fuss'),l=el('button','ku-pfeil'),t=el('button','btn btn-line ku-frage','Welcher Einstieg passt?'),r=el('button','ku-pfeil');[l,t,r].forEach(function(b){b.type='button';fu.appendChild(b)});
     [[l,'Vorheriges Sternbild','M15 5l-7 7 7 7',-1],[r,'Nächstes Sternbild','M9 5l7 7-7 7',1]].forEach(function(x){x[0].setAttribute('aria-label',x[1]);x[0].innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+x[2]+'"/></svg>';x[0].addEventListener('click',function(){waehle(((wahl<0?naechstes(x[3]):wahl+x[3])+SB.length)%SB.length)})});
-    D.appendChild(fu);
+    t.addEventListener('click',function(){frage(true)});D.appendChild(fu);
     [].forEach.call(document.getElementById('kuppel-daten').content.querySelectorAll('li'),function(li,i){
       var f=FORM[li.dataset.b],s={form:li.dataset.b,f:f,az:i*30,h:[37,24,43,30][i%4],li:li,z:0,k:.3,name:li.querySelector('b').textContent};
       var b=el('button','ku-name');b.type='button';b.appendChild(el('b','',s.name));b.appendChild(el('small','',f[0]));b.addEventListener('click',function(){if(!gezogen)waehle(i)});b.addEventListener('focus',function(){if(b.matches(':focus-visible')&&wahl<0)drehe(s.az,s.h-8)});liste.appendChild(b);s.b=b;SB.push(s)});
@@ -106,8 +139,9 @@ window.Kuppel=(function(){
     function linien(b,f,l){var o=[];l.forEach(function(e,j){var p=platz(f[e[0]],b),q=platz(f[e[1]],b),m=function(v){return v.map(function(x){return x*30})};p=m(p);q=m(q);[[0,-1],[1,-1],[0,1],[0,1],[1,-1],[1,1]].forEach(function(x){o=o.concat(p,q,x,l.length>1?j/(l.length-1):0)})});return B.netz(B.linie,o,[['p',3],['r',3],['e',3]])}
     function punkte(b,f){var o=[];f.forEach(function(p,j){o=o.concat(platz(p,b).map(function(x){return x*30}),34+(j*37%13),1,.35+(j*29%10)/20,.3)});return B.netz(B.stern,o,[['p',3],['e',4]])}
     SB.forEach(function(b){b.l=linien(b,b.f[1],b.f[2].split(' '));b.p=punkte(b,b.f[1])});
+    B.weg=function(){weg.l=[0,1,2].map(function(j){return linien(weg.b,WEG,[[j,j+1]])});weg.p=WEG.map(function(p){return punkte(weg.b,[p])})};
     var t=g.createTexture();B.stadt=t;g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4));
-    return probe();
+    if(test)B.weg();return probe();
   }
   // Himmel, Projektor und Publikum werden erst geladen, wenn jemand wirklich hineinmöchte
   function bilder(){
@@ -139,7 +173,7 @@ window.Kuppel=(function(){
     laeuft=false;if(!offen)return;var dt=Math.min(.05,(j-vor)/1000||.016);if(vor&&j-vor<400){zaeh=Math.max(0,zaeh+(j-vor>40?2:j-vor>27?1:-.5));if(zaeh>30){zaeh=0;fein=Math.max(.45,fein*.7);if(fein<.5)eigen=false}}vor=j;
     if(!ruhig)zeit+=dt;var w=D.clientWidth,h=D.clientHeight;mass=[w,h];
     var u=ruhig?1:klemm((performance.now()-zeigt)/2600,0,1);hell=1-weich(.18,.9,u);var rein=ruhig?1:1-Math.pow(1-weich(0,1,u),2);
-    if(!zieht){if(Math.abs(vy)>.01){yz+=vy;vy*=Math.pow(.94,dt*60)}else vy=0;if(eigen&&u>=1&&!ruhig&&wahl<0)yz+=dt*1.1}
+    if(!zieht){if(Math.abs(vy)>.01){yz+=vy;vy*=Math.pow(.94,dt*60)}else vy=0;if(eigen&&u>=1&&!ruhig&&wahl<0&&!test)yz+=dt*1.1}
     var f=ruhig?1:1-Math.pow(.0016,dt);yaw+=(yz-yaw)*(zieht?1:f);pitch+=(pz-pitch)*(zieht?1:f);
     fov=(w<h?74:60)+(1-rein)*46;var P=(pitch+(1-rein)*34)*R,Y=(yaw-(1-rein)*46)*R,cy=Math.cos(Y),sy=Math.sin(Y),cp=Math.cos(P),sp=Math.sin(P),t=1/Math.tan(fov*R/2);
     Z.m=[cy,-sy*sp*1,-sy*cp,0,cp,-sp,sy,cy*sp,cy*cp];Z.opt=[t*h/w,t];
@@ -157,15 +191,17 @@ window.Kuppel=(function(){
       g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,B.stadt);g.uniform1i(U.stadt,0);g.bindVertexArray(B.quad.a);g.drawArrays(g.TRIANGLES,0,3);
       g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);
       g.useProgram(B.linie.p);U=B.linie.U;g.uniform3fv(U.auge,[0,0,0]);g.uniformMatrix3fv(U.dreh,false,Z.m);g.uniform2fv(U.opt,Z.opt);g.uniform2f(U.mass,W,H_);
-      SB.forEach(function(b,i){var an=i===wahl;b.z+=((an?1:0)-b.z)*(ruhig?1:Math.min(1,dt*(an?1.5:6)));if(an&&b.z>.985)b.z=1;var gz=u>=1||ruhig?1:weich(.7,1,u);b.k+=((an?1:wahl>=0?.2:.78)-b.k)*(ruhig?1:Math.min(1,dt*5));
+      SB.forEach(function(b,i){var an=i===wahl;b.z+=((an?1:0)-b.z)*(ruhig?1:Math.min(1,dt*(an?1.5:6)));if(an&&b.z>.985)b.z=1;var gz=u>=1||ruhig?1:weich(.7,1,u);b.k+=((an?1:wahl>=0||test?.2:.78)-b.k)*(ruhig?1:Math.min(1,dt*5));
         g.uniform1f(U.dick,(an?9.5:5)*gr);
         if(an){g.uniform1f(U.zug,1);g.uniform1f(U.kraft,.16);g.bindVertexArray(b.l.a);g.drawArrays(g.TRIANGLES,0,b.l.n);g.uniform1f(U.zug,b.z);g.uniform1f(U.kraft,1)}else{g.uniform1f(U.zug,gz);g.uniform1f(U.kraft,b.k*gz*.85)}
         g.bindVertexArray(b.l.a);g.drawArrays(g.TRIANGLES,0,b.l.n)});
+      if(test&&weg.l){weg.z+=(weg.n-weg.z)*(ruhig?1:Math.min(1,dt*5));g.uniform1f(U.dick,4.6*gr);weg.l.forEach(function(l,i){var z=klemm(weg.z-1-i,0,1);if(z<=0)return;g.uniform1f(U.zug,z);g.uniform1f(U.kraft,.9);g.bindVertexArray(l.a);g.drawArrays(g.TRIANGLES,0,l.n)})}
       g.useProgram(B.stern.p);U=B.stern.U;g.uniform3fv(U.auge,auge);g.uniformMatrix3fv(U.dreh,false,Z.m);g.uniform2fv(U.opt,Z.opt);g.uniform1f(U.zeit,zeit);g.uniform1f(U.gross,gr);g.uniform1f(U.hell,hell);g.uniform1f(U.kraft,1);g.uniform1f(U.art,0);g.bindVertexArray(B.sterne.a);g.drawArrays(g.POINTS,0,B.sterne.n);
       g.uniform1f(U.art,2);g.uniform1f(U.gross,gr*t);g.bindVertexArray(B.staub.a);g.drawArrays(g.POINTS,0,B.staub.n);
       g.uniform3fv(U.auge,[0,0,0]);g.uniform1f(U.art,1);g.uniform1f(U.gross,gr*(w<700?.72:.9));SB.forEach(function(b,i){g.uniform1f(U.kraft,.3+.9*b.k);g.uniform1f(U.gross,gr*(w<700?.72:.9)*(.62+.5*b.z));g.bindVertexArray(b.p.a);g.drawArrays(g.POINTS,0,b.p.n)});
+      if(test&&weg.p)weg.p.forEach(function(p,i){g.uniform1f(U.kraft,i<weg.n?1.1:.22);g.uniform1f(U.gross,gr*(i<weg.n?1:.5));g.bindVertexArray(p.a);g.drawArrays(g.POINTS,0,1)});
       // Namen an den Sternbildern
-      SB.forEach(function(b,i){var p=projiziere(richtung(b.az,b.h-10.6)),s=p&&p[0]>-90&&p[0]<(wahl>=0&&w>=900?w-560:w+90)&&p[1]>60&&p[1]<h-40&&u>.75&&(wahl<0||wahl===i||w>=700)&&wahl!==i;b.b.classList.toggle('da',!!s);if(p)b.b.style.transform='translate(-50%,0) translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px)'});
+      SB.forEach(function(b,i){var p=projiziere(richtung(b.az,b.h-10.6)),s=p&&p[0]>-90&&p[0]<(wahl>=0&&w>=900?w-560:w+90)&&p[1]>60&&p[1]<h-40&&u>.75&&!test&&(wahl<0||wahl===i||w>=700)&&wahl!==i;b.b.classList.toggle('da',!!s);if(p)b.b.style.transform='translate(-50%,0) translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px)'});
       // Projektor dreht sich mit, Publikum bleibt als Rahmen vorn
       var n=((Math.round(yaw/5)%9)+9)%9;if(n!==pn){pn=n;pro.style.backgroundPosition=n/8*100+'% 0'}
       if(proY)pro.style.transform='translate(-50%,-25%) translate('+(w/2)+'px,'+proY.toFixed(1)+'px)';if(pubY)pub.style.transform='translate(-50%,0) translate('+(w/2-(yz-yaw)*3).toFixed(1)+'px,'+pubY[1].toFixed(1)+'px)';
@@ -178,25 +214,37 @@ window.Kuppel=(function(){
   function knoepfe(thema,text,mehr,mt){var b=el('div','btns'),k=el('a','btn btn-amber',text),l=el('a','mehr-l',mt);k.href='#kontakt';k.setAttribute('data-thema',thema);l.href=mehr;b.appendChild(k);b.appendChild(l);return b}
   function blick(s){var hoch=D.clientWidth<D.clientHeight;drehe(s.az+(hoch||D.clientWidth<900?0:9),s.h-(hoch?(D.clientHeight<700?19:15):11))}
   function zeigeKarte(){karte.hidden=false;D.classList.add('mit-karte');karte.scrollTop=0}
-  function waehle(i){
-    var s=SB[i];wahl=i;s.z=0;eigen=false;SB.forEach(function(b,k){b.b.setAttribute('aria-pressed',k===i)});blick(s);
-    karte.textContent='';karte.className='ku-karte';var h=el('h3','',s.name);h.tabIndex=-1;karte.appendChild(h);
-    karte.appendChild(kopie(s.li.querySelector('p'),el('p')));
-    var pr=el('p','price');kopie(s.li.querySelector('span.pr'),pr);karte.appendChild(pr);
-    var a=s.li.querySelector('a');karte.appendChild(knoepfe(s.li.dataset.t,'Anfragen',a.getAttribute('href'),a.textContent));
-    var z=el('button','zurueck','Ganzer Himmel');z.type='button';z.addEventListener('click',function(){frei(true)});karte.appendChild(z);
+  function waehle(i,rat){
+    var s=SB[i];wahl=i;s.z=0;eigen=false;if(!rat)test=null;SB.forEach(function(b,k){b.b.setAttribute('aria-pressed',k===i)});blick(s);
+    karte.textContent='';karte.className='ku-karte'+(rat?' ergebnis':'');var h=el('h3','',rat?rat[0]:s.name);h.tabIndex=-1;karte.appendChild(h);
+    karte.appendChild(rat?el('p','',rat[1]):kopie(s.li.querySelector('p'),el('p')));
+    var pr=el('p','price');if(rat){pr.appendChild(el('span','ku-bild',s.name+': '))}kopie(s.li.querySelector('span.pr'),pr);karte.appendChild(pr);
+    var a=s.li.querySelector('a');karte.appendChild(rat?knoepfe(rat[3],rat[2],rat[4],rat[5]):knoepfe(s.li.dataset.t,'Anfragen',a.getAttribute('href'),a.textContent));
+    var z=el('button','zurueck',rat?'Noch einmal':'Ganzer Himmel');z.type='button';z.addEventListener('click',function(){if(rat)frage(true);else frei(true)});karte.appendChild(z);
     zeigeKarte();h.focus({preventScroll:true});los();
   }
-  function frei(fokus){var s=SB[wahl];wahl=-1;karte.hidden=true;D.classList.remove('mit-karte');SB.forEach(function(b){b.b.removeAttribute('aria-pressed')});if(s){drehe(s.az,Math.max(20,s.h-10));if(fokus)s.b.focus({preventScroll:true})}los()}
+  function frei(fokus){var s=SB[wahl];wahl=-1;test=null;karte.hidden=true;D.classList.remove('mit-karte','mit-frage');SB.forEach(function(b){b.b.removeAttribute('aria-pressed')});if(s){drehe(s.az,Math.max(20,s.h-10));if(fokus)s.b.focus({preventScroll:true})}los()}
+  /* Selbsttest: Jede Antwort entzündet einen Stern. Die nächste Frage steht sofort und ohne Verschieben da, deshalb geht auch schnelles Tippen nicht verloren. */
+  function frage(neu,fokus){
+    if(neu){test={a:{},n:0};wahl=-1;weg.b={az:yaw,h:42};if(B)B.weg();weg.z=0;pz=D.clientWidth<D.clientHeight?26:32;if(ruhig)pitch=pz;eigen=false}
+    var a=test.a,w=wegF(a),n=weg.n=test.n;D.classList.add('mit-frage');
+    if(n>=w.length){var r=rat(a),i=0,f=r[6]?'tasse':ZIEL[r[3]]||'tasse';SB.forEach(function(s,k){if(s.form===f)i=k});setTimeout(function(){if(test&&test.a===a&&test.n===n){test=null;D.classList.remove('mit-frage');waehle(i,r)}},ruhig?0:650);
+      karte.textContent='';karte.appendChild(el('h3','','Die Sterne ordnen sich …'));los();return}
+    var q=F[w[n]],fs=el('fieldset','frage'),g=el('legend','',q[0]),o=el('div','antworten');g.tabIndex=-1;fs.appendChild(g);
+    q[1].forEach(function(x){var b=el('button','antwort',x[1]);b.type='button';b.addEventListener('click',function(){if(test.n!==n)return;a[w[n]]=x[0];test.n++;frage(false)});o.appendChild(b)});fs.appendChild(o);
+    var u=el('p','schritt','Frage '+(n+1)+' von '+(a.wo?w.length:4)),z=el('button','zurueck',n?'Zurück':'Abbrechen');z.type='button';z.addEventListener('click',function(){if(n){test.n--;delete a[w[n-1]];frage(false)}else frei()});u.appendChild(z);
+    karte.textContent='';karte.className='ku-karte';karte.appendChild(fs);karte.appendChild(u);zeigeKarte();if(g.offsetWidth>=0)g.focus({preventScroll:true});los();
+  }
+
   function auf(o){
     o=o||{};if(offen)return;eilig=true;if(!D)bau();opener=o.von||document.activeElement;offen=true;var H=document.documentElement;zurueck=[scrollX,scrollY];H.classList.add('in-kuppel');
-    frei();yaw=yz=0;pitch=pz=innerWidth<innerHeight?27:25;eigen=!ruhig;vor=0;zaeh=0;D.classList.remove('geht');
-    var zeig=function(){if(!offen)return;zeigt=performance.now();D.showModal();D.querySelector('h2').focus({preventScroll:true});los();da&&da()};var da,p=new Promise(function(j){da=j});
+    frei();yaw=yz=0;pitch=pz=innerWidth<innerHeight?27:25;eigen=!ruhig;vor=0;zaeh=0;weg.n=0;D.classList.remove('geht');
+    var zeig=function(){if(!offen)return;zeigt=performance.now();D.classList.toggle('flug',!!o.flug);D.showModal();D.querySelector('h2').focus({preventScroll:true});if(o.test)frage(true);los();da&&da()};var da,p=new Promise(function(j){da=j});
     if(!o.warte)Promise.race([bilder(),new Promise(function(j){setTimeout(j,900)})]).then(zeig);else zeig();return p;
   }
   function schliessen(ohne){
-    if(!offen)return;var weg_=ohne===true;function fertig(){offen=false;D.close();document.documentElement.classList.remove('in-kuppel');D.classList.remove('geht');if(!weg_){scrollTo({left:zurueck[0],top:zurueck[1],behavior:'instant'});if(opener&&opener.focus)opener.focus({preventScroll:true})}}
+    if(!offen)return;var weg_=ohne===true;function fertig(){offen=false;D.close();document.documentElement.classList.remove('in-kuppel');D.classList.remove('geht');test=null;if(!weg_){scrollTo({left:zurueck[0],top:zurueck[1],behavior:'instant'});if(opener&&opener.focus)opener.focus({preventScroll:true})}}
     if(weg_||ruhig)return fertig();D.classList.add('geht');setTimeout(fertig,260);
   }
-  return{auf:auf,warm:function(voll){if(voll)eilig=true;if(!D)bau();return voll?bilder():bereit},zustand:function(){return{offen:offen,wahl:wahl,yaw:yaw,pitch:pitch,fein:fein,webgl:!!B}}};
+  return{auf:auf,warm:function(voll){if(voll)eilig=true;if(!D)bau();return voll?bilder():bereit},zustand:function(){return{offen:offen,wahl:wahl,yaw:yaw,pitch:pitch,fein:fein,webgl:!!B,sterne:weg.n}}};
 })();
