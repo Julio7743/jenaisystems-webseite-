@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Sicherheit: GitHub Pages kann keine HTTP-Header setzen, daher als meta. connect-src enthält Web3Forms (Formular) und den KI-Chat-Worker (Adresse wie CHAT_ENDPOINT in main.js). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://jenaisystems-assistant.jenaisystems.workers.dev; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://jenaisystems-assistant.jenaisystems.workers.dev; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>KI-Chatbot für Betriebe in Jena – JenAiSystems</title>
 <meta name="description" content="KI-Chatbot für Ihre bestehende Website: beantwortet häufige Kundenfragen, nur mit Ihren Angaben und klar als KI gekennzeichnet. Ab 690 € plus 59 € im Monat." data-vorlage="KI-Chatbot für Ihre bestehende Website: beantwortet häufige Kundenfragen, nur mit Ihren Angaben und klar als KI gekennzeichnet. Ab {{preis:ki_website_einrichtung}} plus {{preis:ki_website_monat}} im Monat.">
@@ -18,7 +18,7 @@
 <meta property="og:title" content="KI-Chatbot für Betriebe in Jena – JenAiSystems">
 <meta property="og:description" content="KI-Chatbot für Ihre bestehende Website: beantwortet häufige Kundenfragen, nur mit Ihren Angaben und klar als KI gekennzeichnet. Ab 690 € plus 59 € im Monat." data-vorlage="KI-Chatbot für Ihre bestehende Website: beantwortet häufige Kundenfragen, nur mit Ihren Angaben und klar als KI gekennzeichnet. Ab {{preis:ki_website_einrichtung}} plus {{preis:ki_website_monat}} im Monat.">
 <meta property="og:url" content="https://jenaisystems.com/ki-chatbot-jena.html">
-<meta property="og:image" content="https://jenaisystems.com/og.png?v=20261223d">
+<meta property="og:image" content="https://jenaisystems.com/og.png?v=20261223e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="JenAiSystems: Websites und KI für Betriebe, aus Jena">
@@ -28,8 +28,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Service","name":"KI-Chatbot für die Website","url":"https://jenaisystems.com/ki-chatbot-jena.html","provider":{"@type":"ProfessionalService","@id":"https://jenaisystems.com/#anbieter","name":"JenAiSystems","url":"https://jenaisystems.com/"},"areaServed":["DE","AT","CH"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"KI-Chatbot für die Website","itemListElement":[{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#website-assistent","itemOffered":{"@type":"Service","name":"KI-Assistent für die bestehende Website – Einrichtung","description":"Chat-Assistent für die vorhandene Website, antwortet nur mit freigegebenen Angaben. Einmalige Einrichtung."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":690}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#website-assistent","itemOffered":{"@type":"Service","name":"KI-Assistent für die bestehende Website – Betrieb","description":"Laufender Betrieb und Pflege des Chat-Assistenten. Pro Monat."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"EUR","minPrice":59,"unitCode":"MON"}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jenaisystems.com/"},{"@type":"ListItem","position":2,"name":"KI-Chatbot für die Website","item":"https://jenaisystems.com/ki-chatbot-jena.html"}]}]}
 </script>
-<script src="start.js?v=20261223d"></script>
-<link rel="stylesheet" href="style.css?v=20261223d">
+<script src="start.js?v=20261223e"></script>
+<link rel="stylesheet" href="style.css?v=20261223e">
 </head>
 <body data-thema-start="KI-Assistent für die Website">
 <!-- teil:kopf -->
@@ -83,19 +83,39 @@
 </section>
 
 <section class="papier teil dicht">
-  <div class="wrap prose">
-    <h2>Was er für Ihren Betrieb macht</h2>
-    <div><p>Wann haben Sie geöffnet? Was kostet das? Wie komme ich zu Ihnen? Solche Fragen beantwortet der Chatbot direkt auf Ihrer Website, mit „Sie“ oder „du“, wie es zu Ihnen passt. Wer mehr wissen möchte, bekommt Ihre Telefonnummer, E-Mail-Adresse oder den Link zum Kontaktformular.</p></div>
-    <h2>Nur mit Ihren Angaben</h2>
-    <div><ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Er nutzt nur Informationen, die Sie freigeben.</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Steht etwas nicht darin, sagt er das und verweist auf den Kontakt.</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Er ist klar als KI gekennzeichnet und gibt sich nie als Mensch aus.</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Er gibt keine Rechts-, Steuer- oder Gesundheitsberatung.</span></li></ul><p>Wie bei jeder KI können Antworten Fehler enthalten. Deshalb teste ich den Assistenten vor dem Start mit typischen Fragen Ihrer Kundschaft und passe ihn an.</p></div>
-    <h2>Ihre Website bleibt, wie sie ist</h2>
-    <div><p>Ein Neubau ist nicht nötig. Der Assistent wird mit einem kleinen Skript in die vorhandene Seite eingebunden. Ob das bei Ihrem Baukasten oder System geht, prüfe ich vorab.</p></div>
-    <h2>Was es kostet</h2>
-    <div><p class="bigprice"><b>ab <span data-preis="ki_website_einrichtung">690&nbsp;€</span></b><span>Einrichtung, plus ab <span data-preis="ki_website_monat">59&nbsp;€</span> pro Monat</span></p><p>Im Paket „Sichtbar wachsen“ (ab <span data-preis="sichtbar_wachsen">199&nbsp;€</span> pro Monat) ist er enthalten. Endpreise, als Kleinunternehmer gemäß §&nbsp;19 UStG berechne ich keine Umsatzsteuer. Vorab bekommen Sie ein Angebot mit Festpreis.</p></div>
-    <h2>Datenschutz</h2>
-    <div><p>Der Chat setzt keine Cookies, und ich speichere keine Inhalte. Die Nachrichten gehen zur Beantwortung an einen KI-Dienst. Welcher das für Ihre Website ist, besprechen wir vorab, und er wird in Ihrer Datenschutzerklärung genannt. Auf dieser Website läuft der Chat über Cloudflare Workers AI, Einzelheiten stehen in der <a href="datenschutz.html#chat">Datenschutzerklärung</a>.</p></div>
-    <h2>Mehr als Kundenfragen?</h2>
-    <div><p>Wenn KI auch im Büro helfen soll, etwa beim Sortieren von Anfragen, lesen Sie weiter bei <a href="ki-fuer-unternehmen.html">KI für Unternehmen</a>.</p></div>
+  <div class="wrap zwei mittig tausch">
+    <figure class="demo-b frei" aria-label="Typische Fragen auf einem Bildschirm"><picture><source type="image/avif" srcset="img/welt/demop-1100.avif"><img src="img/welt/demop-1100.webp" alt="" width="1100" height="990" loading="lazy" decoding="async"></picture>
+      <div class="schirm fragen"><p class="fr">Wann haben Sie geöffnet?</p><p class="fr">Was kostet das?</p><p class="fr">Wie komme ich zu Ihnen?</p></div></figure>
+    <div><h2>Was er für Ihren Betrieb macht</h2><p class="lead">Solche Fragen beantwortet der Chatbot direkt auf Ihrer Website, mit „Sie“ oder „du“, wie es zu Ihnen passt.</p><p class="absatz">Wer mehr wissen möchte, bekommt Ihre Telefonnummer, E-Mail-Adresse oder den Link zum Kontaktformular.</p></div>
+  </div>
+</section>
+
+<section class="papier teil dicht">
+  <div class="wrap kacheln">
+    <div class="kachel dunkel"><h2 class="wie-h3">Nur mit Ihren Angaben</h2><ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Er nutzt nur Informationen, die Sie freigeben.</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Steht etwas nicht darin, sagt er das und verweist auf den Kontakt.</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Er ist klar als KI gekennzeichnet und gibt sich nie als Mensch aus.</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Er gibt keine Rechts-, Steuer- oder Gesundheitsberatung.</span></li></ul><p>Wie bei jeder KI können Antworten Fehler enthalten. Deshalb teste ich den Assistenten vor dem Start mit typischen Fragen Ihrer Kundschaft und passe ihn an.</p></div>
+    <div class="kachel warm"><h2 class="wie-h3">Ihre Website bleibt, wie sie ist</h2><p>Ein Neubau ist nicht nötig. Der Assistent wird mit einem kleinen Skript in die vorhandene Seite eingebunden. Ob das bei Ihrem Baukasten oder System geht, prüfe ich vorab.</p><picture><source type="image/avif" srcset="img/welt/s3-480.avif 480w, img/welt/s3-960.avif 960w" sizes="(max-width:900px) 70vw, 380px"><img src="img/welt/s3-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<section class="papier teil dicht">
+  <div class="wrap">
+    <div class="nachtkarte">
+      <div class="nk-t">
+        <h2>Was es kostet</h2>
+        <p class="bigprice"><b>ab <span data-preis="ki_website_einrichtung">690&nbsp;€</span></b><span>Einrichtung, plus ab <span data-preis="ki_website_monat">59&nbsp;€</span> pro Monat</span></p>
+        <p>Im Paket „Sichtbar wachsen“ (ab <span data-preis="sichtbar_wachsen">199&nbsp;€</span> pro Monat) ist er enthalten.</p>
+        <p class="klein">Endpreise, als Kleinunternehmer gemäß §&nbsp;19 UStG berechne ich keine Umsatzsteuer. Vorab bekommen Sie ein Angebot mit Festpreis.</p>
+        <div class="btns"><a class="btn btn-amber" href="#kontakt" data-thema="KI-Assistent für die Website">Assistent anfragen</a><a class="mehr-l" href="index.html#demo">Demo ausprobieren</a></div>
+      </div>
+      <picture class="nk-b"><source type="image/avif" srcset="img/welt/p3-560.avif 560w, img/welt/p3-1120.avif 1120w" sizes="(max-width:900px) 100vw, 620px"><img src="img/welt/p3-560.webp" alt="" width="1144" height="1023" loading="lazy" decoding="async"></picture>
+    </div>
+  </div>
+</section>
+
+<section class="papier teil dicht">
+  <div class="wrap zwei">
+    <div><h2>Datenschutz</h2><p class="absatz">Der Chat setzt keine Cookies, und ich speichere keine Inhalte. Die Nachrichten gehen zur Beantwortung an einen KI-Dienst. Welcher das für Ihre Website ist, besprechen wir vorab, und er wird in Ihrer Datenschutzerklärung genannt.</p><p class="absatz">Auf dieser Website läuft der Chat über Cloudflare Workers AI, Einzelheiten stehen in der <a href="datenschutz.html#chat">Datenschutzerklärung</a>.</p></div>
+    <a class="kachel tuer" href="ki-fuer-unternehmen.html"><picture><source type="image/avif" srcset="img/welt/z-auto-720.avif 720w, img/welt/z-auto-1440.avif 1440w" sizes="(max-width:900px) 90vw, 620px"><img src="img/welt/z-auto-720.webp" alt="" width="1680" height="1080" loading="lazy" decoding="async"></picture><span><b>Mehr als Kundenfragen?</b>Wenn KI auch im Büro helfen soll, etwa beim Sortieren von Anfragen, lesen Sie weiter bei <u>KI für Unternehmen</u>.</span></a>
   </div>
 </section>
 
@@ -163,6 +183,7 @@
 </main>
 <!-- teil:fuss -->
 <footer>
+  <picture class="erde"><source type="image/avif" srcset="img/welt/erde-1200.avif 1200w, img/welt/erde-2400.avif 2400w" sizes="max(100vw,1500px)"><img src="img/welt/erde-1200.webp" alt="" width="2400" height="620" loading="lazy" decoding="async"></picture>
   <div class="wrap">
     <div class="f-grid">
       <div>
@@ -184,7 +205,7 @@
   <a class="l-anf" href="#kontakt">Anfragen</a>
 </div>
 <!-- /teil:fuss -->
-<script src="welt.js?v=20261223d" defer></script>
-<script src="main.js?v=20261223d" defer></script>
+<script src="welt.js?v=20261223e" defer></script>
+<script src="main.js?v=20261223e" defer></script>
 </body>
 </html>

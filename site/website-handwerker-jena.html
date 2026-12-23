@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Sicherheit: GitHub Pages kann keine HTTP-Header setzen, daher als meta. connect-src enthält Web3Forms (Formular) und den KI-Chat-Worker (Adresse wie CHAT_ENDPOINT in main.js). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://jenaisystems-assistant.jenaisystems.workers.dev; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://jenaisystems-assistant.jenaisystems.workers.dev; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Website für Handwerker in Jena – JenAiSystems</title>
 <meta name="description" content="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab 490 € einmalig, zum Festpreis." data-vorlage="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab {{preis:website_start}} einmalig, zum Festpreis.">
@@ -18,7 +18,7 @@
 <meta property="og:title" content="Website für Handwerker in Jena – JenAiSystems">
 <meta property="og:description" content="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab 490 € einmalig, zum Festpreis." data-vorlage="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab {{preis:website_start}} einmalig, zum Festpreis.">
 <meta property="og:url" content="https://jenaisystems.com/website-handwerker-jena.html">
-<meta property="og:image" content="https://jenaisystems.com/og.png?v=20261223d">
+<meta property="og:image" content="https://jenaisystems.com/og.png?v=20261223e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="JenAiSystems: Websites und KI für Betriebe, aus Jena">
@@ -28,8 +28,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Website für Handwerker","url":"https://jenaisystems.com/website-handwerker-jena.html","provider":{"@type":"ProfessionalService","@id":"https://jenaisystems.com/#anbieter","name":"JenAiSystems","url":"https://jenaisystems.com/"},"areaServed":["DE","AT","CH"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Website für Handwerker","itemListElement":[{"@type":"Offer","url":"https://jenaisystems.com/#preise","itemOffered":{"@type":"Service","name":"Website Start","description":"Website mit 1–5 Seiten, Texte und Bildbearbeitung, Google-Unternehmensprofil, grundlegende Suchmaschinenoptimierung. Einmalig."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":490}},{"@type":"Offer","url":"https://jenaisystems.com/#preise","itemOffered":{"@type":"Service","name":"Rundum betreut","description":"Hosting, Updates, kleine Änderungen, Google-Beiträge, Antworten auf Bewertungen und Monatsbericht. Pro Monat."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"EUR","minPrice":69,"unitCode":"MON"}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jenaisystems.com/"},{"@type":"ListItem","position":2,"name":"Website für Handwerker","item":"https://jenaisystems.com/website-handwerker-jena.html"}]}]}
 </script>
-<script src="start.js?v=20261223d"></script>
-<link rel="stylesheet" href="style.css?v=20261223d">
+<script src="start.js?v=20261223e"></script>
+<link rel="stylesheet" href="style.css?v=20261223e">
 </head>
 <body data-thema-start="Neue Website">
 <!-- teil:kopf -->
@@ -88,15 +88,45 @@
 </section>
 
 <section class="papier teil dicht">
-  <div class="wrap prose">
-    <h2>Google-Eintrag inklusive</h2>
-    <div><p>Bei Suchen nach Handwerkern in der Nähe zeigt Google oft zuerst die Karte mit Unternehmensprofilen. Im Paket „Website Start“ richte ich Ihr Profil ein und optimiere Ihre Website grundlegend für Ihre Region. Platz 1 kann niemand seriös garantieren, die wichtigen Voraussetzungen schaffen wir aber.</p></div>
-    <h2>Was es kostet</h2>
-    <div><p class="bigprice"><b>ab <span data-preis="website_start">490&nbsp;€</span></b><span>einmalig für eine Website mit bis zu fünf Seiten</span></p><p>Wenn sich jemand laufend um Hosting, Updates, Änderungen und den Google-Eintrag kümmern soll, gibt es die Betreuung ab <span data-preis="rundum_betreut">69&nbsp;€</span> pro Monat, monatlich kündbar. Vorab bekommen Sie ein Angebot mit Festpreis. Als Kleinunternehmer gemäß §&nbsp;19 UStG berechne ich keine Umsatzsteuer. Domain und Zugänge laufen auf Ihren Namen.</p></div>
+  <div class="wrap zwei mittig tausch">
+    <figure class="profil" aria-label="Beispiel: Google-Eintrag einer erfundenen Tischlerei">
+      <div aria-hidden="true">
+        <img src="img/welt/z-holz-720.webp" alt="" width="720" height="463" loading="lazy" decoding="async">
+        <div class="pr-t"><b>Tischlerei Beispiel</b><span>Tischler in Jena</span><span class="pr-zeit"><i></i>Geöffnet bis 17 Uhr</span>
+        <div class="pr-k"><span><svg><use href="#phone"/></svg>Anrufen</span><span><svg><use href="#arrow"/></svg>Website</span></div></div>
+      </div>
+      <figcaption><span class="stamp">Beispiel, erfunden</span></figcaption>
+    </figure>
+    <div><h2>Google-Eintrag inklusive</h2><p class="lead">Bei Suchen nach Handwerkern in der Nähe zeigt Google oft zuerst die Karte mit Unternehmensprofilen.</p><p class="absatz">Im Paket „Website Start“ richte ich Ihr Profil ein und optimiere Ihre Website grundlegend für Ihre Region. Platz 1 kann niemand seriös garantieren, die wichtigen Voraussetzungen schaffen wir aber.</p></div>
+  </div>
+</section>
+
+<section class="papier teil dicht">
+  <div class="wrap">
+    <div class="nachtkarte">
+      <div class="nk-t">
+        <h2>Was es kostet</h2>
+        <p class="bigprice"><b>ab <span data-preis="website_start">490&nbsp;€</span></b><span>einmalig für eine Website mit bis zu fünf Seiten</span></p>
+        <p>Wenn sich jemand laufend um Hosting, Updates, Änderungen und den Google-Eintrag kümmern soll, gibt es die Betreuung ab <span data-preis="rundum_betreut">69&nbsp;€</span> pro Monat, monatlich kündbar.</p>
+        <p class="klein">Vorab bekommen Sie ein Angebot mit Festpreis. Als Kleinunternehmer gemäß §&nbsp;19 UStG berechne ich keine Umsatzsteuer. Domain und Zugänge laufen auf Ihren Namen.</p>
+        <div class="btns"><a class="btn btn-amber" href="#kontakt" data-thema="Neue Website">Website anfragen</a><a class="mehr-l" href="index.html#preise">Alle Preise</a></div>
+      </div>
+      <picture class="nk-b"><source type="image/avif" srcset="img/welt/p1-560.avif 560w, img/welt/p1-1120.avif 1120w" sizes="(max-width:900px) 100vw, 620px"><img src="img/welt/p1-560.webp" alt="" width="1144" height="1023" loading="lazy" decoding="async"></picture>
+    </div>
+  </div>
+</section>
+
+<section class="papier teil dicht">
+  <div class="wrap">
     <h2>So läuft es ab</h2>
-    <div><p>Zuerst ein kostenloses Erstgespräch am Telefon, in Jena gern bei Ihnen im Betrieb. Dann sehen Sie einen ersten Entwurf als Link im Browser und bekommen ein Angebot mit Festpreis. Erst dann entscheiden Sie.</p></div>
-    <h2>Wenn im Büro etwas liegen bleibt</h2>
-    <div><p>Während Sie auf der Baustelle sind, kann ein <a href="ki-chatbot-jena.html">KI-Chatbot</a> häufige Fragen auf Ihrer Website beantworten. Und wenn Anfragen oder Angebote zu viel Zeit kosten, hilft der <a href="ki-fuer-unternehmen.html#ki-check">KI-Check</a> bei der Frage, was sich vorbereiten lässt.</p></div>
+    <ol class="steps flach drei"><li><picture><source type="image/avif" srcset="img/welt/s1-480.avif 480w, img/welt/s1-960.avif 960w" sizes="(max-width:900px) 130px, 380px"><img src="img/welt/s1-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Kennenlernen</h3><p>Zuerst ein kostenloses Erstgespräch am Telefon, in Jena gern bei Ihnen im Betrieb.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s2-480.avif 480w, img/welt/s2-960.avif 960w" sizes="(max-width:900px) 130px, 380px"><img src="img/welt/s2-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Entwurf</h3><p>Dann sehen Sie einen ersten Entwurf als Link im Browser und bekommen ein Angebot mit Festpreis.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s3-480.avif 480w, img/welt/s3-960.avif 960w" sizes="(max-width:900px) 130px, 380px"><img src="img/welt/s3-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Entscheiden</h3><p>Erst dann entscheiden Sie. Sagen Sie Ja, setze ich um.</p></div></li></ol>
+  </div>
+</section>
+
+<section class="einband">
+  <div class="band">
+    <picture data-film="chat"><source type="image/avif" srcset="img/welt/z-chat-720.avif 720w, img/welt/z-chat-1440.avif 1440w" sizes="(max-width:900px) 100vw, 56vw"><img src="img/welt/z-chat-720.webp" alt="Büro bei Nacht: Ein Bildschirm mit Chat leuchtet, eine Katze schläft auf dem Teppich" width="1680" height="1080" loading="lazy" decoding="async"></picture>
+    <div class="band-t"><h2 class="wie-h3">Wenn im Büro etwas liegen bleibt</h2><p>Während Sie auf der Baustelle sind, kann ein <a href="ki-chatbot-jena.html">KI-Chatbot</a> häufige Fragen auf Ihrer Website beantworten.</p><p>Und wenn Anfragen oder Angebote zu viel Zeit kosten, hilft der <a href="ki-fuer-unternehmen.html#ki-check">KI-Check</a> bei der Frage, was sich vorbereiten lässt.</p></div>
   </div>
 </section>
 
@@ -164,6 +194,7 @@
 </main>
 <!-- teil:fuss -->
 <footer>
+  <picture class="erde"><source type="image/avif" srcset="img/welt/erde-1200.avif 1200w, img/welt/erde-2400.avif 2400w" sizes="max(100vw,1500px)"><img src="img/welt/erde-1200.webp" alt="" width="2400" height="620" loading="lazy" decoding="async"></picture>
   <div class="wrap">
     <div class="f-grid">
       <div>
@@ -185,7 +216,7 @@
   <a class="l-anf" href="#kontakt">Anfragen</a>
 </div>
 <!-- /teil:fuss -->
-<script src="welt.js?v=20261223d" defer></script>
-<script src="main.js?v=20261223d" defer></script>
+<script src="welt.js?v=20261223e" defer></script>
+<script src="main.js?v=20261223e" defer></script>
 </body>
 </html>
