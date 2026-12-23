@@ -47,7 +47,7 @@ Die Domain der Kundenseite muss im Fragebogen unter „Website-Adressen“ stehe
 - Rechnung JenAiSystems-Assistent: Prompt + Wissen ≈ 5.500 Token, dazu Verlauf ≈ 500, Antwort ≈ 150
   → ≈ 200 Neurons pro Antwort → **≈ 50 Antworten pro Tag** (grob 15–25 Gespräche). Bäckerei-Demo (kleinerer Prompt)
   ≈ 70 Neurons → ≈ 140 Antworten pro Tag. Beide teilen sich das Kontingent.
-- `GLOBAL_DAILY_CAP = "45"` hält das Kontingent sicher ein. Danach zeigt der Chat freundlich E-Mail und Telefon.
+- `GLOBAL_DAILY_CAP = "90"` begrenzt die KI-Antworten pro Tag über alle Kunden. Danach zeigt der Chat freundlich E-Mail und Telefon.
   Mehr Kapazität: Wissen kürzen (halber Prompt ≈ doppelte Antworten) oder Workers Paid (5 $/Monat + 0,011 $ pro 1.000 Neurons).
 - Datennutzung laut Cloudflare (developers.cloudflare.com/workers-ai/platform/data-usage, Stand 16.10.2026):
   Eingaben und Ausgaben werden **nicht zum Training** verwendet und nach der Antwort **nicht gespeichert**

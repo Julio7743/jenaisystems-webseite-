@@ -66,25 +66,25 @@
       "name": "KI-Automatisierung für einen Ablauf",
       "beschreibung": "Die KI bereitet einen wiederkehrenden Schritt vor, ein Mensch gibt frei. Beispiele: Anfragen aus dem Postfach sortieren und Antwortentwürfe vorbereiten, Angebotsentwürfe, Daten aus Rechnungen oder PDFs übernehmen",
       "preis": "ab {{preis:ki_automatisierung}}",
-      "hinweis": "beginnt mit dem KI-Check; laufende Kosten für KI-Dienste kommen hinzu und stehen getrennt im Angebot"
+      "hinweis": "beginnt mit dem KI-Check; laufende Kosten für KI-Dienste sind nicht im Preis enthalten: Sie kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot"
     },
     {
       "name": "Interner Wissensassistent",
       "beschreibung": "Beantwortet Fragen des Teams aus freigegebenen Handbüchern, Anleitungen und Vorlagen, mit Quellenangabe",
       "preis": "ab {{preis:ki_wissen}}",
-      "hinweis": "beginnt mit dem KI-Check; laufende Kosten für KI-Dienste kommen hinzu und stehen getrennt im Angebot"
+      "hinweis": "beginnt mit dem KI-Check; laufende Kosten für KI-Dienste sind nicht im Preis enthalten: Sie kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot"
     },
     {
       "name": "Individuelles KI-Projekt",
       "beschreibung": "Für größere Vorhaben, mit vorher vereinbartem messbarem Ziel und Teilabnahmen",
       "preis": "ab {{preis:ki_projekt}}",
-      "hinweis": "nach dem KI-Check; laufende Kosten für KI-Dienste kommen hinzu"
+      "hinweis": "nach dem KI-Check; laufende Kosten für KI-Dienste sind nicht im Preis enthalten: Sie kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot"
     },
     {
       "name": "KI-Betreuung",
       "beschreibung": "Überwachung, Anpassungen und Ansprechpartner für Automatisierung, Wissensassistent und Projekte",
       "preis": "ab {{preis:ki_betreuung}} pro Monat",
-      "hinweis": "optional"
+      "hinweis": "optional; laufende Kosten für KI-Dienste sind nicht im Preis enthalten: Sie kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot"
     },
     {
       "name": "KI-Telefonassistent",
@@ -183,7 +183,7 @@
       "hinweis": ""
     }
   ],
-  "preise_hinweis": "Kleinunternehmer gemäß § 19 UStG: Es wird keine Umsatzsteuer berechnet – die Preise sind Endpreise in Euro. Das gilt auch für Rechnungen an Unternehmen in Österreich und der Schweiz. Laufende Kosten für KI-Dienste hängen von der Nutzung ab und werden im Angebot getrennt ausgewiesen. Domain und Werbebudget zahlt der Kunde direkt beim Anbieter, so gehören sie auch ihm. Der genaue Preis hängt vom Umfang ab und steht vor Beginn schriftlich fest. Einzeln buchbare Leistungen (Fotos, Vermittlung von Fotografen, Drohnenaufnahmen, Online-Terminbuchung, Shop und Gutscheine, Texte): Preis nach Aufwand, immer mit Angebot vorab.",
+  "preise_hinweis": "Kleinunternehmer gemäß § 19 UStG: Es wird keine Umsatzsteuer berechnet – die Preise sind Endpreise in Euro. Das gilt auch für Rechnungen an Unternehmen in Österreich und der Schweiz. Bei KI-Automatisierung, Wissensassistent, KI-Projekt und KI-Betreuung sind laufende Kosten für KI-Dienste nicht im Preis enthalten: Sie kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot. Domain und Werbebudget zahlt der Kunde direkt beim Anbieter, so gehören sie auch ihm. Der genaue Preis hängt vom Umfang ab und steht vor Beginn schriftlich fest. Einzeln buchbare Leistungen (Fotos, Vermittlung von Fotografen, Drohnenaufnahmen, Online-Terminbuchung, Shop und Gutscheine, Texte): Preis nach Aufwand, immer mit Angebot vorab.",
   "preise_nennen": true,
   "zahlungsarten": [],
   "bestellung": "So läuft es ab: 1. Kostenloses Erstgespräch am Telefon (in Jena und Umgebung gern vor Ort). 2. Vorschau und Angebot: erster Entwurf als Link zum Anschauen im Browser und ein klares Angebot mit Festpreis – erst dann entscheidet der Kunde. 3. Umsetzung: Website, Google-Profil und alles Weitere; abgestimmt wird per E-Mail oder Telefon, der Kunde gibt Texte und Fotos frei. 4. Betreuung auf Wunsch: laufende Änderungen, Beiträge, Bewertungen und ein kurzer Monatsbericht, die Website-Betreuung ist monatlich kündbar. Bei KI-Vorhaben steht an zweiter Stelle der KI-Check mit Prioritätenliste. Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular unten auf der Website.",
