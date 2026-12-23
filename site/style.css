@@ -378,6 +378,7 @@ html:not(.js) .r-leiste{display:none}
 .f-note{margin-top:12px;font-size:1rem;color:var(--text)}
 .f-note.err{color:#8f1f16;font-weight:640}
 .contact form .btn[disabled]{background:#eadfca;color:var(--text);box-shadow:none;cursor:progress}
+.gesendet{display:grid;align-content:center}
 .gesendet>:not(.danke){display:none!important}
 .danke{text-align:center;padding:12px 0 8px;animation:auf .3s ease-out}
 .danke img{width:190px;margin:0 auto 14px}
@@ -579,7 +580,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .fort{margin-inline:0;width:180px}
   .antworten{display:grid;gap:9px}
   .antwort{text-align:left;min-height:54px;font-size:1.06rem;border-radius:16px;padding:13px 18px}
-  .test{min-height:0}
+  .test{min-height:0;margin-inline:0}.antworten{max-width:520px}
   .schritt{justify-content:flex-start}
   .ergebnis .btns{justify-content:flex-start}
   .ergebnis p{margin-inline:0}
@@ -596,7 +597,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   /* Morgen */
   .preisteil{padding:36px 0 40px}.plans+.fine{margin-top:14px;font-size:.97rem}.checkband{margin-top:34px}
   .plan .price{margin-bottom:16px}.plan .ticks{margin-bottom:20px;gap:9px}
-  .morgen{padding:64px 0 48px}.ich{padding:24px 0 56px}.werkstatt{padding:56px 0}
+  .morgen{padding:64px 0 48px;background:linear-gradient(var(--nacht) 0,#1a3260 11%,#47628f 24%,#d39c86 31%,#f7c08c 38%,#fbd49e 52%,#fde8c6 72%,var(--papier) 100%)}.ich{padding:24px 0 56px}.werkstatt{padding:56px 0}
   .ich-t>p:not(.gross-t),.werk-t p{font-size:1.0625rem;margin-top:14px}.werk-t h2+p{margin-top:18px}.werk-in{gap:26px}
   #faq{padding:56px 0 24px}
   .way b{font-size:1.2rem}.way{padding:5px 0}.ways{margin-top:16px}

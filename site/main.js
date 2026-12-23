@@ -67,8 +67,8 @@ var KONTAKT = {
     var d=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p'),i=new Image(),k=document.createElement('button');
     d.className='danke';d.setAttribute('role','status');h.tabIndex=-1;h.textContent='Danke, ist angekommen.';p.textContent='Ihre Nachricht liegt jetzt in meinem Postfach. Ich melde mich persönlich bei Ihnen.';
     i.src='img/welt/jwink-320.webp';i.alt='';i.width=320;i.height=450;k.type='button';k.className='zurueck';k.textContent='Noch eine Nachricht schreiben';
-    k.addEventListener('click',function(){d.remove();f.classList.remove('gesendet');n.className='f-note';n.textContent='Ihre Nachricht wird direkt an mich gesendet.';document.getElementById('f-name').focus()});
-    d.append(i,h,p,k);f.appendChild(d);f.classList.add('gesendet');h.focus({preventScroll:true});
+    k.addEventListener('click',function(){d.remove();f.style.minHeight='';f.classList.remove('gesendet');n.className='f-note';n.textContent='Ihre Nachricht wird direkt an mich gesendet.';document.getElementById('f-name').focus()});
+    if(innerWidth>900)f.style.minHeight=f.offsetHeight+'px';d.append(i,h,p,k);f.appendChild(d);f.classList.add('gesendet');h.focus({preventScroll:true});
     if(d.getBoundingClientRect().top<70)f.scrollIntoView({block:'center'});
   }
   f.addEventListener('submit',function(e){

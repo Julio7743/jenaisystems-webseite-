@@ -89,7 +89,7 @@
   var fahrt=$('.fahrt');
   if(fahrt&&!ruhig)(function(){
     var c=$('.f-licht',fahrt),b=c&&Bild(c);if(!b)return;
-    var klebt=$('.f-klebt',fahrt),titel=$('.f-titel',fahrt),ui=$('.haus-ui',fahrt),g=b.g,U=b.U,hoch=matchMedia('(max-aspect-ratio: 4/5)'),W=JSON.parse(c.dataset.weg),S=[],p=0,z=0,laeuft=false,sicht=false,geladen=false,av=1.6;
+    var klebt=$('.f-klebt',fahrt),titel=$('.f-titel',fahrt),ui=$('.haus-ui',fahrt),g=b.g,U=b.U,hoch=matchMedia('(max-aspect-ratio: 4/5)'),W=JSON.parse(c.dataset.weg),S=[],p=0,z=0,laeuft=false,sicht=false,geladen=false,av=1.6,ruhe=0,gescrollt=0;
     fahrt.classList.add('faehrt');
     function laden(){
       if(geladen)return;geladen=true;var art=hoch.matches?'p':'';S=[];
@@ -101,6 +101,9 @@
       laeuft=false;if(b.verloren()){fahrt.classList.remove('faehrt');c.remove();return}
       z=lage();p+=(z-p)*.16;if(Math.abs(z-p)<.0004)p=z;
       var e=p*p*(3-2*p)*.35+p*.65,n=W.length-1,y0=W[0][0],y1=W[n][0],y=y0+(y1-y0)*(1-Math.pow(1-e,1.35)),i=0;while(i<n-1&&W[i+1][0]<=y)i++;
+      // Steht der Finger still, gleitet die Kamera an den nächsten gerenderten Standort. Dort ist das Bild gestochen scharf.
+      var still=performance.now()-gescrollt>160;ruhe+=((still?1:0)-ruhe)*(still?.07:.22);if(still&&ruhe>.995)ruhe=1;
+      var nah=y-W[i][0]<W[i+1][0]-y?i:i+1;if(S[nah])y+=(W[nah][0]-y)*ruhe;if(y>=W[i+1][0]&&i<n-1)i++;
       var a=i,d=i+1;while(a>0&&!S[a])a--;while(d<n&&!S[d])d++;
       var u=(y-W[i][0])/(W[i+1][0]-W[i][0]),zz=W[i][1]+(W[i+1][1]-W[i][1])*u,hp=hoch.matches,cam=hp?c.dataset.hoch:c.dataset.quer;cam=cam.split(',').map(Number);
       b.groesse(av,cam[5],cam[6],2200);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.viewport(Math.round(b.o[0]*c.width/2),Math.round(b.o[1]*c.height/2),c.width,c.height);
@@ -110,12 +113,12 @@
       if(!S[a]){schicht(d,1,0,0)}else{schicht(a,1,0,0);if(S[d]&&m>.001){var f=m*m*(3-2*m);schicht(d,klemm(f*1.6,0,1),m>.96?0:1,0);if(m<.8)schicht(a,1-klemm(f*1.3,0,1),0,1)}}
       titel.style.opacity=klemm(1-p*3.2,0,1);titel.style.transform='translateY('+(-p*60).toFixed(1)+'px)';titel.style.visibility=p>.32?'hidden':'';
       var auf=p>.93;if(auf!==ui.classList.contains('auf'))ui.classList.toggle('auf',auf);
-      if(p!==z)los();
+      if(p!==z||ruhe<1)los();
     }
     function los(){if(!laeuft&&sicht){laeuft=true;requestAnimationFrame(male)}}
     new IntersectionObserver(function(e){if(e[0].isIntersecting)laden()},{rootMargin:'120% 0px'}).observe(fahrt);
     new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht&&!laeuft){p=lage();los()}}).observe(fahrt);
-    addEventListener('scroll',los,{passive:true});addEventListener('resize',function(){var a=hoch.matches;if(a!==fahrt.p){fahrt.p=a;geladen=false;S.forEach(function(s){s&&s.forEach(function(t){g.deleteTexture(t)})});S=[];if(sicht)laden()}los()});fahrt.p=hoch.matches;
+    addEventListener('scroll',function(){gescrollt=performance.now();los()},{passive:true});addEventListener('resize',function(){var a=hoch.matches;if(a!==fahrt.p){fahrt.p=a;geladen=false;S.forEach(function(s){s&&s.forEach(function(t){g.deleteTexture(t)})});S=[];if(sicht)laden()}los()});fahrt.p=hoch.matches;
     // Tastatur: Wer ins Haus tabt, landet am Ende der Fahrt
     ui.addEventListener('focusin',function(){if(!ui.classList.contains('auf')){var r=fahrt.getBoundingClientRect();scrollTo({top:scrollY+r.top+$('.f-weg',fahrt).offsetHeight*.8,behavior:'instant'})}});
   })();
