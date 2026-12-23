@@ -51,7 +51,7 @@ async function abfahren() {
   const max = () => document.documentElement.scrollHeight - innerHeight;
 
   for (const licht of ['', 'taghell']) {
-    if (licht && !document.querySelector('.tageszeit')) continue;
+    if (licht && !document.querySelector('.start')) continue;
     if (licht) document.documentElement.classList.add(licht);
     await zu(0, 'Anfang'); await warte(320); pruefe('Anfang');
     for (let y = 0; y <= 300; y += 6) await zu(y, `runter ${y}px${licht}`);
