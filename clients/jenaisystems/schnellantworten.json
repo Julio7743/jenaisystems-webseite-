@@ -66,7 +66,7 @@
         "seo",
         "app*"
       ],
-      "answer": "Unsere Pakete: „Website Start“ ab 490 € einmalig (Website mit 1–5 Seiten, Texte, Google-Unternehmensprofil und grundlegende Suchmaschinenoptimierung), „Rundum betreut“ ab 69 € pro Monat (Hosting, Updates, kleine Änderungen, Google-Beiträge, Monatsbericht) und „Sichtbar wachsen“ ab 199 € pro Monat (zzgl. Werbebudget, KI-Assistent inklusive). Den genauen Festpreis bekommen Sie nach dem kostenlosen Erstgespräch schriftlich im Angebot – die Betreuung ist monatlich kündbar. Alle Preise ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG."
+      "answer": "Unsere Website-Pakete: „Website Start“ ab {{preis:website_start}} einmalig (Website mit 1–5 Seiten, Texte, Google-Unternehmensprofil und grundlegende Suchmaschinenoptimierung), „Rundum betreut“ ab {{preis:rundum_betreut}} pro Monat (Hosting, Updates, kleine Änderungen, Google-Beiträge, Monatsbericht) und „Sichtbar wachsen“ ab {{preis:sichtbar_wachsen}} pro Monat (zzgl. Werbebudget, KI-Assistent inklusive). Den genauen Festpreis bekommen Sie nach dem kostenlosen Erstgespräch schriftlich im Angebot – die Betreuung ist monatlich kündbar. Preise für KI-Angebote beginnen beim KI-Check für {{preis:ki_check}}. Alle Preise ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG."
     },
     {
       "id": "ablauf",
@@ -221,6 +221,44 @@
       "answer": "Beim kostenlosen Website-Check schicken Sie den Namen Ihres Unternehmens. Julian Köbele schaut sich Ihre Website und Ihren Google-Eintrag an und sendet Ihnen die fünf wichtigsten Verbesserungen – kostenlos und unverbindlich, in der Regel innerhalb eines Werktags. Anfordern per E-Mail an info@jenaisystems.com (Betreff „Kostenloser Website-Check“) oder über das Kontaktformular auf der Website."
     },
     {
+      "id": "ki-check",
+      "keys": [
+        "kicheck",
+        "ki"
+      ],
+      "fill": [
+        "check",
+        "kostet",
+        "kosten",
+        "preis",
+        "teuer",
+        "beinhaltet",
+        "enthalten",
+        "bringt",
+        "laeuft",
+        "ablauf",
+        "bekomme",
+        "steckt",
+        "dahinter",
+        "ab"
+      ],
+      "block": [
+        "website*",
+        "webseite*",
+        "assistent*",
+        "chat*",
+        "bot*",
+        "telefon*",
+        "schulung*",
+        "kostenlos*",
+        "rabatt*",
+        "mensch*",
+        "kann",
+        "kannst"
+      ],
+      "answer": "Im KI-Check sieht sich Julian Köbele bis zu drei Abläufe in Ihrer Firma an. Sie bekommen eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Er kostet {{preis:ki_check}} einmalig (ohne Umsatzsteuer, Kleinunternehmer nach § 19 UStG) und wird angerechnet, wenn Sie danach die Umsetzung beauftragen. Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular."
+    },
+    {
       "id": "datenschutz-chat",
       "keys": [
         "datenschutz",
@@ -329,7 +367,7 @@
         "check*",
         "rabatt*"
       ],
-      "answer": "JenAiSystems macht Websites für kleine Unternehmen, auf Wunsch mit KI-Assistent für Kundenfragen, dazu Google-Unternehmensprofil, Suchmaschinenoptimierung, Fotos (in Jena und Umgebung), Werbung und laufende Betreuung. Die Pakete: „Website Start“ ab 490 € einmalig, „Rundum betreut“ ab 69 € pro Monat und „Sichtbar wachsen“ ab 199 € pro Monat (ohne Umsatzsteuer, Kleinunternehmer nach § 19 UStG). Für alles Weitere schreiben Sie einfach an info@jenaisystems.com."
+      "answer": "JenAiSystems hat zwei Bereiche: „Website & Sichtbarkeit“ für kleine Betriebe (Website ab {{preis:website_start}} einmalig, Betreuung ab {{preis:rundum_betreut}} pro Monat, dazu Google-Profil, Fotos und Werbung) und „KI für Unternehmen“ (KI-Check für {{preis:ki_check}}, Schulung ab {{preis:ki_schulung}}, KI-Assistent für die Website, Automatisierung und Wissensassistent). Alle Preise ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG. Anfragen gern an info@jenaisystems.com."
     },
     {
       "id": "mensch-oder-ki",
@@ -397,7 +435,7 @@
         "team"
       ],
       "block": [],
-      "answer": "Hallo! Ich bin der KI-Assistent von JenAiSystems – eine KI, kein Mensch. Fragen Sie mich gern zu Websites, Preisen, dem kostenlosen Website-Check oder dem Ablauf."
+      "answer": "Hallo! Ich bin der KI-Assistent von JenAiSystems – eine KI, kein Mensch. Fragen Sie mich gern zu Websites, KI für Unternehmen, Preisen oder dem Ablauf."
     }
   ]
 }

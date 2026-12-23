@@ -1,0 +1,60 @@
+<!-- KONTAKT: Formular-Versand über Web3Forms, ersatzweise E-Mail-Programm – Einstellungen (E-Mail, Telefon, Schlüssel) in main.js. -->
+<section id="kontakt" class="contact night" aria-labelledby="kontakt-h">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="kontakt-h">Schreiben Sie mir oder rufen Sie an.</h2>
+      <p class="lead">Ein paar Sätze genügen. Ich melde mich persönlich, in der Regel innerhalb eines Werktags.</p>
+      <div class="ways">
+        <a class="way" data-k-wrap="telefon" data-k="telefon-btn" href="tel:+4915734425980"><svg aria-hidden="true"><use href="#phone"/></svg><span><small>Anrufen</small><b>+49 157 34425980</b></span></a>
+        <a class="way" data-k="email-btn" href="mailto:info@jenaisystems.com"><svg aria-hidden="true"><use href="#mail"/></svg><span><small>E-Mail schreiben</small><b>info@jenaisystems.com</b></span></a>
+      </div>
+      <div class="hello">
+        <span class="photo"><picture><source srcset="img/julian.webp" type="image/webp"><img src="img/julian.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"></picture></span>
+        <p><b>Julian Köbele</b><br>Jena und Umgebung auch vor Ort, sonst per Telefon und E-Mail in Deutschland, Österreich und der Schweiz.</p>
+      </div>
+    </div>
+
+    <form id="contact-form" data-jenaisystems-hide action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <h3>Oder über das Formular</h3>
+      <input type="hidden" name="access_key" value="">
+      <input type="hidden" name="subject" value="Anfrage über jenaisystems.com">
+      <input type="hidden" name="from_name" value="JenAiSystems Website">
+      <div class="f"><label for="f-topic">Worum geht es?</label>
+        <select id="f-topic" name="thema">
+          <option>Kostenloses Erstgespräch</option>
+          <optgroup label="Website &amp; Sichtbarkeit">
+            <option>Kostenloser Website-Check</option>
+            <option>Neue Website</option>
+            <option>Laufende Website-Betreuung</option>
+            <option>Google-Profil &amp; lokale Sichtbarkeit</option>
+            <option>Werbung &amp; Social Media</option>
+            <option>Fotos / Drohnenaufnahmen</option>
+          </optgroup>
+          <optgroup label="KI für Unternehmen">
+            <option>KI-Check</option>
+            <option>KI-Schulung fürs Team</option>
+            <option>KI-Assistent für die Website</option>
+            <option>KI-Automatisierung für einen Ablauf</option>
+            <option>Interner Wissensassistent</option>
+            <option>Individuelles KI-Projekt</option>
+            <option>KI-Betreuung</option>
+          </optgroup>
+          <option>Etwas anderes</option>
+        </select>
+      </div>
+      <div class="f-row">
+        <div class="f"><label for="f-name">Ihr Name</label><input id="f-name" name="name" autocomplete="name" maxlength="100" required></div>
+        <div class="f"><label for="f-firma">Unternehmen <span>(optional)</span></label><input id="f-firma" name="betrieb" autocomplete="organization" maxlength="120"></div>
+      </div>
+      <div class="f-row">
+        <div class="f"><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        <div class="f"><label for="f-tel">Telefon <span>(optional)</span></label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40"></div>
+      </div>
+      <div class="f"><label for="f-msg">Ihre Nachricht</label><textarea id="f-msg" name="nachricht" maxlength="5000" aria-describedby="f-hint"></textarea><p class="f-hint" id="f-hint">Hilfreich: was Ihr Betrieb macht und was Sie sich vorstellen.</p></div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><!-- Spam-Falle (Honeypot) für Web3Forms -->
+      <label class="consent"><input type="checkbox" id="f-ok" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+      <button class="btn btn-amber" type="submit">Anfrage senden</button>
+      <p class="f-note" id="f-note" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { mockAnswer } from '../scripts/dev-server-mock.mjs';
+import { PREISE, preisText } from '../scripts/preise.mjs';
 import { CLIENTS } from '../assistant/worker/src/clients.generated.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -96,43 +97,41 @@ test('Livegang: keine Entwurfs-Leiste, keine offenen Preis-Bestätigungen, Preis
   for (const p of ['490&nbsp;€', '69&nbsp;€', '199&nbsp;€']) assert.ok(html.includes(p), p);
 });
 
-test('Hero: Nutzen-Überschrift, Chat-Demo direkt darunter, Website-Check weit oben', () => {
-  assert.match(html, /<h1>Ihr Betrieb beantwortet Kundenfragen <em>rund um die Uhr\.<\/em><\/h1>/);
-  const hero = html.slice(html.indexOf('<h1>'), html.indexOf('class="scene"'));
-  assert.match(hero, /data-jenaisystems-open="demo"[^>]*>Chat-Demo ausprobieren/);
-  const check = html.indexOf('id="check"');
-  assert.ok(check > 0 && check < html.indexOf('id="leistungen"'), 'Website-Check vor den Leistungen');
-  assert.match(html, /5 Verbesserungen für Ihren Betrieb/);
+test('Startseite: zwei Wege mit Einstiegspreis gleich im ersten Abschnitt', () => {
+  const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="leistungen"'));
+  assert.match(hero, /<h1>Websites und KI, die Ihrem Betrieb/);
+  assert.match(hero, /<h2>Website &amp; Sichtbarkeit<\/h2>/);
+  assert.match(hero, /<h2>KI für Unternehmen<\/h2>/);
+  assert.match(hero, /href="ki-fuer-unternehmen\.html"/);
+  assert.match(html, /id="check"/);
 });
 
-test('Was Sie bei uns bekommen: fünf ehrliche Punkte, kein Mitbewerber genannt', () => {
-  const sec = html.slice(html.indexOf('id="vorteile"'), html.indexOf('id="ablauf"'));
-  for (const s of ['Demo zum Ausprobieren', 'Offene Festpreise', 'Keine Tracker', 'Alle Zugänge gehören Ihnen', 'Monatlich kündbar']) assert.ok(sec.includes(s), s);
+test('Bisherige Anker bleiben erhalten, ehrliche Punkte, kein Mitbewerber genannt', () => {
+  for (const id of ['top', 'leistungen', 'preise', 'check', 'demo', 'vorteile', 'ablauf', 'ueber-mich', 'faq', 'kontakt']) assert.ok(html.includes(`id="${id}"`), id);
+  for (const s of ['Offene Preise', 'Keine Tracker', 'Alle Zugänge gehören Ihnen', 'monatlich kündbar', 'Noch nicht buchbar']) assert.ok(html.includes(s), s);
   assert.doesNotMatch(html, /MA Productions|ma-productions/i);
 });
 
-test('SEO-Unterseiten: Titel, Meta, Canonical, CSP, Rechtslinks, verlinkt und in der Sitemap', () => {
+test('Unterseiten: Titel, Meta, Canonical, CSP, Rechtslinks, verlinkt und in der Sitemap', () => {
   const sitemap = read('site/sitemap.xml');
-  for (const f of ['ki-chatbot-jena.html', 'website-handwerker-jena.html']) {
+  for (const f of ['ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html']) {
     const p = read(`site/${f}`);
     assert.match(p, /<title>[^<]+Jena[^<]*<\/title>/);
-    assert.match(p, /<meta name="description" content="[^"]{60,}">/);
+    assert.match(p, /<meta name="description" content="[^"]{60,160}"/);
     assert.match(p, new RegExp(`<link rel="canonical" href="https://jenaisystems.com/${f}">`));
     assert.ok(p.includes(`connect-src 'self' https://api.web3forms.com https://jenaisystems-assistant.jenaisystems.workers.dev`), 'gleiche CSP');
     assert.match(p, /href="impressum.html"/); assert.match(p, /href="datenschutz.html"/);
-    assert.doesNotMatch(p, /<script/, 'keine Skripte nötig');
+    assert.doesNotMatch(p, /jenaisystems-chat\.js/, 'Chat laut Datenschutzerklärung nur auf der Startseite');
+    assert.match(p, /src="main\.js\?v=\w+"/);
     assert.ok(html.includes(`href="${f}"`), `Startseite verlinkt ${f}`);
     assert.ok(sitemap.includes(`https://jenaisystems.com/${f}`), `Sitemap enthält ${f}`);
     assert.doesNotMatch(p, /Videocall|garantiert Platz|\d+\s?% mehr/i);
   }
 });
 
-test('Bewertungen: Platz vorbereitet, aber verborgen und leer, bis echte vorliegen', () => {
-  const m = html.match(/<section id="bewertungen"[^>]*>([\s\S]*?)<\/section>/);
-  assert.ok(m, 'Abschnitt vorhanden');
-  assert.match(m[0], /<section id="bewertungen"[^>]*\shidden>/);
-  assert.match(m[1], /<div class="rev-list"><\/div>/, 'keine Bewertungen eingetragen');
-  assert.doesNotMatch(m[1], /★|Sterne|blockquote/);
+test('Bewertungen: kein leerer Abschnitt auf der Seite, solange keine echten vorliegen', () => {
+  const sichtbar = html.replace(/<!--[\s\S]*?-->/g, '');
+  assert.doesNotMatch(sichtbar, /id="bewertungen"|Was Kundinnen und Kunden sagen|★/);
 });
 
 test('HTTPS-Weiterleitung und Cache-Versionen für JS/CSS', () => {
@@ -140,4 +139,36 @@ test('HTTPS-Weiterleitung und Cache-Versionen für JS/CSS', () => {
   assert.match(html, /src="main\.js\?v=\w+"/);
   assert.match(html, /src="jenaisystems-chat\.js\?v=\w+"/);
   assert.match(html, /href="style\.css\?v=\w+"/);
+});
+
+const SEITEN = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html'];
+
+test('Seitenteile, Preise und strukturierte Daten sind aktuell (npm run preise)', () => {
+  execFileSync(process.execPath, [new URL('../scripts/build-seiten.mjs', import.meta.url).pathname, '--check'], { stdio: 'pipe' });
+});
+
+test('Preise: jeder Euro-Betrag auf Seiten und im Chat-Wissen stammt aus content/preise.json', () => {
+  const erlaubt = new Set(Object.keys(PREISE).map((k) => preisText(k)));
+  const foerderung = new Set(['15.000 €', '5.000 €']); // Digitalbonus Thüringen
+  for (const f of SEITEN) {
+    const text = read(`site/${f}`).replace(/<!--[\s\S]*?-->/g, '').replace(/data-vorlage="[^"]*"/g, '').replace(/&nbsp;/g, ' ');
+    for (const [b] of text.matchAll(/\d[\d.]* €/g)) assert.ok(erlaubt.has(b) || (f === 'ki-fuer-unternehmen.html' && foerderung.has(b)), `${f}: ${b}`);
+  }
+  const chat = CLIENTS.jenaisystems.chat.systemPrompt + CLIENTS.jenaisystems.fastAnswers.map((a) => a.answer).join(' ');
+  for (const [b] of chat.matchAll(/\d[\d.]* €/g)) assert.ok(erlaubt.has(b), `Chat: ${b}`);
+  for (const k of Object.keys(PREISE)) assert.ok(chat.includes(preisText(k)), `Chat kennt ${k} nicht`);
+  assert.doesNotMatch(chat, /\{\{preis/);
+});
+
+test('Formular-Vorauswahl: jedes data-thema gibt es als Auswahl', () => {
+  for (const f of SEITEN) {
+    const p = read(`site/${f}`);
+    const optionen = new Set([...p.matchAll(/<option>([^<]+)<\/option>/g)].map((m) => m[1]));
+    for (const m of p.matchAll(/data-thema(?:-start)?="([^"]+)"/g)) assert.ok(optionen.has(m[1]), `${f}: ${m[1]}`);
+  }
+});
+
+test('KI-Seite: Quellen, keine Rechtsberatung, Förderung nur als Möglichkeit', () => {
+  const p = read('site/ki-fuer-unternehmen.html');
+  for (const s of ['57 %', '85 %', 'bitkom.org', 'foerderdatenbank.de', 'kann der Digitalbonus Thüringen infrage kommen', 'Rechtsanspruch besteht nicht', 'keine Rechtsberatung', 'nicht vorgeschrieben', 'Beispiel, erfunden']) assert.ok(p.includes(s), s);
 });

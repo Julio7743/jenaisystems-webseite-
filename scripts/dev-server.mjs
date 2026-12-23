@@ -13,6 +13,7 @@ import { mockAnswer } from './dev-server-mock.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.PORT || 8787);
+// HOST=127.0.0.1 beschränkt auf diesen Rechner
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.md': 'text/markdown; charset=utf-8', '.txt': 'text/plain' };
 
 const env = {
@@ -61,4 +62,4 @@ createServer(async (req, res) => {
   } catch (e) {
     res.writeHead(e.code === 'ENOENT' ? 404 : 500); res.end(e.code === 'ENOENT' ? 'Nicht gefunden' : 'Fehler');
   }
-}).listen(PORT, () => console.log(`JenAiSystems Testserver: http://localhost:${PORT}  (Demo: /demo/  Fragebogen: /onboarding/fragebogen.html  Website: /site/)${env.LLM_BASE_URL.startsWith('mock') ? '  [Übungsmodus ohne KI-Modell]' : ''}`));
+}).listen(PORT, process.env.HOST, () => console.log(`JenAiSystems Testserver: http://localhost:${PORT}  (Demo: /demo/  Fragebogen: /onboarding/fragebogen.html  Website: /site/)${env.LLM_BASE_URL.startsWith('mock') ? '  [Übungsmodus ohne KI-Modell]' : ''}`));

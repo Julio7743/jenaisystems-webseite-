@@ -3,7 +3,7 @@
 if (location.protocol === 'http:' && /(^|\.)jenaisystems\.com$/.test(location.hostname)) {
   location.replace('https://' + location.host + location.pathname + location.search + location.hash);
 }
-/* JenAiSystems – Startseite. Ausgelagert aus index.html, damit die Content-Security-Policy keine Inline-Skripte erlauben muss. */
+/* JenAiSystems – alle Seiten mit Kontaktformular. Ausgelagert aus dem HTML, damit die Content-Security-Policy keine Inline-Skripte erlauben muss. */
 /* ============================================================
    KONTAKT-EINSTELLUNGEN – nur hier ändern (Datei site/main.js):
    - email:   wird überall angezeigt (Kontakt, Fußzeile, mailto). Später möglich: info@jenaisystems.com als
@@ -33,40 +33,49 @@ var KONTAKT = {
   var K=KONTAKT;
   [].forEach.call(document.querySelectorAll('[data-k="email"]'),function(a){a.href='mailto:'+K.email;a.textContent=K.email});
   [].forEach.call(document.querySelectorAll('[data-k="telefon"]'),function(a){a.href='tel:'+K.telefon.replace(/[^\d+]/g,'');a.textContent=K.telefon});
-  [].forEach.call(document.querySelectorAll('[data-k="telefon-btn"]'),function(a){a.href='tel:'+K.telefon.replace(/[^\d+]/g,'');a.setAttribute('aria-label','Anrufen: '+K.telefon)});
+  [].forEach.call(document.querySelectorAll('[data-k="telefon-btn"]'),function(a){a.href='tel:'+K.telefon.replace(/[^\d+]/g,'');a.setAttribute('aria-label','Anrufen: '+K.telefon);var t=a.querySelector('b');if(t)t.textContent=K.telefon});
+  [].forEach.call(document.querySelectorAll('[data-k="email-btn"]'),function(a){a.href='mailto:'+K.email;a.querySelector('b').textContent=K.email});
   [].forEach.call(document.querySelectorAll('[data-k-wrap="telefon"]'),function(el){el.hidden=!K.telefon});
 
   var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');
-  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen')});
-  m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+  function menue(auf){m.classList.toggle('open',auf);b.setAttribute('aria-expanded',auf);b.setAttribute('aria-label',auf?'Menü schließen':'Menü öffnen')}
+  b.addEventListener('click',function(){menue(!m.classList.contains('open'))});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A')menue(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){menue(false);b.focus()}});
   document.getElementById('y').textContent=new Date().getFullYear();
 
   // Buttons mit data-thema wählen das passende Thema im Formular vor
+  // Startwert je Seite: <body data-thema-start="…">
   var sel=document.getElementById('f-topic');
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-thema]');if(a)sel.value=a.getAttribute('data-thema')});
+  function thema(t){for(var i=0;i<sel.options.length;i++)if(sel.options[i].value===t){sel.selectedIndex=i;return}}
+  var startThema=document.body.getAttribute('data-thema-start');if(startThema)thema(startThema);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-thema]');if(a)thema(a.getAttribute('data-thema'))});
 
   var f=document.getElementById('contact-form'),n=document.getElementById('f-note');
   var aktiv=!!(K.formular.endpoint&&K.formular.accessKey&&K.formular.accessKey!=='WEB3FORMS_ACCESS_KEY');
   f.elements.access_key.value=aktiv?K.formular.accessKey:'';
-  if(aktiv)n.textContent='Ihre Nachricht wird direkt an mich gesendet.';
+  n.textContent=aktiv?'Ihre Nachricht wird direkt an mich gesendet.':'Öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht.';
+  function fehler(text,ids){n.className='f-note err';n.textContent=text;['f-name','f-mail','f-ok'].forEach(function(id){var el=document.getElementById(id);if(ids.indexOf(id)>=0)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')});if(ids[0])document.getElementById(ids[0]).focus()}
   function g(id){return document.getElementById(id).value.trim()}
   function mailto(){
     var body='Name: '+g('f-name')+'\nUnternehmen: '+g('f-firma')+'\nE-Mail: '+g('f-mail')+'\nTelefon: '+g('f-tel')+'\n\n'+g('f-msg');
     location.href='mailto:'+K.email+'?subject='+encodeURIComponent('Anfrage über JenAiSystems: '+g('f-topic'))+'&body='+encodeURIComponent(body);
-    n.style.color='';n.textContent='Ihr E-Mail-Programm sollte sich jetzt öffnen. Falls nicht, schreiben Sie direkt an '+K.email+'.';
+    n.className='f-note';n.textContent='Ihr E-Mail-Programm sollte sich jetzt öffnen. Falls nicht, schreiben Sie direkt an '+K.email+'.';
   }
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    if(!g('f-name')||!/^\S+@\S+\.\S+$/.test(g('f-mail'))){n.textContent='Bitte geben Sie Ihren Namen und eine gültige E-Mail-Adresse an.';n.style.color='#b3261e';return}
-    if(!document.getElementById('f-ok').checked){n.textContent='Bitte bestätigen Sie kurz den Hinweis zum Datenschutz.';n.style.color='#b3261e';return}
+    var leer=[];if(!g('f-name'))leer.push('f-name');if(!/^\S+@\S+\.\S+$/.test(g('f-mail')))leer.push('f-mail');
+    if(leer.length){fehler('Bitte geben Sie Ihren Namen und eine gültige E-Mail-Adresse an.',leer);return}
+    if(!document.getElementById('f-ok').checked){fehler('Bitte bestätigen Sie kurz den Hinweis zum Datenschutz.',['f-ok']);return}
+    fehler('',[]);n.className='f-note';
     if(f.botcheck.checked)return; // Spam-Falle: echte Besucher sehen dieses Feld nicht
     if(!aktiv||!window.fetch){mailto();return}
     var data={access_key:K.formular.accessKey,subject:'Anfrage über JenAiSystems: '+g('f-topic'),from_name:'JenAiSystems Website',name:g('f-name'),betrieb:g('f-firma'),email:g('f-mail'),telefon:g('f-tel'),thema:g('f-topic'),nachricht:g('f-msg'),botcheck:f.botcheck.checked};
-    n.style.color='';n.textContent='Wird gesendet …';
+    n.className='f-note';n.textContent='Wird gesendet …';
     fetch(K.formular.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.success===false)throw 0})})
       .then(function(){f.reset();n.textContent='Danke! Ihre Nachricht ist angekommen – ich melde mich persönlich bei Ihnen.'})
-      .catch(function(){n.style.color='#b3261e';n.textContent='Das Senden hat leider nicht geklappt. Ich öffne stattdessen Ihr E-Mail-Programm …';setTimeout(mailto,1200)});
+      .catch(function(){n.className='f-note err';n.textContent='Das Senden hat leider nicht geklappt. Ich öffne stattdessen Ihr E-Mail-Programm …';setTimeout(mailto,1200)});
   });
 })();
 
@@ -85,9 +94,3 @@ var KONTAKT = {
   data.szenarien.forEach(function(sc){var b=document.createElement('button');b.type='button';b.className='tel-tab';b.dataset.id=sc.id;b.textContent=sc.titel;b.addEventListener('click',function(){show(sc,true)});tabs.appendChild(b)});
   show(data.szenarien[0],false);
 })();
-
-// Foto-Platzhalter: fehlt img/julian.jpg, wird das Bild entfernt und der neutrale Umriss bleibt sichtbar
-[].forEach.call(document.querySelectorAll('.photo img'),function(img){
-  function weg(){img.remove()}
-  if(img.complete&&img.naturalWidth===0)weg();else img.addEventListener('error',weg);
-});

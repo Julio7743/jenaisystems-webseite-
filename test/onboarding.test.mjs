@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { setzePreise } from '../scripts/preise.mjs';
 import { pruefeAntworten, baueWissen, baueChatPrompt, baueTelefonPrompt, baueTelefonConfig, baueKundenConfig } from '../onboarding/lib.mjs';
 
 const katalog = JSON.parse(readFileSync(new URL('../onboarding/fragenkatalog.json', import.meta.url)));
 const beispiel = JSON.parse(readFileSync(new URL('../clients/beispiel/antworten.json', import.meta.url)));
-const jenaisystems = JSON.parse(readFileSync(new URL('../clients/jenaisystems/antworten.json', import.meta.url)));
+const jenaisystems = JSON.parse(setzePreise(readFileSync(new URL('../clients/jenaisystems/antworten.json', import.meta.url), 'utf8')));
 
 test('Katalog: eindeutige IDs, alle Themen vorhanden', () => {
   const ids = katalog.abschnitte.flatMap((a) => a.fragen.map((f) => f.id));
@@ -79,7 +80,7 @@ test('JenAiSystems selbst: gültig, nur Angaben von der Website, nur die freigeg
   assert.equal((w.match(/\+49 ?\d[\d ]+/g) || []).filter((t) => t.trim() !== '+49 157 34425980').length, 0, 'nur die von Julian freigegebene Telefonnummer');
   const p = baueChatPrompt(jenaisystems, w);
   assert.match(p, /KI, kein Mensch/);
-  assert.match(p, /einladen: zum kostenlosen Website-Check/);
+  assert.match(p, /einladen: zum kostenlosen Erstgespräch, bei Websites zum kostenlosen Website-Check, bei KI im Unternehmen zum KI-Check/);
   assert.match(p, /bitte direkt anfragen/i);
   assert.match(p, /Nenne keine andere Telefonnummer/);
   const c = baueKundenConfig(jenaisystems, p, '');
@@ -108,7 +109,7 @@ test('Erzeugte Dateien sind aktuell (generate + build:worker)', async () => {
     assert.deepEqual(datei, JSON.parse(JSON.stringify(neu)), `Bitte npm run generate -- clients/${id}/antworten.json ausführen`);
     const { fastAnswers, ...ohneSchnell } = CLIENTS[id];
     assert.deepEqual(ohneSchnell, datei, 'Bitte npm run build:worker ausführen');
-    const schnell = JSON.parse(readFileSync(new URL(`../clients/${id}/schnellantworten.json`, import.meta.url))).antworten;
+    const schnell = JSON.parse(setzePreise(readFileSync(new URL(`../clients/${id}/schnellantworten.json`, import.meta.url), 'utf8'))).antworten;
     assert.deepEqual(fastAnswers.map((f) => f.id), schnell.map((f) => f.id), 'Schnellantworten: bitte npm run build:worker ausführen');
     assert.deepEqual(fastAnswers.map((f) => f.answer), schnell.map((f) => f.answer));
   }

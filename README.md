@@ -22,10 +22,18 @@ Nur der Ordner `site/` wird veröffentlicht (GitHub Pages, Workflow `.github/wor
 > **Stand 31.10.2026:** GitHub Pages veröffentlicht per GitHub Actions nur noch den Ordner `site/`. Die frühere Kopie im
 > Hauptordner wurde entfernt; README, Kundenordner, Skripte und Worker-Code sind nicht mehr unter jenaisystems.com abrufbar.
 
+### Preise, Kopf, Kontakt und Fuß ändern
+
+- **Preise:** nur in `content/preise.json` ändern, dann `npm run preise`. Das setzt sie auf allen Seiten, in Meta-Angaben, strukturierten Daten und im Chat-Wissen
+  (dort als `{{preis:…}}`). Ein Test prüft, dass nirgends ein anderer Betrag steht.
+- **Kopf, Kontaktbereich, Fuß:** liegen einmal in `site-teile/` und werden mit `npm run build:seiten` in alle Seiten eingesetzt.
+- **Chat:** Geändertes Wissen gilt auf der Website erst, wenn der Worker neu veröffentlicht ist (`npx wrangler deploy` in `assistant/worker`).
+
 ### Vor dem offiziellen Start (Launch-Liste)
 
 - Entwurfs-Leiste (`div class="draft"`) in `site/index.html` entfernen.
 - Impressum und Datenschutzerklärung sind ausgefüllt (Stand Oktober 2026). Bei jedem neuen Dienst (z. B. Videocall-Werkzeug, Analyse) die Datenschutzerklärung anpassen.
+- Seiten: Startseite, `ki-fuer-unternehmen.html`, `ki-chatbot-jena.html`, `website-handwerker-jena.html`.
 - Web3Forms-Schlüssel ist eingetragen (`WEB3FORMS_ACCESS_KEY` in `site/main.js`). Einmal eine Testnachricht schicken.
 - KI-Chat: Worker veröffentlichen und `data-endpoint` setzen (siehe `assistant/README.md`).
 - E-Mail, Telefon und Formular stehen gesammelt in den KONTAKT-Einstellungen oben in `site/main.js`.
@@ -70,7 +78,7 @@ Alles andere im Repo (Kunden, Preise, Telefon-Doku, Rechtsfragen) wird **nicht**
 - **Wissen:** `clients/jenaisystems/antworten.json`. Alles darin stammt von der Website. Ändert sich die Website
   (Preise, Leistungen, FAQ), diese Datei mitpflegen und `npm run generate:jenaisystems` ausführen.
 - **Demo-Modus:** Im Chatfenster schaltet „Demo: Bäckerei“ auf die erfundene Beispiel-Bäckerei um (eigener Verlauf,
-  deutlich als erfunden gekennzeichnet). Der Abschnitt „Live-Demo“ (`#demo`) hat Knöpfe, die direkt eine Frage stellen.
+  deutlich als erfunden gekennzeichnet). Der Abschnitt `#demo` hat Knöpfe, die direkt eine Frage stellen.
 - **Telefon-Demo:** Beispielanrufe der Offline-Engine P0 als Text-Simulation. Erzeugt mit `npm run build:site`
   (kopiert auch das Widget nach `site/jenaisystems-chat.js`). Der Test prüft, dass `site/` aktuell ist.
 - **Limits:** Beide Assistenten zählen getrennt. JenAiSystems: 1000 Anfragen/Monat, 8/Minute. Demo: 300/Monat, 5/Minute.

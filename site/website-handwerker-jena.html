@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" class="nacht">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,65 +7,185 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://jenaisystems-assistant.jenaisystems.workers.dev; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Website für Handwerker in Jena – JenAiSystems</title>
-<meta name="description" content="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und gepflegtem Google-Eintrag. Ab 490 € einmalig zum Festpreis, persönlich betreut aus Jena.">
+<meta name="description" content="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab 490 € einmalig, zum Festpreis." data-vorlage="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab {{preis:website_start}} einmalig, zum Festpreis.">
+<!-- Kopf, Kontakt und Fuß: site-teile/ · Preise: content/preise.json · danach „npm run preise“ (siehe README). -->
 <link rel="canonical" href="https://jenaisystems.com/website-handwerker-jena.html">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#0f1c2e">
+<meta name="theme-color" content="#141c28">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="JenAiSystems">
 <meta property="og:title" content="Website für Handwerker in Jena – JenAiSystems">
-<meta property="og:description" content="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und gepflegtem Google-Eintrag. Ab 490 € einmalig zum Festpreis, persönlich betreut aus Jena.">
+<meta property="og:description" content="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab 490 € einmalig, zum Festpreis." data-vorlage="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab {{preis:website_start}} einmalig, zum Festpreis.">
 <meta property="og:url" content="https://jenaisystems.com/website-handwerker-jena.html">
-<meta property="og:image" content="https://jenaisystems.com/og.png">
+<meta property="og:image" content="https://jenaisystems.com/og.png?v=20261223a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JenAiSystems: Websites und KI für Betriebe, aus Jena">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261113n">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Website für Handwerker","url":"https://jenaisystems.com/website-handwerker-jena.html","provider":{"@type":"ProfessionalService","@id":"https://jenaisystems.com/#anbieter","name":"JenAiSystems","url":"https://jenaisystems.com/"},"areaServed":["DE","AT","CH"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Website für Handwerker","itemListElement":[{"@type":"Offer","url":"https://jenaisystems.com/#preise","itemOffered":{"@type":"Service","name":"Website Start","description":"Website mit 1–5 Seiten, Texte und Bildbearbeitung, Google-Unternehmensprofil, grundlegende Suchmaschinenoptimierung. Einmalig."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":490}},{"@type":"Offer","url":"https://jenaisystems.com/#preise","itemOffered":{"@type":"Service","name":"Rundum betreut","description":"Hosting, Updates, kleine Änderungen, Google-Beiträge, Antworten auf Bewertungen und Monatsbericht. Pro Monat."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"EUR","minPrice":69,"unitCode":"MON"}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jenaisystems.com/"},{"@type":"ListItem","position":2,"name":"Website für Handwerker","item":"https://jenaisystems.com/website-handwerker-jena.html"}]}]}
+</script>
+<link rel="stylesheet" href="style.css?v=20261223a">
 </head>
-<body class="sub-page">
+<body data-thema-start="Neue Website">
+<!-- teil:kopf -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#f3a83b"/><circle cx="28" cy="12.5" r="4.5" fill="#fffefa"/><path d="M16.5 34V13a3.5 3.5 0 0 1 7 0v21z" fill="#0f1c2e"/><path d="M20 4.5v5" stroke="#0f1c2e" stroke-width="1.8" stroke-linecap="round"/><path d="M5 34c4-4.6 7.6-6.4 11.5-6.6M23.5 27.4c3.9.2 7.5 2 11.5 6.6" stroke="#0f1c2e" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+<a class="skip" href="#main">Zum Inhalt springen</a>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="index.html" aria-label="JenAiSystems – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#f3a83b"/><circle cx="28" cy="12.5" r="4.5" fill="#fffefa"/><path d="M16.5 34V13a3.5 3.5 0 0 1 7 0v21z" fill="#0f1c2e"/><path d="M20 4.5v5" stroke="#0f1c2e" stroke-width="1.8" stroke-linecap="round"/><path d="M5 34c4-4.6 7.6-6.4 11.5-6.6M23.5 27.4c3.9.2 7.5 2 11.5 6.6" stroke="#0f1c2e" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>Jen<i>AiSystems</i></span></a>
-    <a class="btn btn-amber" href="index.html#kontakt" style="padding:10px 18px;font-size:.9rem">Website-Check</a>
+    <a class="brand" href="index.html#top" aria-label="JenAiSystems – zur Startseite"><svg aria-hidden="true"><use href="#logo"/></svg><span>Jen<i>AiSystems</i></span></a>
+    <nav id="menu" aria-label="Hauptnavigation">
+      <a href="index.html#leistungen">Website &amp; Sichtbarkeit</a>
+      <a href="ki-fuer-unternehmen.html">KI für Unternehmen</a>
+      <a href="index.html#demo">Demo</a>
+      <a href="index.html#ueber-mich">Über mich</a>
+      <a class="nav-k" href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-amber cta-top" href="#kontakt" data-thema="Kostenloses Erstgespräch">Erstgespräch</a>
+      <a class="call-top" data-k-wrap="telefon" data-k="telefon-btn" href="tel:+4915734425980" aria-label="Anrufen: +49 157 34425980"><svg aria-hidden="true"><use href="#phone"/></svg></a>
+      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </header>
+<!-- /teil:kopf -->
+
 <main id="main">
-  <div class="sub-hero">
-    <div class="wrap">
+<section class="hero sub night" id="oben">
+  <div class="wrap duo">
+    <div>
       <h1>Website für Handwerker in Jena</h1>
-      <p class="lead">Eine klare Website, über die neue Kundschaft Sie findet und anruft – dazu ein gepflegter Google-Eintrag. Zum Festpreis, ohne Fachchinesisch.</p>
+      <p class="lead">Eine klare Website, über die neue Kundschaft Sie findet und anruft. Dazu ein gepflegter Google-Eintrag, zum Festpreis.</p>
+      <div class="btns"><a class="btn btn-amber" href="#kontakt" data-thema="Neue Website">Website anfragen</a><a class="btn btn-line" href="#kontakt" data-thema="Kostenloser Website-Check">Kostenloser Website-Check</a></div>
     </div>
+    <div class="path-pic"><svg class="bild" viewBox="0 0 640 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle cx="520" cy="52" r="17" fill="#f3eee4"/><path fill="#1d2b3e" d="M0 150C90 118 170 108 260 122S430 150 520 128s90-22 120-20v132H0z"/>
+  <g fill="#24354b"><path d="M66 240V132h26V96l14-46 14 46v36h26v108z"/><rect x="150" y="150" width="70" height="90"/><path d="M436 240v-34a50 50 0 0 1 100 0v34z"/><rect x="548" y="160" width="92" height="80"/><rect x="0" y="172" width="60" height="68"/></g>
+  <g fill="#f3a83b" opacity=".65"><rect x="166" y="168" width="10" height="13"/><rect x="192" y="168" width="10" height="13"/><rect x="566" y="180" width="10" height="13"/><rect x="604" y="200" width="10" height="13"/><rect x="20" y="192" width="10" height="13"/></g>
+  <path fill="#f6f4ef" d="M232 240V104h180v136z"/><path fill="#2e6f6b" d="M224 104 252 66h140l28 38z"/>
+  <rect x="250" y="116" width="144" height="16" rx="2" fill="#141c28"/><path d="M262 124h48M318 124h30" stroke="#f3a83b" stroke-width="4" stroke-linecap="round"/>
+  <path fill="#f3a83b" d="M242 140h108l8 22H234z"/><path fill="#fffefa" d="M260 140h18l-1 22h-21zM296 140h18l3 22h-21z"/>
+  <rect x="244" y="162" width="102" height="60" fill="#fbdc9f"/><path d="M295 162v60M244 196h102" stroke="#141c28" stroke-width="3"/>
+  <path fill="#141c28" d="M254 196v-12h12v12zM272 196v-18h10v18zM306 196c0-10 18-10 18 0zM330 196v-14h8v14z"/>
+  <rect x="362" y="150" width="36" height="90" fill="#141c28"/><rect x="368" y="157" width="24" height="42" fill="#fbdc9f"/><circle cx="391" cy="210" r="2.5" fill="#f3a83b"/>
+  <path d="M0 238h640" stroke="#0a1118" stroke-width="6"/>
+</svg></div>
   </div>
-  <div class="sub-body">
-    <div class="wrap">
-      <h2>Was eine Handwerker-Website leisten sollte</h2>
-      <p>Wer „Elektriker in der Nähe“ oder „Tischler Jena“ sucht, schaut oft auf dem Handy – und entscheidet schnell. Ihre Website sollte deshalb vor allem drei Dinge klar zeigen: was Sie machen, in welchem Gebiet Sie arbeiten und wie man Sie erreicht.</p>
-      <ul>
-        <li>Ihre Leistungen verständlich erklärt, ohne Fachchinesisch</li>
-        <li>Ein Knopf zum direkten Anrufen und ein einfaches Anfrageformular</li>
-        <li>Ihr Einsatzgebiet, zum Beispiel Jena und Umgebung</li>
-        <li>Echte Fotos Ihrer Arbeit statt Stockbilder – in Jena fotografiere ich auf Wunsch selbst</li>
-        <li>Schnell geladen, gut lesbar auf dem Handy, barrierearm und ohne unnötige Tracker</li>
-      </ul>
-      <h2>Google-Eintrag inklusive</h2>
-      <p>Bei Suchen nach Handwerkern in der Nähe zeigt Google oft zuerst die Karte mit Unternehmensprofilen. Im Paket „Website Start“ richte ich Ihr Google-Unternehmensprofil ein und optimiere Ihre Website grundlegend für Ihre Region. Ehrlich gesagt: Platz 1 kann niemand seriös garantieren – die wichtigen Voraussetzungen schaffen wir aber.</p>
-      <h2>Was es kostet</h2>
-      <p>Eine Website mit bis zu fünf Seiten gibt es ab 490 € einmalig. Wer möchte, dass sich jemand laufend um Hosting, Updates, Änderungen und den Google-Eintrag kümmert, bucht die Betreuung ab 69 € pro Monat – monatlich kündbar. Vorab bekommen Sie ein Angebot mit Festpreis. Alle Preise ohne Umsatzsteuer, da Kleinunternehmer gemäß § 19 UStG. Domain und Zugänge laufen auf Ihren Namen.</p>
-      <h2>Optional: Fragen automatisch beantworten</h2>
-      <p>Während Sie auf der Baustelle sind, kann ein <a href="ki-chatbot-jena.html">KI-Chatbot</a> auf Ihrer Website häufige Fragen beantworten – etwa zu Leistungen, Einsatzgebiet oder wie man einen Termin anfragt. Er nutzt nur Ihre Angaben und ist klar als KI gekennzeichnet.</p>
-      <h2>So läuft es ab</h2>
-      <p>Zuerst ein kostenloses Erstgespräch am Telefon, in Jena gern auch persönlich bei Ihnen im Betrieb. Dann sehen Sie einen ersten Entwurf als Link im Browser und bekommen ein Angebot mit Festpreis. Erst dann entscheiden Sie. Texte und Fotos geben Sie frei, den Rest übernehme ich.</p>
-      <div class="sub-cta">
-        <a class="btn btn-amber" href="index.html#kontakt">Kostenlosen Website-Check anfordern</a>
-        <a class="btn btn-ghost" href="index.html#demo">Chat-Demo ausprobieren</a>
+</section>
+<section class="paper">
+  <div class="wrap prose">
+    <h2>Was eine Handwerker-Website leisten sollte</h2>
+    <p>Wer „Elektriker in der Nähe“ oder „Tischler Jena“ sucht, schaut oft auf dem Handy und entscheidet schnell. Ihre Website sollte deshalb drei Dinge klar zeigen: was Sie machen, wo Sie arbeiten und wie man Sie erreicht.</p>
+    <ul class="ticks">
+      <li><svg aria-hidden="true"><use href="#ok"/></svg>Ihre Leistungen verständlich erklärt</li>
+      <li><svg aria-hidden="true"><use href="#ok"/></svg>Ein Knopf zum Anrufen und ein einfaches Anfrageformular</li>
+      <li><svg aria-hidden="true"><use href="#ok"/></svg>Ihr Einsatzgebiet, zum Beispiel Jena und Umgebung</li>
+      <li><svg aria-hidden="true"><use href="#ok"/></svg>Echte Fotos Ihrer Arbeit, in Jena fotografiere ich auf Wunsch selbst</li>
+      <li><svg aria-hidden="true"><use href="#ok"/></svg>Schnell geladen, barrierearm und ohne unnötige Tracker</li>
+    </ul>
+    <h2>Google-Eintrag inklusive</h2>
+    <p>Bei Suchen nach Handwerkern in der Nähe zeigt Google oft zuerst die Karte mit Unternehmensprofilen. Im Paket „Website Start“ richte ich Ihr Profil ein und optimiere Ihre Website grundlegend für Ihre Region. Platz 1 kann niemand seriös garantieren, die wichtigen Voraussetzungen schaffen wir aber.</p>
+    <h2>Was es kostet</h2>
+    <p class="bigprice"><b>ab <span data-preis="website_start">490&nbsp;€</span></b><span>einmalig für eine Website mit bis zu fünf Seiten</span></p>
+    <p>Wenn sich jemand laufend um Hosting, Updates, Änderungen und den Google-Eintrag kümmern soll, gibt es die Betreuung ab <span data-preis="rundum_betreut">69&nbsp;€</span> pro Monat, monatlich kündbar. Vorab bekommen Sie ein Angebot mit Festpreis. Als Kleinunternehmer gemäß §&nbsp;19 UStG berechne ich keine Umsatzsteuer. Domain und Zugänge laufen auf Ihren Namen.</p>
+    <h2>So läuft es ab</h2>
+    <p>Zuerst ein kostenloses Erstgespräch am Telefon, in Jena gern bei Ihnen im Betrieb. Dann sehen Sie einen ersten Entwurf als Link im Browser und bekommen ein Angebot mit Festpreis. Erst dann entscheiden Sie.</p>
+    <h2>Wenn im Büro etwas liegen bleibt</h2>
+    <p>Während Sie auf der Baustelle sind, kann ein <a href="ki-chatbot-jena.html">KI-Chatbot</a> häufige Fragen auf Ihrer Website beantworten. Und wenn Anfragen oder Angebote zu viel Zeit kosten, hilft der <a href="ki-fuer-unternehmen.html#ki-check">KI-Check</a> bei der Frage, was sich vorbereiten lässt.</p>
+  </div>
+</section>
+<!-- teil:kontakt -->
+<!-- KONTAKT: Formular-Versand über Web3Forms, ersatzweise E-Mail-Programm – Einstellungen (E-Mail, Telefon, Schlüssel) in main.js. -->
+<section id="kontakt" class="contact night" aria-labelledby="kontakt-h">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="kontakt-h">Schreiben Sie mir oder rufen Sie an.</h2>
+      <p class="lead">Ein paar Sätze genügen. Ich melde mich persönlich, in der Regel innerhalb eines Werktags.</p>
+      <div class="ways">
+        <a class="way" data-k-wrap="telefon" data-k="telefon-btn" href="tel:+4915734425980"><svg aria-hidden="true"><use href="#phone"/></svg><span><small>Anrufen</small><b>+49 157 34425980</b></span></a>
+        <a class="way" data-k="email-btn" href="mailto:info@jenaisystems.com"><svg aria-hidden="true"><use href="#mail"/></svg><span><small>E-Mail schreiben</small><b>info@jenaisystems.com</b></span></a>
       </div>
-      <p style="margin-top:28px">Fragen? Rufen Sie an: <a href="tel:+4915734425980">+49 157 34425980</a> oder schreiben Sie an <a href="mailto:info@jenaisystems.com">info@jenaisystems.com</a>.</p>
+      <div class="hello">
+        <span class="photo"><picture><source srcset="img/julian.webp" type="image/webp"><img src="img/julian.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"></picture></span>
+        <p><b>Julian Köbele</b><br>Jena und Umgebung auch vor Ort, sonst per Telefon und E-Mail in Deutschland, Österreich und der Schweiz.</p>
+      </div>
     </div>
+
+    <form id="contact-form" data-jenaisystems-hide action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <h3>Oder über das Formular</h3>
+      <input type="hidden" name="access_key" value="">
+      <input type="hidden" name="subject" value="Anfrage über jenaisystems.com">
+      <input type="hidden" name="from_name" value="JenAiSystems Website">
+      <div class="f"><label for="f-topic">Worum geht es?</label>
+        <select id="f-topic" name="thema">
+          <option>Kostenloses Erstgespräch</option>
+          <optgroup label="Website &amp; Sichtbarkeit">
+            <option>Kostenloser Website-Check</option>
+            <option>Neue Website</option>
+            <option>Laufende Website-Betreuung</option>
+            <option>Google-Profil &amp; lokale Sichtbarkeit</option>
+            <option>Werbung &amp; Social Media</option>
+            <option>Fotos / Drohnenaufnahmen</option>
+          </optgroup>
+          <optgroup label="KI für Unternehmen">
+            <option>KI-Check</option>
+            <option>KI-Schulung fürs Team</option>
+            <option>KI-Assistent für die Website</option>
+            <option>KI-Automatisierung für einen Ablauf</option>
+            <option>Interner Wissensassistent</option>
+            <option>Individuelles KI-Projekt</option>
+            <option>KI-Betreuung</option>
+          </optgroup>
+          <option>Etwas anderes</option>
+        </select>
+      </div>
+      <div class="f-row">
+        <div class="f"><label for="f-name">Ihr Name</label><input id="f-name" name="name" autocomplete="name" maxlength="100" required></div>
+        <div class="f"><label for="f-firma">Unternehmen <span>(optional)</span></label><input id="f-firma" name="betrieb" autocomplete="organization" maxlength="120"></div>
+      </div>
+      <div class="f-row">
+        <div class="f"><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        <div class="f"><label for="f-tel">Telefon <span>(optional)</span></label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40"></div>
+      </div>
+      <div class="f"><label for="f-msg">Ihre Nachricht</label><textarea id="f-msg" name="nachricht" maxlength="5000" aria-describedby="f-hint"></textarea><p class="f-hint" id="f-hint">Hilfreich: was Ihr Betrieb macht und was Sie sich vorstellen.</p></div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><!-- Spam-Falle (Honeypot) für Web3Forms -->
+      <label class="consent"><input type="checkbox" id="f-ok" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+      <button class="btn btn-amber" type="submit">Anfrage senden</button>
+      <p class="f-note" id="f-note" role="status" aria-live="polite"></p>
+    </form>
   </div>
+</section>
+<!-- /teil:kontakt -->
 </main>
+<!-- teil:fuss -->
 <footer>
-  <div class="wrap f-bottom" style="margin-top:0;border-top:0;padding-top:0"><span>© 2026 JenAiSystems · Julian Köbele, Jena</span><span><a href="index.html">Startseite</a> · <a href="ki-chatbot-jena.html">KI-Chatbot Jena</a> · <a href="website-handwerker-jena.html">Website für Handwerker</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span></div>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="brand" href="index.html#top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Jen<i>AiSystems</i></span></a>
+        <p>Websites für kleine Betriebe und KI für Unternehmen. Aus Jena, persönlich von Julian Köbele.</p>
+        <p class="f-contact"><a data-k="email" href="mailto:info@jenaisystems.com">info@jenaisystems.com</a><br><span data-k-wrap="telefon"><a data-k="telefon" href="tel:+4915734425980">+49 157 34425980</a></span></p>
+      </div>
+      <nav class="f-links" aria-label="Fußzeile">
+        <div><b>Website &amp; Sichtbarkeit</b><a href="index.html#leistungen">Leistungen</a><a href="index.html#preise">Preise</a><a href="index.html#check">Website-Check</a><a href="website-handwerker-jena.html">Website für Handwerker</a></div>
+        <div><b>KI für Unternehmen</b><a href="ki-fuer-unternehmen.html#ki-check">KI-Check</a><a href="ki-fuer-unternehmen.html#angebote">Alle KI-Angebote</a><a href="ki-chatbot-jena.html">KI-Chatbot Jena</a><a href="index.html#demo">Demo</a></div>
+        <div><b>JenAiSystems</b><a href="index.html#ueber-mich">Über mich</a><a href="index.html#faq">Fragen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+      </nav>
+    </div>
+    <div class="f-bottom"><span>© <span id="y">2026</span> JenAiSystems · Julian Köbele, Jena</span><span>Kleinunternehmer gemäß § 19 UStG, es wird keine Umsatzsteuer berechnet.</span></div>
+  </div>
 </footer>
+<!-- /teil:fuss -->
+
+<script src="main.js?v=20261223a" defer></script>
 </body>
 </html>

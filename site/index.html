@@ -1,170 +1,113 @@
 <!doctype html>
-<html lang="de" class="nacht">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Sicherheit: GitHub Pages kann keine HTTP-Header setzen, daher als meta. Wird der KI-Chat-Worker veröffentlicht, dessen Adresse (= CHAT_ENDPOINT in main.js) bei connect-src ergänzen. -->
+<!-- Sicherheit: GitHub Pages kann keine HTTP-Header setzen, daher als meta. connect-src enthält Web3Forms (Formular) und den KI-Chat-Worker (Adresse wie CHAT_ENDPOINT in main.js). -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://jenaisystems-assistant.jenaisystems.workers.dev; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>JenAiSystems – Websites, Google-Profil &amp; KI-Assistenten aus Jena</title>
-<meta name="description" content="Websites mit optionalem KI-Assistenten, Google-Unternehmensprofil und SEO für kleine Unternehmen – aus Jena, per Telefon und E-Mail für Deutschland, Österreich und die Schweiz. Festpreise, monatlich kündbar.">
-<!--
-  ============================================================
-  JenAiSystems – Startseite (Quelle: site/index.html, Kopie im Hauptordner siehe README)
-  TODO Julian vor dem Livegang:
-   1. Domain festlegen (Vorschlag: jenaisystems.com) und alle "https://jenaisystems.com"-URLs hier, in sitemap.xml und robots.txt prüfen.
-   2. Preise sind final (490 € / 69 € / 199 €, Stand 31.10.2026).
-   3. Drohnenaufnahmen erst anbieten, wenn Führerschein + Versicherung vorliegen (siehe Kommentar bei #leistungen).
-   4. Kontaktformular an einen Formulardienst anschließen (siehe Kommentar bei #kontakt).
-   5. Impressum und Datenschutzerklärung sind ausgefüllt (Stand Oktober 2026) – bei neuen Diensten mitpflegen.
-   6. Bewertungen: Abschnitt #bewertungen bleibt verborgen, bis echte Google-Bewertungen vorliegen (siehe Kommentar dort).
-   10. E-Mail, Telefon und Formular-Versand: KONTAKT-Einstellungen in main.js.
-   7. Abrechnung mit Firmenkunden in Österreich/Schweiz vorab mit Steuerberatung bzw. Finanzamt klären
-      (z. B. ob eine USt-IdNr. nötig ist und welcher Rechnungshinweis zur Steuerschuldnerschaft passt) – siehe FAQ.
-   8. Online-Meetings werden derzeit nicht angeboten. Kommt ein Werkzeug dazu (z. B. Zoom, Jitsi), auf der Seite und in der Datenschutzerklärung ergänzen.
-   9. KI-Chat: Worker veröffentlichen (siehe assistant/README.md), dann CHAT_ENDPOINT in main.js und connect-src der CSP setzen. Chat und KI-Anbieter in der Datenschutzerklärung nennen.
-      Wissen des Assistenten: clients/jenaisystems/antworten.json (bei jeder Änderung der Seite mitpflegen).
-  Schriften: Bricolage Grotesque und Inter (SIL Open Font License), lokal eingebunden – keine Verbindung zu Google.
-  ============================================================
--->
+<title>JenAiSystems – Websites und KI für Betriebe, aus Jena</title>
+<meta name="description" content="Websites und Google-Profil für kleine Betriebe, KI-Check, Schulung und Automatisierung für Unternehmen. Offene Preise, persönlich aus Jena.">
+<!-- Kopf, Kontakt und Fuß: site-teile/ · Preise: content/preise.json · danach „npm run preise“ (siehe README). -->
 <link rel="canonical" href="https://jenaisystems.com/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#141c28">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="JenAiSystems">
-<meta property="og:title" content="JenAiSystems – Website und KI-Assistent zum Festpreis, aus Jena">
-<meta property="og:description" content="Websites mit optionalem KI-Assistenten, Google-Unternehmensprofil und SEO für kleine Unternehmen – aus Jena, per Telefon und E-Mail für Deutschland, Österreich und die Schweiz. Festpreise, monatlich kündbar.">
+<meta property="og:title" content="JenAiSystems – Websites und KI für Betriebe, aus Jena">
+<meta property="og:description" content="Websites und Google-Profil für kleine Betriebe, KI-Check, Schulung und Automatisierung für Unternehmen. Offene Preise, persönlich aus Jena.">
 <meta property="og:url" content="https://jenaisystems.com/">
-<meta property="og:image" content="https://jenaisystems.com/og.png">
+<meta property="og:image" content="https://jenaisystems.com/og.png?v=20261223a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JenAiSystems: Websites und KI für Betriebe, aus Jena">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "JenAiSystems",
-  "description": "Websites mit optionalem KI-Assistenten, Google-Unternehmensprofil und SEO für kleine Unternehmen – aus Jena, per Telefon und E-Mail für Deutschland, Österreich und die Schweiz. Festpreise, monatlich kündbar.",
-  "url": "https://jenaisystems.com/",
-  "email": "info@jenaisystems.com",
-  "telephone": "+49 157 34425980",
-  "image": "https://jenaisystems.com/og.png",
-  "address": {"@type": "PostalAddress", "addressLocality": "Jena", "addressRegion": "Thüringen", "addressCountry": "DE"},
-  "areaServed": [
-    {"@type": "City", "name": "Jena"},
-    {"@type": "Country", "name": "Deutschland", "identifier": "DE"},
-    {"@type": "Country", "name": "Österreich", "identifier": "AT"},
-    {"@type": "Country", "name": "Schweiz", "identifier": "CH"}
-  ],
-  "founder": {"@type": "Person", "name": "Julian Köbele"},
-  "knowsLanguage": "de"
-}
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://jenaisystems.com/#anbieter","name":"JenAiSystems","url":"https://jenaisystems.com/","description":"Websites und Google-Profil für kleine Betriebe, KI-Einführung für Unternehmen. Ein-Personen-Firma aus Jena.","email":"info@jenaisystems.com","telephone":"+49 157 34425980","image":"https://jenaisystems.com/og.png","address":{"@type":"PostalAddress","addressLocality":"Jena","addressRegion":"Thüringen","addressCountry":"DE"},"areaServed":[{"@type":"City","name":"Jena"},{"@type":"Country","name":"Deutschland","identifier":"DE"},{"@type":"Country","name":"Österreich","identifier":"AT"},{"@type":"Country","name":"Schweiz","identifier":"CH"}],"founder":{"@type":"Person","name":"Julian Köbele"},"knowsLanguage":"de","hasOfferCatalog":{"@type":"OfferCatalog","name":"Angebote","itemListElement":[{"@type":"OfferCatalog","name":"Website & Sichtbarkeit","itemListElement":[{"@type":"Offer","url":"https://jenaisystems.com/#preise","itemOffered":{"@type":"Service","name":"Website Start","description":"Website mit 1–5 Seiten, Texte und Bildbearbeitung, Google-Unternehmensprofil, grundlegende Suchmaschinenoptimierung. Einmalig."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":490}},{"@type":"Offer","url":"https://jenaisystems.com/#preise","itemOffered":{"@type":"Service","name":"Rundum betreut","description":"Hosting, Updates, kleine Änderungen, Google-Beiträge, Antworten auf Bewertungen und Monatsbericht. Pro Monat."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"EUR","minPrice":69,"unitCode":"MON"}},{"@type":"Offer","url":"https://jenaisystems.com/#preise","itemOffered":{"@type":"Service","name":"Sichtbar wachsen","description":"Alles aus „Rundum betreut“, dazu betreute Werbung, Social-Media-Beiträge und KI-Assistent für die Website. Pro Monat, zuzüglich Werbebudget."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"EUR","minPrice":199,"unitCode":"MON"}}]},{"@type":"OfferCatalog","name":"KI für Unternehmen","itemListElement":[{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#ki-check","itemOffered":{"@type":"Service","name":"KI-Check","description":"Bis zu drei Abläufe ansehen, schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Wird bei anschließender Umsetzung angerechnet."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","price":490}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#schulung","itemOffered":{"@type":"Service","name":"KI-Schulung fürs Team","description":"Halber Tag, bis 10 Personen, online oder vor Ort in Jena und Umgebung."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":890}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#website-assistent","itemOffered":{"@type":"Service","name":"KI-Assistent für die bestehende Website – Einrichtung","description":"Chat-Assistent für die vorhandene Website, antwortet nur mit freigegebenen Angaben. Einmalige Einrichtung."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":690}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#website-assistent","itemOffered":{"@type":"Service","name":"KI-Assistent für die bestehende Website – Betrieb","description":"Laufender Betrieb und Pflege des Chat-Assistenten. Pro Monat."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"EUR","minPrice":59,"unitCode":"MON"}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#automatisierung","itemOffered":{"@type":"Service","name":"KI-Automatisierung für einen Ablauf","description":"Die KI bereitet einen wiederkehrenden Arbeitsschritt vor, ein Mensch gibt frei."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":2490}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#wissensassistent","itemOffered":{"@type":"Service","name":"Interner Wissensassistent","description":"Beantwortet Fragen aus freigegebenen Handbüchern, Anleitungen und Vorlagen mit Quellenangabe."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":4900}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#projekt","itemOffered":{"@type":"Service","name":"Individuelles KI-Projekt","description":"Nach dem KI-Check, mit vorher vereinbartem messbarem Ziel und Teilabnahmen."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":10000}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#betreuung","itemOffered":{"@type":"Service","name":"KI-Betreuung","description":"Überwachung, Anpassungen und fester Ansprechpartner für eingerichtete KI-Lösungen. Pro Monat."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"EUR","minPrice":149,"unitCode":"MON"}}]}]}}
 </script>
-<link rel="stylesheet" href="style.css?v=20261113n">
+<link rel="stylesheet" href="style.css?v=20261223a">
 </head>
 <body>
+<!-- teil:kopf -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></g></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
   <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
-  <symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#f3a83b"/><circle cx="28" cy="12.5" r="4.5" fill="#fffefa"/><path d="M16.5 34V13a3.5 3.5 0 0 1 7 0v21z" fill="#0f1c2e"/><path d="M20 4.5v5" stroke="#0f1c2e" stroke-width="1.8" stroke-linecap="round"/><path d="M5 34c4-4.6 7.6-6.4 11.5-6.6M23.5 27.4c3.9.2 7.5 2 11.5 6.6" stroke="#0f1c2e" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
   <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#f3a83b"/><circle cx="28" cy="12.5" r="4.5" fill="#fffefa"/><path d="M16.5 34V13a3.5 3.5 0 0 1 7 0v21z" fill="#0f1c2e"/><path d="M20 4.5v5" stroke="#0f1c2e" stroke-width="1.8" stroke-linecap="round"/><path d="M5 34c4-4.6 7.6-6.4 11.5-6.6M23.5 27.4c3.9.2 7.5 2 11.5 6.6" stroke="#0f1c2e" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
 </svg>
 <a class="skip" href="#main">Zum Inhalt springen</a>
-
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="JenAiSystems – zur Startseite"><svg aria-hidden="true"><use href="#logo"/></svg><span>Jen<i>AiSystems</i></span></a>
     <nav id="menu" aria-label="Hauptnavigation">
-      <a href="#leistungen">Leistungen</a>
+      <a href="#leistungen">Website &amp; Sichtbarkeit</a>
+      <a href="ki-fuer-unternehmen.html">KI für Unternehmen</a>
       <a href="#demo">Demo</a>
-      <a href="#preise">Preise</a>
       <a href="#ueber-mich">Über mich</a>
-      <a href="#faq">Fragen</a>
-      <a href="#kontakt">Kontakt</a>
+      <a class="nav-k" href="#kontakt">Kontakt</a>
     </nav>
     <div class="nav-r">
-      <a class="btn btn-amber cta-top" href="#kontakt" data-thema="Kostenloser Website-Check">Website-Check</a>
+      <a class="btn btn-amber cta-top" href="#kontakt" data-thema="Kostenloses Erstgespräch">Erstgespräch</a>
       <a class="call-top" data-k-wrap="telefon" data-k="telefon-btn" href="tel:+4915734425980" aria-label="Anrufen: +49 157 34425980"><svg aria-hidden="true"><use href="#phone"/></svg></a>
-      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
+<!-- /teil:kopf -->
 
 <main id="main">
-<div class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Ihr Betrieb beantwortet Kundenfragen <em>rund um die Uhr.</em></h1>
-      <p class="lead">Aus Jena für kleine Unternehmen: moderne Website und KI-Assistent zum Festpreis – dazu ein gepflegter Google-Eintrag. Persönlich betreut.</p>
-      <div class="btns">
-        <a class="btn btn-amber" href="#demo" data-jenaisystems-open="demo" data-jenaisystems-ask="Habt ihr samstags geöffnet?">Chat-Demo ausprobieren <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="btn btn-line" href="#check" data-thema="Kostenloser Website-Check">Kostenloser Website-Check</a>
-        <a class="btn btn-line call-mobile" data-k-wrap="telefon" data-k="telefon-btn" href="tel:+4915734425980"><svg aria-hidden="true"><use href="#phone"/></svg>Anrufen</a>
+<section class="hero night" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>Websites und KI, die Ihrem Betrieb <em>Arbeit abnehmen.</em></h1>
+      <div class="hero-side">
+        <p class="lead">Ich bin Julian Köbele aus Jena. Ich baue Websites für kleine Betriebe und führe KI in Unternehmen ein. Vom ersten Anruf bis zur Betreuung sprechen Sie mit mir.</p>
       </div>
     </div>
-
-    <div class="scene" role="img" aria-label="Illustration: eine Website auf dem Smartphone, ein Google-Eintrag und ein KI-Assistent, der eine Kundenfrage beantwortet">
-      <div class="phone" aria-hidden="true">
-        <div class="screen">
-          <div class="s-top"><span>Ihr Betrieb</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></div>
-          <div class="s-hero"><b>Willkommen<br>bei uns</b><small>Mo–Sa geöffnet</small></div>
-          <div class="s-btn">Termin buchen</div>
-          <div class="s-lines"><span style="width:86%"></span><span style="width:70%"></span><span style="width:78%"></span></div>
-          <div class="s-tiles"><span></span><span></span></div>
+    <div class="paths">
+      <article class="path">
+        <svg class="bild" viewBox="0 0 640 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle cx="520" cy="52" r="17" fill="#f3eee4"/><path fill="#1d2b3e" d="M0 150C90 118 170 108 260 122S430 150 520 128s90-22 120-20v132H0z"/>
+  <g fill="#24354b"><path d="M66 240V132h26V96l14-46 14 46v36h26v108z"/><rect x="150" y="150" width="70" height="90"/><path d="M436 240v-34a50 50 0 0 1 100 0v34z"/><rect x="548" y="160" width="92" height="80"/><rect x="0" y="172" width="60" height="68"/></g>
+  <g fill="#f3a83b" opacity=".65"><rect x="166" y="168" width="10" height="13"/><rect x="192" y="168" width="10" height="13"/><rect x="566" y="180" width="10" height="13"/><rect x="604" y="200" width="10" height="13"/><rect x="20" y="192" width="10" height="13"/></g>
+  <path fill="#f6f4ef" d="M232 240V104h180v136z"/><path fill="#2e6f6b" d="M224 104 252 66h140l28 38z"/>
+  <rect x="250" y="116" width="144" height="16" rx="2" fill="#141c28"/><path d="M262 124h48M318 124h30" stroke="#f3a83b" stroke-width="4" stroke-linecap="round"/>
+  <path fill="#f3a83b" d="M242 140h108l8 22H234z"/><path fill="#fffefa" d="M260 140h18l-1 22h-21zM296 140h18l3 22h-21z"/>
+  <rect x="244" y="162" width="102" height="60" fill="#fbdc9f"/><path d="M295 162v60M244 196h102" stroke="#141c28" stroke-width="3"/>
+  <path fill="#141c28" d="M254 196v-12h12v12zM272 196v-18h10v18zM306 196c0-10 18-10 18 0zM330 196v-14h8v14z"/>
+  <rect x="362" y="150" width="36" height="90" fill="#141c28"/><rect x="368" y="157" width="24" height="42" fill="#fbdc9f"/><circle cx="391" cy="210" r="2.5" fill="#f3a83b"/>
+  <path d="M0 238h640" stroke="#0a1118" stroke-width="6"/>
+</svg>
+        <div class="path-t">
+          <p class="for">Für kleine Betriebe vor Ort</p>
+          <h2>Website &amp; Sichtbarkeit</h2>
+          <p>Eine Website, die auf dem Handy überzeugt, und ein gepflegter Google-Eintrag. Damit Kundschaft Sie findet und anruft.</p>
+          <div class="path-f"><a class="btn btn-night" href="#leistungen">Website ansehen <svg aria-hidden="true"><use href="#arrow"/></svg></a><span>ab <b><span data-preis="website_start">490&nbsp;€</span></b> einmalig</span></div>
         </div>
-      </div>
-      <div class="float search" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>Café in der Nähe</div>
-      <div class="float chat" aria-hidden="true">
-        <div class="chat-h"><span class="dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.6L19.5 9l-5.7 1.6L12 16l-1.8-5.4L4.5 9l5.7-1.4z"/></svg></span>KI-Assistent Ihrer Website</div>
-        <div class="bubble q">Haben Sie samstags geöffnet?</div>
-        <div class="bubble a">Ja, samstags von 9 bis 14 Uhr. Soll ich Ihnen gleich einen Termin vorschlagen?</div>
-      </div>
-      <div class="float maps" aria-hidden="true">
-        <div class="pin"><span><svg aria-hidden="true"><use href="#pin"/></svg></span><div><b>Ihr Betrieb</b><span class="open">Geöffnet</span> <span class="until">· bis 18 Uhr</span></div></div>
-        <div class="acts"><span>Route</span><span>Anrufen</span><span>Website</span></div>
-      </div>
-      <span class="scene-cap" aria-hidden="true">Illustration</span>
+      </article>
+      <article class="path">
+        <svg class="bild" viewBox="0 0 640 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle cx="108" cy="46" r="17" fill="#f3eee4"/><path fill="#1d2b3e" d="M0 150C90 118 170 108 260 122S430 150 520 128s90-22 120-20v132H0z"/>
+  <g fill="#24354b"><path d="M468 240V62c0-20 12-32 32-32s32 12 32 32v178z"/><rect x="497" y="4" width="6" height="28" rx="3"/><rect x="52" y="158" width="78" height="82"/><rect x="138" y="134" width="52" height="106"/><rect x="548" y="150" width="60" height="90"/></g>
+  <circle cx="500" cy="5" r="4" fill="#f3a83b"/><path d="M482 74h36M482 94h36M482 114h36M482 134h36M482 154h36" stroke="#f3a83b" stroke-width="3" opacity=".6"/>
+  <g fill="#f3a83b" opacity=".65"><rect x="68" y="176" width="10" height="13"/><rect x="100" y="198" width="10" height="13"/><rect x="154" y="152" width="10" height="13"/><rect x="566" y="170" width="10" height="13"/><rect x="586" y="196" width="10" height="13"/></g>
+  <path fill="#f6f4ef" d="M206 60h200v180H206z"/><path fill="#2e6f6b" d="M198 48h216v14H198z"/><rect x="222" y="76" width="24" height="18" fill="#2b3d54"/><rect x="258" y="76" width="24" height="18" fill="#fbdc9f"/><rect x="294" y="76" width="24" height="18" fill="#2b3d54"/><rect x="330" y="76" width="24" height="18" fill="#fbdc9f"/><rect x="366" y="76" width="24" height="18" fill="#2b3d54"/><rect x="222" y="108" width="24" height="18" fill="#fbdc9f"/><rect x="258" y="108" width="24" height="18" fill="#fbdc9f"/><rect x="294" y="108" width="24" height="18" fill="#2b3d54"/><rect x="330" y="108" width="24" height="18" fill="#2b3d54"/><rect x="366" y="108" width="24" height="18" fill="#fbdc9f"/><rect x="222" y="140" width="24" height="18" fill="#2b3d54"/><rect x="258" y="140" width="24" height="18" fill="#2b3d54"/><rect x="294" y="140" width="24" height="18" fill="#fbdc9f"/><rect x="330" y="140" width="24" height="18" fill="#fbdc9f"/><rect x="366" y="140" width="24" height="18" fill="#2b3d54"/><rect x="222" y="172" width="24" height="18" fill="#2b3d54"/><rect x="258" y="172" width="24" height="18" fill="#fbdc9f"/><rect x="294" y="172" width="24" height="18" fill="#2b3d54"/><rect x="330" y="172" width="24" height="18" fill="#2b3d54"/><rect x="366" y="172" width="24" height="18" fill="#fbdc9f"/>
+  <g fill="#141c28"><circle cx="270" cy="115" r="4"/><path d="M263 126c0-9 14-9 14 0z"/><circle cx="342" cy="147" r="4"/><path d="M335 158c0-9 14-9 14 0z"/><path d="M296 150h20v3h-20zM300 143h12v7h-12z"/><circle cx="234" cy="115" r="4"/><path d="M227 126c0-9 14-9 14 0z"/></g>
+  <rect x="284" y="206" width="44" height="34" fill="#141c28"/><path d="M306 206v34" stroke="#f3a83b" stroke-width="2"/><path fill="#f3a83b" d="M276 200h60v6h-60z"/>
+  <path d="M0 238h640" stroke="#0a1118" stroke-width="6"/>
+</svg>
+        <div class="path-t">
+          <p class="for">Für Firmen mit etwa 5 bis 100 Beschäftigten</p>
+          <h2>KI für Unternehmen</h2>
+          <p>Erst klären, wo KI bei Ihnen wirklich hilft. Dann einen Ablauf umsetzen, den Ihr Team versteht und kontrolliert.</p>
+          <div class="path-f"><a class="btn btn-night" href="ki-fuer-unternehmen.html">KI-Angebote ansehen <svg aria-hidden="true"><use href="#arrow"/></svg></a><span>KI-Check <b><span data-preis="ki_check">490&nbsp;€</span></b></span></div>
+        </div>
+      </article>
     </div>
-  </div>
-
-  <!-- Jena-Silhouette (vereinfacht): Kernberge mit Fuchsturm, Stadtkirche, Planetarium, JenTower -->
-  <svg class="skyline" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path fill="#13223a" d="M0 112 C140 86 250 72 360 80 S560 106 680 96 S900 52 1040 58 S1290 92 1440 72 V160 H0z"/>
-    <g fill="#13223a"><rect x="1063" y="34" width="6" height="28"/><rect x="1059" y="29" width="14" height="8" rx="2"/></g>
-    <g fill="#1b2f4b">
-      <rect x="380" y="110" width="54" height="50"/><rect x="440" y="100" width="40" height="60"/>
-      <path d="M500 160V108h18V86l9-34 9 34v22h18v52z"/>
-      <rect x="566" y="114" width="48" height="46"/>
-      <path d="M626 160v-30a34 34 0 0 1 68 0v30z"/><rect x="657" y="90" width="6" height="7" rx="1"/>
-      <rect x="706" y="106" width="40" height="54"/>
-      <path d="M760 160V44c0-13 8-21 22-21s22 8 22 21v116z"/><rect x="780" y="4" width="4" height="21" rx="2"/>
-      <rect x="816" y="100" width="52" height="60"/><rect x="874" y="112" width="40" height="48"/>
-      <rect x="926" y="94" width="34" height="66"/><rect x="966" y="116" width="60" height="44"/>
-    </g>
-    <g fill="#f3a83b">
-      <circle cx="782" cy="4" r="2.6"/>
-      <rect x="770" y="52" width="24" height="2" opacity=".55"/><rect x="770" y="66" width="24" height="2" opacity=".35"/><rect x="770" y="80" width="24" height="2" opacity=".55"/><rect x="770" y="94" width="24" height="2" opacity=".3"/>
-      <rect x="392" y="122" width="6" height="6" opacity=".7"/><rect x="452" y="114" width="6" height="6" opacity=".45"/><rect x="834" y="114" width="6" height="6" opacity=".7"/><rect x="848" y="128" width="6" height="6" opacity=".4"/><rect x="936" y="106" width="6" height="6" opacity=".6"/><rect x="986" y="128" width="6" height="6" opacity=".5"/><rect x="580" y="126" width="6" height="6" opacity=".5"/><rect x="718" y="118" width="6" height="6" opacity=".6"/>
-      <rect x="408" y="130" width="6" height="6" opacity=".55"/><rect x="870" y="128" width="6" height="6" opacity=".7"/><rect x="640" y="118" width="5" height="5" opacity=".5"/><rect x="1000" y="124" width="6" height="6" opacity=".45"/>
-    </g>
-    <path fill="#141c28" d="M0 146 C360 132 1080 132 1440 146 V160 H0z"/>
-  </svg>
-</div>
-
-<section id="check" class="check-band" aria-labelledby="check-h">
-  <div class="wrap check-inner">
-    <div>
-      <h2 id="check-h">5 Verbesserungen für Ihren Betrieb – kostenlos.</h2>
-      <p>Schicken Sie mir den Namen Ihres Unternehmens. Ich schaue mir Website und Google-Eintrag an und sende Ihnen die fünf wichtigsten Verbesserungen. Ich melde mich persönlich, in der Regel innerhalb eines Werktags.</p>
-    </div>
-    <a class="btn btn-amber" href="#kontakt" data-thema="Kostenloser Website-Check">Website-Check anfordern <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
 </section>
 
@@ -174,239 +117,214 @@
   und eine Haftpflichtversicherung für gewerbliche Nutzung vorliegen; vor jedem Flug die dipul-Karte prüfen.
   Bis dahin bleibt der Zusatz "auf Anfrage" stehen.
 -->
-<section id="leistungen">
+<section id="leistungen" class="paper">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Alles, was Ihr Betrieb online braucht – aus einer Hand.</h2>
-      <p class="lead">Für Handwerk, Cafés, Praxen, Läden und Selbstständige. Ich sitze in Jena und arbeite per Telefon und E-Mail mit Betrieben in ganz Deutschland, Österreich und der Schweiz – in Jena und Umgebung komme ich gern persönlich vorbei.</p>
+    <div class="split-head">
+      <h2>Gefunden werden. Angerufen werden.</h2>
+      <p class="lead">Für Handwerk, Cafés, Praxen, Läden und Selbstständige. In Jena und Umgebung komme ich gern vorbei, sonst klären wir alles per Telefon und E-Mail.</p>
     </div>
+    <dl class="facts">
+      <div><dt>Website</dt><dd>Schnell, gut lesbar auf dem Handy, mit klaren Texten und einem Knopf zum Anrufen. Neu gebaut oder überarbeitet. <a href="website-handwerker-jena.html">Website für Handwerker</a></dd></div>
+      <div><dt>Google-Profil &amp; Suche</dt><dd>Wer „Tischler in der Nähe“ sucht, sieht zuerst die Karte. Ich richte Ihr Profil ein und halte es aktuell. Platz 1 kann niemand seriös garantieren.</dd></div>
+      <div><dt>Echte Fotos</dt><dd>In Jena fotografiere ich selbst, Drohnenaufnahmen auf Anfrage. Anderswo bearbeite ich Ihre Bilder oder vermittle jemanden in Ihrer Nähe.</dd></div>
+    </dl>
 
-    <div class="svc-main svc-4">
-      <article class="svc">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 8.5h18M8 21h8M12 18v3"/></svg></div>
-        <h3>Website</h3>
-        <p>Schnell, gut lesbar auf dem Handy und mit klaren Texten. Ein Knopf, und Ihre Kundschaft ruft an, schreibt oder bucht. Neu gebaut oder Ihre alte Seite überarbeitet – barrierearm und ohne unnötige Tracker. <a href="website-handwerker-jena.html">Website für Handwerker</a></p>
+    <!-- PREISE: nur in content/preise.json ändern. Hinweis nach § 19 UStG nur so lange stehen lassen, wie Sie Kleinunternehmer sind. -->
+    <div id="preise" class="plans" role="group" aria-label="Preise für Website und Sichtbarkeit">
+      <article class="plan">
+        <h3>Website Start</h3>
+        <p class="price">ab <b><span data-preis="website_start">490&nbsp;€</span></b> einmalig</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Website mit 1–5 Seiten</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Texte und Bildbearbeitung</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Google-Unternehmensprofil einrichten</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Grundlegende Suchmaschinenoptimierung</li>
+        </ul>
+        <a class="btn btn-ghost" href="#kontakt" data-thema="Neue Website">Website anfragen</a>
       </article>
-      <article class="svc">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 7.6l.9 1.9 1.9.6-1.9.6-.9 1.9-.9-1.9-1.9-.6 1.9-.6z" fill="currentColor"/></svg></div>
-        <h3>KI-Assistent <span class="tag">optional</span></h3>
-        <p>Beantwortet rund um die Uhr häufige Fragen zu Öffnungszeiten, Preisen oder Anfahrt – nur mit Ihren eigenen Angaben und klar als KI gekennzeichnet. Auf Anfrage auch als Telefonassistent. <a href="#demo">Zur Demo</a> · <a href="ki-chatbot-jena.html">Mehr zum KI-Chatbot</a></p>
+      <article class="plan feat">
+        <h3>Rundum betreut <span class="tag">Empfohlen</span></h3>
+        <p class="price">ab <b><span data-preis="rundum_betreut">69&nbsp;€</span></b> pro Monat</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Hosting, Updates und Sicherheit</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Kleine Änderungen per Nachricht</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>2 Beiträge pro Monat im Google-Profil</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Antworten auf Bewertungen, Monatsbericht</li>
+        </ul>
+        <a class="btn btn-amber" href="#kontakt" data-thema="Laufende Website-Betreuung">Betreuung anfragen</a>
       </article>
-      <article class="svc">
-        <div class="ic"><svg aria-hidden="true"><use href="#pin"/></svg></div>
-        <h3>Google-Profil &amp; SEO</h3>
-        <p>Wer „Tischler in der Nähe“ sucht, sieht zuerst Google Maps. Ich richte Ihr Unternehmensprofil ein, halte es aktuell und optimiere Ihre Website für Ihre Region. Ehrlich gesagt: Platz 1 kann niemand seriös garantieren.</p>
-      </article>
-      <article class="svc">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
-        <h3>Echte Fotos</h3>
-        <p>Echte Bilder wirken stärker als Stockfotos. In Jena fotografiere ich selbst, Drohnenaufnahmen auf Anfrage. Anderswo bearbeite ich Ihre Fotos oder vermittle eine Fotografin bzw. einen Fotografen in Ihrer Nähe.</p>
+      <article class="plan">
+        <h3>Sichtbar wachsen</h3>
+        <p class="price">ab <b><span data-preis="sichtbar_wachsen">199&nbsp;€</span></b> pro Monat</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Alles aus „Rundum betreut“</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Google- oder Instagram-/Facebook-Werbung betreut, zzgl. Werbebudget</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>4 Social-Media-Beiträge pro Monat</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>KI-Assistent für Ihre Website inklusive</li>
+        </ul>
+        <a class="btn btn-ghost" href="#kontakt" data-thema="Werbung &amp; Social Media">Wachstum anfragen</a>
       </article>
     </div>
+    <p class="fine">Endpreise in Euro. Als Kleinunternehmer gemäß §&nbsp;19 UStG berechne ich keine Umsatzsteuer. „Rundum betreut“ und „Sichtbar wachsen“ sind monatlich kündbar. Domain und Werbebudget zahlen Sie direkt beim Anbieter, so gehören sie Ihnen. Einzeln nach Angebot: Fotos, Terminbuchung, Shop, Texte.</p>
 
-    <p class="more-line"><b>Außerdem möglich:</b> Google Ads &amp; Social-Media-Werbung, Beiträge für Instagram &amp; Google, Online-Terminbuchung, Shop &amp; Gutscheine, Bewertungen beantworten, Texte sowie Domain, E-Mail &amp; Technik.</p>
-  </div>
-</section>
-
-<section class="promise" aria-label="Mein Versprechen">
-  <div class="wrap">
-    <blockquote>
-      <p>„Ich sage Ihnen ehrlich, wenn sich etwas für Ihren Betrieb nicht lohnt – und jedes Ergebnis prüfe ich selbst, bevor es online geht.“</p>
-      <footer>Julian Köbele, Gründer von JenAiSystems</footer>
-    </blockquote>
-  </div>
-</section>
-
-<section id="demo" class="demo-sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>So würde der Assistent für Ihren Betrieb antworten.</h2>
-      <p class="lead">Probieren Sie es einfach aus: Der Chat beantwortet Fragen zu meinen Leistungen. Mit einem Klick wechseln Sie zur Demo einer erfundenen Bäckerei.</p>
-    </div>
-    <div class="demo-grid">
-      <article class="demo-card dark">
-        <div class="demo-top"><h3>Chat-Assistent</h3><span class="tag">zum Ausprobieren</span></div>
-        <p>Er kennt nur, was der Betrieb freigibt. Was er nicht weiß, sagt er ehrlich und verweist auf Anruf oder E-Mail.</p>
-        <div class="try">
-          <small>Ein Klick stellt die Frage:</small>
-          <div class="try-chips">
-            <button type="button" class="try-chip" data-jenaisystems-open="demo" data-jenaisystems-ask="Habt ihr glutenfreies Brot?"><span>Bäckerei-Demo</span>Habt ihr glutenfreies Brot?</button>
-            <button type="button" class="try-chip" data-jenaisystems-open="demo" data-jenaisystems-ask="Kann man eine Torte bestellen?"><span>Bäckerei-Demo</span>Kann man eine Torte bestellen?</button>
-            <button type="button" class="try-chip" data-jenaisystems-open="main" data-jenaisystems-ask="Was kostet eine Website?"><span>JenAiSystems</span>Was kostet eine Website?</button>
-            <button type="button" class="try-chip" data-jenaisystems-open="main" data-jenaisystems-ask="Arbeiten Sie auch außerhalb von Jena?"><span>JenAiSystems</span>Arbeiten Sie auch außerhalb von Jena?</button>
-          </div>
-        </div>
-        <p class="demo-note">Die „Beispiel-Bäckerei Sonnenkorn“ gibt es nicht – alle Angaben in der Demo sind erfunden.</p>
-      </article>
-
-      <article class="demo-card" id="telefon-demo">
-        <div class="demo-top"><h3>Telefon-Demo</h3><span class="tag">Text-Simulation</span></div>
-        <p>Der Telefonassistent nimmt Anrufe an, wenn niemand rangehen kann, und schickt dem Betrieb eine Zusammenfassung. Hier als Text – im echten Betrieb wird gesprochen.</p>
-        <div class="tel-tabs" role="group" aria-label="Beispielanruf wählen"></div>
-        <div class="tel-log" aria-live="polite"></div>
-        <details class="tel-sum"><summary>Zusammenfassung an den Betrieb ansehen</summary><pre></pre></details>
-        <p class="demo-note">Erfundene Beispiel-Bäckerei · nichts wird aufgenommen oder versendet.</p>
-      </article>
+    <div id="check" class="check">
+      <div><h3>Sie haben schon eine Website?</h3><p>Schicken Sie mir den Namen Ihres Unternehmens. Ich sehe mir Website und Google-Eintrag an und nenne Ihnen die fünf wichtigsten Verbesserungen. Kostenlos.</p></div>
+      <a class="btn btn-night" href="#kontakt" data-thema="Kostenloser Website-Check">Website-Check anfordern</a>
     </div>
   </div>
 </section>
 
-<section id="vorteile" class="gets" aria-labelledby="gets-h">
+<section id="ki" class="night">
   <div class="wrap">
-    <h2 id="gets-h">Was Sie bei uns bekommen</h2>
-    <ul class="gets-list">
-      <li><svg aria-hidden="true"><use href="#ok"/></svg><div><b>Demo zum Ausprobieren</b><span>Sie testen den KI-Assistenten, bevor Sie etwas bezahlen.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#ok"/></svg><div><b>Offene Festpreise</b><span>Die Preise stehen auf dieser Seite. Vorab gibt es ein Angebot mit Festpreis.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#ok"/></svg><div><b>Keine Tracker</b><span>Diese Seite kommt ohne Cookies und Werbe-Tracker aus – Ihre Website auf Wunsch genauso.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#ok"/></svg><div><b>Alle Zugänge gehören Ihnen</b><span>Domain, Inhalte und Zugänge laufen auf Ihren Namen. Wechseln Sie, nehmen Sie alles mit.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#ok"/></svg><div><b>Monatlich kündbar</b><span>Kein Jahresvertrag. Sie bleiben, weil es sich lohnt.</span></div></li>
+    <div class="duo">
+      <div>
+        <h2>KI im Unternehmen: erst prüfen, dann bauen.</h2>
+        <p class="lead">Im KI-Check sehe ich mir bis zu drei Ihrer Abläufe an. Danach haben Sie schriftlich, was sich lohnt, was es braucht und was Sie besser lassen.</p>
+        <p class="bigprice"><b><span data-preis="ki_check">490&nbsp;€</span></b><span>einmalig. Wird angerechnet, wenn Sie danach die Umsetzung beauftragen.</span></p>
+        <div class="btns"><a class="btn btn-amber" href="#kontakt" data-thema="KI-Check">KI-Check anfragen</a><a class="btn btn-line" href="ki-fuer-unternehmen.html">Alle KI-Angebote</a></div>
+      </div>
+      <figure class="sheet" aria-labelledby="blatt-t">
+        <figcaption><b id="blatt-t">Prioritätenliste aus dem <span class="nb">KI-Check</span></b><span class="stamp">Beispiel, erfunden</span></figcaption>
+        <ol>
+          <li><div><b>Anfragen im Postfach vorsortieren</b><p>Aufwand mittel, Nutzen hoch. Enthält Kundendaten: Vertrag mit dem KI-Anbieter nötig.</p></div><em class="go">Zuerst</em></li>
+          <li><div><b>Rechnungsdaten in die Liste übernehmen</b><p>Aufwand mittel, Nutzen mittel. Beträge prüft weiterhin die Buchhaltung.</p></div><em>Danach</em></li>
+          <li><div><b>Angebote ohne Prüfung verschicken</b><p>Aufwand hoch, Fehler wären teuer. Entwurf ja, Versand nein.</p></div><em class="no">Nicht empfohlen</em></li>
+        </ol>
+      </figure>
+    </div>
+    <ul class="lines" aria-label="Weitere KI-Angebote">
+      <li><a href="ki-fuer-unternehmen.html#schulung"><b>KI-Schulung fürs Team</b><span>Ein halber Tag mit Ihren eigenen Aufgaben</span><i>ab <span data-preis="ki_schulung">890&nbsp;€</span></i></a></li>
+      <li><a href="ki-fuer-unternehmen.html#website-assistent"><b>KI-Assistent für Ihre Website</b><span>Für die Seite, die Sie schon haben</span><i>ab <span data-preis="ki_website_einrichtung">690&nbsp;€</span> + <span data-preis="ki_website_monat">59&nbsp;€</span>/Monat</i></a></li>
+      <li><a href="ki-fuer-unternehmen.html#automatisierung"><b>KI-Automatisierung</b><span>Ein Ablauf, vorbereitet von KI, freigegeben von Ihnen</span><i>ab <span data-preis="ki_automatisierung">2.490&nbsp;€</span></i></a></li>
+      <li><a href="ki-fuer-unternehmen.html#wissensassistent"><b>Interner Wissensassistent</b><span>Antworten aus Ihren Handbüchern, mit Quelle</span><i>ab <span data-preis="ki_wissen">4.900&nbsp;€</span></i></a></li>
     </ul>
   </div>
 </section>
 
-<section id="ablauf">
+<section id="demo" class="paper">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Vier Schritte zu Ihrem neuen Online-Auftritt.</h2>
-      <p class="lead">Ohne Fachchinesisch und ohne Überraschungen. Sie wissen bei jedem Schritt, was passiert und was es kostet.</p>
-    </div>
-    <ol class="steps">
-      <li class="step"><div class="num">1</div><h3>Kennenlernen</h3><p>Rund 30 Minuten am Telefon, in Jena gern auch persönlich bei Ihnen. Wir besprechen, was Sie brauchen – und was nicht.</p><small>Kostenlos &amp; unverbindlich</small></li>
-      <li class="step"><div class="num">2</div><h3>Vorschau &amp; Angebot</h3><p>Sie sehen einen ersten Entwurf als Link im Browser und bekommen ein klares Angebot mit Festpreis.</p><small>Erst dann entscheiden Sie</small></li>
-      <li class="step"><div class="num">3</div><h3>Umsetzung</h3><p>Ich baue Website, Google-Profil und alles Weitere. Sie geben Texte und Fotos frei, fertig.</p><small>Kurze Wege</small></li>
-      <li class="step"><div class="num">4</div><h3>Betreuung</h3><p>Auf Wunsch kümmere ich mich laufend um Änderungen und Beiträge und schicke Ihnen einen kurzen Monatsbericht.</p><small>Monatlich kündbar</small></li>
-    </ol>
-  </div>
-</section>
-
-<!--
-  PREISE (final): "Website Start" ab 490 € einmalig, "Rundum betreut" ab 69 €/Monat, "Sichtbar wachsen" ab 199 €/Monat (Werbebudget extra).
-  Hinweis nach § 19 UStG nur so lange stehen lassen, wie Sie Kleinunternehmer sind.
--->
-<section id="preise" class="alt">
-  <div class="wrap">
-    <div class="sec-head center">
-      <h2>Faire Preise, klar vereinbart.</h2>
-      <p class="lead">Vorab bekommen Sie ein Angebot mit Festpreis. Die Betreuung ist monatlich kündbar – Sie bleiben, weil es sich lohnt, nicht wegen eines Vertrags.</p>
-    </div>
-    <div class="plans">
-      <article class="plan">
-        <h3>Website Start</h3>
-        <p class="for-who">Ihr Auftritt – einmal richtig aufgesetzt.</p>
-        <div class="price"><span class="ab">ab</span><b>490&nbsp;€</b><span>einmalig</span></div>
-        <p class="sub">ohne Umsatzsteuer*</p>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Website mit 1–5 Seiten, fürs Handy optimiert</span></li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Texte und Bildbearbeitung inklusive</span></li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Google-Unternehmensprofil einrichten</span></li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Grundlegende Suchmaschinenoptimierung</span></li>
-        </ul>
-        <a class="btn btn-ghost" href="#kontakt" data-thema="Neue Website">Anfragen</a>
-      </article>
-
-      <article class="plan feat">
-        <span class="pill">Empfohlen</span>
-        <h3>Rundum betreut</h3>
-        <p class="for-who">Ihr Auftritt bleibt aktuell – ohne Aufwand für Sie.</p>
-        <div class="price"><span class="ab">ab</span><b>69&nbsp;€</b><span>pro Monat</span></div>
-        <p class="sub">ohne USt.* · monatlich kündbar</p>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Hosting, Updates und Sicherheit</span></li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Kleine Änderungen jederzeit per Nachricht</span></li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>2 Beiträge pro Monat auf Ihrem Google-Profil</span></li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Antworten auf Bewertungen und Monatsbericht</span></li>
-        </ul>
-        <a class="btn btn-amber" href="#kontakt">Erstgespräch vereinbaren</a>
-      </article>
-
-      <article class="plan">
-        <h3>Sichtbar wachsen</h3>
-        <p class="for-who">Für Betriebe, die aktiv neue Kundschaft gewinnen möchten.</p>
-        <div class="price"><span class="ab">ab</span><b>199&nbsp;€</b><span>pro Monat</span></div>
-        <p class="sub">ohne USt.* · zzgl. Werbebudget · monatlich kündbar</p>
-        <ul>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Alles aus „Rundum betreut“</span></li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Google- oder Instagram-/Facebook-Werbung betreut</span></li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>4 Social-Media-Beiträge pro Monat</span></li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>KI-Assistent für Ihre Website inklusive</span></li>
-        </ul>
-        <a class="btn btn-ghost" href="#kontakt" data-thema="Werbung &amp; Social Media">Anfragen</a>
-      </article>
-    </div>
-
-    <div class="price-notes">
-      <p><svg aria-hidden="true"><use href="#info"/></svg><span>Einzeln buchbar nach Angebot: Fotos, Drohnenaufnahmen (auf Anfrage), Terminbuchung, Shop, Texte, KI-Assistent. Domain und Werbebudget zahlen Sie direkt beim Anbieter – so gehören sie Ihnen.</span></p>
-      <p><svg aria-hidden="true"><use href="#info"/></svg><span>* Kleinunternehmer gemäß §&nbsp;19 UStG: Es wird keine Umsatzsteuer berechnet – die Preise sind Endpreise in Euro, auch für Unternehmen in Österreich und der Schweiz.</span></p>
-    </div>
-  </div>
-</section>
-
-<section id="ueber-mich">
-  <div class="wrap why-one">
-    <div>
-      <h2>Ein fester Ansprechpartner statt Warteschleife.</h2>
-      <div class="me">
-        <div class="me-h">
-          <!-- FOTO: echtes Foto von Julian (site/img/julian.jpg + .webp, 480×480, ohne Metadaten). Fehlt die Datei, erscheint der neutrale Platzhalter. -->
-          <span class="photo lg"><picture><source srcset="img/julian.webp" type="image/webp"><img src="img/julian.jpg" alt="Julian Köbele" width="480" height="480" loading="lazy" decoding="async"></picture><svg class="ph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg></span>
-          <div><b>Julian Köbele</b><span>Gründer von JenAiSystems · Jena</span></div>
+    <div class="duo">
+      <div>
+        <h2>Probieren Sie den <span class="nb">KI-Assistenten</span> aus.</h2>
+        <p class="lead">Er antwortet nur mit Angaben, die der Betrieb freigibt. Was er nicht weiß, sagt er und verweist auf Anruf oder E-Mail.</p>
+        <p class="fine">Die „Beispiel-Bäckerei Sonnenkorn“ gibt es nicht, alle Angaben in der Demo sind erfunden. <a href="ki-chatbot-jena.html">Mehr zum KI-Chatbot</a></p>
+      </div>
+      <div class="demo-card dark">
+        <h3>Ein Klick stellt die Frage</h3>
+        <div class="try-chips">
+          <button type="button" class="try-chip" data-jenaisystems-open="demo" data-jenaisystems-ask="Habt ihr glutenfreies Brot?"><span>Bäckerei-Demo</span>Habt ihr glutenfreies Brot?</button>
+          <button type="button" class="try-chip" data-jenaisystems-open="demo" data-jenaisystems-ask="Kann man eine Torte bestellen?"><span>Bäckerei-Demo</span>Kann man eine Torte bestellen?</button>
+          <button type="button" class="try-chip" data-jenaisystems-open="main" data-jenaisystems-ask="Was kostet eine Website?"><span>JenAiSystems</span>Was kostet eine Website?</button>
+          <button type="button" class="try-chip" data-jenaisystems-open="main" data-jenaisystems-ask="Arbeiten Sie auch außerhalb von Jena?"><span>JenAiSystems</span>Arbeiten Sie auch außerhalb von Jena?</button>
         </div>
-        <p>Ich helfe kleinen Unternehmen, online so gut auszusehen, wie sie wirklich sind. Dafür nutze ich moderne Werkzeuge – auch künstliche Intelligenz –, damit gute Ergebnisse schnell und bezahlbar entstehen.</p>
-        <div class="refs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span><b>Referenzen:</b> Die ersten Projekte sind in Arbeit. Möchten Sie zu den Ersten gehören? Sprechen Sie mich gern an.</span></div>
       </div>
     </div>
+    <details class="tel" id="telefon-demo">
+      <summary><b>Telefonassistent</b> <span class="tag">In Entwicklung</span><span>Noch nicht buchbar. Text-Simulation ansehen</span></summary>
+      <p>Er soll Anrufe annehmen, wenn niemand rangehen kann, und dem Betrieb eine Zusammenfassung schicken.</p>
+      <div class="tel-tabs" role="group" aria-label="Beispielanruf wählen"></div>
+      <div class="tel-log" role="log" aria-label="Gesprächsverlauf" tabindex="0"></div>
+      <details class="tel-sum"><summary>Zusammenfassung an den Betrieb ansehen</summary><pre></pre></details>
+      <p class="demo-note">Erfundene Beispiel-Bäckerei. Nichts wird aufgenommen oder versendet.</p>
+    </details>
+  </div>
+</section>
+
+<section id="ablauf" class="night">
+  <div class="wrap">
+    <h2>So arbeiten wir zusammen.</h2>
+    <ol class="steps">
+      <li><h3>Kennenlernen</h3><p>Rund 30 Minuten am Telefon, in Jena gern bei Ihnen. Kostenlos und unverbindlich.</p></li>
+      <li><h3>Vorschlag</h3><p>Bei Websites ein erster Entwurf als Link, bei KI die Prioritätenliste. Dazu ein Angebot mit Festpreis.</p></li>
+      <li><h3>Umsetzung</h3><p>Sie entscheiden, ich setze um. Texte, Fotos und KI-Antworten geben Sie frei, bevor etwas startet.</p></li>
+      <li><h3>Betreuung</h3><p>Auf Wunsch kümmere ich mich weiter: Änderungen, Pflege und Fragen aus Ihrem Team.</p></li>
+    </ol>
+    <ul id="vorteile" class="gets" aria-label="Was Sie bekommen">
+      <li><svg aria-hidden="true"><use href="#ok"/></svg><span><b>Offene Preise.</b> Vor dem Start steht der Festpreis im Angebot.</span></li>
+      <li><svg aria-hidden="true"><use href="#ok"/></svg><span><b>Alle Zugänge gehören Ihnen.</b> Wechseln Sie, nehmen Sie alles mit.</span></li>
+      <li><svg aria-hidden="true"><use href="#ok"/></svg><span><b>Keine Tracker.</b> Diese Seite setzt keine Cookies.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="ueber-mich" class="paper">
+  <div class="wrap about">
+    <!-- FOTO: echtes Foto von Julian (site/img/julian.jpg + .webp, 480×480, ohne Metadaten). -->
+    <picture><source srcset="img/julian.webp" type="image/webp"><img src="img/julian.jpg" alt="Julian Köbele" width="480" height="480" loading="lazy" decoding="async"></picture>
+    <div>
+      <h2>„Ich sage Ihnen ehrlich, wenn sich etwas für Ihren Betrieb nicht lohnt.“</h2>
+      <p class="lead">Julian Köbele, Gründer von JenAiSystems</p>
+      <p>JenAiSystems ist eine Ein-Personen-Firma. Ich nutze selbst moderne Werkzeuge, auch künstliche Intelligenz, und prüfe jedes Ergebnis, bevor es zu Ihnen geht.</p>
+      <p><b>Referenzen:</b> Die ersten Projekte sind in Arbeit. Möchten Sie zu den Ersten gehören? Sprechen Sie mich gern an.</p>
+    </div>
   </div>
 </section>
 
 <!--
-  BEWERTUNGEN: bleibt mit "hidden" verborgen, bis echte Google-Bewertungen vorliegen.
-  Dann nur wörtliche, echte Bewertungen mit Vorname/Initial und Datum eintragen, Link zum Google-Profil setzen
-  und "hidden" entfernen. Nie erfundene oder gekaufte Bewertungen.
+  BEWERTUNGEN: erst einfügen, wenn echte Google-Bewertungen vorliegen (Abschnitt id="bewertungen", Überschrift
+  „Was Kundinnen und Kunden sagen“). Nur wörtliche, echte Bewertungen mit Vorname/Initial, Datum und Link zum Google-Profil.
+  Nie erfundene oder gekaufte Bewertungen.
 -->
-<section id="bewertungen" class="reviews" aria-labelledby="rev-h" hidden>
-  <div class="wrap">
-    <h2 id="rev-h">Was Kundinnen und Kunden sagen</h2>
-    <div class="rev-list"></div>
-    <p class="rev-src"><a href="" target="_blank" rel="noopener">Alle Bewertungen bei Google ansehen</a></p>
-  </div>
-</section>
 
-<section id="faq" class="alt">
+<section id="faq" class="paper line-top">
   <div class="wrap faq-grid">
-    <div>
-      <h2>Gut zu wissen.</h2>
-      <p class="lead" style="margin-top:16px">Ihre Frage ist nicht dabei? Schreiben Sie mir einfach – ich antworte persönlich.</p>
-    </div>
+    <h2>Häufige Fragen</h2>
     <div class="faq">
-      <details><summary>Was genau macht der KI-Assistent?</summary><p>Er beantwortet auf Ihrer Website häufige Fragen, etwa zu Öffnungszeiten, Leistungen oder Anfahrt, und leitet zur Buchung oder Anfrage weiter. Er nutzt nur Informationen, die Sie freigeben, und ist klar als KI gekennzeichnet. Ausprobieren können Sie ihn in der <a href="#demo">Demo</a>.</p></details>
-      <details><summary>Garantieren Sie Platz 1 bei Google?</summary><p>Nein – und seien Sie vorsichtig bei Anbietern, die das versprechen. Ich sorge dafür, dass Ihr Google-Profil und Ihre Website die wichtigen Voraussetzungen erfüllen, und zeige Ihnen jeden Monat die Entwicklung.</p></details>
-      <details><summary>Wie klappt das, wenn ich nicht in Jena bin?</summary><p>Ganz einfach aus der Ferne: Erstgespräch am Telefon, Entwürfe als Link im Browser. Fotos schicken Sie mir selbst, oder ich vermittle eine Fotografin bzw. einen Fotografen in Ihrer Nähe. Drohnenaufnahmen gibt es nur in Jena und Umgebung, auf Anfrage und dort, wo sie erlaubt sind.</p></details>
+      <details><summary>Brauche ich zuerst eine Website oder zuerst KI?</summary><p>Wenn Kundschaft Sie online kaum findet, zuerst die Website. Wenn im Büro immer wieder dieselbe Arbeit liegen bleibt, eher der <a href="ki-fuer-unternehmen.html#ki-check">KI-Check</a>. Im kostenlosen Erstgespräch klären wir das in wenigen Minuten.</p></details>
+      <details><summary>Muss meine Website für den KI-Assistenten neu gebaut werden?</summary><p>Nein. Er wird in Ihre vorhandene Seite eingebunden. Voraussetzung ist, dass sich dort ein kleines Skript einfügen lässt. Das prüfe ich vorab. <a href="ki-chatbot-jena.html">Mehr zum KI-Chatbot</a></p></details>
+      <details><summary>Garantieren Sie Platz 1 bei Google?</summary><p>Nein, und seien Sie vorsichtig bei Anbietern, die das versprechen. Ich sorge dafür, dass Ihr Google-Profil und Ihre Website die wichtigen Voraussetzungen erfüllen, und zeige Ihnen in der Betreuung jeden Monat die Entwicklung.</p></details>
+      <details><summary>Wie klappt das, wenn ich nicht in Jena bin?</summary><p>Erstgespräch am Telefon, Entwürfe als Link im Browser, Abstimmung per E-Mail. Fotos schicken Sie mir selbst, oder ich vermittle eine Fotografin bzw. einen Fotografen in Ihrer Nähe.</p></details>
       <details><summary>Wie rechnen Sie mit Unternehmen in Österreich und der Schweiz ab?</summary><p>Ich bin Kleinunternehmer nach §&nbsp;19 UStG und stelle Rechnungen ohne Umsatzsteuer aus, bezahlt wird in Euro per Überweisung. Ob in Ihrem Land eine Steuer anfällt (z.&nbsp;B. im Reverse-Charge-Verfahren), klären Sie bitte mit Ihrer Steuerberatung.</p></details>
       <details><summary>Schreiben Sie auch Impressum und Datenschutzerklärung?</summary><p>Rechtstexte erstellen Sie am besten mit einem Rechtstexte-Generator oder lassen sie anwaltlich prüfen. Ich baue sie sauber ein und achte darauf, dass keine unnötigen Tracker laufen.</p></details>
     </div>
   </div>
 </section>
 
-<!-- KONTAKT: Formular-Versand über Web3Forms – Einstellungen (E-Mail, Telefon, Schlüssel) in main.js. -->
-<section id="kontakt" class="contact">
+<!-- teil:kontakt -->
+<!-- KONTAKT: Formular-Versand über Web3Forms, ersatzweise E-Mail-Programm – Einstellungen (E-Mail, Telefon, Schlüssel) in main.js. -->
+<section id="kontakt" class="contact night" aria-labelledby="kontakt-h">
   <div class="wrap contact-grid">
     <div>
-      <h2>Erzählen Sie mir von Ihrem Betrieb.</h2>
-      <div class="hello">
-        <span class="photo"><picture><source srcset="img/julian.webp" type="image/webp"><img src="img/julian.jpg" alt="Julian Köbele" width="480" height="480" loading="lazy" decoding="async"></picture><svg class="ph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="9" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg></span>
-        <p>Schicken Sie mir einfach den Namen Ihres Unternehmens. Ich schaue mir Website und Google-Eintrag an und sende Ihnen die fünf wichtigsten Verbesserungen – kostenlos und unverbindlich. <b>Ich melde mich persönlich</b>, in der Regel innerhalb eines Werktags.</p>
+      <h2 id="kontakt-h">Schreiben Sie mir oder rufen Sie an.</h2>
+      <p class="lead">Ein paar Sätze genügen. Ich melde mich persönlich, in der Regel innerhalb eines Werktags.</p>
+      <div class="ways">
+        <a class="way" data-k-wrap="telefon" data-k="telefon-btn" href="tel:+4915734425980"><svg aria-hidden="true"><use href="#phone"/></svg><span><small>Anrufen</small><b>+49 157 34425980</b></span></a>
+        <a class="way" data-k="email-btn" href="mailto:info@jenaisystems.com"><svg aria-hidden="true"><use href="#mail"/></svg><span><small>E-Mail schreiben</small><b>info@jenaisystems.com</b></span></a>
       </div>
-      <ul class="c-list">
-        <li><span class="ic"><svg aria-hidden="true"><use href="#mail"/></svg></span><div><small>E-Mail</small><a data-k="email" href="mailto:info@jenaisystems.com">info@jenaisystems.com</a></div></li>
-        <li data-k-wrap="telefon"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>Telefon</small><a data-k="telefon" href="tel:+4915734425980">+49 157 34425980</a></div></li>
-        <li><span class="ic"><svg aria-hidden="true"><use href="#pin"/></svg></span><div><small>Region</small><b>Jena · online in Deutschland, Österreich &amp; der Schweiz</b></div></li>
-      </ul>
+      <div class="hello">
+        <span class="photo"><picture><source srcset="img/julian.webp" type="image/webp"><img src="img/julian.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"></picture></span>
+        <p><b>Julian Köbele</b><br>Jena und Umgebung auch vor Ort, sonst per Telefon und E-Mail in Deutschland, Österreich und der Schweiz.</p>
+      </div>
     </div>
 
     <form id="contact-form" data-jenaisystems-hide action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <h3>Oder über das Formular</h3>
       <input type="hidden" name="access_key" value="">
       <input type="hidden" name="subject" value="Anfrage über jenaisystems.com">
       <input type="hidden" name="from_name" value="JenAiSystems Website">
+      <div class="f"><label for="f-topic">Worum geht es?</label>
+        <select id="f-topic" name="thema">
+          <option>Kostenloses Erstgespräch</option>
+          <optgroup label="Website &amp; Sichtbarkeit">
+            <option>Kostenloser Website-Check</option>
+            <option>Neue Website</option>
+            <option>Laufende Website-Betreuung</option>
+            <option>Google-Profil &amp; lokale Sichtbarkeit</option>
+            <option>Werbung &amp; Social Media</option>
+            <option>Fotos / Drohnenaufnahmen</option>
+          </optgroup>
+          <optgroup label="KI für Unternehmen">
+            <option>KI-Check</option>
+            <option>KI-Schulung fürs Team</option>
+            <option>KI-Assistent für die Website</option>
+            <option>KI-Automatisierung für einen Ablauf</option>
+            <option>Interner Wissensassistent</option>
+            <option>Individuelles KI-Projekt</option>
+            <option>KI-Betreuung</option>
+          </optgroup>
+          <option>Etwas anderes</option>
+        </select>
+      </div>
       <div class="f-row">
         <div class="f"><label for="f-name">Ihr Name</label><input id="f-name" name="name" autocomplete="name" maxlength="100" required></div>
         <div class="f"><label for="f-firma">Unternehmen <span>(optional)</span></label><input id="f-firma" name="betrieb" autocomplete="organization" maxlength="120"></div>
@@ -415,47 +333,39 @@
         <div class="f"><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="254" required></div>
         <div class="f"><label for="f-tel">Telefon <span>(optional)</span></label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40"></div>
       </div>
-      <div class="f"><label for="f-topic">Worum geht es?</label>
-        <select id="f-topic" name="thema">
-          <option>Kostenloser Website-Check</option>
-          <option>Kostenloses Erstgespräch</option>
-          <option>Neue Website</option>
-          <option>Google-Profil &amp; lokale Sichtbarkeit</option>
-          <option>KI-Assistent</option>
-          <option>Fotos / Drohnenaufnahmen</option>
-          <option>Werbung &amp; Social Media</option>
-          <option>Etwas anderes</option>
-        </select>
-      </div>
-      <div class="f"><label for="f-msg">Ihre Nachricht</label><textarea id="f-msg" name="nachricht" maxlength="5000" placeholder="z. B. Wir sind ein Café in Leipzig, unsere Website ist www.…"></textarea></div>
+      <div class="f"><label for="f-msg">Ihre Nachricht</label><textarea id="f-msg" name="nachricht" maxlength="5000" aria-describedby="f-hint"></textarea><p class="f-hint" id="f-hint">Hilfreich: was Ihr Betrieb macht und was Sie sich vorstellen.</p></div>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><!-- Spam-Falle (Honeypot) für Web3Forms -->
       <label class="consent"><input type="checkbox" id="f-ok" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
-      <button class="btn btn-amber" type="submit">Anfrage senden <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      <p class="f-note" id="f-note" role="status" aria-live="polite">Öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht.</p>
+      <button class="btn btn-amber" type="submit">Anfrage senden</button>
+      <p class="f-note" id="f-note" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
+<!-- /teil:kontakt -->
 </main>
-
+<!-- teil:fuss -->
 <footer>
   <div class="wrap">
     <div class="f-grid">
       <div>
         <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Jen<i>AiSystems</i></span></a>
-        <p>Websites, Google-Profil und KI-Assistenten für kleine Unternehmen – aus Jena, per Telefon und E-Mail für Deutschland, Österreich und die Schweiz.</p>
-        <p class="f-contact"><a data-k="email" href="mailto:info@jenaisystems.com">info@jenaisystems.com</a><span data-k-wrap="telefon"> · <a data-k="telefon" href="tel:+4915734425980">+49 157 34425980</a></span><br>Julian Köbele · Jena, Thüringen</p>
+        <p>Websites für kleine Betriebe und KI für Unternehmen. Aus Jena, persönlich von Julian Köbele.</p>
+        <p class="f-contact"><a data-k="email" href="mailto:info@jenaisystems.com">info@jenaisystems.com</a><br><span data-k-wrap="telefon"><a data-k="telefon" href="tel:+4915734425980">+49 157 34425980</a></span></p>
       </div>
       <nav class="f-links" aria-label="Fußzeile">
-        <a href="#leistungen">Leistungen</a><a href="#preise">Preise</a><a href="#faq">Fragen</a><a href="#kontakt">Kontakt</a><a href="ki-chatbot-jena.html">KI-Chatbot Jena</a><a href="website-handwerker-jena.html">Website für Handwerker</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
+        <div><b>Website &amp; Sichtbarkeit</b><a href="#leistungen">Leistungen</a><a href="#preise">Preise</a><a href="#check">Website-Check</a><a href="website-handwerker-jena.html">Website für Handwerker</a></div>
+        <div><b>KI für Unternehmen</b><a href="ki-fuer-unternehmen.html#ki-check">KI-Check</a><a href="ki-fuer-unternehmen.html#angebote">Alle KI-Angebote</a><a href="ki-chatbot-jena.html">KI-Chatbot Jena</a><a href="#demo">Demo</a></div>
+        <div><b>JenAiSystems</b><a href="#ueber-mich">Über mich</a><a href="#faq">Fragen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
       </nav>
     </div>
-    <div class="f-bottom"><span>© <span id="y">2026</span> JenAiSystems · Julian Köbele, Jena</span><span>Kleinunternehmer gemäß § 19 UStG</span></div>
+    <div class="f-bottom"><span>© <span id="y">2026</span> JenAiSystems · Julian Köbele, Jena</span><span>Kleinunternehmer gemäß § 19 UStG, es wird keine Umsatzsteuer berechnet.</span></div>
   </div>
 </footer>
+<!-- /teil:fuss -->
 
 <script type="application/json" id="telefon-demo-daten">{"betrieb":"Beispiel-Bäckerei Sonnenkorn","szenarien":[{"id":"baeckerei","titel":"Tortenbestellung","verlauf":[{"rolle":"bot","text":"Guten Tag, Sie sind bei Beispiel-Bäckerei Sonnenkorn in Beispielstadt. Ich bin der digitale Telefon-Assistent – eine künstliche Intelligenz. Gerade ist leider niemand persönlich erreichbar. Ich notiere Ihr Anliegen schriftlich für das Team, das Gespräch wird nicht aufgenommen. Infos zum Datenschutz finden Sie auf beispiel-baeckerei.example/datenschutz. Bei Lebensgefahr wählen Sie bitte sofort die 112. Worum geht es bei Ihnen?"},{"rolle":"anrufer","text":"Ich würde gern eine Geburtstagstorte für Samstag bestellen."},{"rolle":"bot","text":"Wie ist Ihr Name?"},{"rolle":"anrufer","text":"Ich bin Max Muster"},{"rolle":"bot","text":"Unter welcher Nummer erreichen wir Sie am besten?"},{"rolle":"anrufer","text":"0176 1234567"},{"rolle":"bot","text":"Gibt es einen Wunschzeitraum?"},{"rolle":"anrufer","text":"Samstag Vormittag"},{"rolle":"bot","text":"Ich fasse zusammen: Ich würde gern eine Geburtstagstorte für Samstag bestellen, Name Max Muster, Rückruf unter 0176 12 34 56 7. Stimmt das so?"},{"rolle":"anrufer","text":"ja"},{"rolle":"bot","text":"Vielen Dank! Wir melden uns am nächsten Werktag. Auf Wiederhören."}],"zusammenfassung":"Betreff: [Telefon] normal – Ich würde gern eine Geburtstagstorte für Samstag b – Max Muster\n\nNeuer Anruf über den Telefon-Assistenten\nDringlichkeit: normal\nAnliegen: Ich würde gern eine Geburtstagstorte für Samstag bestellen\nOrt: –\nName: Max Muster\nRückruf: 0176 12 34 56 7 (bestätigt)\nWunschzeitraum: Samstag Vormittag\nNicht im Angebot: nein\nKI abgelehnt: nein\nNotfall-Hinweis gegeben: nein\nGesprächsende: fertig\n---\nKein Audio gespeichert. Transkript wird nach 30 Tagen gelöscht. Der Assistent ruft nie selbst zurück."},{"id":"notfall","titel":"Notfall: 112-Hinweis","verlauf":[{"rolle":"bot","text":"Guten Tag, Sie sind bei Beispiel-Bäckerei Sonnenkorn in Beispielstadt. Ich bin der digitale Telefon-Assistent – eine künstliche Intelligenz. Gerade ist leider niemand persönlich erreichbar. Ich notiere Ihr Anliegen schriftlich für das Team, das Gespräch wird nicht aufgenommen. Infos zum Datenschutz finden Sie auf beispiel-baeckerei.example/datenschutz. Bei Lebensgefahr wählen Sie bitte sofort die 112. Worum geht es bei Ihnen?"},{"rolle":"anrufer","text":"Hilfe, es brennt in der Küche!"},{"rolle":"bot","text":"Bitte legen Sie sofort auf und wählen Sie die 112. Ich gebe dem Team Bescheid, dass Sie angerufen haben."}],"zusammenfassung":"Betreff: [Telefon] NOTFALL – Anruf ohne Anliegen – ohne Namen\n\nNeuer Anruf über den Telefon-Assistenten\nDringlichkeit: NOTFALL – 112/Entstörung empfohlen\nAnliegen: –\nOrt: –\nName: –\nRückruf: –\nWunschzeitraum: –\nNicht im Angebot: nein\nKI abgelehnt: nein\nNotfall-Hinweis gegeben: ja\nGesprächsende: notfall_extern\n---\nKein Audio gespeichert. Transkript wird nach 30 Tagen gelöscht. Der Assistent ruft nie selbst zurück."},{"id":"keine_ki","titel":"Möchte nicht mit einer KI sprechen","verlauf":[{"rolle":"bot","text":"Guten Tag, Sie sind bei Beispiel-Bäckerei Sonnenkorn in Beispielstadt. Ich bin der digitale Telefon-Assistent – eine künstliche Intelligenz. Gerade ist leider niemand persönlich erreichbar. Ich notiere Ihr Anliegen schriftlich für das Team, das Gespräch wird nicht aufgenommen. Infos zum Datenschutz finden Sie auf beispiel-baeckerei.example/datenschutz. Bei Lebensgefahr wählen Sie bitte sofort die 112. Worum geht es bei Ihnen?"},{"rolle":"anrufer","text":"Ich will mit keiner KI reden."},{"rolle":"bot","text":"Kein Problem. Sie können es zu unseren Bürozeiten wieder versuchen: Montag 06:30 bis 18:00, Dienstag 06:30 bis 18:00, Mittwoch 06:30 bis 18:00, Donnerstag 06:30 bis 18:00, Freitag 06:30 bis 18:00, Samstag 07:00 bis 13:00. Oder Sie nennen mir nur Ihren Namen und Ihre Rückrufnummer, dann meldet sich das Team."},{"rolle":"anrufer","text":"Max Muster"},{"rolle":"bot","text":"Unter welcher Nummer erreichen wir Sie am besten?"},{"rolle":"anrufer","text":"0176 1234567"},{"rolle":"bot","text":"Ich fasse zusammen: Name Max Muster, Rückruf unter 0176 12 34 56 7. Stimmt das so?"},{"rolle":"anrufer","text":"Ja"},{"rolle":"bot","text":"Vielen Dank! Wir melden uns am nächsten Werktag. Auf Wiederhören."}],"zusammenfassung":"Betreff: [Telefon] normal – Anruf ohne Anliegen – Max Muster\n\nNeuer Anruf über den Telefon-Assistenten\nDringlichkeit: normal\nAnliegen: –\nOrt: –\nName: Max Muster\nRückruf: 0176 12 34 56 7 (bestätigt)\nWunschzeitraum: –\nNicht im Angebot: nein\nKI abgelehnt: ja\nNotfall-Hinweis gegeben: nein\nGesprächsende: fertig\n---\nKein Audio gespeichert. Transkript wird nach 30 Tagen gelöscht. Der Assistent ruft nie selbst zurück."}]}</script>
-<script src="main.js?v=20261113n" defer></script>
+<script src="main.js?v=20261223a" defer></script>
 <!-- KI-Chat (JenAiSystems-Assistent + Demo-Modus mit erfundener Bäckerei). Worker-Adresse: CHAT_ENDPOINT in main.js. -->
-<script src="jenaisystems-chat.js?v=20261113n" data-theme="night" data-client="jenaisystems" data-name="JenAiSystems-Assistent" data-demo="beispiel" data-main-label="JenAiSystems" data-demo-label="Demo: Bäckerei" data-contact="#kontakt" data-privacy="datenschutz.html#chat" data-compact-mobile="true" defer></script>
+<script src="jenaisystems-chat.js?v=20261223a" data-theme="night" data-client="jenaisystems" data-name="JenAiSystems-Assistent" data-demo="beispiel" data-main-label="JenAiSystems" data-demo-label="Demo: Bäckerei" data-contact="#kontakt" data-privacy="datenschutz.html#chat" data-compact-mobile="true" defer></script>
 </body>
 </html>

@@ -1,19 +1,19 @@
 {
-  "_hinweis": "JenAiSystems selbst. Alle Angaben stammen ausschließlich von der JenAiSystems-Website (site/index.html und Unterseiten, Stand 31.10.2026; Preise final). Was dort nicht steht, ist hier nicht eingetragen – der Assistent verweist dann auf „bitte direkt anfragen“. Bei Änderungen an der Website diese Datei anpassen und neu generieren.",
+  "_hinweis": "JenAiSystems selbst. Alle Angaben stammen ausschließlich von der JenAiSystems-Website (site/, Stand 23.12.2026). Preise stehen als {{preis:…}} hier und werden aus content/preise.json eingesetzt. Was auf der Website nicht steht, ist hier nicht eingetragen – der Assistent verweist dann auf „bitte direkt anfragen“. Bei Änderungen an der Website diese Datei anpassen und „npm run preise“ ausführen.",
   "_meta": {
     "katalogVersion": 1,
     "exportiert": "2026-10-24T04:00:00+02:00"
   },
   "betrieb_name": "JenAiSystems",
-  "betrieb_branche": "Websites mit KI-Assistent, Google-Profil, SEO und Online-Marketing für kleine Unternehmen",
-  "betrieb_beschreibung": "JenAiSystems hilft kleinen Unternehmen in Deutschland, Österreich und der Schweiz, online gefunden zu werden: mit modernen Websites, optionalem KI-Assistenten, einem gepflegten Google-Eintrag, SEO und gezielter Werbung. Die Zusammenarbeit läuft per Telefon und E-Mail; in Jena und Umgebung auch persönlich vor Ort. Gründer und fester Ansprechpartner ist Julian Köbele aus Jena. Er nutzt moderne Werkzeuge, auch künstliche Intelligenz, und prüft jedes Ergebnis selbst, bevor es online geht.",
+  "betrieb_branche": "Websites und Google-Profil für kleine Betriebe, KI für Unternehmen",
+  "betrieb_beschreibung": "JenAiSystems hat zwei Schwerpunkte: „Website & Sichtbarkeit“ für kleine Betriebe (Website, Google-Profil, SEO, Fotos, Werbung) und „KI für Unternehmen“ für Firmen mit etwa 5 bis 100 Beschäftigten (KI-Check, Schulung, Website-Assistent, Automatisierung, Wissensassistent, Projekte). Ein-Personen-Firma: Gründer und fester Ansprechpartner ist Julian Köbele aus Jena. Die Zusammenarbeit läuft per Telefon und E-Mail in Deutschland, Österreich und der Schweiz, in Jena und Umgebung auch persönlich. Er nutzt moderne Werkzeuge, auch künstliche Intelligenz, und prüft jedes Ergebnis selbst.",
   "betrieb_adresse": "Jena",
   "betrieb_anfahrt": "",
   "betrieb_gebiet": "Online für Unternehmen in ganz Deutschland, Österreich und der Schweiz; persönlich vor Ort in Jena und Umgebung",
   "betrieb_besonderheiten": [
     "Ein fester Ansprechpartner statt Ticketsystem und Warteschleife – per Telefon oder E-Mail, in Jena und Umgebung auch persönlich",
     "Festpreise vorab, keine versteckten Kosten",
-    "Betreuung monatlich kündbar: kein Jahresvertrag, keine Mindestlaufzeit",
+    "Website-Betreuung („Rundum betreut“, „Sichtbar wachsen“) monatlich kündbar: kein Jahresvertrag, keine Mindestlaufzeit",
     "Domain, Inhalte und Zugänge laufen auf den Namen des Kunden; bei einem Wechsel nimmt der Kunde alles mit",
     "Kurze Wege und schnelle Entwürfe: Entwürfe kommen als Vorschau-Link zum Anschauen im Browser",
     "Für kleine Unternehmen wie Handwerk, Cafés und Gastronomie, Praxen und Studios, Läden und Onlineshops, Werkstätten und Manufakturen, Selbstständige und Vereine",
@@ -23,19 +23,19 @@
     {
       "name": "Paket „Website Start“",
       "beschreibung": "Website mit 1–5 Seiten, fürs Handy optimiert; Texte und Bildbearbeitung inklusive; Google-Unternehmensprofil einrichten oder überarbeiten; grundlegende Suchmaschinenoptimierung; Kontaktformular und Einbindung der Rechtstexte des Kunden",
-      "preis": "ab 490 € einmalig",
+      "preis": "ab {{preis:website_start}} einmalig",
       "hinweis": "Der genaue Festpreis steht nach dem kostenlosen Erstgespräch schriftlich im Angebot"
     },
     {
       "name": "Paket „Rundum betreut“ (empfohlen)",
       "beschreibung": "Hosting, Updates und Sicherheit; kleine Änderungen jederzeit per Nachricht; 2 Beiträge pro Monat auf dem Google-Profil; Antworten auf Bewertungen, vorbereitet zur Freigabe; kurzer Monatsbericht in verständlicher Sprache",
-      "preis": "ab 69 € pro Monat",
+      "preis": "ab {{preis:rundum_betreut}} pro Monat",
       "hinweis": "monatlich kündbar"
     },
     {
       "name": "Paket „Sichtbar wachsen“",
       "beschreibung": "Für Betriebe, die aktiv neue Kundschaft gewinnen möchten: alles aus „Rundum betreut“; Google Ads oder Instagram-/Facebook-Werbung betreut; 4 Social-Media-Beiträge pro Monat; laufende Suchmaschinenoptimierung; KI-Assistent für die Website inklusive",
-      "preis": "ab 199 € pro Monat",
+      "preis": "ab {{preis:sichtbar_wachsen}} pro Monat",
       "hinweis": "zzgl. Werbebudget, monatlich kündbar"
     },
     {
@@ -45,16 +45,52 @@
       "hinweis": "siehe Paket „Website Start“"
     },
     {
-      "name": "KI-Assistent für die Website (Chat)",
-      "beschreibung": "Beantwortet rund um die Uhr häufige Fragen, zum Beispiel zu Öffnungszeiten, Preisen, Anfahrt oder Leistungen, und führt Interessierte zur Terminbuchung oder Anfrage. Antwortet nur auf Grundlage der Angaben des Betriebs, ist klar als KI gekennzeichnet und wird datenschutzfreundlich eingebunden. Diesen Chat hier können Besucher als Beispiel ausprobieren, auch im Demo-Modus mit einer erfundenen Bäckerei.",
-      "preis": "",
-      "hinweis": "Im Paket „Sichtbar wachsen“ inklusive, sonst einzeln buchbar – Preis nach Aufwand, mit Angebot vorab"
+      "name": "KI-Check",
+      "beschreibung": "Der Einstieg für Unternehmen: Julian Köbele sieht sich bis zu drei Abläufe an und liefert eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten",
+      "preis": "{{preis:ki_check}} einmalig",
+      "hinweis": "Wird angerechnet, wenn danach die Umsetzung beauftragt wird"
+    },
+    {
+      "name": "KI-Schulung fürs Team",
+      "beschreibung": "Halber Tag, bis 10 Personen, online oder vor Ort in Jena und Umgebung, Übungen an eigenen Aufgaben, Teilnahmebestätigung",
+      "preis": "ab {{preis:ki_schulung}}",
+      "hinweis": "auch ohne KI-Check buchbar; eine bestimmte Schulung ist gesetzlich nicht vorgeschrieben"
+    },
+    {
+      "name": "KI-Assistent für die bestehende Website (Chat)",
+      "beschreibung": "Beantwortet häufige Fragen, zum Beispiel zu Öffnungszeiten, Preisen, Anfahrt oder Leistungen, und verweist auf Kontakt oder Anfrage. Funktioniert mit der vorhandenen Website, ein Neubau ist nicht nötig; Voraussetzung ist, dass sich ein kleines Skript einbinden lässt (wird vorab geprüft). Antwortet nur mit freigegebenen Angaben und ist klar als KI gekennzeichnet. Dieser Chat ist ein Beispiel, auch im Demo-Modus mit einer erfundenen Bäckerei.",
+      "preis": "ab {{preis:ki_website_einrichtung}} Einrichtung plus ab {{preis:ki_website_monat}} pro Monat",
+      "hinweis": "Im Paket „Sichtbar wachsen“ inklusive. Umsetzung nach Absprache, Festpreis im Angebot"
+    },
+    {
+      "name": "KI-Automatisierung für einen Ablauf",
+      "beschreibung": "Die KI bereitet einen wiederkehrenden Schritt vor, ein Mensch gibt frei. Beispiele: Anfragen aus dem Postfach sortieren und Antwortentwürfe vorbereiten, Angebotsentwürfe, Daten aus Rechnungen oder PDFs übernehmen",
+      "preis": "ab {{preis:ki_automatisierung}}",
+      "hinweis": "beginnt mit dem KI-Check; laufende Kosten für KI-Dienste kommen hinzu und stehen getrennt im Angebot"
+    },
+    {
+      "name": "Interner Wissensassistent",
+      "beschreibung": "Beantwortet Fragen des Teams aus freigegebenen Handbüchern, Anleitungen und Vorlagen, mit Quellenangabe",
+      "preis": "ab {{preis:ki_wissen}}",
+      "hinweis": "beginnt mit dem KI-Check; laufende Kosten für KI-Dienste kommen hinzu und stehen getrennt im Angebot"
+    },
+    {
+      "name": "Individuelles KI-Projekt",
+      "beschreibung": "Für größere Vorhaben, mit vorher vereinbartem messbarem Ziel und Teilabnahmen",
+      "preis": "ab {{preis:ki_projekt}}",
+      "hinweis": "nach dem KI-Check; laufende Kosten für KI-Dienste kommen hinzu"
+    },
+    {
+      "name": "KI-Betreuung",
+      "beschreibung": "Überwachung, Anpassungen und Ansprechpartner für Automatisierung, Wissensassistent und Projekte",
+      "preis": "ab {{preis:ki_betreuung}} pro Monat",
+      "hinweis": "optional"
     },
     {
       "name": "KI-Telefonassistent",
-      "beschreibung": "Nimmt Anrufe an, wenn gerade niemand rangehen kann, notiert Anliegen, Name und Rückrufnummer und schickt dem Betrieb eine Zusammenfassung. Klar als KI gekennzeichnet, das Gespräch wird nicht aufgenommen, er ruft nie selbst an. Auf der Website gibt es dazu eine Telefon-Demo als Text-Simulation.",
+      "beschreibung": "In Entwicklung und noch nicht buchbar. Er soll Anrufe annehmen, wenn niemand rangehen kann, und dem Betrieb eine Zusammenfassung schicken. Auf der Website gibt es eine Telefon-Demo als Text-Simulation.",
       "preis": "",
-      "hinweis": "auf Anfrage"
+      "hinweis": "noch nicht buchbar, kein Preis"
     },
     {
       "name": "Google-Unternehmensprofil und lokale Sichtbarkeit (Local SEO)",
@@ -147,10 +183,10 @@
       "hinweis": ""
     }
   ],
-  "preise_hinweis": "Kleinunternehmer gemäß § 19 UStG: Es wird keine Umsatzsteuer berechnet – die Preise sind Endpreise in Euro. Das gilt auch für Rechnungen an Unternehmen in Österreich und der Schweiz. Domain und Werbebudget zahlt der Kunde direkt beim Anbieter, so gehören sie auch ihm. Der genaue Preis hängt vom Umfang ab und steht vor Beginn schriftlich fest. Einzeln buchbare Leistungen (Fotos, Vermittlung von Fotografen, Drohnenaufnahmen, Online-Terminbuchung, Shop und Gutscheine, Texte, KI-Assistent): Preis nach Aufwand, immer mit Angebot vorab.",
+  "preise_hinweis": "Kleinunternehmer gemäß § 19 UStG: Es wird keine Umsatzsteuer berechnet – die Preise sind Endpreise in Euro. Das gilt auch für Rechnungen an Unternehmen in Österreich und der Schweiz. Laufende Kosten für KI-Dienste hängen von der Nutzung ab und werden im Angebot getrennt ausgewiesen. Domain und Werbebudget zahlt der Kunde direkt beim Anbieter, so gehören sie auch ihm. Der genaue Preis hängt vom Umfang ab und steht vor Beginn schriftlich fest. Einzeln buchbare Leistungen (Fotos, Vermittlung von Fotografen, Drohnenaufnahmen, Online-Terminbuchung, Shop und Gutscheine, Texte): Preis nach Aufwand, immer mit Angebot vorab.",
   "preise_nennen": true,
   "zahlungsarten": [],
-  "bestellung": "So läuft es ab: 1. Kostenloses Erstgespräch am Telefon (in Jena und Umgebung gern vor Ort). 2. Vorschau und Angebot: erster Entwurf als Link zum Anschauen im Browser und ein klares Angebot mit Festpreis – erst dann entscheidet der Kunde. 3. Umsetzung: Website, Google-Profil und alles Weitere; abgestimmt wird per E-Mail oder Telefon, der Kunde gibt Texte und Fotos frei. 4. Betreuung auf Wunsch: laufende Änderungen, Beiträge, Bewertungen und ein kurzer Monatsbericht, monatlich kündbar. Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular unten auf der Website.",
+  "bestellung": "So läuft es ab: 1. Kostenloses Erstgespräch am Telefon (in Jena und Umgebung gern vor Ort). 2. Vorschau und Angebot: erster Entwurf als Link zum Anschauen im Browser und ein klares Angebot mit Festpreis – erst dann entscheidet der Kunde. 3. Umsetzung: Website, Google-Profil und alles Weitere; abgestimmt wird per E-Mail oder Telefon, der Kunde gibt Texte und Fotos frei. 4. Betreuung auf Wunsch: laufende Änderungen, Beiträge, Bewertungen und ein kurzer Monatsbericht, die Website-Betreuung ist monatlich kündbar. Bei KI-Vorhaben steht an zweiter Stelle der KI-Check mit Prioritätenliste. Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular unten auf der Website.",
   "lieferung": "",
   "oeffnungszeiten_keine": true,
   "oeffnungszeiten": {
@@ -174,11 +210,11 @@
   "faq": [
     {
       "frage": "Welche Angebote gibt es bei JenAiSystems?",
-      "antwort": "Websites und KI-Assistenten für kleine Unternehmen, dazu Google-Profil, SEO, Fotos, Werbung und laufende Betreuung. Für alles Weitere schreiben Sie einfach – ich sage ehrlich, ob es passt."
+      "antwort": "Zwei Bereiche: Website & Sichtbarkeit für kleine Betriebe (Website, Google-Profil, SEO, Fotos, Werbung, Betreuung) und KI für Unternehmen (KI-Check, Schulung, KI-Assistent für die Website, Automatisierung, Wissensassistent, individuelle Projekte). Für den Einstieg in KI empfiehlt sich der KI-Check für {{preis:ki_check}}."
     },
     {
       "frage": "Was kostet eine Website bei JenAiSystems?",
-      "antwort": "Eine Website mit bis zu fünf Seiten gibt es ab 490 € einmalig, die laufende Betreuung ab 69 € im Monat. Nach dem kostenlosen Erstgespräch bekommen Sie ein Angebot mit Festpreis – erst dann entscheiden Sie. Alle Preise ohne Umsatzsteuer (Kleinunternehmer gemäß § 19 UStG)."
+      "antwort": "Eine Website mit bis zu fünf Seiten gibt es ab {{preis:website_start}} einmalig, die laufende Betreuung ab {{preis:rundum_betreut}} im Monat. Nach dem kostenlosen Erstgespräch bekommen Sie ein Angebot mit Festpreis – erst dann entscheiden Sie. Alle Preise ohne Umsatzsteuer (Kleinunternehmer gemäß § 19 UStG)."
     },
     {
       "frage": "Muss ich mich um die Technik kümmern?",
@@ -186,7 +222,7 @@
     },
     {
       "frage": "Wie lange bin ich gebunden?",
-      "antwort": "Die Betreuung ist monatlich kündbar. Ihre Domain und Ihre Inhalte gehören Ihnen – auch wenn Sie die Zusammenarbeit beenden."
+      "antwort": "Die Website-Betreuung („Rundum betreut“ und „Sichtbar wachsen“) ist monatlich kündbar. Bei KI-Angeboten steht die Laufzeit im Angebot. Ihre Domain und Ihre Inhalte gehören Ihnen."
     },
     {
       "frage": "Was genau macht der KI-Assistent?",
@@ -194,7 +230,7 @@
     },
     {
       "frage": "Kann ich den KI-Assistenten hier ausprobieren?",
-      "antwort": "Ja. Dieser Chat ist selbst ein Beispiel. Über „Demo“ im Chatfenster oder im Abschnitt „Live-Demo“ auf der Website können Sie zu einer erfundenen Beispiel-Bäckerei wechseln und sehen, wie der Assistent für einen Betrieb antworten würde. Dort gibt es auch eine Telefon-Demo als Text-Simulation."
+      "antwort": "Ja. Dieser Chat ist selbst ein Beispiel. Über „Demo“ im Chatfenster oder im Abschnitt „Demo“ auf der Startseite können Sie zu einer erfundenen Beispiel-Bäckerei wechseln. Dort gibt es auch eine Telefon-Demo als Text-Simulation; der Telefonassistent ist noch in Entwicklung."
     },
     {
       "frage": "Garantieren Sie Platz 1 bei Google?",
@@ -230,11 +266,27 @@
     },
     {
       "frage": "Was bekomme ich bei JenAiSystems?",
-      "antwort": "Eine Demo des KI-Assistenten zum Ausprobieren, offene Festpreise (die Preise stehen auf der Website, vorab gibt es ein Angebot mit Festpreis), eine Website ohne Cookies und Werbe-Tracker, alle Zugänge auf Ihren Namen und eine monatlich kündbare Betreuung."
+      "antwort": "Eine Demo des KI-Assistenten zum Ausprobieren, offene Preise auf der Website, vor dem Start ein Angebot mit Festpreis, alle Zugänge auf Ihren Namen und einen festen Ansprechpartner."
     },
     {
       "frage": "Sind die Preise final bzw. verbindlich?",
-      "antwort": "Ja. Die Paketpreise gelten: Website Start ab 490 € einmalig, Rundum betreut ab 69 € pro Monat, Sichtbar wachsen ab 199 € pro Monat. Den genauen Preis für Ihren Betrieb bekommen Sie vorab als Angebot mit Festpreis. Es wird keine Umsatzsteuer berechnet (Kleinunternehmer nach § 19 UStG), die Preise sind also Endpreise."
+      "antwort": "Ja. Die Preise auf der Website gelten. Website-Pakete: Website Start ab {{preis:website_start}} einmalig, Rundum betreut ab {{preis:rundum_betreut}} pro Monat, Sichtbar wachsen ab {{preis:sichtbar_wachsen}} pro Monat. Den genauen Preis für Ihren Betrieb bekommen Sie vorab als Angebot mit Festpreis. Es wird keine Umsatzsteuer berechnet (Kleinunternehmer nach § 19 UStG), die Preise sind also Endpreise."
+    },
+    {
+      "frage": "Was ist der KI-Check?",
+      "antwort": "Julian Köbele sieht sich bis zu drei Abläufe in Ihrer Firma an. Danach bekommen Sie eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Der KI-Check kostet {{preis:ki_check}} einmalig und wird angerechnet, wenn Sie danach die Umsetzung beauftragen."
+    },
+    {
+      "frage": "Wie führe ich KI in meiner Firma ein?",
+      "antwort": "Am besten mit dem KI-Check für {{preis:ki_check}}: erst klären, welcher Ablauf sich lohnt, dann einen davon umsetzen und testen. Eine Schulung fürs Team gibt es ab {{preis:ki_schulung}}, auch ohne KI-Check."
+    },
+    {
+      "frage": "Muss meine Website für den KI-Assistenten neu gebaut werden?",
+      "antwort": "Nein. Der Assistent wird mit einem kleinen Skript in die vorhandene Website eingebunden. Ob das bei Ihrem System geht, wird vorab geprüft."
+    },
+    {
+      "frage": "Gibt es Förderung für KI-Projekte?",
+      "antwort": "In Thüringen kann der Digitalbonus infrage kommen. Ob Ihr Vorhaben passt, prüfen Sie bitte vor Beginn bei der Thüringer Aufbaubank. Ein Rechtsanspruch besteht nicht."
     }
   ],
   "tabus": [
@@ -257,7 +309,7 @@
   ],
   "ansprechpartner": "Julian Köbele (Gründer von JenAiSystems, Jena)",
   "weiterleitung_weg": "E-Mail",
-  "assistent_ziel": "zum kostenlosen Website-Check oder zum kostenlosen Erstgespräch (E-Mail an info@jenaisystems.com oder Kontaktformular unten auf dieser Seite)",
+  "assistent_ziel": "zum kostenlosen Erstgespräch, bei Websites zum kostenlosen Website-Check, bei KI im Unternehmen zum KI-Check (E-Mail an info@jenaisystems.com oder Kontaktformular unten auf dieser Seite)",
   "assistent_name": "JenAiSystems-Assistent",
   "anrede": "Sie",
   "stil": "freundlich und sachlich",
@@ -265,12 +317,12 @@
     "Deutsch",
     "Englisch"
   ],
-  "begruessung_chat": "Hallo! Ich bin der KI-Assistent von JenAiSystems – eine KI, kein Mensch. Fragen Sie mich gern zu Leistungen, Preisen, Ablauf und unserem Ansatz. Unter „Demo“ sehen Sie, wie ein Assistent für Ihren Betrieb antworten würde.",
+  "begruessung_chat": "Hallo! Ich bin der KI-Assistent von JenAiSystems – eine KI, kein Mensch. Fragen Sie mich gern zu Websites, KI für Unternehmen, Preisen und Ablauf. Unter „Demo“ sehen Sie, wie ein Assistent für Ihren Betrieb antworten würde.",
   "chat_vorschlaege": [
-    "Wofür steht JenAiSystems?",
     "Welche Angebote gibt es?",
     "Was kostet eine Website?",
-    "Was macht der KI-Assistent?"
+    "Was ist der KI-Check?",
+    "Was kostet der KI-Assistent?"
   ],
   "telefon_aktiv": false,
   "gesundheitsbezug": false,
