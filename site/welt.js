@@ -190,7 +190,7 @@
         var k=schiene.children[i];schiene.scrollTo({left:k.offsetLeft-schiene.children[0].offsetLeft,behavior:sanft});
       });
       $('label[for="'+r.id+'"]',haus).addEventListener('click',function(){ // Tippen zeigt die Karte unter dem Haus
-        if(schmal.matches)setTimeout(function(){var b=schiene.getBoundingClientRect();scrollBy({top:b.bottom-innerHeight+84,behavior:sanft})},60)});
+        if(schmal.matches)setTimeout(function(){var b=schiene.getBoundingClientRect();scrollBy({top:Math.min(b.bottom-innerHeight+84,b.top-74),behavior:sanft})},60)});
     });
     var t;schiene.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){
       if(!schmal.matches||Date.now()-still<700)return;var m=schiene.scrollLeft+schiene.clientWidth/2,n=0,d=1e9;

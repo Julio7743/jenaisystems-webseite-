@@ -806,6 +806,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 /* Kurze Handys: Bild tiefer, damit die Turmspitze unter dem Text endet. Tablet hochkant: Querformat unter den Text */
+@media (min-width:761px) and (max-width:900px){.leiste{right:196px}}
 @media (max-width:900px) and (min-aspect-ratio:47/100) and (max-aspect-ratio:3/5){
   .buehne:not(.sub)>.b-bild{top:6.5svh;bottom:-6.5svh}
 }
