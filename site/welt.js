@@ -13,7 +13,7 @@
   var FS='#version 300 es\nprecision highp float;in vec2 u;in float t;uniform sampler2D A,B,T;uniform float M,Z,a,E,D;uniform vec3 L,W,C;uniform vec2 R,K,Q;uniform vec4 N[3];uniform vec3 F;out vec4 o;\n'+
   // Kopfbild: Verschiebung je Bildpunkt gesucht statt über das Gitter, damit Dachkanten glatt bleiben
   'float tief(vec2 p){float m=textureLod(T,vec2(p.x,1.-p.y),0.).r;return m*Q.x+Q.y*step(.02,m);}\n'+
-  'vec2 suche(vec2 p){vec2 c=C.xy*K*.5;if(M<.5||dot(c,c)<1e-7)return p;float h=Q.x+Q.y,d=h/28.,q=h;for(int i=0;i<28;i++){if(tief(p+c*q)>=q)break;q-=d;}q=max(q,0.);float a=q,b=min(q+d,h);for(int i=0;i<5;i++){float e=(a+b)*.5;if(tief(p+c*e)>=e)a=e;else b=e;}return p+c*a;}\n'+
+  'vec2 suche(vec2 p){vec2 c=C.xy*K*.5;if(M<.5||dot(c,c)<1e-7)return p;float h=Q.x+Q.y,d=h/16.,q=h;for(int i=0;i<16;i++){if(tief(p+c*q)>=q)break;q-=d;}q=max(q,0.);float a=q,b=min(q+d,h);for(int i=0;i<5;i++){float e=(a+b)*.5;if(tief(p+c*e)>=e)a=e;else b=e;}return p+c*a;}\n'+
   'void main(){vec2 x=suche(u),v=vec2(x.x,1.-x.y);vec3 l=texture(A,v).rgb;float s=a;\n'+
   'if(M>.5){vec3 d=texture(B,v).rgb;float f=texture(T,v).g;float g=smoothstep(f,f+.09,Z);float k=fract(sin(dot(floor(v*vec2(90.,54.)),vec2(12.99,78.23)))*43758.5);\n'+
   'g*=1.-.55*step(.86,k)*(1.-smoothstep(f+.09,f+.2,Z));vec2 e=(x-L.xy)*R;float n=exp(-dot(e,e)*22.)*L.z;e=(x-W.xy)*R;float h=length(e)-W.z*1.5;g*=1.-.9*exp(-h*h*160.)*step(0.,W.z)*(1.-smoothstep(.5,1.,W.z));\n'+
@@ -61,7 +61,9 @@
     }
     var B,g=b.g,U=b.U,Z=0,t0=0,ziel=[0,0],ist=[0,0],licht=[.5,.5,0],lz=0,welle=[0,0,-1],wt=0,laeuft=false,sicht=true,fl=new Float32Array(12),fi=[0,0,0],fz=[0,0,0];
     var mit=$$('.leben,.sternbild',held);
+    var zuvor=0,zaeh=0; // Schwache Grafikkarte: Nach vielen langsamen Bildern bleibt die Stadt stehen, statt zu ruckeln
     function male(jetzt){
+      if(zuvor&&jetzt-zuvor<120)zaeh=Math.max(0,zaeh+(jetzt-zuvor>26?1:-.5));zuvor=jetzt;if(zaeh>24)ziel=[0,0];
       laeuft=false;if(b.verloren())return ende();
       if(!t0)t0=jetzt;var z=(jetzt-t0)/3400;Z=z>=1?1.3:z*1.12;
       ist[0]+=(ziel[0]-ist[0])*.07;ist[1]+=(ziel[1]-ist[1])*.07;licht[2]+=(lz-licht[2])*.08;if(wt)welle[2]=(jetzt-wt)/1100;if(welle[2]>1){welle[2]=-1;wt=0}
