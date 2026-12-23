@@ -212,11 +212,11 @@ nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin-left:auto;font-size:1rem
 @media (hover:hover) and (pointer:fine){.zi:hover::before{opacity:.08}}
 .karten-w{position:absolute;z-index:3;right:max(var(--pad),calc((100vw - 1440px)/2 + var(--pad)));bottom:0;width:min(39vw,520px);height:145svh;pointer-events:none}
 .fahrt:not(.faehrt) .karten-w{height:100%}
-.karten{position:sticky;top:0;height:100svh;min-height:720px;display:grid;align-content:center;padding-top:64px}
+.karten{position:sticky;top:0;height:100svh;min-height:720px;display:grid;align-content:center;padding:64px 0 88px}
 .fahrt:not(.faehrt) .karten{height:100%}
 .zkarte{pointer-events:auto}
 .zkarte{display:none;background:var(--papier);color:var(--tinte);border-radius:24px;overflow:hidden;box-shadow:var(--schatten-n)}
-.zkarte>picture img{width:100%;height:clamp(150px,30svh,320px);object-fit:cover;object-position:50% 62%}
+.zkarte>picture img{width:100%;height:clamp(130px,27svh,300px);object-fit:cover;object-position:50% 62%}
 .z-t{padding:clamp(18px,2.4svh,28px) clamp(20px,2vw,32px) clamp(18px,2.6svh,30px)}
 .z-t h3{font-size:clamp(1.6rem,2.2vw,2.15rem)}
 .z-t>p{margin-top:9px;line-height:1.42}
@@ -226,7 +226,7 @@ nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin-left:auto;font-size:1rem
 .bed{margin-top:6px}
 .bed summary{display:inline-flex;align-items:center;min-height:32px;cursor:pointer;font-weight:600;font-size:1rem;text-decoration:underline;text-underline-offset:.2em;list-style:none}
 .bed summary::-webkit-details-marker{display:none}
-@media (min-width:901px){.zkarte{transition:opacity .22s ease-out;}
+@media (min-width:901px){.zkarte:has(.bed[open])>picture img{height:clamp(56px,11svh,180px)}.zkarte{transition:opacity .22s ease-out;}
   @starting-style{.zkarte{opacity:0}}}
 .fahrt:has(#z-check:checked) #k-check,.fahrt:has(#z-schulung:checked) #k-schulung,.fahrt:has(#z-auto:checked) #k-auto,.fahrt:has(#z-wissen:checked) #k-wissen,.fahrt:has(#z-chat:checked) #k-chat,.fahrt:has(#z-projekt:checked) #k-projekt,.fahrt:has(#z-eingang:checked) #k-eingang{display:block}
 
@@ -444,6 +444,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
 .band:nth-of-type(even)>picture{order:2}
 .band>picture{align-self:stretch}
 .band>picture img{width:100%;height:100%;min-height:min(46vw,680px);object-fit:cover}
+.band>picture img[src*=auto]{object-position:88% 50%}.band>picture img[src*=wissen]{object-position:100% 50%}.band>picture img[src*=schulung]{object-position:32% 50%}
 .band-t{padding:clamp(40px,5vw,80px) clamp(24px,5vw,88px)}
 .band h3{font-size:clamp(2.1rem,3.6vw,3.7rem);font-stretch:78%;line-height:1}
 .band .price{margin-top:14px;color:var(--hell-2)}
@@ -506,11 +507,17 @@ footer a:hover{color:var(--hell);text-decoration:underline}
 @keyframes stufe{from{transform:translateY(34px);opacity:.2}to{transform:none;opacity:1}}
 @keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
 
-@media (max-aspect-ratio:4/5){
+@media (max-aspect-ratio:3/5){
   .buehne:not(.sub) .b-stand{--a:.49091;--x:.5}
   .sternbild{display:none}
+}
+@media (max-aspect-ratio:4/5){
   .f-stand{--a:.52941;--x:.5}
   .zi{left:var(--lp);top:var(--op);width:var(--bp);height:var(--hp)}
+}
+@media (min-width:901px) and (max-width:1240px){
+  .band>picture{align-self:center}
+  .band>picture img{height:auto;min-height:0;aspect-ratio:3/2}
 }
 @media (max-width:1180px){
   nav#menu{gap:18px;font-size:.97rem}
@@ -540,6 +547,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .buehne:not(.sub) .btns{margin:auto var(--pad) 0}
   .buehne:not(.sub) .btn{flex:1;min-height:54px}
   .b-zwei{display:none}
+  .buehne:not(.sub)>.b-bild{-webkit-mask:linear-gradient(transparent,#000 90px);mask:linear-gradient(transparent,#000 90px)}
   .buehne:not(.sub)::after{inset:auto 0 0;height:34%;background:linear-gradient(transparent,rgba(12,23,48,.86) 52%,var(--nacht))}
   .wege{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;height:auto;min-height:0;margin:14px var(--pad) calc(18px + env(safe-area-inset-bottom,0px))}
   .weg{position:static;max-width:none;padding:6px 0}
@@ -563,11 +571,11 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .faehrt .karten-w{margin-top:-20svh}
   .f-titel{padding-top:84px}
   .f-titel h2{max-width:9em}
-  .f-titel .lead{max-width:26ch}
+  .f-titel .lead{max-width:16.5rem;text-wrap:wrap}
   .karten-w .schiene{margin-inline:0}
   .karten-w,.fahrt:not(.faehrt) .karten-w{position:relative;right:auto;width:auto;height:auto;padding-bottom:20px;pointer-events:none;background:linear-gradient(transparent,var(--nacht) 40%)}
   .karten.schiene{pointer-events:auto}
-  .karten,.fahrt:not(.faehrt) .karten{position:static;height:auto;min-height:0;padding-top:0;align-items:stretch}
+  .karten,.fahrt:not(.faehrt) .karten{position:static;height:auto;min-height:0;padding-top:0;padding-bottom:14px;align-items:stretch}
   .fahrt .zkarte{display:flex;flex-direction:column}
   .zkarte>picture img{height:auto;aspect-ratio:3/2}
   .z-t{flex:1;display:flex;flex-direction:column;align-items:flex-start}
@@ -660,7 +668,19 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* Kurze Handys: Bild tiefer, damit die Turmspitze unter dem Text endet. Tablet hochkant: Querformat unter den Text */
+@media (max-width:900px) and (min-aspect-ratio:47/100) and (max-aspect-ratio:3/5){
+  .buehne:not(.sub)>.b-bild{top:6.5svh;bottom:-6.5svh}
+}
+@media (max-width:900px) and (min-aspect-ratio:11/20) and (max-aspect-ratio:3/5){
+  .buehne:not(.sub)>.b-bild{top:11svh;bottom:-11svh}
+}
+@media (max-width:900px) and (min-aspect-ratio:3/5){
+  .buehne:not(.sub)>.b-bild{top:32%}
+}
 @media (max-width:350px){
+  .buehne:not(.sub) .b-text p{font-size:1rem;margin-top:8px}.wege span{white-space:nowrap}
+  .f-titel .lead{max-width:15.2rem}
   .nav{gap:8px}.brand{gap:8px}.brand svg{width:30px;height:30px}.brand span{font-size:1.16rem}.nav-r{gap:6px}
   .nav>.btn{padding-inline:12px!important;white-space:nowrap}
   .steps p{hyphens:auto}

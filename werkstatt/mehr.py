@@ -27,7 +27,7 @@ def platz(portrait=False):
     figur(4.3,-47,0,2.5,'#c4552f',N2,'#b06a2a',0,'geh',frisur='dutt',s=1.1); figur(3.5,-46.6,0,2.4,'#d9c49a',N2,'#3a2519',1,'steh',s=.8); figur(-4.6,-59,0,.5,N3,N1,'#17100c',2,'geh',frisur='locken',s=1.1); rad(b-1.1,-53.4,0,1.4)
     for x,y in((-6.4,-3),(7.2,-3),(12.5,-6),(-10,-9)): laterne(x,y,e=130)
     baum(8.2,-1.2,s=1.2,rnd=3); baum(-7.9,-1.4,s=1.05,rnd=9); baum(13.4,-2.2,s=1.1,rnd=12); rad(-3.9,-.75,.1); 
-    figur(-1.2,-3.4,0,.05,pose='wink',s=1.45,**JU); licht(-.6,-7.5,3.4,120,'#ffc48a',r=.6); katze(1.0,-3.0,0,-.4,s=1.5); figur(9.6,-4.6,0,-.9,TE,N2,'#6b3a1e',3,'halt',frisur='lang',s=1.15)
+    jx,jy=(-1.0,-8.6) if portrait else (-.5,-4.9); figur(jx,jy,0,.05,pose='wink',s=1.2,**JU); licht(jx+.6,jy-4.1,3.2,110,'#ffc48a',r=.6); katze(jx+1.7,jy+.4,0,-.4,s=1.25); figur(9.6,-4.6,0,-.9,TE,N2,'#6b3a1e',3,'halt',frisur='lang',s=1.15)
 WEG=[(-86,4.2),(-79,4.3),(-72,4.45),(-65,4.65),(-58,4.9),(-52,5.2),(-46,5.6),(-40.5,6.0),(-36,6.35),(-32,6.65),(-28,6.9)]
 if q[:4]=='gang':  # gang0..gang6, gangp0..gangp6
     p=q[4]=='p'; w=abend(.5,3600,.30); platz(p)
@@ -54,7 +54,7 @@ if q in('fahrt','fahrtp'):  # alle Standorte in einem Lauf, damit die Szene nur 
 RA=dict(check=(-1,2),schulung=(1,2),auto=(-1,1),wissen=(1,1),chat=(-1,0),eingang=(1,0),projekt=(0,3))
 if q in RA:
     w=abend(.4,2500,.34); boden(); firmenhaus(0,0); s,g=RA[q]; cx=s*(RW+.22)/2; cz=.45+g*(RH+.22)+1.5-(.06 if g<3 else .28); dx={'check':.9,'schulung':-1.0,'auto':1.0,'wissen':-.8,'chat':1.1,'projekt':.6,'eingang':-1}[q]
-    d=8.2; mm=36*d/4.72; k=kamera((cx+dx,-d,cz+.25),(cx+dx,0,cz+.25),mm,(-dx/4.72,-.25/4.72),dof=d+1.9,blende=.9); paket(q,F(1680),F(1080),int(S*1.4),w,.42,was='lit')
+    d=8.2; mm=36*d/4.72; e=.73 if q=='projekt' else 1; k=kamera((cx+dx,-d,cz+.25),(cx+dx,0,cz+.25),mm/e,((-dx/4.72+(.037 if e<1 else 0))/e,(-.25/4.72-(.0096 if e<1 else 0))/e),dof=d+1.9,blende=.9); paket(q,F(1680),F(1080),int(S*1.4),w,.42,was='lit')
 if q=='holz':
     w=abend(.4,2500,.34); boden(); box(0,RT/2,.23,RW+.5,RT+.4,.22,putz('#efe4cc'),.02); box(0,RT/2,.45+RH-.02,RW+.5,RT+.4,.22,putz('#efe4cc'),.02); [box(s*(RW/2+.14),RT/2,.23,.22,RT+.4,RH+.4,putz('#efe4cc'),.02) for s in(-1,1)]
     with grp(0,0,.45): r_holz(); licht(0,1.25,RH-.25,128,'#ffd8a2',typ='AREA',size=3.4,sy=1.8)

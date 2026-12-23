@@ -47,7 +47,7 @@
   /* Kopfbild: Die Lichter gehen an. Danach folgt ein warmer Lichtschein dem Zeiger, ein Tippen schickt eine Welle durch die Stadt. */
   var held=$('.buehne:not(.sub)');
   if(held&&!ruhig)(function(){
-    var c=$('.b-licht',held),b=c&&Bild(c),hell=$('.b-hell',held),dunkel=$('.b-dunkel',held),hoch=matchMedia('(max-aspect-ratio: 4/5)');
+    var c=$('.b-licht',held),b=c&&Bild(c),hell=$('.b-hell',held),dunkel=$('.b-dunkel',held),hoch=matchMedia('(max-aspect-ratio: 3/5)');
     function ende(){H.classList.remove('abend');H.classList.add('an');if(c)c.remove()}
     if(!b)return ende();
     var fertig=false,not=setTimeout(function(){if(!fertig){fertig=true;ende()}},4500);

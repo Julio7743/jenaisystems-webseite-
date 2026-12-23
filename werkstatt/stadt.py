@@ -1,3 +1,4 @@
+import sys
 from lib import *
 import lib
 putz=lambda c: mat(c,.9,bump=.35,scale=14)
@@ -119,8 +120,7 @@ def r_auto():
         tube([(-.46,-.53,.62),(-.32,-.53,.62),(-.24,-.53,.76),(-.14,-.53,.5),(-.05,-.53,.68),(.12,-.53,.62)],.014,mat('#ffd27a',.3,7),res=2)
         for i,c in enumerate(('#ffb03a','#7fe0c8',BR)): ball(.42,-.49,.8-i*.17,.055,mat(c,.3,3 if i<2 else .6),seg=14)
         for s in(-1,1): box(s*.69,0,-.02,.06,.7,.42,m,.02)
-        tube([(.3,.1,1.1),(.3,.1,1.4),(.55,.1,1.5),(.62,.1,1.75)],.09,mat('#b87333',.3,metal=.9)); 
-        for i in range(3): ball(.66+i*.09,.1,1.92+i*.14,.09+i*.03,mat('#f7ecdc',1),seg=12) if i<1 else None
+        tube([(.3,.1,1.1),(.3,.1,1.4),(.55,.1,1.5),(.62,.1,1.75),(.62,.1,2.12)],.09,mat('#b87333',.3,metal=.9)); cyl(.62,.1,1.98,.17,.05,mat('#b87333',.3,metal=.9))
     for i,(x,c) in enumerate(((-1.85,WH),(-1.3,AL),(.85,'#a9d3c8'))):
         with grp(x,T-1.3,.905,.1*(i-1)): box(0,0,0,.4,.05,.27,mat(c,.7),.01,rx=-.25); tube([(-.18,-.075,.26),(0,-.06,.12),(.18,-.075,.26)],.011,mat('#8b8069',.8),res=1)
     figur(1.55,T-1.3,.05,-.55,'#efe4cc',N2,'#17100c',2,'arbeit',1.12,schuerze=TD)
@@ -142,7 +142,6 @@ def r_wissen():
             if any(abs(x-(X-w/2+w*k/3))<.09 for k in(0,1,2)): x+=.05; continue
             if R.random()<.07: x+=.12; continue
             box(x+b/2,T-.27,z+.03,b*.93,.3,ho,mat(R.choice(F),.7),.008,ry=R.choice((0,0,0,.05))); x+=b
-    ball(X+.7,T-.48,.1+2*.54+.2,.13,mat('#ffd27a',.4,2.5))  # leuchtendes Fundstück
     m=mat(HO,.5)
     for s in(-1,1): tube([(-1.35+s*.23,T-1.15,.05),(-1.35+s*.2,T-.55,2.65)],.032,m)
     for i in range(7): t=(i+.7)/7.3; tube([(-1.56,T-1.15+.6*t,.05+2.6*t),(-1.14,T-1.15+.6*t,.05+2.6*t)],.024,m)
@@ -178,7 +177,7 @@ def r_projekt(b=RW,h=2.2):
     # Kran und Bausteine
     k=mat(AM,.4,coat=.4); box(.95,T-.6,.05,.12,.12,1.95,k); box(.62,T-.6,1.85,1.5,.09,.09,k); tube([(.1,T-.6,1.85),(.1,T-.6,1.45)],.012,mat(N1)); box(.1,T-.6,1.15,.42,.36,.3,mat(AM,.5),.03)
     for x,z,c in((-.2,.05,TE),(.27,.05,BR),(.03,.4,CR)): box(x,T-.6,z,.45,.4,.34,mat(c,.5),.035); cyl(x,T-.81,z+.17,.075,.03,mat(WH if c!=CR else TE,.5),rx=pi/2)
-    figur(-1.15,T-1.35,.05,.5,BR,N1,'#1d130e',1,'zeig',1.0); figur(1.55,T-1.15,.05,-.4,N3,N1,'#b06a2a',3,'halt',1.0,frisur='lang')
+    e='projekt' in sys.argv; figur(-.93 if e else -1.15,T-1.35,.05,.5,BR,N1,'#1d130e',1,'zeig',1.0); figur(1.4 if e else 1.55,T-1.15,.05,-.4,N3,N1,'#b06a2a',3,'halt',1.0,frisur='lang')
 def r_holz():
     raumhuelle('holz','#d9a35a','#8f8a80'); T=RT
     tisch(.35,T-1.5,.05,2.3,.85,.86,HO); box(.2,T-1.55,.91,1.7,.3,.06,mat('#e2b877',.6,bump=.3,scale=6),.01); box(.55,T-1.55,.97,.36,.14,.13,mat(HD,.5),.03); box(.47,T-1.55,1.1,.07,.06,.1,mat(TE,.4),.02)

@@ -62,7 +62,7 @@ def hero(portrait=False):
     else:
         for i,(x,y) in enumerate(((-9,20),(-4,22),(2,20),(8,22),(13,20))): haus(x,y,5,5.6+i%3,3.2,FAR[(i+2)%6],DA[(i+1)%4],rnd=50+i)
         strasse(-17,17,-38,0); firmenhaus(2.0,0)
-        with grp(-5.6,13,0,0,.92): jentower(0,0,19.5,3.0)
+        with grp(-5.6,13,0,0,.72): jentower(0,0,19.5,3.0)
         planetarium(-8.4,3.4,.62); haus(9.6,1,4,4.8,2.7,FAR[1],DA[2],rnd=7); laterne(-4.1,-1.5,e=95); laterne(8,-1.5,e=95)
         figur(-3.0,-3.6,0,.2,pose='wink',s=1.7,**JU); licht(-2.2,-8,3.4,130,'#ffc48a',r=.6); katze(-1.4,-3.5,0,.4,s=1.6); figur(5.6,-3.4,0,-1.2,BR,N2,'#17100c',2,'geh',frisur='locken',s=1.15)
 def gerade(x,y,z,mm,sy,sx=0): # waagerechter Blick, senkrechte Linien bleiben senkrecht
