@@ -90,11 +90,17 @@ def raumhuelle(k,wandf,bodenf,sockel=None):
 def r_check():
     raumhuelle('check','#2f8078','#a8632f'); T=RT
     tafel(-.85,T-.08,1.0,2.3,1.45); Y=T-.14
-    for i,(c,j) in enumerate(((AL,1),('#a9d3c8',1),('#f0b9a4',0))): box(-1.62+i*.76,Y+.02,1.85,.5,.03,.42,mat(c,.7),.02); haken(-1.62+i*.76,Y-.02,2.06,.12,TD if j else BD,j)
+    for i,(c,j) in enumerate(((AL,1),('#a9d3c8',1),('#f0b9a4',0))): box(-1.62+i*.76,Y+.02,1.85,.5,.03,.42,mat(c,.7),.02)
+    def b1():
+        for i,j in enumerate((1,1,0)):
+            f=ph(.12+i*.22,.22+i*.22); f+=.35*math.sin(pi*f)
+            if f>.05: haken(-1.62+i*.76,Y-.02,2.06,.12*f,TD if j else BD,j)
+        for i,h in enumerate((.2,.34,.5)): box(-.32+i*.2,Y+.01,1.2,.14,.03,.03+(h-.03)*ph(.74+i*.05,.9+i*.05),mat((AM,TE,BR)[i],.7),.01)
+        w=ph(.0,.12)*.16-ph(.26,.36)*.09-ph(.48,.58)*.07+.05*math.sin(pi*ph(.7,.9))
+        figur(.5,T-1.25,.05,.2,'#e8952b',N1,'#2b1d14',0,'zeigl',1.14,muetze='#262b36',bart=True,hand=(-w,-w*.2))
+    beweg(b1)
     for i in(0,1): strich(-1.3+i*.76,Y,2.06,.2,N1,.018)
     for i,l in enumerate((1.0,.75,.9)): strich(-1.8,Y,1.62-i*.17,l)
-    for i,h in enumerate((.2,.34,.5)): box(-.32+i*.2,Y+.01,1.2,.14,.03,h,mat((AM,TE,BR)[i],.7),.01)
-    figur(.5,T-1.25,.05,.2,'#e8952b',N1,'#2b1d14',0,'zeigl',1.14,muetze='#262b36',bart=True)
     tisch(1.35,T-1.45,.05,1.5,.8,.78,HD,.0); laptop(1.6,T-1.45,.83,-.15); papier(1.05,T-1.5,.83,.2); cyl(2.0,T-1.55,.83,.05,.11,mat(WH,.4))
     figur(1.5,T-.75,.05,0,BR,N2,'#1d130e',1,'tippsitz',1.05,frisur='lang'); 
     pflanze(-2.0,T-.5,.05,1.7); haengelampe(-.6,1.6,RH-.05,.5); haengelampe(1.4,1.7,RH-.05,.5); bild(1.75,T-.05,1.7,.6,.75,AL)
@@ -102,11 +108,19 @@ def r_check():
 def r_schulung():
     raumhuelle('schulung','#e2ad54','#8f5a30'); T=RT
     tafel(.1,T-.08,1.05,2.4,1.45); Y=T-.14
-    box(-.55,Y+.01,1.95,.95,.03,.38,mat('#a9d3c8',.7),.06); strich(-.88,Y-.02,2.2,.62,TD); strich(-.88,Y-.02,2.08,.4,TD)
-    haken(-.8,Y-.01,1.55,.1); strich(-.58,Y,1.55,.55); haken(.45,Y-.01,1.55,.1,BR,False); strich(.66,Y,1.55,.5); strich(.45,Y,2.25,.7); strich(.45,Y,2.08,.5)
-    figur(1.72,T-1.0,.05,-.3,'#e8952b',N1,'#2b1d14',0,'zeigl',1.14,muetze='#262b36',bart=True)
+    box(-.55,Y+.01,1.95,.95,.03,.38,mat('#a9d3c8',.7),.06)
+    def b1():
+        for x,z,l,c,a in((-.88,2.2,.62,TD,.04),(-.88,2.08,.4,TD,.12),(.45,2.25,.7,'#a79c85',.2),(.45,2.08,.5,'#a79c85',.28),(-.58,1.55,.55,'#a79c85',.4),(.66,1.55,.5,'#a79c85',.56)):
+            f=ph(a,a+.12)
+            if f>.03: strich(x,Y-(.02 if c==TD else 0),z,l*f,c)
+        for x,c,j,a in((-.8,TE,True,.48),(.45,BR,False,.64)):
+            f=ph(a,a+.09); f+=.35*math.sin(pi*f)
+            if f>.05: haken(x,Y-.01,1.55,.1*f,c,j)
+        w=.1*math.sin(pi*ph(.0,.3))+.1*math.sin(pi*ph(.38,.7)); figur(1.72,T-1.0,.05,-.3,'#e8952b',N1,'#2b1d14',0,'zeigl',1.14,muetze='#262b36',bart=True,hand=(-w,.03-w*.6))
+        m=ph(.66,.84); figur(.65,.98,.05,pi,'#efe4cc',N1,'#17100c',2,'sitz',1.0,frisur='locken',meld=m)
+    beweg(b1)
     for i,(x,c,h,f,s) in enumerate(((-1.55,BR,'#241711','kurz',1),(-.45,N3,'#b06a2a','lang',0),(.65,'#efe4cc','#17100c','locken',2))):
-        stuhl(x,.95,.05,pi,TE if i%2 else AM); figur(x,.98,.05+.0,pi,c,N1,h,s,'sitz',1.0,frisur=f)
+        stuhl(x,.95,.05,pi,TE if i%2 else AM); i<2 and figur(x,.98,.05+.0,pi,c,N1,h,s,'sitz',1.0,frisur=f)
     bild(-1.8,T-.05,1.55,.6,.8,TE); haengelampe(-.9,1.7,RH-.05,.4,TE); haengelampe(.9,1.7,RH-.05,.4,TE); pflanze(-2.05,T-.45,.05,1.5,'#3c8a5c',WH)
 def r_auto():
     raumhuelle('auto','#c9684a','#5d4a44'); T=RT
@@ -121,14 +135,24 @@ def r_auto():
         for i,c in enumerate(('#ffb03a','#7fe0c8',BR)): ball(.42,-.49,.8-i*.17,.055,mat(c,.3,3 if i<2 else .6),seg=14)
         for s in(-1,1): box(s*.69,0,-.02,.06,.7,.42,m,.02)
         tube([(.3,.1,1.1),(.3,.1,1.4),(.55,.1,1.5),(.62,.1,1.75),(.62,.1,2.12)],.09,mat('#b87333',.3,metal=.9)); cyl(.62,.1,1.98,.17,.05,mat('#b87333',.3,metal=.9))
-    for i,(x,c) in enumerate(((-1.85,WH),(-1.3,AL),(.85,'#a9d3c8'))):
-        with grp(x,T-1.3,.905,.1*(i-1)): box(0,0,0,.4,.05,.27,mat(c,.7),.01,rx=-.25); tube([(-.18,-.075,.26),(0,-.06,.12),(.18,-.075,.26)],.011,mat('#8b8069',.8),res=1)
-    figur(1.55,T-1.3,.05,-.55,'#efe4cc',N2,'#17100c',2,'arbeit',1.12,schuerze=TD)
+    FC=(CR,AM,'#a9d3c8')
+    def b1():
+        lauf=3.4*(lib.T_*.8+.2*ph(0,1))
+        for i,zi in enumerate((-1.75,-1.1,-.45,.2,1.5,2.15,2.8)):
+            x=zi-3.4+lauf; k=i%3; fc=FC[k]; fz=1.2+k*.42; y,z,ro=T-1.3,.905,.06*(k-1); sc=ph(-2.4,-2.15,x)
+            if sc<.35: continue
+            u=ph(.52,1.35,x)
+            if x>.52: x,y,z=.52+.63*u,T-1.3+.62*u,.905+(fz-.905)*u+.55*math.sin(pi*u)*(1-.5*u)
+            with grp(x,y,z,ro,sc): box(0,0,0,.4,.05,.27,mat(fc if x>-.2 else WH,.7),.01,rx=-.25); tube([(-.18,-.075,.26),(0,-.06,.12),(.18,-.075,.26)],.011,mat('#8b8069',.8),res=1)
+            if -.6<zi-3.4+lauf<.35: ball(.17,T-1.75,1.7-k*.17,.075,mat(fc,.3,5),seg=14)
+    beweg(b1)
+    figur(1.98,T-1.3,.05,-.62,'#efe4cc',N2,'#17100c',2,'arbeit',1.12,schuerze=TD)
     # Fächer
-    with grp(2.02,T-.45,.05):
-        for i,c in enumerate((CR,AM,'#a9d3c8')): box(0,0,.0+i*.42,.56,.5,.38,mat(HD,.6),.02); box(0,-.26,.05+i*.42,.46,.03,.27,mat(c,.7),.01)
+    with grp(1.15,T-.26,1.12):
+        h_=mat(HD,.6); [box(k*.33,0,0,.05,.44,1.3,h_,.01) for k in(-1,1)]; [box(0,0,i*.42-.02,.7,.44,.045,h_,.01) for i in range(4)]
+        for i,c in enumerate((CR,AM,'#a9d3c8')): box(0,.17,.03+i*.42,.6,.03,.36,mat(c,.7),0); box(0,-.235,.0+i*.42,.6,.03,.1,mat(c,.7),.01)
     box(-1.7,T-.03,1.6,.95,.04,.9,mat('#22384f',.3),0); fenster(-1.7,T-.04,1.62,.85,.8,0,HD,False,vorhang=False)
-    box(1.5,T-.05,1.75,.55,.03,.7,mat(WH,.8),0); strich(1.32,T-.08,2.25,.34); strich(1.32,T-.08,2.12,.34); strich(1.32,T-.08,1.99,.2); haengelampe(-1.2,1.4,RH-.05,.35,AM); haengelampe(1.1,1.4,RH-.05,.35,AM)
+    haengelampe(-1.2,1.4,RH-.05,.35,AM); haengelampe(1.1,1.4,RH-.05,.35,AM)
 def r_wissen():
     raumhuelle('wissen','#1f4c60','#8a4f2a'); T=RT; h=mat('#8a4a26',.5,bump=.1); X=-.75; w=2.95
     box(X,T-.06,.05,w,.05,2.7,mat('#5b2f18',.7),0)
@@ -140,13 +164,22 @@ def r_wissen():
         while x<X+w/2-.12:
             b=R.uniform(.055,.12); ho=R.uniform(.3,.44)
             if any(abs(x-(X-w/2+w*k/3))<.09 for k in(0,1,2)): x+=.05; continue
+            if r==3 and -.2<x+b/2<.1: x+=.05; continue
             if R.random()<.07: x+=.12; continue
             box(x+b/2,T-.27,z+.03,b*.93,.3,ho,mat(R.choice(F),.7),.008,ry=R.choice((0,0,0,.05))); x+=b
     m=mat(HO,.5)
     for s in(-1,1): tube([(-1.35+s*.23,T-1.15,.05),(-1.35+s*.2,T-.55,2.65)],.032,m)
     for i in range(7): t=(i+.7)/7.3; tube([(-1.56,T-1.15+.6*t,.05+2.6*t),(-1.14,T-1.15+.6*t,.05+2.6*t)],.024,m)
     tisch(1.5,1.35,.05,1.35,.75,.78,HO); figur(1.6,2.0,.05,0,TE,N1,'#8a4422',0,'tippsitz',1.05,frisur='lang')
-    for k in(-1,1): box(1.5+k*.17,1.3,.84,.33,.42,.03,mat(WH,.8),.012,ry=k*-.12)
+    def b1():
+        a=ph(.06,.26); u=ph(.24,.62); o=ph(.6,.84); x=-.05+1.55*u; y=T-.33-.52*a+(1.3-T+.85)*u; z=1.78+(.85-1.78)*u+.42*math.sin(pi*u); w=1.5*(1-o)
+        with grp(x,y,z,.35*math.sin(pi*u)):
+            for k in(-1,1):
+                c,s=math.cos(w),math.sin(w); box(k*(.17*c+.022*s),0,.17*s-.0+.0*k,.34,.43,.022,mat(BR,.6),.008,ry=-k*(w+.0)*1 if w>.02 else k*-.12)
+                box(k*(.17*c+.0),0,.17*s+.022*c,.32,.41,.03,mat(WH,.8),.01,ry=-k*(w) if w>.02 else k*-.12)
+            g=math.sin(pi*ph(.02,.98)); 
+            if g>.05: licht(0,-.35,.3,7*g,'#ffd27a',r=.12)
+    beweg(b1)
     with grp(1.98,1.45,.83): cyl(0,0,0,.09,.03,mat(AM,.3,metal=.8)); tube([(0,0,0),(.05,0,.3),(-.1,-.03,.45)],.014,mat(AM,.3,metal=.8)); kappe(-.13,-.04,.38,.12,mat(TE,.4),0,(1,1,.9)); licht(-.14,-.05,.36,9,r=.05)
     for i,c in enumerate((BR,CR,TE)): box(1.05,1.42,.83+i*.07,.34,.25,.065,mat(c,.7),.01,rot=.15*i)
     haengelampe(1.4,1.6,RH-.05,.65,AD); bild(1.6,T-.05,1.6,.85,.65,'#86bdb3')
@@ -163,9 +196,15 @@ def r_chat():
     tisch(1.05,T-.85,.05,2.2,.9,.8,HO)
     with grp(1.0,T-.65,.85):
         cyl(0,0,0,.22,.025,mat(N1,.4)); box(0,.02,.02,.06,.05,.25,mat(N1,.4)); box(0,0,.22,1.5,.07,.95,mat('#0b131c',.35),.03); box(0,-.04,.27,1.4,.01,.84,mat('#fdf6e6',.4,.45),0); box(0,-.045,1.0,1.4,.01,.11,mat(TE,.4,.6),0)
-        for z,x,w,c in((.78,.32,.62,'#d8c9ab'),(.55,-.2,.86,TE),(.36,.36,.5,'#d8c9ab')): box(x,-.055,z,w,.015,.15,mat(c,.5,.55),.05); strich(x-w/2+.08,-.07,z+.075,w*.62,WH if c==TE else '#7d745f',.012)
+        for z,x,w,c in((.78,.32,.62,'#d8c9ab'),(.55,-.2,.86,TE),(.36,.36,.5,'#d8c9ab')):
+            def b1(x=x,z=z,w=w,c=c,a={.78:.08,.55:.4,.36:.74}[z]):
+                f=ph(a,a+.1)
+                if f>.05: box(x+(w/2*(1-f) if c!=TE else -w/2*(1-f)),-.055,z,w*f,.015,.15*(.6+.4*f),mat(c,.5,.55),.05); f>.5 and strich(x-w/2+.08,-.07,z+.075,w*.62*ph(a+.06,a+.2),WH if c==TE else '#7d745f',.012)
+                if z==.55 and .2<lib.T_<.4: # drei Punkte: Antwort entsteht
+                    for k in range(3): ball(-.5+k*.1,-.07,.62+.025*math.sin(lib.T_*60-k),.024,mat(TE,.5,.6),seg=10)
+            beweg(b1)
     box(.95,T-1.12,.86,.62,.2,.025,mat('#e7dfcd',.5),.01); cyl(1.85,T-1.0,.85,.055,.12,mat(BR,.4)); licht(1.0,T-1.1,1.6,14,'#fff0cf',r=.4)
-    stuhl(.85,T-1.75,.05,pi-.5,AM); katze(-1.2,1.35,.06,.1,'#e8952b',1.35,sitz=False); box(-1.15,1.35,.05,1.5,1.1,.02,mat('#c4552f',.95,bump=.5,scale=50),.01)
+    stuhl(.85,T-1.75,.05,pi-.5,AM); beweg(lambda: katze(-1.2,1.35,.06,.1,'#e8952b',1.35,sitz=False,schw=math.sin(pi*ph(.3,.55))+.6*math.sin(pi*ph(.6,.85)))); box(-1.15,1.35,.05,1.5,1.1,.02,mat('#c4552f',.95,bump=.5,scale=50),.01)
     pflanze(-2.05,T-.75,.05,1.2); 
 def r_projekt(b=RW,h=2.2):
     T=RT
@@ -175,7 +214,11 @@ def r_projekt(b=RW,h=2.2):
     for i,(x,w) in enumerate(((-1.7,.4),(-1.2,.35),(-.75,.3))): box(x,T-.13,1.15+.1*i,w,.02,.3,mat((AL,'#a9d3c8','#f0b9a4')[i],.7),.02)
     strich(-1.5,T-.14,1.34,.14,N1,.012); strich(-1.02,T-.14,1.44,.12,N1,.012)
     # Kran und Bausteine
-    k=mat(AM,.4,coat=.4); box(.95,T-.6,.05,.12,.12,1.95,k); box(.62,T-.6,1.85,1.5,.09,.09,k); tube([(.1,T-.6,1.85),(.1,T-.6,1.45)],.012,mat(N1)); box(.1,T-.6,1.15,.42,.36,.3,mat(AM,.5),.03)
+    k=mat(AM,.4,coat=.4); box(.95,T-.6,.05,.12,.12,1.95,k); box(.62,T-.6,1.85,1.5,.09,.09,k); 0
+    def b1():
+        x=.62-.59*ph(.05,.45); z=1.3+.12*ph(0,.2)-(1.42-.745)*ph(.5,.86); s=.05*math.sin(lib.T_*22)*(1-ph(.4,.6))*ph(0,.15)
+        tube([(x-s*.3,T-.6,1.85),(x+s,T-.6,z+.34)],.012,mat(N1)); box(x,T-.6,1.8,.2,.2,.07,mat(N1,.5),.02); box(x+s,T-.6,z,.42,.36,.3,mat(AM,.5),.03); cyl(x+s,T-.79,z+.15,.075,.03,mat(WH,.5),rx=pi/2)
+    beweg(b1)
     for x,z,c in((-.2,.05,TE),(.27,.05,BR),(.03,.4,CR)): box(x,T-.6,z,.45,.4,.34,mat(c,.5),.035); cyl(x,T-.81,z+.17,.075,.03,mat(WH if c!=CR else TE,.5),rx=pi/2)
     e='projekt' in sys.argv; figur(-.93 if e else -1.15,T-1.35,.05,.5,BR,N1,'#1d130e',1,'zeig',1.0); figur(1.4 if e else 1.55,T-1.15,.05,-.4,N3,N1,'#b06a2a',3,'halt',1.0,frisur='lang')
 def r_holz():
@@ -199,7 +242,12 @@ def r_eingang():
     rad(1.2,T-.45,.05,0,BR,1.2); 
     box(1.2,T-.1,1.75,1.6,.12,.06,mat(HO,.6),.01)
     for i,c in enumerate((TE,AM,BR)): tube([(.65+i*.5,T-.12,1.7),(.65+i*.5,T-.25,1.62)],.018,mat(N1)); box(.65+i*.5,T-.22,1.05,.32,.12,.6,mat(c,.9,bump=.3,scale=40),.05)
-    figur(-.15,1.35,.05,-.5,'#3c8a5c',N2,'#c98a4a',0,'wink',1.1,frisur='locken'); pflanze(-2.05,T-.4,.05,2.0); haengelampe(.2,1.6,RH-.05,.4,BR)
+    def b1():
+        w=.125+.55*math.sin(lib.T_*4*2*pi)*(ph(.1,.2)-ph(.85,1)); figur(-.15,1.35,.05,-.5,'#3c8a5c',N2,'#c98a4a',0,'wink',1.1,frisur='locken',th=w)
+        with grp(1.75,T-.2,2.5) as g:
+            g.rotation_euler=(0,.6*math.sin(lib.T_*5*2*pi)*(1-ph(.2,.7)),0); kappe(0,0,-.2,.12,mat(AM,.2,metal=1),0,(1,1,1.25)); cyl(0,0,-.225,.145,.03,mat(AM,.2,metal=1),bev=.01); ball(0,0,-.25,.035,mat(N1,.4),seg=10); tube([(0,0,-.05),(0,0,.0)],.014,mat(N1))
+        tube([(1.75,T-.03,2.53),(1.75,T-.2,2.53)],.016,mat(N1,.4))
+    beweg(b1); pflanze(-2.05,T-.4,.05,2.0); haengelampe(.2,1.6,RH-.05,.4,BR)
 def firmenhaus(x=0,y=0):
     "Breite 2*RW, Front bei y, Boden bei .4"
     st=.22; B=2*RW+3*st; Hz=.45
@@ -210,6 +258,7 @@ def firmenhaus(x=0,y=0):
         box(0,RT+.12,Hz,B,.2,3*(RH+st),W,0)
         for k,(sp,ge) in RAEUME.items():
             with grp((-.5 if sp==0 else .5)*(RW+st),0,Hz+ge*(RH+st)):
+                lib.RAUM=k
                 globals()['r_'+k](); e={'chat':80,'wissen':112,'schulung':118,'eingang':118}.get(k,138)
                 licht(0,1.25,RH-.25,e,'#ffd8a2' if k!='chat' else '#ffbf80',typ='AREA',size=3.4,sy=1.8)
         z=Hz+3*(RH+st); hD=4.5
@@ -225,6 +274,7 @@ def firmenhaus(x=0,y=0):
         yk=z+oh; bk=(B/2)*(1-oh/hD); poly([(-ob,yk),(ob,yk),(ob,z+hD*(1-ob/(B/2))-.05),(0,z+hD-.2),(-ob,z+hD*(1-ob/(B/2))-.05)],0,.2,mat('#1d5d59',.8,bump=.3),0) if yk<z+hD*(1-ob/(B/2)) else poly([(-bk,yk),(bk,yk),(0,z+hD-.2)],0,.2,mat('#1d5d59',.8,bump=.3),0)
         box(0,RT/2,yk-.02,2*bk+.3,RT,.08,mat('#e9dcc0',.9),0)
         for s in(-1,1): box(s*(ob-.02),RT/2,z,.06,RT,1.95,putz('#7fb3ad'),0)
+        lib.RAUM='projekt'
         with grp(0,0,z): r_projekt(2*ob,oh+.1); licht(0,1.2,oh-.35,92,'#ffd8a2',typ='AREA',size=2.6,sy=1.4)
         for s in(-1,1): box(s*(ob+.06),.02,z,.16,.3,min(oh,1.98),W,.02)
         schornstein(3.1,RT*.62,z+1.2,1.9); 

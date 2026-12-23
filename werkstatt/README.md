@@ -11,6 +11,15 @@ Nötig: Blender 5.2 mit GPU, Python mit `numpy` und `Pillow`, `avifenc`. Die Zwi
     python post_hero.py hero lit dark && python post_hero.py herop lit dark
     python export.py               # Himmel, Dunst und Glühen ergänzen, als AVIF und WebP nach site/img/welt/
 
+Die kleinen Bewegungen kommen aus `leben.py` und `filme.py`:
+
+    ./los.sh z-auto '' leben.py    # 36 Einzelbilder eines Zimmers nach out/film/, ebenso wissen, projekt, check, schulung, chat, eingang
+    python filme.py auto wissen projekt check schulung chat eingang     # als AVIF-Folge film-<zimmer>.avif
+    ./los.sh heldl '' leben.py && python filme.py heldl                 # Winken und Katze im Kopfbild, heldlp = Handy
+    ./runde4.sh                                                         # alles aus Runde 4 nacheinander
+
+Die Lage der Ausschnitte aus `out/heldl_teile.json` und `out/heldlp_teile.json` gehört an die Zeichenfläche in `site/index.html` (`data-teile-quer`, `data-teile-hoch`).
+
 `klein` statt `''` rendert eine schnelle Vorschau.
 
 | Datei | Inhalt |
@@ -18,6 +27,7 @@ Nötig: Blender 5.2 mit GPU, Python mit `numpy` und `Pillow`, `avifenc`. Die Zwi
 | `lib.py` | Grundformen, Materialien, Figuren, Bäume, Laternen |
 | `stadt.py` | Firmenhaus mit Zimmern, Bäckerei, Planetarium, JenTower, Stadtkirche, Johannistor |
 | `szene.py`, `mehr.py` | Szenen und Kameras |
+| `leben.py`, `filme.py` | Zimmerfilme, Winken, Katze, Bahn, Preisbilder, Demo-Bildschirm, Fuß |
 | `rend.py` | Render-Einstellungen |
 | `post*.py`, `export.py` | Nachbearbeitung und Ausgabe |
 

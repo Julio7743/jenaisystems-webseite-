@@ -31,6 +31,21 @@ def mat(c,rough=.6,emit=0,bump=0,metal=0,var=0,coat=0,trans=0,scale=8):
             t2=n.nodes.new('ShaderNodeTexNoise'); t2.inputs['Scale'].default_value=.9; n.links.new(tc.outputs['Object'],t2.inputs['Vector']); n.links.new(t2.outputs[0],mr.inputs[0]); n.links.new(mr.outputs[0],h.inputs['Value']); h.inputs['Color'].default_value=f; n.links.new(h.outputs[0],b.inputs['Base Color'])
     M[k]=m; return m
 P=None # Elternobjekt
+# Bewegung: Teile, die sich im Film ändern, werden je Bild neu gebaut. T_ läuft von 0 (Anfang) bis 1 (Standbild).
+T_=1.; RAUM=None; ZIEL=None; BEW=[]
+def ph(a,b,t=None):
+    u=max(0,min(1,((T_ if t is None else t)-a)/(b-a))); return u*u*(3-2*u)
+def beweg(fn):
+    global COL
+    if ZIEL is None or RAUM!=ZIEL: return fn()
+    BEW.append((fn,P)); alt=COL; COL=D.collections.get('bew') or koll('bew'); fn(); COL=alt
+def stelle(t):
+    global T_,COL,P
+    T_=t; alt=COL; COL=D.collections['bew']
+    for o in list(COL.objects): D.objects.remove(o)
+    LICHT[:]=[x for x in LICHT if x[0].users]
+    for fn,p in BEW: P=p; fn()
+    P=None; COL=alt
 def obj(me,m,bev=0,seg=2,smooth=False,loc=(0,0,0),rot=(0,0,0),sc=(1,1,1)):
     o=D.objects.new('o',me); COL.objects.link(o); o.location=loc; o.rotation_euler=rot; o.scale=sc
     if m: me.materials.append(m)
@@ -117,7 +132,7 @@ class grp:
 # Farben
 CR,WH,MI='#efe4cc','#fbf6ea','#d8c9ab'; AM,AL,AD='#f0982a','#ffd27a','#c9730f'; TE,TD,TL='#2a7a74','#17524f','#86bdb3'; BR,BD='#c4552f','#8f3a1f'; N1,N2,N3='#141c28','#22324a','#34496a'; HO,HD='#b9793f','#7a4a26'
 SK=['#f2c3a0','#c98a5c','#80502f','#e9b58d']
-def figur(x,y,z=0,rot=0,hemd=TE,hose=N2,haar='#3a2519',haut=0,pose='steh',s=1,frisur='kurz',muetze=None,bart=False,schuerze=None):
+def figur(x,y,z=0,rot=0,hemd=TE,hose=N2,haar='#3a2519',haut=0,pose='steh',s=1,frisur='kurz',muetze=None,bart=False,schuerze=None,th=.125,hand=(0,0),meld=0):
     sk=mat(SK[haut],.55); h=mat(hemd,.8,bump=.15,scale=40); ho=mat(hose,.85); ha=mat(haar,.7,bump=.3,scale=30); sch=mat(N1,.4)
     with grp(x,y,z,rot,s):
         sitz=pose in('sitz','tippsitz'); zb=.0
@@ -161,18 +176,18 @@ def figur(x,y,z=0,rot=0,hemd=TE,hose=N2,haar='#3a2519',haut=0,pose='steh',s=1,fr
             poly([(.05*math.cos(t*pi/8),-.024*math.sin(t*pi/8)) for t in range(9)],0,.02,mat('#fbeee6',.35),.004,loc=(0,-.214,K-.074),rot=(.12,0,0))
         else: tube([(-.052,-.184,K-.074),(0,-.197,K-.1),(.052,-.184,K-.074)],.0095,mat('#8a3b2a',.6))
         S=1.27+zb; l=lambda k,p:[(k*.19,0,S)]+p; A=lambda p:arm(p,.062,h,sk)
-        if pose=='zeig': A(l(1,[(.38,-.08,S+.08),(.56,-.12,S+.34)])); A(l(-1,[(-.29,-.05,S-.25),(-.24,-.14,S-.46)]))
-        elif pose=='zeigl': A(l(-1,[(-.38,-.08,S+.08),(-.56,-.12,S+.34)])); A(l(1,[(.29,-.05,S-.25),(.24,-.14,S-.46)]))
+        if pose=='zeig': A(l(1,[(.38,-.08,S+.08),(.56+hand[0],-.12,S+.34+hand[1])])); A(l(-1,[(-.29,-.05,S-.25),(-.24,-.14,S-.46)]))
+        elif pose=='zeigl': A(l(-1,[(-.38+hand[0]*.4,-.08,S+.08+hand[1]*.4),(-.56+hand[0],-.12,S+.34+hand[1])])); A(l(1,[(.29,-.05,S-.25),(.24,-.14,S-.46)]))
         elif pose in('tippsitz','tipp'):
             for k in(-1,1): A(l(k,[(k*.27,-.14,S-.24),(k*.14,-.42,S-.27)]))
         elif pose=='halt':
             for k in(-1,1): A(l(k,[(k*.28,-.12,S-.24),(k*.13,-.3,S-.2)]))
             box(0,-.33,S-.3,.34,.03,.26,mat(WH,.6),.01,rx=-.25)
-        elif pose=='wink': A(l(1,[(.36,-.03,S+.1),(.4,-.05,S+.42)])); A(l(-1,[(-.27,0,S-.26),(-.24,-.06,S-.48)]))
+        elif pose=='wink': A(l(1,[(.36,-.03,S+.1),(.36+.322*math.sin(th),-.05,S+.1+.322*math.cos(th))])); A(l(-1,[(-.27,0,S-.26),(-.24,-.06,S-.48)]))
         elif pose=='arbeit': A(l(1,[(.3,-.18,S-.16),(.2,-.5,S-.1)])); A(l(-1,[(-.3,-.18,S-.18),(-.12,-.48,S-.2)]))
         else:
             f=.12 if pose=='geh' else 0
-            for k in(-1,1): A(l(k,[(k*.27,k*f*.5,S-.26),(k*.25,-k*f-.04,S-.5)]))
+            for k in(-1,1): A(l(k,[(k*.27,k*f*.5,S-.26+(.3*meld if k>0 else 0)),(k*.25,-k*f-.04,S-.5+(1.15*meld if k>0 else 0))]))
 def pflanze(x,y,z,s=1,f=TE,topf=BR):
     with grp(x,y,z,0,s):
         cyl(0,0,0,.13,.26,mat(topf,.7,bump=.1),.18,24,.01); R=random.Random(int(x*99+y*7))
@@ -209,15 +224,22 @@ def rad(x,y,z=0,rot=0,f=BR,s=1):
             for i in range(8): a=i*pi/8; tube([(k-.31*math.cos(a),0,.35-.31*math.sin(a)),(k+.31*math.cos(a),0,.35+.31*math.sin(a))],.004,si)
         for q in([(-.52,0,.35),(-.12,0,.33)],[(-.12,0,.33),(-.24,0,.82)],[(-.12,0,.33),(.36,0,.76)],[(-.22,0,.74),(.36,0,.78)],[(-.52,0,.35),(-.22,0,.74)],[(.52,0,.35),(.34,0,.92)]): tube(q,.024,m)
         box(-.26,0,.84,.24,.12,.05,mat(HD,.6),.02); tube([(.22,-.0,.98),(.34,0,.95),(.4,0,1.0)],.018,g); box(.55,0,.72,.26,.22,.2,mat(HO,.9,bump=.6,scale=30),.02)
-def katze(x,y,z=0,rot=0,f=AM,s=1,sitz=True):
+def katze(x,y,z=0,rot=0,f=AM,s=1,sitz=True,kopf=(0,0,0),pfote=0,schw=0,zu=False):
     with grp(x,y,z,rot,s):
         m=mat(f,.85,bump=.2,scale=40)
         if sitz:
-            ball(0,.03,.17,.15,m,(.9,1,1.25)); ball(0,-.04,.42,.115,m); tube([(.08,.14,.05),(.26,.12,.05),(.3,-.05,.06)],.032,m)
-            for k in(-1,1): cyl(k*.06,-.04,.49,.045,.1,m,.005,8); ball(k*.04,-.14,.44,.014,mat(N1,.2),seg=8); ball(k*.05,-.12,.03,.04,m,(1,1.4,.7),10)
-            ball(0,-.155,.41,.013,mat('#7a3a2a',.4),seg=8)
+            ball(0,.03,.17,.15,m,(.9,1,1.25)); tube([(.08,.14,.05),(.26,.12,.05+.06*schw),(.3+.06*schw,-.05+.1*schw,.06+.26*schw)],.032,m)
+            with grp(0,-.04,.42) as g:
+                g.rotation_euler=(kopf[1],kopf[2],kopf[0]); ball(0,0,0,.115,m); ball(0,-.115,-.01,.013,mat('#7a3a2a',.4),seg=8)
+                for k in(-1,1):
+                    cyl(k*.06,0,.07,.045,.1,m,.005,8)
+                    if zu: tube([(k*.04-.018,-.105,.02),(k*.04,-.109,.012),(k*.04+.018,-.105,.02)],.005,mat(N1,.3))
+                    else: ball(k*.04,-.1,.02,.014,mat(N1,.2),seg=8)
+            ball(-.05,-.12,.03,.04,m,(1,1.4,.7),10)
+            if pfote: tube([(.07,-.08,.2),(.13,-.17,.2+.12*pfote),(.14,-.2,.22+.26*pfote)],.034,m); ball(.14,-.2,.22+.26*pfote,.042,m,seg=10)
+            else: ball(.05,-.12,.03,.04,m,(1,1.4,.7),10)
         else:
-            ball(0,0,.13,.24,m,(1.35,.85,.62)); ball(-.27,-.1,.15,.115,m); tube([(.28,.05,.08),(.2,-.2,.06),(-.05,-.24,.06)],.036,m)
+            ball(0,0,.13,.24,m,(1.35,.85,.62)); ball(-.27,-.1,.15,.115,m); tube([(.28,.05,.08),(.2+.1*schw,-.2,.06+.05*schw),(-.05+.34*schw,-.24-.04*schw,.06+.2*schw)],.036,m)
             for k in(-1,1): cyl(-.27+k*.06,-.09,.22,.042,.09,m,.005,8)
             for k in(-1,1): tube([(-.27+k*.045-.02,-.212,.155),(-.27+k*.045,-.216,.145),(-.27+k*.045+.02,-.212,.155)],.005,mat(N1,.3))
 def fenster(x,y,z,w,h,an=1,rahmen=WH,bank=True,blumen=False,vorhang=True,farbe='#ffbd62',bogen=False):

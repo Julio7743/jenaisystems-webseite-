@@ -58,7 +58,7 @@ def hero(portrait=False):
         baum(-12.2,-.6,s=.95,rnd=2); baum(12.4,-.4,s=1.0,rnd=8); baum(20.4,-.6,s=1.2,rnd=5); baum(-23.6,-.4,s=1.25,rnd=6)
         rad(-1.6,-.7,.1); figur(-1.1,-5.4,0,.12,pose='wink',s=1.62,**JU); licht(-.2,-9.5,3.6,150,'#ffc48a',r=.6); katze(-2.7,-5.2,0,.5,s=1.6); figur(-5.4,-1.5,.1,-.5,'#c4552f',N2,'#b06a2a',0,'halt',frisur='dutt',s=1.1)
         figur(12.6,-1.7,.1,-.7,TE,N2,'#6b3a1e',3,'halt',frisur='lang',s=1.1); figur(3.4,-2.6,0,-1.35,BR,N2,'#17100c',2,'geh',frisur='locken',s=1.1); figur(-13.2,-2.6,0,.9,N3,N1,'#b06a2a',3,'geh',frisur='dutt',s=1.05); figur(-14.2,-2.4,0,.6,'#d9c49a',N2,'#3a2519',1,'steh',s=.8)
-        tram(17.5,-7.8)
+        # Die Bahn ist seit Runde 4 ein eigenes Bild und fährt (leben.py bus)
     else:
         for i,(x,y) in enumerate(((-9,20),(-4,22),(2,20),(8,22),(13,20))): haus(x,y,5,5.6+i%3,3.2,FAR[(i+2)%6],DA[(i+1)%4],rnd=50+i)
         strasse(-17,17,-38,0); firmenhaus(2.0,0)

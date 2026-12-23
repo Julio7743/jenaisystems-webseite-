@@ -33,7 +33,7 @@ if q[:4]=='gang':  # gang0..gang6, gangp0..gangp6
     p=q[4]=='p'; w=abend(.5,3600,.30); platz(p)
     y,z=WEG[int(q.lstrip('gangp'))]
     # Weg: letzte Kamera = Haus vollständig im Bild
-    if p: kamera((0,y,z),(0,0,z),40,(0,-.055)); paket(q,F(900),F(1700),S,w,.62,near=7,far=130,was='lit tiefe')
+    if p: kamera((0,y,z),(0,0,z),40,(0,.03)); paket(q,F(900),F(1700),S,w,.62,near=7,far=130,was='lit tiefe')
     else: kamera((0,y,z),(0,0,z),34,(.19,.012)); paket(q,F(1920),F(1200),S,w,.62,near=7,far=130,was='lit tiefe')
 if q in('gang10','gangp10'):
     import json; from bpy_extras.object_utils import world_to_camera_view as wv
@@ -45,7 +45,7 @@ if q in('gang10','gangp10'):
     json.dump(L,open('out/lage'+('p' if q=='gangp10' else '')+'.json','w'))
 if q in('fahrt','fahrtp'):  # alle Standorte in einem Lauf, damit die Szene nur einmal aufgebaut wird
     p=q[-1]=='p'; w=abend(.5,3600,.36); platz(p); nur=os.environ.get('NUR'); nr=[int(i) for i in nur.split(',')] if nur else range(len(WEG)); br,ho=(F(900),F(1700)) if p else (F(1920),F(1200))
-    ks={i:(kamera((0,WEG[i][0],WEG[i][1]),(0,0,WEG[i][1]),40,(0,-.055)) if p else kamera((0,WEG[i][0],WEG[i][1]),(0,0,WEG[i][1]),34,(.19,.012))) for i in nr}
+    ks={i:(kamera((0,WEG[i][0],WEG[i][1]),(0,0,WEG[i][1]),40,(0,.03)) if p else kamera((0,WEG[i][0],WEG[i][1]),(0,0,WEG[i][1]),34,(.19,.012))) for i in nr}
     sc=bpy.context.scene; vl=bpy.context.view_layer; einst(br,ho,S,True,w,.66)
     for i in nr: t=time.time(); sc.camera=ks[i]; render(f"out/gang{'p' if p else ''}{i}_lit.png"); print('ZEIT',i,round(time.time()-t,1),flush=True)
     if not nur:
@@ -81,7 +81,7 @@ if q in('morgen','morgenp'):
     huegel(150,[(-120,14),(-80,24),(-55,20),(-30,26),(-5,22),(20,29),(50,31),(80,24),(120,16)],'#7a9a86',('#e9dcbc',33),40,-130,130); huegel(100,[(-100,12),(-60,15),(-30,10),(0,8),(30,12),(60,17),(100,12)],'#5f8a68',None,26,-110,110,rnd=4,baeume=1500)
     box(0,45,-.3,260,130,.2,mat('#6d9860',.95,bump=.4,scale=1),0)
     # Saale
-    fl=[(-75,30),(-40,27),(-20,20),(-4,17),(12,10),(26,9),(60,13)]
+    fl,BR_=([(-75,30),(-40,28),(-20,23),(-6,21),(2,17.5),(6.4,11.5),(11.5,6.5),(24,4.5),(60,6)],(6.3,11.6,0,.42)) if not p else ([(-75,30),(-40,28),(-20,24),(-9,22),(-3,17.5),(.2,11.5),(5,6.5),(18,4.5),(60,6)],(-.3,11.8,0,.36,.92))
     def fluss(b):
         from mathutils import geometry
         P1=[Vector((x,y,0)) for x,y in fl]; vs=[]
@@ -90,7 +90,7 @@ if q in('morgen','morgenp'):
             t=i/n*(len(P1)-1); k=min(int(t),len(P1)-2); u=t-k; p0=P1[max(k-1,0)]; p1=P1[k]; p2=P1[k+1]; p3=P1[min(k+2,len(P1)-1)]
             L.append(.5*((2*p1)+(p2-p0)*u+(2*p0-5*p1+4*p2-p3)*u*u+(3*p1-p0-3*p2+p3)*u**3))
         for i,c in enumerate(L):
-            d=(L[min(i+1,n)]-L[max(i-1,0)]).normalized(); o=Vector((-d.y,d.x,0))*2.3; vs.append((b.verts.new(c+o),b.verts.new(c-o)))
+            d=(L[min(i+1,n)]-L[max(i-1,0)]).normalized(); o=Vector((-d.y,d.x,0))*3.1; vs.append((b.verts.new(c+o),b.verts.new(c-o)))
         for a,c in zip(vs,vs[1:]): b.faces.new((a[0],a[1],c[1],c[0]))
     obj(meshf(fluss),mat('#7fb6c4',.06,metal=.3,coat=1),loc=(0,0,-.03))
     R=random.Random(11); n=0
@@ -106,11 +106,30 @@ if q in('morgen','morgenp'):
     planetarium(-19,30,1.2); 
     with grp(-.6,60,0,0,1.05): jentower(0,0,20,3.0,an=.12)
     kirche(-10.5,66,s=1.0); johannistor(21,36,1.1)
-    for i in range(46): X=R.uniform(-60,60); baum(X,R.choice((14,23,25,30))+R.uniform(-1,1),s=R.uniform(1,1.7),rnd=i,f=R.choice(['#3f8a5e','#5a9a58','#2f7a5a','#c9973c']))
+    for i in range(46):
+        X=R.uniform(-60,60); Y=R.choice((14,23,25,30))+R.uniform(-1,1)
+        if abs(X-BR_[0])<9.5 and Y<21 or any(abs(X-a)<4 and abs(Y-b_)<4 for a,b_ in fl): continue
+        baum(X,Y,s=R.uniform(1,1.7),rnd=i,f=R.choice(['#3f8a5e','#5a9a58','#2f7a5a','#c9973c']))
     # Brücke
     st=mat('#cdb98f',.9,bump=.3)
-    with grp(3.5,13.2,0,1.08): 
-        box(0,0,.9,9.5,2.2,.35,st,.04); [box(0,s*1.05,1.2,9.5,.16,.5,st,.03) for s in(-1,1)]; [box(k*2.9,0,-.2,.6,2.2,1.2,st,.05) for k in(-1,0,1)]
+    # drei Steinbögen über die Saale, quer zum Fluss
+    def bruecke(L=12.6,t=2.0):
+        n=60; dk=lambda x:1.35+.75*(1-(2*x/L)**2); ob=[(-L/2+L*i/n,dk(-L/2+L*i/n)) for i in range(n+1)]
+        un=[]; 
+        for c,r_ in((3.75,1.45),(0,1.75),(-3.75,1.45)):
+            un+=[(c+r_*math.cos(a*pi/24),-.35+(r_+.1)*math.sin(a*pi/24)) for a in range(25)]
+        poly(ob+[(L/2,-.35)]+un+[(-L/2,-.35)],0,t,st)
+        dunk=mat('#a8946c',.9,bump=.3)
+        for c,r_ in((3.75,1.45),(0,1.75),(-3.75,1.45)): # Bogensteine
+            for i in range(13):
+                a=(i+.5)*pi/13; box(c+(r_+.1)*math.cos(a),-.03,-.35+(r_+.2)*math.sin(a)-.16,.3,.1,.32,mat('#e3d3ad',.9,bump=.3) if i%2 else dunk,.03,ry=-(a-pi/2))
+        for c in(-1.95,1.95): cyl(c,.0,-.4,.34,1.5,st,.3,seg=20); cyl(c,0,1.1,.34,.3,dunk,.05,seg=20)
+        for s_ in(0,1):
+            y=.08+s_*(t-.16); tube([(x,y,z+.42) for x,z in ob[::4]],.09,dunk,res=2)
+            for i in range(0,n+1,2): x,z=ob[i]; box(x,y,z-.05,.36,.12,.45,st,.02)
+        for k in(-1,1): laterne(k*3.75,.1,dk(3.75)+.3,e=0,s=.55)
+        figur(-1.2,1.0,dk(1.2),1.2,BR,N2,'#3a2519',1,'geh',s=.95); figur(1.5,1.0,dk(1.5),-1.3,TE,N2,'#b06a2a',0,'geh',frisur='lang',s=.95); rad(2.9,1.1,dk(2.9),.05)
+    with grp(*BR_): bruecke()
     # Aussichtshang vorn
     def hang(b):
         n=70; g=[]

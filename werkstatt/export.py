@@ -49,3 +49,14 @@ if da('werk_f'):
         o=zusammen('werk','ton',NACHT,.8,sterne=0,wolken=0,kz=(.05,0),dunst='#2d4068',glut=(.7,.1)); a=lade('out/werk_ton.png'); t=a[...,:3]*a[...,3:]+H('#c9bfae')*(1-a[...,3:]); bild(t).save('out/werk_ton_f.png')
         a=lade('out/werk_draht.png'); bild(a[...,:3]*a[...,3:]+H('#0f2436')*(1-a[...,3:])).save('out/werk_draht_f.png')
         satz('werk_ton_f','werk-ton',(750,1500),48); satz('werk_draht_f','werk-draht',(750,1500),44)
+# ---- Runde 4
+for n in('p1','p2','p3','frage','erde','demo','demop','jtag'):
+    f=f'out/{n}_lit.png'; z=f'out/{n}_f.png'
+    if os.path.exists(f) and (not os.path.exists(z) or os.path.getmtime(z)<os.path.getmtime(f)):
+        if n[:4]=='demo': eins(n)
+        else: bild(lade(f)).save(z)
+for n in('p1','p2','p3'): satz(n+'_f',n,(560,1120),50,80)
+satz('frage_f','frage',(480,960),52); satz('jtag_f','jtag',(320,640),55); satz('erde_f','erde',(1200,2400),46,76)
+satz('demo_f','demo',(960,1920),58,82); satz('demop_f','demop',(1100,),56,80)
+if da('bus') and neu('bahn-640.avif','bus'):
+    im=Image.open('out/bus.png'); im=im.resize((640,round(im.height*640/im.width)),Image.LANCZOS); avif(im,'bahn-640.avif',58); im.save(O+'bahn-640.webp',quality=82,method=6); print('ok bahn',im.size)
