@@ -1,7 +1,7 @@
   /* Kopfbild: eigener Schattierer. Texturen: A Licht, B dunkel, T Tiefe, G0/G1 Tag im Schatten/in der Sonne, MA/MB Schattenmasken, SN Schnee */
-  var FSH='#version 300 es\nprecision highp float;in vec2 u;in float t;uniform sampler2D A,B,T,G0,G1,MA,MB,SN;uniform float M,Z,a,ti;uniform vec3 C;uniform vec2 R,K,Q;uniform vec4 hz,sl;uniform vec3 ka,kb,h0,h1,h2,so;out vec4 o;\n'+
+  var FSH='#version 300 es\nprecision highp float;in vec2 u;in float t;uniform sampler2D A,B,T,G0,G1,MA,MB,SN;uniform float M,Z,a,ti;uniform vec3 C;uniform vec2 R,K,Q;uniform vec4 hz,sl;uniform vec3 ka,kb,h0,h1,h2,so;uniform vec4 zr[9];uniform float zt[9];uniform vec3 lt[5];uniform vec2 fo;out vec4 o;\n'+
   'float tief(vec2 p){float m=textureLod(T,vec2(p.x,1.-p.y),0.).r;return m*Q.x+Q.y*step(.02,m);}\n'+
-  'vec2 suche(vec2 p){vec2 c=C.xy*K*.5;if(dot(c,c)<1e-7)return p;float h=Q.x+Q.y,d=h/16.,q=h;for(int i=0;i<16;i++){if(tief(p+c*q)>=q)break;q-=d;}q=max(q,0.);float a=q,b=min(q+d,h);for(int i=0;i<5;i++){float e=(a+b)*.5;if(tief(p+c*e)>=e)a=e;else b=e;}return p+c*a;}\n'+
+  'vec2 suche(vec2 p){vec2 c=C.xy*K*.5+(fo-p)*C.z;if(dot(c,c)<1e-7)return p;float h=Q.x+Q.y,d=h/16.,q=h;for(int i=0;i<16;i++){if(tief(p+c*q)>=q)break;q-=d;}q=max(q,0.);float a=q,b=min(q+d,h);for(int i=0;i<5;i++){float e=(a+b)*.5;if(tief(p+c*e)>=e)a=e;else b=e;}return p+c*a;}\n'+
   'float zu(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+
   'float ra(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(zu(i),zu(i+vec2(1,0)),f.x),mix(zu(i+vec2(0,1)),zu(i+vec2(1,1)),f.x),f.y);}\n'+
   'float wo(vec2 p){float s=0.,w=.5;for(int i=0;i<5;i++){s+=w*ra(p);p=p*2.03+vec2(17.,9.);w*=.5;}return s;}\n'+
@@ -13,6 +13,9 @@
   'void main(){vec2 x=suche(u),v=vec2(x.x,1.-x.y);vec3 l=texture(A,v).rgb,d=texture(B,v).rgb;\n'+
   'float f=texture(T,v).g,g=smoothstep(f,f+.09,Z),k=fract(sin(dot(floor(v*vec2(90.,54.)),vec2(12.99,78.23)))*43758.5);\n'+
   'g*=1.-.55*step(.86,k)*(1.-smoothstep(f+.09,f+.2,Z));\n'+
+  // Nacheinander: Laternen mit Lichthof, Schild, Schaufenster, dann Zimmer für Zimmer. Jede Lampe glimmt kurz über und beruhigt sich.
+  'if(Z<1.28){for(int i=0;i<9;i++){vec4 r=zr[i];vec2 q=smoothstep(r.xy-.0015,r.xy+.0015,v)*smoothstep(r.zw+.0015,r.zw-.0015,v);float w=Z-zt[i];g=mix(g,smoothstep(0.,.045,w)*(1.+.3*exp(-max(w-.03,0.)*22.)),q.x*q.y);}\n'+
+  'for(int i=0;i<5;i++){float w=Z-lt[i].z,e=length((v-lt[i].xy)*R.xy*vec2(1.,-1.));g=max(g,smoothstep(0.,.05,w)*(1.+.35*exp(-max(w,0.)*16.))*exp(-e*e*(180.+900.*exp(-max(w,0.)*9.))));}}\n'+
   'vec3 b=max(l-d,0.),c=mix(d,l,g);vec4 sn=texture(SN,v)*hz.w;c=c*(1.-sn.a)+min(sn.rgb*vec3(1.24,1.15,1.05),sn.a)*mix(.62,1.,g);\n'+
   'if(hz.x+hz.y>0.){vec4 s0=texture(G0,v),s1=texture(G1,v);\n'+
   'if(hz.x>0.){float m=mix(dot(texture(MA,v).rgb,ka),dot(texture(MB,v).rgb,kb),hz.z);vec3 q=s0.rgb+max(s1.rgb-s0.rgb,-.1)*m*so;q=q*(1.-sn.a)+vec3(.9,.94,1.)*(.6+.42*m*so)*sn.a;'+

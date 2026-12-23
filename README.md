@@ -102,6 +102,8 @@ Alles andere im Repo (Kunden, Preise, Telefon-Doku, Rechtsfragen) wird **nicht**
 npm test            # Node-Tests (Generator, Worker) + Telefon-Tests (Python)
 npm run dev         # lokaler Testserver: /demo/, /onboarding/fragebogen.html, /site/
 ```
+
+`test/kopfzeile.test.mjs` fährt alle Seiten in Chromium ab und prüft, dass am Handy und am Rechner nie Text mit der Kopfzeile zusammenstößt. Fehlen Chromium oder playwright-core, wird dieser Teil übersprungen.
 Benötigt Node 20 oder neuer und Python 3. Es muss nichts installiert werden.
 
 ## Was später nötig ist (nichts davon ist angelegt)

@@ -44,9 +44,13 @@ h2+.lead{margin-top:clamp(16px,1.5vw,24px)}
 .hell .lead,.papier .lead{color:var(--text)}
 
 /* Kopf */
-header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px)}
-header::before{content:"";position:absolute;inset:0;background:var(--nacht);opacity:0;transition:opacity .25s;border-bottom:1px solid var(--linie)}
-header.fest::before,header:has(#menu.open)::before{opacity:1}
+header{position:absolute;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px)}
+header::before{content:"";position:absolute;inset:0;background:var(--nacht);opacity:0;transition:opacity .28s;box-shadow:0 1px 0 var(--linie),0 14px 30px -18px rgba(5,9,20,.55)}
+header.fest,header:has(#menu.open),html:not(.js) header,.legal-page header{position:fixed}
+header.fest::before,header:has(#menu.open)::before,html:not(.js) header::before,.legal-page header::before{opacity:1}
+header.fest::before,header:has(#menu.open)::before{transition:none}
+header.fest{transition:transform .34s var(--aus),visibility 0s}
+header.fort{transform:translateY(calc(-100% - 14px));visibility:hidden;transition:transform .24s var(--aus),visibility 0s .24s}
 .nav{position:relative;display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--hell)}
 .brand svg{width:34px;height:34px;flex:none}
@@ -66,6 +70,9 @@ nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin:0 auto 0 clamp(6px,1.6vw
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border:0;border-radius:12px;font:600 1.06rem/1.15 var(--font);letter-spacing:-.008em;text-decoration:none;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .16s var(--aus),background-color .16s,color .16s}
 .btn svg{width:19px;height:19px;flex:none}
 .btn:active{transform:scale(.97)}
+.btn-amber:active{background:var(--amber-l)}
+:is(.menu-btn,.call-top){transition:transform .14s var(--aus),background-color .14s}:is(.menu-btn,.call-top):active{transform:scale(.93);background:var(--nacht-2)}
+.weg,.ways a,.faq summary{transition:transform .18s var(--aus),opacity .14s}:is(.weg,.ways a):active{transform:translateX(4px)}.faq summary:active{opacity:.7}
 .btn-amber{background:var(--amber);color:#241a0a;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .btn-line{color:var(--hell);background:rgba(14,21,38,.35);box-shadow:inset 0 0 0 1px rgba(251,245,233,.5)}
 .btn-ghost{color:var(--tinte);box-shadow:inset 0 0 0 1px rgba(28,36,55,.55)}
@@ -110,6 +117,10 @@ nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin:0 auto 0 clamp(6px,1.6vw
 .abend .b-dunkel-w{display:block}
 .abend .b-hell-w{opacity:0}
 .abend.faengt-an .b-licht{opacity:1}
+/* Die goldene Zeile geht mit dem Ladenschild an. Lesbar ist sie von Anfang an. */
+.abend:not(.faengt-an) .buehne h1 em{color:var(--hell)}
+.abend.faengt-an .buehne h1 em{animation:gluehen 1.5s .75s ease-out backwards}
+@keyframes gluehen{from{color:var(--hell);text-shadow:0 0 0 rgba(255,206,122,0)}32%{color:#ffe3ae;text-shadow:0 0 34px rgba(255,206,122,.6)}}
 .b-text{position:relative;width:100%;padding-top:clamp(92px,12.5svh,150px)}
 .b-text h1{max-width:11em}
 .b-text h1 em{color:var(--amber-l)}
@@ -223,7 +234,7 @@ nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin:0 auto 0 clamp(6px,1.6vw
 .f-klebt{position:relative;height:100svh;min-height:720px;overflow:hidden}
 .faehrt .f-klebt{position:sticky;top:0}
 .f-stand{--a:1.6;--x:0;--y:.5}
-.fahrt::before,.f-klebt::before{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(var(--nacht),transparent);z-index:1;pointer-events:none}
+.f-klebt::before{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(var(--nacht),transparent);z-index:1;pointer-events:none}
 .f-klebt::after{content:"";position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,var(--nacht));z-index:1;pointer-events:none}
 .f-licht{opacity:0;transition:opacity .3s}
 .fahrt-da .f-licht{opacity:1}
@@ -239,11 +250,17 @@ nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin:0 auto 0 clamp(6px,1.6vw
 .fahrt:not(.faehrt) .f-klebt>.b-bild{-webkit-mask:linear-gradient(#000 58%,transparent 97%);mask:linear-gradient(#000 58%,transparent 97%)}
 .zimmer input{position:absolute;opacity:0;pointer-events:none;left:20%;top:50%}
 .zi{position:absolute;left:var(--l);top:var(--o);width:var(--b);height:var(--h);cursor:pointer;border-radius:5px;-webkit-user-select:none;user-select:none}
-.zi::before{content:"";position:absolute;inset:0;background:#081126;opacity:.42;transition:opacity .25s;border-radius:inherit}
-.zi::after{content:"";position:absolute;inset:-3px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--amber-l),0 0 30px 0 rgba(242,207,152,.34);opacity:0;transition:opacity .2s}
+.zi::before{content:"";position:absolute;inset:0;background:#081126;opacity:.42;transition:opacity .45s;border-radius:inherit}
+.zi::after{content:"";position:absolute;inset:-3px;border-radius:7px;background:radial-gradient(90% 80% at 50% 0,rgba(255,221,158,.3),rgba(255,206,130,0));box-shadow:inset 0 0 0 2px var(--amber-l),0 0 44px 2px rgba(242,207,152,.42);opacity:0;transition:opacity .3s}
 .zi span{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:5px 10px 6px;border-radius:7px;background:rgba(14,21,38,.86);color:var(--hell);font-size:clamp(.88rem,1vw,1rem);font-weight:550;line-height:1.15;transition:background-color .2s,color .2s}
-.zimmer input:checked+.zi::before{opacity:0}
+.zimmer input:checked+.zi::before{opacity:0;transition-duration:.16s}
 .zimmer input:checked+.zi::after{opacity:1}
+/* Ankunft vor dem Haus: erst wird es ringsum dunkler, dann geht das gewählte Zimmer an */
+.faehrt .haus-ui:not(.auf) .zi::before{opacity:0}
+.faehrt .haus-ui.auf input:checked+.zi::after{animation:zimmerlicht .9s .12s ease-out backwards}
+@keyframes zimmerlicht{from{opacity:0}18%{opacity:1}30%{opacity:.35}50%{opacity:1}}
+.faehrt :is(.f-licht,.haus-ui){transform-origin:0 0}
+.f-licht.ran,.haus-ui.ran{transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .4s ease-out!important}
 .zimmer input:checked+.zi span{background:var(--amber);color:#241a0a}
 .zimmer input:focus-visible+.zi{outline:3px solid #fff;outline-offset:5px}
 @media (hover:hover) and (pointer:fine){.zi:hover::before{opacity:.08}}
@@ -263,8 +280,8 @@ nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin:0 auto 0 clamp(6px,1.6vw
 .bed{margin-top:6px}
 .bed summary{display:inline-flex;align-items:center;min-height:32px;cursor:pointer;font-weight:600;font-size:1rem;text-decoration:underline;text-underline-offset:.2em;list-style:none}
 .bed summary::-webkit-details-marker{display:none}
-@media (min-width:901px){.zkarte:has(.bed[open])>picture img{height:clamp(56px,11svh,180px)}.zkarte{transition:opacity .22s ease-out;}
-  @starting-style{.zkarte{opacity:0}}}
+@media (min-width:901px){.zkarte:has(.bed[open])>picture img{height:clamp(56px,11svh,180px)}.zkarte{transition:opacity .24s ease-out,transform .32s var(--aus)}
+  @starting-style{.zkarte{opacity:.55;transform:translateY(8px)}}}
 .fahrt:has(#z-check:checked) #k-check,.fahrt:has(#z-schulung:checked) #k-schulung,.fahrt:has(#z-auto:checked) #k-auto,.fahrt:has(#z-wissen:checked) #k-wissen,.fahrt:has(#z-chat:checked) #k-chat,.fahrt:has(#z-projekt:checked) #k-projekt,.fahrt:has(#z-eingang:checked) #k-eingang{display:block}
 
 [data-film]{position:relative;display:block;overflow:hidden}
@@ -285,7 +302,7 @@ nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin:0 auto 0 clamp(6px,1.6vw
 /* Planetarium von innen */
 .in-kuppel{overflow:hidden}
 .kuppel{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#060c1c;color:var(--hell);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;animation:da .5s ease-out;transition:opacity .24s ease-out}
-.kuppel::backdrop{background:#060c1c}.kuppel.geht{opacity:0}.kuppel.zieht{cursor:grabbing}
+.kuppel::backdrop{background:#060c1c}.kuppel.flug::backdrop{background:none}.kuppel.geht{opacity:0}.kuppel.zieht{cursor:grabbing}
 .ku-himmel{position:absolute;inset:0;width:100%;height:100%}
 .ku-boden{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .ku-projektor{position:absolute;left:0;top:0;height:min(40svh,420px,90vw);aspect-ratio:336/540;background:url(img/welt/projektor.avif) 0 0/900% 100% no-repeat}
@@ -318,7 +335,6 @@ nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin:0 auto 0 clamp(6px,1.6vw
 .ku-karte .schritt{display:flex;justify-content:center;align-items:center;gap:20px;min-height:44px;margin-top:10px;color:var(--hell-2);font-size:1rem}.ku-karte .schritt .zurueck{margin:0}
 /* Ohne WebGL: Standbild, dazu alle Leistungen als Liste */
 .kuppel.karg{background:linear-gradient(rgba(6,12,28,.4),rgba(6,12,28,.75)),#060c1c url(img/welt/stern-1200.webp) 50% 100%/cover;touch-action:auto;overflow:auto;cursor:auto}
-html:not(.js) header::before{opacity:.94}
 .karg .ku-boden,.karg .ku-pfeil{display:none}
 .karg .ku-namen{position:relative;inset:auto;display:flex;flex-wrap:wrap;gap:10px;max-width:760px;padding:150px var(--pad) 130px}.karg.mit-frage .ku-namen{visibility:hidden}
 .karg .ku-name{position:static;opacity:1;pointer-events:auto;background:rgba(6,13,32,.86)}.karg .ku-fuss,.karg .ku-karte{position:fixed}
@@ -603,9 +619,13 @@ footer a:hover{color:var(--hell);text-decoration:underline}
 .legal p,.legal ul{margin:0 0 14px}
 .legal ul{list-style:disc;padding-left:1.2em}
 .legal a{overflow-wrap:anywhere}
-.legal-page header::before{opacity:1}
 .legal-page footer{margin:0;padding-top:28px;background:var(--tief)}.legal-page footer::before{display:none}
 .legal-page .f-bottom{border:0;margin-top:0;padding-top:0}
+
+/* Preishäuser und Schritte bauen sich einmal kurz vom Boden her auf. Nur die Bilder, der Text steht sofort da. welt.js setzt die Klassen erst, wenn sie noch unter dem Bildschirm liegen. */
+.baut :is(.p-haus img,picture img){opacity:0;transform:translateY(5%) scale(.94,.62);transform-origin:50% 100%}
+.baut.steht :is(.p-haus img,picture img){opacity:1;transform:none;transition:transform .78s cubic-bezier(.3,1.42,.45,1) var(--nach,0s),opacity .22s ease-out var(--nach,0s)}
+.steps .baut picture img{transform:translateY(12%) scale(.8)}.steps .baut.steht picture img{transform:none}
 
 /* Tiefe beim Scrollen: läuft auf der Grafikkarte, nur wo der Browser es beherrscht */
 @media (prefers-reduced-motion:no-preference){
@@ -615,7 +635,6 @@ footer a:hover{color:var(--hell);text-decoration:underline}
     .mini{animation:mini linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
     .k-bild img{animation:tiefe linear both;animation-timeline:view();animation-range:entry}
     .stern-bild img{animation:stern linear both;animation-timeline:view();animation-range:entry}
-    .steps picture{animation:stufe linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
     .band>picture{overflow:hidden}
     .band>picture img{animation:zoom linear both;animation-timeline:view();animation-range:cover}
   }
@@ -624,7 +643,6 @@ footer a:hover{color:var(--hell);text-decoration:underline}
 @keyframes tiefe{from{transform:translateY(2.5%)}to{transform:translateY(0)}}
 @keyframes stern{from{transform:translateY(6%)}to{transform:none}}
 @keyframes mini{from{transform:translateY(7%)}to{transform:none}}
-@keyframes stufe{from{transform:translateY(16px);opacity:.35}to{transform:none;opacity:1}}
 @keyframes zoom{from{transform:scale(1.05)}to{transform:scale(1)}}
 
 @media (max-width:700px){
@@ -657,7 +675,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   html{scroll-padding-top:72px}
   .nav{height:64px}
   .menu-btn,.call-top{display:flex}
-  nav#menu{position:fixed;inset:64px 0 auto;margin:0;display:grid;gap:0;padding:8px var(--pad) 28px;background:var(--nacht);font-size:1.5rem;font-weight:500;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .18s,transform .22s var(--aus),visibility 0s .16s;box-shadow:0 40px 60px rgba(3,8,20,.6)}
+  nav#menu{position:fixed;inset:calc(64px + env(safe-area-inset-top,0px)) 0 auto;max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;margin:0;display:grid;gap:0;padding:8px var(--pad) 28px;background:var(--nacht);font-size:1.5rem;font-weight:500;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .18s,transform .22s var(--aus),visibility 0s .16s;box-shadow:0 40px 60px rgba(3,8,20,.6)}
   nav#menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .22s var(--aus)}
   #menu a{padding:15px 0;border-bottom:1px solid var(--linie);white-space:normal}
   #menu a::after{display:none}
@@ -669,7 +687,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .plan,.plan.feat{min-height:0;padding:26px 24px}
   .plan.feat{box-shadow:inset 0 3px 0 var(--amber);margin-bottom:0}
   .plan,.plan.feat{border-radius:0 0 var(--r) var(--r)!important}
-  .plans.schiene{padding-top:min(83.4vw,378px);align-items:start}
+  .plans.schiene{margin-top:-30px;padding-top:min(83.4vw,378px);align-items:stretch}
   /* Laden */
   .ladenteil{padding-top:0}
   .laden-bild{position:relative;width:100%;display:block;-webkit-mask:linear-gradient(transparent,#000 16% 74%,transparent);mask:linear-gradient(transparent,#000 16% 74%,transparent)}
@@ -677,9 +695,12 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .laden-bild,.laden-r{display:none!important}
   .laden-r{right:auto;left:32vw;top:70vw;width:4vw}
   .laden-in{grid-template-columns:1fr;gap:0;min-height:0;margin-top:0;padding-top:30px}
-  .laden-in{grid-template-columns:1fr minmax(150px,46%);column-gap:18px;align-items:start}.laden-t{display:contents}.laden-t>:is(h2,.lead,.mehr){grid-column:1/-1}
-  .laden-in .punkte{margin:22px 0 0;gap:14px;align-content:start}.laden-in .handy{grid-area:3/2;justify-self:end;align-self:start;margin:22px 4px 0 0;width:min(100%,250px);padding:6px;border-radius:30px}.laden-in .mehr{margin-top:18px}
-  .laden-in .handy .h-in{border-radius:25px}.laden-in .handy .h-bar{padding:12px 12px 8px;font-size:.95rem;gap:8px}.laden-in .handy img{height:clamp(96px,27vw,150px)}.laden-in .handy .h-t{padding:11px 12px 0}.laden-in .handy .h-t b{font-size:clamp(1.16rem,5vw,1.6rem)}.laden-in .handy .h-t span{font-size:.92rem;margin-top:6px}.laden-in .handy .h-btn{margin:11px 12px 10px;padding:10px 6px;gap:6px;font-size:clamp(.8rem,3.5vw,1rem);white-space:nowrap}.laden-in .handy .h-zeit{padding:0 12px 20px;font-size:clamp(.72rem,3.05vw,.95rem);white-space:nowrap;gap:7px}.laden-in .handy figcaption{bottom:-13px;right:50%;translate:50%}.laden-in .handy .stamp{background:var(--nacht-2)}.laden-in .handy .h-btn svg{width:16px;height:16px}
+  .laden-t{display:contents}.laden-t .lead{order:0}
+  .laden-in .handy{order:1;justify-self:center;width:min(70vw,290px);margin:22px auto 14px;box-shadow:0 0 0 1px rgba(251,245,233,.12),0 30px 60px -20px rgba(0,0,0,.6),0 0 110px 24px rgba(233,184,114,.17)}
+  .laden-in .handy img{height:clamp(110px,33vw,160px)}
+  .laden-in .handy figcaption{right:50%;translate:50%;bottom:-13px}.laden-in .handy .stamp{background:var(--nacht-2)}
+  .laden-in .punkte{order:2;margin:20px 0 0;gap:0}.laden-in .punkte>div{padding:13px 0;border-top:1px solid var(--linie)}
+  .laden-in .mehr{order:3;margin-top:0;padding-top:12px;border-top:1px solid var(--linie)}
   .checkband{grid-template-columns:96px 1fr;gap:6px 16px;align-items:end}
   .checkband .figur{width:96px;height:150px}.checkband .figur img{width:128px}
   .checkband>div{align-self:center}
@@ -753,13 +774,13 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .faq-b{margin:0;grid-row:1/3;grid-column:2}.faq-l>p{margin:6px 0 0;font-size:1rem;align-self:start}.faq-l h2{align-self:end}
   .faq summary{font-size:1.1rem;padding:17px 44px 17px 0}.faq p{padding:0 8px 20px 0}
   .erde img{width:900px;margin-left:calc((100vw - 900px)*.74)}footer{margin-top:-72px}footer::before{inset:110px 0 0;background:linear-gradient(#2c2320,var(--tief) 120px)}.erde+.wrap{padding-top:8px}
-  .f-bottom{padding-right:0;padding-bottom:84px;margin-top:20px}
+  .f-bottom{padding-right:0;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));margin-top:20px}
   .f-grid{grid-template-columns:1fr;gap:20px}
   .f-grid>div:first-child p:not(:last-child){display:none}
   .f-links{grid-template-columns:1fr 1fr;gap:10px 24px}.f-links a{padding:9px 0}.f-links>div:not(:last-child){display:none}
   .f-links>div:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.f-links>div:last-child b{grid-column:1/-1}
   .contact{padding-top:40px;padding-bottom:0;background:linear-gradient(var(--papier),#dbe3e1 9%,#b9d0dc 18%,#e6e3d6 40%,#eee3cd)}
-  .k-bild{position:absolute;top:var(--kb,290px);bottom:auto;width:100%;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+  .k-bild{position:absolute;top:var(--kb,290px);bottom:auto;width:100%;-webkit-mask:linear-gradient(transparent,#000 30% 74%,transparent);mask:linear-gradient(transparent,#000 30% 74%,transparent)}
   .contact-grid{gap:0}
   .contact form{margin:42vw 0 70px}
   .contact h2{max-width:none}
@@ -800,13 +821,14 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .teil .bigprice b{font-size:2.7rem}
   .betreu{flex-direction:column;align-items:flex-start}
   .prose{grid-template-columns:minmax(0,1fr);gap:14px}.prose>h2{hyphens:auto}.prose>div{grid-column:1}
-  /* Kontaktleiste, lässt rechts Platz für den Chat-Knopf */
-  .leiste{position:fixed;z-index:40;left:12px;right:84px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto 1fr;gap:8px;visibility:hidden;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .25s var(--aus),visibility 0s .25s}
-  .leiste.da{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .25s var(--aus)}
-  .leiste a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 18px;border-radius:14px;font-weight:600;text-decoration:none;box-shadow:0 12px 30px -10px rgba(5,9,20,.65)}
-  .leiste a:active{transform:scale(.97)}
+  /* Kontaktleiste: eine ruhige, deckende Leiste am unteren Rand. Der Chat-Knopf hat darin seinen festen Platz (siehe welt.js) */
+  .leiste{position:fixed;z-index:40;inset:auto 0 0;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto 1fr;gap:9px;background:var(--nacht);box-shadow:0 -1px 0 var(--linie),0 -16px 30px -20px rgba(5,9,20,.6);visibility:hidden;transform:translateY(calc(100% + 14px));transition:transform .28s var(--aus),visibility 0s .28s}
+  .leiste.mit-chat{padding-right:75px}
+  .leiste.da{visibility:visible;transform:none;transition:transform .36s var(--aus)}
+  .leiste a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 18px;border-radius:13px;font-weight:600;text-decoration:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .14s var(--aus),background-color .14s}
+  .leiste a:active{transform:scale(.97)}.l-tel:active{background:rgba(251,245,233,.12)}.l-anf:active{background:var(--amber-l)}
   .leiste svg{width:20px;height:20px}
-  .l-tel{background:var(--weiss);color:var(--tinte)}
+  .l-tel{color:var(--hell);box-shadow:inset 0 0 0 1px rgba(251,245,233,.42)}
   .l-anf{background:var(--amber);color:#241a0a}
 }
 @media (max-width:700px){
@@ -832,7 +854,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
-@media (min-width:761px) and (max-width:900px){.leiste{right:196px}}
+@media (min-width:761px) and (max-width:900px){.leiste.mit-chat{padding-right:196px}}
 @media (max-width:350px){
   .demo-b:not(.frei) .schirm{gap:.8cqw}.demo-b:not(.frei) .s-kopf{padding-block:.3cqw}.demo-b:not(.frei) :is(.fr,.an-t){padding:.4em .7em;max-width:99%}
   .buehne:not(.sub) .b-text p{font-size:1rem;margin-top:8px}
@@ -844,5 +866,5 @@ footer a:hover{color:var(--hell);text-decoration:underline}
 @media print{.leiste,header{position:static}}
 .k-blende{position:fixed;inset:0;z-index:2147483600;overflow:hidden;background:radial-gradient(circle,#1c2f52,#0a1428 62%,#060c1c);opacity:0;pointer-events:none}
 .k-blende>div{position:absolute;inset:0}
-.k-blende svg{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;max-width:none;margin:-75vmax 0 0 -75vmax;fill:none;stroke:#8fa9a2;stroke-width:.55}
+.k-blende canvas{position:absolute;left:50%;top:50%;width:75vmax;height:75vmax;max-width:none;margin:-37.5vmax 0 0 -37.5vmax;will-change:transform}
 

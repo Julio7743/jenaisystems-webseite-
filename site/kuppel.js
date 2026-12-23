@@ -83,14 +83,20 @@ window.Kuppel=(function(){
   var LV=KOPF+PROJ+'in vec3 p,r;in vec3 e;uniform float dick,zug;uniform vec2 mass;out vec2 u;out float t;void main(){vec4 a=pr(p-auge),b=pr(r-auge);vec2 A=a.xy/max(a.w,.01),B=b.xy/max(b.w,.01),g=normalize((B-A)*mass+1e-5);vec4 q=mix(a,b,e.x);q.xy+=vec2(-g.y,g.x)*e.y*dick/mass*q.w;gl_Position=min(a.w,b.w)<.05?vec4(2.):q;u=vec2(e.x,e.y);t=zug*1.3-e.z*.3;}',
     LF=KOPF+'in vec2 u;in float t;uniform float kraft;out vec4 o;void main(){float a=smoothstep(t+.02,t-.02,u.x);float q=abs(u.y);float g=exp(-q*q*7.)*.42+(1.-smoothstep(.06,.2,q))*1.1;g*=smoothstep(0.,.07,u.x)*smoothstep(1.,.93,u.x);float k=exp(-pow((u.x-t)*9.,2.))*step(t,1.05);o=vec4(vec3(1.,.74,.40)*g*a*kraft+vec3(1.,.95,.85)*k*g*1.3*kraft,0.);}';
 
-  function Buehne(c){
-    var g=c.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!g)return null;
-    function P(v,f,namen){var p=g.createProgram();[[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]].forEach(function(x){var s=g.createShader(x[0]);g.shaderSource(s,x[1]);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw g.getShaderInfoLog(s);g.attachShader(p,s)});g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw g.getProgramInfoLog(p);var U={};namen.split(' ').forEach(function(n){U[n]=g.getUniformLocation(p,n)});return{p:p,U:U}}
+  // Übersetzt die Schattierer nebenher und meldet sich, wenn alles bereit ist. So stockt die Fahrt in die Kuppel nicht.
+  function Buehne(c,fertig){
+    var g=c.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!g)return fertig(null);var par=g.getExtension('KHR_parallel_shader_compile'),alle=[],schlange=[];
+    function P(v,f,namen){var p=g.createProgram(),x={p:p,U:{}};schlange.push(function(){[[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]].forEach(function(x){var s=g.createShader(x[0]);g.shaderSource(s,x[1]);g.compileShader(s);g.attachShader(p,s)});g.linkProgram(p)});alle.push(function(){if(!g.getProgramParameter(p,g.LINK_STATUS))throw g.getProgramInfoLog(p);namen.split(' ').forEach(function(n){x.U[n]=g.getUniformLocation(p,n)})});alle.push(p);return x}
     function netz(p,d,l){var a=g.createVertexArray(),n=0;g.bindVertexArray(a);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(d),g.STATIC_DRAW);var w=l.reduce(function(s,x){return s+x[1]},0);l.forEach(function(x){var i=g.getAttribLocation(p.p,x[0]);if(i>=0){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,x[1],g.FLOAT,false,w*4,n*4)}n+=x[1]});return{a:a,n:d.length/w}}
-    try{return{g:g,himmel:P(HV,HF,'dreh opt hell zeit wk strahl ziel stadt'),stern:P(SV,SF,'auge dreh opt zeit gross hell kraft art'),linie:P(LV,LF,'auge dreh opt dick zug mass kraft'),netz:netz}}catch(e){if(window.console)console.warn(e);return null}
+    var b={g:g,himmel:P(HV,HF,'dreh opt hell zeit wk strahl ziel stadt'),stern:P(SV,SF,'auge dreh opt zeit gross hell kraft art'),linie:P(LV,LF,'auge dreh opt dick zug mass kraft'),netz:netz};
+    // Ein Schattierer nach dem anderen, dazwischen kommt der Browser zum Zeichnen
+    setTimeout(function warte(n){
+      if(schlange.length){schlange.shift()();g.flush();return setTimeout(warte,eilig?50:260,0)}
+      if(par&&n<240&&alle.some(function(p,i){return i%2&&!g.getProgramParameter(p,par.COMPLETION_STATUS_KHR)}))return setTimeout(warte,16,n+1);
+      try{alle.forEach(function(f,i){if(!(i%2))f()})}catch(e){if(window.console)console.warn(e);b=null}fertig(b)},eilig?0:260,0);
   }
 
-  var D,offen=false,B,Z={},SB=[],karte,liste,zurueck,opener,yaw=0,pitch=26,yz=0,pz=26,vy=0,fov=62,hell=0,wahl=-1,alt=-1,zieht=null,laeuft=false,zeit=0,vor=0,test=null,weg={n:0,z:0,b:{az:0,h:40}},eigen=true,zaeh=0,fein=1,bereit,pub,pro,pn=-1,mass=[1,1],zeigt=0;
+  var eilig=false,D,offen=false,B,Z={},SB=[],karte,liste,zurueck,opener,yaw=0,pitch=26,yz=0,pz=26,vy=0,fov=62,hell=0,wahl=-1,alt=-1,zieht=null,laeuft=false,zeit=0,vor=0,test=null,weg={n:0,z:0,b:{az:0,h:40}},eigen=true,zaeh=0,fein=1,bereit,pub,pro,pn=-1,mass=[1,1],zeigt=0;
 
   function bau(){
     D=document.createElement('dialog');D.className='kuppel';D.setAttribute('aria-labelledby','ku-h');
@@ -117,9 +123,7 @@ window.Kuppel=(function(){
     D.addEventListener('pointerup',lass);D.addEventListener('pointercancel',lass);
     addEventListener('resize',function(){if(offen)los()});document.addEventListener('visibilitychange',function(){if(offen)los()});
     D.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href');if(h.charAt(0)!=='#')return;e.preventDefault();schliessen(true);var z=document.querySelector(h);if(z)requestAnimationFrame(function(){z.scrollIntoView();if(h==='#kontakt'){var n=document.getElementById('f-name');if(n&&matchMedia('(pointer:fine)').matches)n.focus({preventScroll:true})}})});
-    B=Buehne(c);
-    if(!B){D.classList.add('karg');c.remove();return}
-    welt();
+    bereit=new Promise(function(j){Buehne(c,function(x){B=x;if(!B){D.classList.add('karg');c.remove();return j()}welt().then(j)})});
   }
   function lade(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return createImageBitmap(b,{colorSpaceConversion:'none'})})}
   function welt(){
@@ -137,13 +141,27 @@ window.Kuppel=(function(){
     SB.forEach(function(b){b.l=linien(b,b.f[1],b.f[2].split(' '));b.p=punkte(b,b.f[1])});
     B.weg=function(){weg.l=[0,1,2].map(function(j){return linien(weg.b,WEG,[[j,j+1]])});weg.p=WEG.map(function(p){return punkte(weg.b,[p])})};
     var t=g.createTexture();B.stadt=t;g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4));
-    bereit=lade('img/welt/rundum.avif').then(function(b){B.pano=b;stadt()}).catch(function(){});
+    if(test)B.weg();return probe();
   }
-  // Trägt der Laden im Kopfbild schon einen Namen, steht er auch hier auf dem Schild
-  function stadt(){
-    var g=B.g,q=B.pano;if(!q)return;
-    g.bindTexture(g.TEXTURE_2D,B.stadt);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,q);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+  // Himmel, Projektor und Publikum werden erst geladen, wenn jemand wirklich hineinmöchte
+  function bilder(){
+    return bilder.p||(bilder.p=bereit.then(function(){return Promise.all([B&&lade('img/welt/rundum.avif').then(stadt).catch(function(){})].concat([pro,pub].map(function(e){var m=(getComputedStyle(e).backgroundImage.match(/url\("?([^")]+)/)||[])[1],i=new Image();if(!m||!i.decode)return 0;i.src=m;bilder.halt=(bilder.halt||[]).concat(i);return i.decode().catch(function(){})})))}));
+  }
+  // Das Rundumbild kommt in Streifen auf die Grafikkarte, sonst stockt die laufende Kamerafahrt
+  function stadt(q){
+    var g=B.g,n=8,h=Math.ceil(q.height/n),t=g.createTexture();
+    g.bindTexture(g.TEXTURE_2D,t);g.texStorage2D(g.TEXTURE_2D,1,g.RGBA8,q.width,q.height);
     [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.REPEAT],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]].forEach(function(e){g.texParameteri(g.TEXTURE_2D,e[0],e[1])});
+    return new Promise(function(fertig){(function streifen(i){
+      if(i===n||!B||g.isContextLost()){if(B)B.stadt=t;return fertig()}
+      var y=i*h,z=Math.min(h,q.height-y);if(z<=0)return streifen(n);
+      createImageBitmap(q,0,y,q.width,z,{premultiplyAlpha:'premultiply',colorSpaceConversion:'none'}).then(function(k){g.bindTexture(g.TEXTURE_2D,t);g.texSubImage2D(g.TEXTURE_2D,0,0,y,g.RGBA,g.UNSIGNED_BYTE,k);g.flush();setTimeout(streifen,24,i+1)},fertig)})(0)});
+  }
+  // Alles einmal unsichtbar zeichnen, damit die Grafikkarte beim Betreten nichts mehr vorbereiten muss
+  function probe(){
+    var g=B.g,c=g.canvas,gr=Math.min(devicePixelRatio||1,innerWidth<700?2:1.5);c.width=Math.round(innerWidth*gr);c.height=Math.round(innerHeight*gr);g.viewport(0,0,1,1);
+    var l=[[B.himmel,B.quad,g.TRIANGLES],[B.linie,SB[0].l,g.TRIANGLES],[B.stern,B.sterne,g.POINTS]];
+    return new Promise(function(j){(function eins(i){if(!l[i]||offen)return j();if(i){g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE)}g.useProgram(l[i][0].p);g.bindVertexArray(l[i][1].a);g.drawArrays(l[i][2],0,3);g.flush();setTimeout(eins,eilig?30:200,i+1)})(0)});
   }
   function normal(v){var l=Math.hypot(v[0],v[1],v[2]);return v.map(function(x){return x/l})}
   function naechstes(r){var b=0,d=999;SB.forEach(function(s,i){var x=Math.abs(((s.az-yaw)%360+540)%360-180);if(x<d){d=x;b=i}});return b}
@@ -219,14 +237,14 @@ window.Kuppel=(function(){
   }
 
   function auf(o){
-    o=o||{};if(offen)return;if(!D)bau();opener=o.von||document.activeElement;offen=true;var H=document.documentElement;zurueck=[scrollX,scrollY];H.classList.add('in-kuppel');
+    o=o||{};if(offen)return;eilig=true;if(!D)bau();opener=o.von||document.activeElement;offen=true;var H=document.documentElement;zurueck=[scrollX,scrollY];H.classList.add('in-kuppel');
     frei();yaw=yz=0;pitch=pz=innerWidth<innerHeight?27:25;eigen=!ruhig;vor=0;zaeh=0;weg.n=0;D.classList.remove('geht');
-    var zeig=function(){if(!offen)return;zeigt=performance.now();D.showModal();D.querySelector('h2').focus({preventScroll:true});if(o.test)frage(true);los();da&&da()};var da,p=new Promise(function(j){da=j});
-    if(bereit&&!o.warte)Promise.race([bereit,new Promise(function(j){setTimeout(j,900)})]).then(zeig);else zeig();return p;
+    var zeig=function(){if(!offen)return;zeigt=performance.now();D.classList.toggle('flug',!!o.flug);D.showModal();D.querySelector('h2').focus({preventScroll:true});if(o.test)frage(true);los();da&&da()};var da,p=new Promise(function(j){da=j});
+    if(!o.warte)Promise.race([bilder(),new Promise(function(j){setTimeout(j,900)})]).then(zeig);else zeig();return p;
   }
   function schliessen(ohne){
     if(!offen)return;var weg_=ohne===true;function fertig(){offen=false;D.close();document.documentElement.classList.remove('in-kuppel');D.classList.remove('geht');test=null;if(!weg_){scrollTo({left:zurueck[0],top:zurueck[1],behavior:'instant'});if(opener&&opener.focus)opener.focus({preventScroll:true})}}
     if(weg_||ruhig)return fertig();D.classList.add('geht');setTimeout(fertig,260);
   }
-  return{auf:auf,zustand:function(){return{offen:offen,wahl:wahl,yaw:yaw,pitch:pitch,fein:fein,webgl:!!B,sterne:weg.n}}};
+  return{auf:auf,warm:function(voll){if(voll)eilig=true;if(!D)bau();return voll?bilder():bereit},zustand:function(){return{offen:offen,wahl:wahl,yaw:yaw,pitch:pitch,fein:fein,webgl:!!B,sterne:weg.n}}};
 })();

@@ -162,9 +162,13 @@
       var m=klemm((y-W[a][0])/(W[d][0]-W[a][0]),0,1);
       if(!S[a]){schicht(d,1,0,0)}else{schicht(a,1,0,0);if(S[d]&&m>.001){var f=m*m*(3-2*m);schicht(d,klemm(f*1.6,0,1),m>.96?0:1,0);if(m<.8)schicht(a,1-klemm(f*1.3,0,1),0,1)}}
       titel.style.opacity=klemm(1-p*3.2,0,1);titel.style.transform='translateY('+(-p*60).toFixed(1)+'px)';titel.style.visibility=p>.32?'hidden':'';
-      var auf=p>.93;if(auf!==ui.classList.contains('auf'))ui.classList.toggle('auf',auf);
+      var auf=p>.93;if(auf!==ui.classList.contains('auf')){ui.classList.toggle('auf',auf);heran()}
       if(p!==z||ruhe<1)los();
     }
+    // Vor dem Haus rückt die Kamera ein kleines Stück an das gewählte Zimmer heran
+    function heran(){var r=$('input:checked+.zi',ui),t='',k=.05;if(r&&ui.classList.contains('auf')){var x=0,y=0,e=r;while(e&&e!==ui){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}x+=r.offsetWidth/2;y+=r.offsetHeight/2;t='translate('+(-x*k).toFixed(1)+'px,'+(-y*k).toFixed(1)+'px) scale('+(1+k)+')'}
+      [c,ui].forEach(function(e){e.classList.add('ran');e.style.transform=t})}
+    ui.addEventListener('change',heran);fahrt.addEventListener('zimmer',heran);
     function los(){if(!laeuft&&sicht){laeuft=true;requestAnimationFrame(male)}}
     new IntersectionObserver(function(e){if(e[0].isIntersecting)laden()},{rootMargin:'120% 0px'}).observe(fahrt);
     new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht&&!laeuft){p=lage();los()}}).observe(fahrt);
@@ -326,10 +330,39 @@
     // Einmal kurz anstoßen, damit klar ist, dass man ziehen kann
     if(bewegt&&'IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;io.disconnect();var t0;requestAnimationFrame(function z(t){if(von)return;t0=t0||t;var u=(t-t0)/1500;if(u>=1)return s();s(Math.round((+i.value+16*Math.sin(u*Math.PI*2)*(1-u))*10)/10);requestAnimationFrame(z)})},{threshold:.7});io.observe($('.r-bild',r))}});
 
-  // Kontaktleiste auf dem Handy: erscheint nach dem Kopfbild, macht am Formular Platz
-  var l=$('.leiste'),oben=$('#top')||$('#oben'),unten=$('#kontakt');
-  if(l&&oben&&unten&&'IntersectionObserver'in window){var z={o:true,u:false},io=new IntersectionObserver(function(es){es.forEach(function(e){z[e.target===unten?'u':'o']=e.isIntersecting});l.classList.toggle('da',!z.o&&!z.u)});io.observe(oben);io.observe(unten)}
+  // Preishäuser und Schritte bauen sich einmal auf, sobald sie ins Bild kommen
+  if(bewegt&&'IntersectionObserver'in window)$$('.plans,.steps').forEach(function(g){
+    var teile=[].slice.call(g.children),reihe=g.matches('.plans')||g.scrollWidth>g.clientWidth+4||(teile[1]&&teile[1].offsetTop===teile[0].offsetTop);
+    if(g.getBoundingClientRect().top<innerHeight)return;
+    teile.forEach(function(e,i){e.classList.add('baut');if(reihe)e.style.setProperty('--nach',[0,.1,.18,.24][i%4]+'s')});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;(reihe?teile:[e.target]).forEach(function(x){x.classList.add('steht');var b=$('picture img',x);b&&b.addEventListener('transitionend',function(){x.classList.remove('baut','steht')},{once:true})});if(reihe)io.disconnect();else io.unobserve(e.target)})},{rootMargin:'0px 0px -20%'});
+    (reihe?[$('picture',teile[0])||g]:teile).forEach(function(e){io.observe(e)});
+  });
 
-  // Kopfzeile bekommt nach dem Kopfbild einen festen Grund
-  var kopf=$('header');if(kopf&&'IntersectionObserver'in window&&oben){var ks=function(){kopf.classList.toggle('fest',scrollY>Math.min(60,oben.offsetHeight*.06))};addEventListener('scroll',ks,{passive:true});ks()}
+  // Kontaktleiste auf dem Handy: erscheint nach dem Kopfbild, macht am Formular Platz
+  var l=$('.leiste'),oben=$('#top')||$('#oben'),unten=$('#kontakt'),chat;
+  if(l&&oben&&unten&&'IntersectionObserver'in window){var z={o:true,u:false},io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===unten)z.u=e.isIntersecting||e.boundingClientRect.top<0;else z.o=e.isIntersecting});var da=!z.o&&!z.u;l.classList.toggle('da',da);if(chat)chat.toggleAttribute('data-leiste',da)});io.observe(oben);io.observe(unten)}
+  // Chat-Knopf: gleiche Farbe wie die Seite, auf dem Handy fester Platz in der Kontaktleiste. Das Chatfenster selbst bleibt, wie es ist.
+  addEventListener('DOMContentLoaded',function(){
+    chat=$('[data-jenaisystems]');if(!chat||!chat.shadowRoot||!l)return;l.classList.add('mit-chat');chat.toggleAttribute('data-leiste',l.classList.contains('da'));
+    try{var f=new CSSStyleSheet();f.replaceSync(':host([data-theme="night"]) :is(.fab,.btn,.send){background:#e9b872;color:#241a0a}:host([data-theme="night"]) .av{background:rgba(233,184,114,.2);color:#e9b872}.fab{-webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .16s!important}.fab:active{transform:scale(.95)!important;background:#f2cf98!important}'+
+      '@media (max-width:900px){textarea{font-size:16px}:host([data-compact]) .fab{box-shadow:none!important;opacity:1!important}:host([data-compact]:not([data-leiste])) .fab{visibility:hidden;transform:translateY(90px)!important;transition:transform .28s cubic-bezier(.23,1,.32,1),visibility 0s .28s!important}:host([data-compact][data-leiste]) .fab{transition:transform .36s cubic-bezier(.23,1,.32,1)!important}.wrap{right:12px;bottom:calc(9px + env(safe-area-inset-bottom,0px))}}@media (prefers-reduced-motion:reduce){.fab{transition:none!important}}');
+      chat.shadowRoot.adoptedStyleSheets=[f]}catch(e){}
+  });
+
+  // Kopfzeile: oben scrollt sie mit der Seite weg und kann nichts überlagern. Danach fest und deckend:
+  // geht beim Runterscrollen, kommt beim Hochscrollen. Bleibt bei offenem Menü und bei Tastaturfokus stehen.
+  var kopf=$('header'),menue=$('#menu');
+  if(kopf&&oben){
+    var zuletzt=0,weg=0,art='',setze=function(a){if(a!==art){art=a;kopf.classList.toggle('fest',a!=='');kopf.classList.toggle('fort',a==='weg')}};
+    var ks=function(){
+      var y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight)),d=y-zuletzt,h=kopf.offsetHeight;zuletzt=y;
+      if(menue.classList.contains('open')||kopf.querySelector(':focus-visible')){if(y||art)setze('da');weg=0;if(!y)setze('');return}
+      if(y<1){weg=0;return setze('')}
+      if(art===''){if(y>h+8)setze('weg');return}
+      weg=d*weg<0?d:weg+d;if(weg>6)setze('weg');else if(weg<-6)setze('da');
+    };
+    addEventListener('scroll',ks,{passive:true});kopf.addEventListener('focusin',ks);new MutationObserver(ks).observe(menue,{attributes:true,attributeFilter:['class']});
+    zuletzt=scrollY;if(scrollY>0)setze('da');
+  }
 })();
