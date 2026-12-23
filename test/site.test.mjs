@@ -116,7 +116,7 @@ test('Unterseiten: Titel, Meta, Canonical, CSP, Rechtslinks, verlinkt und in der
   const sitemap = read('site/sitemap.xml');
   for (const f of ['ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html']) {
     const p = read(`site/${f}`);
-    assert.match(p, /<title>[^<]+Jena[^<]*<\/title>/);
+    assert.match(p, /<title>[^<]{15,70}JenAiSystems[^<]*<\/title>/);
     assert.match(p, /<meta name="description" content="[^"]{60,160}"/);
     assert.match(p, new RegExp(`<link rel="canonical" href="https://jenaisystems.com/${f}">`));
     assert.ok(p.includes(`connect-src 'self' https://api.web3forms.com https://jenaisystems-assistant.jenaisystems.workers.dev`), 'gleiche CSP');
@@ -170,5 +170,5 @@ test('Formular-Vorauswahl: jedes data-thema gibt es als Auswahl', () => {
 
 test('KI-Seite: Quellen, keine Rechtsberatung, Förderung nur als Möglichkeit', () => {
   const p = read('site/ki-fuer-unternehmen.html');
-  for (const s of ['57 %', '85 %', 'bitkom.org', 'foerderdatenbank.de', 'kann der Digitalbonus Thüringen infrage kommen', 'Rechtsanspruch besteht nicht', 'keine Rechtsberatung', 'nicht vorgeschrieben', 'Beispiel, erfunden']) assert.ok(p.includes(s), s);
+  for (const s of ['57 %', '85 %', 'bitkom.org', 'foerderdatenbank.de', 'Digitalbonus Thüringen infrage kommen', 'prüfen Sie bitte bei der Thüringer Aufbaubank', 'Rechtsanspruch besteht nicht', 'keine Rechtsberatung', 'nicht vorgeschrieben', 'Beispiel, erfunden']) assert.ok(p.includes(s), s);
 });

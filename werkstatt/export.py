@@ -58,5 +58,3 @@ for n in('p1','p2','p3','frage','erde','demo','demop','jtag'):
 for n in('p1','p2','p3'): satz(n+'_f',n,(560,1120),50,80)
 satz('frage_f','frage',(480,960),52); satz('jtag_f','jtag',(320,640),55); satz('erde_f','erde',(1200,2400),46,76)
 satz('demo_f','demo',(960,1920),58,82); satz('demop_f','demop',(1100,),56,80)
-if da('bus') and neu('bahn-640.avif','bus'):
-    im=Image.open('out/bus.png'); im=im.resize((640,round(im.height*640/im.width)),Image.LANCZOS); avif(im,'bahn-640.avif',58); im.save(O+'bahn-640.webp',quality=82,method=6); print('ok bahn',im.size)

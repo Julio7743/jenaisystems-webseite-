@@ -2,6 +2,7 @@ import sys
 from lib import *
 import lib
 putz=lambda c: mat(c,.9,bump=.35,scale=14)
+AUSLAGE=None
 def laden(x=0,y=0,s=1,stock=0):
     "Laden, 6 breit, Front bei y; stock = zusätzliche Etagen"
     with grp(x,y,0,0,s):
@@ -25,15 +26,18 @@ def laden(x=0,y=0,s=1,stock=0):
         for k in(-2.5,.5): box(k,-.03,.9,.12,.2,1.85,f)
         for z in(.88,2.66): box(-1,-.03,z,3.12,.2,.12,f)
         box(-1,-.03,.95,.07,.1,1.75,f); box(-1,-.12,.8,3.3,.4,.1,mat(MI,.7),.02)
-        box(-1,2.6,.36,3.6,.1,2.6,mat('#d99a4e',.9),0); box(-1,1.4,.36,3.6,2.4,.05,mat(HO,.6),0)
-        for z in(1.25,1.75,2.25):
-            box(-1,2.35,z,3.3,.4,.06,mat(HD,.6)); R=random.Random(int(z*7))
-            for i in range(9): ball(-2.45+i*.36,2.25,z+.13,.13,mat(R.choice(['#c9772c','#e0a04c','#a8571f']),.7),(1.15,.9,.75),12)
-        box(-1,.75,.4,2.9,.55,.68,mat(HO,.6),.02); box(-1,.6,1.08,3.0,.75,.06,mat(WH,.4),.02)
-        for i,(c,s) in enumerate((('#d98d3d',(1.5,.8,.7)),('#e8b765',(1,1,.7)),('#a8571f',(1.6,.7,.7)),('#f3d9b1',(1,1,.55)),('#d98d3d',(1,1,.8)))): ball(-2.1+i*.42,.5,1.24,.14,mat(c,.7),s,14)
-        figur(.0,1.35,.36,.12,WH,N2,'#5a3420',0,'wink',frisur='dutt',schuerze=BR)
-        licht(-1,1.0,2.75,130,r=.4); licht(1.8,1.2,2.6,45,r=.3)
-        for k in(-1.9,-.2): cyl(k,.7,2.5,.2,.18,mat(AM,.4,2),.07); tube([(k,.7,2.7),(k,.7,3.05)],.012,mat(N1))
+        if AUSLAGE: AUSLAGE() # andere Branche: Schaufenster aus runde5.py, ohne Brezel
+        else:
+            box(-1,2.6,.36,3.6,.1,2.6,mat('#d99a4e',.9),0); box(-1,1.4,.36,3.6,2.4,.05,mat(HO,.6),0)
+            for z in(1.25,1.75,2.25):
+                box(-1,2.35,z,3.3,.4,.06,mat(HD,.6)); R=random.Random(int(z*7))
+                for i in range(9): ball(-2.45+i*.36,2.25,z+.13,.13,mat(R.choice(['#c9772c','#e0a04c','#a8571f']),.7),(1.15,.9,.75),12)
+            box(-1,.75,.4,2.9,.55,.68,mat(HO,.6),.02); box(-1,.6,1.08,3.0,.75,.06,mat(WH,.4),.02)
+            for i,(c,s) in enumerate((('#d98d3d',(1.5,.8,.7)),('#e8b765',(1,1,.7)),('#a8571f',(1.6,.7,.7)),('#f3d9b1',(1,1,.55)),('#d98d3d',(1,1,.8)))): ball(-2.1+i*.42,.5,1.24,.14,mat(c,.7),s,14)
+            figur(.0,1.35,.36,.12,WH,N2,'#5a3420',0,'wink',frisur='dutt',schuerze=BR)
+            licht(-1,1.0,2.75,130,r=.4)
+            for k in(-1.9,-.2): cyl(k,.7,2.5,.2,.18,mat(AM,.4,2),.07); tube([(k,.7,2.7),(k,.7,3.05)],.012,mat(N1))
+        licht(1.8,1.2,2.6,45,r=.3)
         # Tür
         with grp(1.85,.12): 
             box(0,.0,.35,1.26,.08,2.4,mat(TE,.4,coat=.5),.02); box(0,-.05,1.15,.82,.05,1.35,mat('#ffb04f',.3,1.3),0); box(0,-.09,1.78,.86,.04,.05,f); ball(.5,-.1,1.35,.05,mat(AM,.25,metal=1)); box(0,-.09,.55,.8,.04,.38,mat(TD,.4),.02)
@@ -47,8 +51,9 @@ def laden(x=0,y=0,s=1,stock=0):
             cyl(X,-1.265,2.55,bw/2,.03,c,rx=pi/2,seg=24)
         tube([(-2.95,-1.27,2.66),(2.95,-1.27,2.66)],.03,mat(WH,.5))
         # Schild mit Brezel
-        tube([(-2.95,0,3.42),(-2.95,-.95,3.42)],.025,mat(N1)); cyl(-2.95,-.75,2.95-.12,.0,.0001,mat(N1)) if 0 else None
-        with grp(-2.95,-.72,2.98): cyl(0,0,-.06,.36,.07,mat(TD,.5),rx=pi/2,bev=.02); tube([(0,-.07,-.17),(.2,-.07,.02),(.12,-.07,.18),(-.02,-.07,.05),(-.17,-.07,-.13)],.035,mat('#d98d3d',.5)); tube([(0,-.08,-.17),(-.2,-.08,.02),(-.12,-.08,.18),(.02,-.08,.05),(.17,-.08,-.13)],.035,mat('#d98d3d',.5))
+        if not AUSLAGE: tube([(-2.95,0,3.42),(-2.95,-.95,3.42)],.025,mat(N1))
+        if not AUSLAGE:
+            with grp(-2.95,-.72,2.98): cyl(0,0,-.06,.36,.07,mat(TD,.5),rx=pi/2,bev=.02); tube([(0,-.07,-.17),(.2,-.07,.02),(.12,-.07,.18),(-.02,-.07,.05),(-.17,-.07,-.13)],.035,mat('#d98d3d',.5)); tube([(0,-.08,-.17),(-.2,-.08,.02),(-.12,-.08,.18),(.02,-.08,.05),(.17,-.08,-.13)],.035,mat('#d98d3d',.5))
         pflanze(2.72,-.45,0,1.5); pflanze(-2.7,-.5,0,1.25,'#3c8a5c'); 
         with grp(-.2,-1.55,0,.25): # Aufsteller
             for k in(-1,1): box(0,k*.14,.05,.6,.04,.95,mat(HD,.7),.01,rx=k*.16)
@@ -285,19 +290,19 @@ def firmenhaus(x=0,y=0):
 def laterne_w(x,y,z):
     m=mat(N1,.4,metal=.5); box(x,y-.2,z,.05,.4,.05,m); box(x,y-.4,z-.42,.2,.2,.32,mat('#ffc46a',.3,4),.02); box(x,y-.4,z-.1,.28,.28,.06,m); box(x,y-.4,z-.47,.26,.26,.05,m); licht(x,y-.45,z-.35,28,r=.1)
 # ---------- Stadt ----------
-def jentower(x,y,h=26,r=2.9,an=.55,rnd=4):
+def jentower(x,y,h=26,r=2.9,an=.55,rnd=4,e=.86,n=44):
     "Rundturm mit hellen Metallbändern, dunklen Fensterbändern, zurückgesetzter Krone und rot-weißer Antenne"
     with grp(x,y):
-        hell=mat('#d5dde3',.28,metal=.55,coat=.4); glas=mat('#1c2f45',.12,metal=.2,coat=1); R=random.Random(rnd); n=44; e=.86; k=int((h-1.2)/e)
+        hell=mat('#d5dde3',.28,metal=.55,coat=.4); glas=mat('#1c2f45',.12,metal=.2,coat=1); R=random.Random(rnd); k=int((h-1.2)/e); q_=e/.86
         cyl(0,0,0,r-.06,h,glas,seg=96)
         for i in range(k):
-            z=1.0+i*e; cyl(0,0,z,r+.02,.40,hell,seg=96,bev=.03); cyl(0,0,z+.4,r-.0,.03,mat('#8b98a5',.4,metal=.6),seg=96)
-            for j in range(n): a=j*2*pi/n; box((r-.045)*math.cos(a),(r-.045)*math.sin(a),z+.42,.07,.035,.44,mat('#93a1ae',.4,metal=.6),0,rot=a)
+            z=1.0+i*e; cyl(0,0,z,r+.02,.40*q_,hell,seg=96,bev=.03); cyl(0,0,z+.4*q_,r-.0,.03,mat('#8b98a5',.4,metal=.6),seg=96)
+            for j in range(n): a=j*2*pi/n; box((r-.045)*math.cos(a),(r-.045)*math.sin(a),z+.42*q_,.07,.035,.44*q_,mat('#93a1ae',.4,metal=.6),0,rot=a)
             j=0
             while j<n:
                 l=R.randint(1,6)
                 if R.random()<an:
-                    for q in range(l): a=(j+q+.5)*2*pi/n; box((r-.05)*math.cos(a),(r-.05)*math.sin(a),z+.43,.05,2*pi*r/n*.88,.42,mat(R.choice(['#ffa63e','#ffb95e','#ff9330']),.4,R.choice((.9,1.3,1.8))),0,rot=a)
+                    for q in range(l): a=(j+q+.5)*2*pi/n; box((r-.05)*math.cos(a),(r-.05)*math.sin(a),z+.43*q_,.05,2*pi*r/n*.88,.42*q_,mat(R.choice(['#ffa63e','#ffb95e','#ff9330']),.4,R.choice((.9,1.3,1.8))),0,rot=a)
                 j+=l+R.randint(1,3)
         cyl(0,0,h,r+.05,.22,hell,seg=96,bev=.04)
         for j in range(30): a=j*2*pi/30; cyl((r-.12)*math.cos(a),(r-.12)*math.sin(a),h+.2,.02,.42,mat('#aab6c1',.4,metal=.7),seg=6)

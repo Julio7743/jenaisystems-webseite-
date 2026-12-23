@@ -6,8 +6,8 @@
 <!-- Sicherheit: GitHub Pages kann keine HTTP-Header setzen, daher als meta. connect-src enthält Web3Forms (Formular) und den KI-Chat-Worker (Adresse wie CHAT_ENDPOINT in main.js). -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://jenaisystems-assistant.jenaisystems.workers.dev; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Website für Handwerker in Jena – JenAiSystems</title>
-<meta name="description" content="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab 490 € einmalig, zum Festpreis." data-vorlage="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab {{preis:website_start}} einmalig, zum Festpreis.">
+<title>Website für Handwerksbetriebe – JenAiSystems</title>
+<meta name="description" content="Website für Handwerksbetriebe: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab 490 € einmalig, zum Festpreis." data-vorlage="Website für Handwerksbetriebe: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab {{preis:website_start}} einmalig, zum Festpreis.">
 <!-- Kopf, Kontakt und Fuß: site-teile/ · Preise: content/preise.json · danach „npm run preise“ (siehe README). -->
 <link rel="canonical" href="https://jenaisystems.com/website-handwerker-jena.html">
 <meta name="robots" content="index,follow">
@@ -15,10 +15,10 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="JenAiSystems">
-<meta property="og:title" content="Website für Handwerker in Jena – JenAiSystems">
-<meta property="og:description" content="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab 490 € einmalig, zum Festpreis." data-vorlage="Website für Handwerksbetriebe in Jena: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab {{preis:website_start}} einmalig, zum Festpreis.">
+<meta property="og:title" content="Website für Handwerksbetriebe – JenAiSystems">
+<meta property="og:description" content="Website für Handwerksbetriebe: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab 490 € einmalig, zum Festpreis." data-vorlage="Website für Handwerksbetriebe: schnell, gut lesbar auf dem Handy, mit Anruf-Knopf und Google-Eintrag. Ab {{preis:website_start}} einmalig, zum Festpreis.">
 <meta property="og:url" content="https://jenaisystems.com/website-handwerker-jena.html">
-<meta property="og:image" content="https://jenaisystems.com/og.png?v=20261223h">
+<meta property="og:image" content="https://jenaisystems.com/og.png?v=20261223l">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="JenAiSystems: Websites und KI für Betriebe, aus Jena">
@@ -28,8 +28,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Website für Handwerker","url":"https://jenaisystems.com/website-handwerker-jena.html","provider":{"@type":"ProfessionalService","@id":"https://jenaisystems.com/#anbieter","name":"JenAiSystems","url":"https://jenaisystems.com/"},"areaServed":["DE","AT","CH"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Website für Handwerker","itemListElement":[{"@type":"Offer","url":"https://jenaisystems.com/#preise","itemOffered":{"@type":"Service","name":"Website Start","description":"Website mit 1–5 Seiten, Texte und Bildbearbeitung, Google-Unternehmensprofil, grundlegende Suchmaschinenoptimierung. Einmalig."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":490}},{"@type":"Offer","url":"https://jenaisystems.com/#preise","itemOffered":{"@type":"Service","name":"Rundum betreut","description":"Hosting, Updates, kleine Änderungen, Google-Beiträge, Antworten auf Bewertungen und Monatsbericht. Pro Monat."},"priceSpecification":{"@type":"UnitPriceSpecification","priceCurrency":"EUR","minPrice":69,"unitCode":"MON"}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jenaisystems.com/"},{"@type":"ListItem","position":2,"name":"Website für Handwerker","item":"https://jenaisystems.com/website-handwerker-jena.html"}]}]}
 </script>
-<script src="start.js?v=20261223h"></script>
-<link rel="stylesheet" href="style.css?v=20261223h">
+<script src="start.js?v=20261223l"></script>
+<link rel="stylesheet" href="style.css?v=20261223l">
 </head>
 <body data-thema-start="Neue Website">
 <!-- teil:kopf -->
@@ -38,6 +38,7 @@
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
   <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="kuppel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17a9 9 0 0 1 18 0zM12 8v9M7 9.6c-1 2-1.500 4.500-1.500 7.400M17 9.600c1 2 1.500 4.500 1.500 7.400M2 20h20M10.500 5.500h3"/></g></symbol>
   <symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#f3a83b"/><circle cx="28" cy="12.5" r="4.5" fill="#fffefa"/><path d="M16.5 34V13a3.5 3.5 0 0 1 7 0v21z" fill="#0f1c2e"/><path d="M20 4.5v5" stroke="#0f1c2e" stroke-width="1.8" stroke-linecap="round"/><path d="M5 34c4-4.6 7.6-6.4 11.5-6.6M23.5 27.4c3.9.2 7.5 2 11.5 6.6" stroke="#0f1c2e" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
 </svg>
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -64,7 +65,7 @@
 <section class="buehne sub" id="oben">
   <picture class="s-bild"><source type="image/avif" srcset="img/welt/z-holz-720.avif 720w, img/welt/z-holz-1440.avif 1440w" sizes="(max-width:900px) 100vw, 72vw"><img src="img/welt/z-holz-720.webp" alt="Werkstatt einer erfundenen Tischlerei: Eine Person hobelt an der Werkbank, dahinter hängt Werkzeug an der Wand, eine Katze schaut zu" width="1680" height="1080" fetchpriority="high" decoding="async"></picture>
   <div class="wrap b-text">
-    <h1>Website für Handwerker in Jena</h1>
+    <h1>Website für Handwerksbetriebe</h1>
     <p>Neue Kundschaft findet Sie und ruft an. Dazu ein gepflegter Google-Eintrag, zum Festpreis.</p>
     <div class="btns"><a class="btn btn-amber" href="#kontakt" data-thema="Neue Website">Website anfragen</a><a class="btn btn-line" href="#kontakt" data-thema="Kostenloser Website-Check">Kostenloser Website-Check</a></div>
   </div>
@@ -72,8 +73,8 @@
 
 <section class="papier teil">
   <div class="wrap zwei mittig">
-    <div><h2>Drei Dinge, die sofort klar sein müssen.</h2><p class="lead">Was Sie machen, wo Sie arbeiten und wie man Sie erreicht. Wer „Tischler Jena“ sucht, schaut oft auf dem Handy und entscheidet schnell.</p>
-    <ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Ihre Leistungen verständlich erklärt</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Ein Knopf zum Anrufen und ein einfaches Anfrageformular</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Ihr Einsatzgebiet, zum Beispiel Jena und Umgebung</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Echte Fotos Ihrer Arbeit, in Jena fotografiere ich auf Wunsch selbst</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Schnell geladen, barrierearm und ohne unnötige Tracker</span></li></ul></div>
+    <div><h2>Drei Dinge, die sofort klar sein müssen.</h2><p class="lead">Was Sie machen, wo Sie arbeiten und wie man Sie erreicht. Wer „Tischler in der Nähe“ sucht, schaut oft auf dem Handy und entscheidet schnell.</p>
+    <ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Ihre Leistungen verständlich erklärt</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Ein Knopf zum Anrufen und ein einfaches Anfrageformular</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Ihr Einsatzgebiet mit den Orten, in die Sie fahren</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Echte Fotos Ihrer Arbeit, rund um Jena fotografiere ich auf Wunsch selbst</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Schnell geladen, barrierearm und ohne unnötige Tracker</span></li></ul></div>
     <figure class="handy frei" aria-label="Beispiel: Website einer erfundenen Tischlerei auf dem Handy">
       <div class="h-in" aria-hidden="true">
         <div class="h-bar"><b>Tischlerei Beispiel</b><i></i></div>
@@ -92,7 +93,7 @@
     <figure class="profil" aria-label="Beispiel: Google-Eintrag einer erfundenen Tischlerei">
       <div aria-hidden="true">
         <img src="img/welt/z-holz-720.webp" alt="" width="720" height="463" loading="lazy" decoding="async">
-        <div class="pr-t"><b>Tischlerei Beispiel</b><span>Tischler in Jena</span><span class="pr-zeit"><i></i>Geöffnet bis 17 Uhr</span>
+        <div class="pr-t"><b>Tischlerei Beispiel</b><span>Tischler in Ihrer Stadt</span><span class="pr-zeit"><i></i>Geöffnet bis 17 Uhr</span>
         <div class="pr-k"><span><svg><use href="#phone"/></svg>Anrufen</span><span><svg><use href="#arrow"/></svg>Website</span></div></div>
       </div>
       <figcaption><span class="stamp">Beispiel, erfunden</span></figcaption>
@@ -119,7 +120,7 @@
 <section class="papier teil dicht">
   <div class="wrap">
     <h2>So läuft es ab</h2>
-    <ol class="steps flach drei"><li><picture><source type="image/avif" srcset="img/welt/s1-480.avif 480w, img/welt/s1-960.avif 960w" sizes="(max-width:900px) 130px, 380px"><img src="img/welt/s1-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Kennenlernen</h3><p>Zuerst ein kostenloses Erstgespräch am Telefon, in Jena gern bei Ihnen im Betrieb.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s2-480.avif 480w, img/welt/s2-960.avif 960w" sizes="(max-width:900px) 130px, 380px"><img src="img/welt/s2-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Entwurf</h3><p>Dann sehen Sie einen ersten Entwurf als Link im Browser und bekommen ein Angebot mit Festpreis.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s3-480.avif 480w, img/welt/s3-960.avif 960w" sizes="(max-width:900px) 130px, 380px"><img src="img/welt/s3-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Entscheiden</h3><p>Erst dann entscheiden Sie. Sagen Sie Ja, setze ich um.</p></div></li></ol>
+    <ol class="steps flach drei"><li><picture><source type="image/avif" srcset="img/welt/s1-480.avif 480w, img/welt/s1-960.avif 960w" sizes="(max-width:900px) 130px, 380px"><img src="img/welt/s1-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Kennenlernen</h3><p>Zuerst ein kostenloses Erstgespräch am Telefon, rund um Jena gern auch bei Ihnen im Betrieb.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s2-480.avif 480w, img/welt/s2-960.avif 960w" sizes="(max-width:900px) 130px, 380px"><img src="img/welt/s2-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Entwurf</h3><p>Dann sehen Sie einen ersten Entwurf als Link im Browser und bekommen ein Angebot mit Festpreis.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s3-480.avif 480w, img/welt/s3-960.avif 960w" sizes="(max-width:900px) 130px, 380px"><img src="img/welt/s3-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Entscheiden</h3><p>Erst dann entscheiden Sie. Sagen Sie Ja, setze ich um.</p></div></li></ol>
   </div>
 </section>
 
@@ -138,7 +139,7 @@
     <div class="k-t">
       <h2 id="kontakt-h">Schreiben Sie mir oder rufen Sie an.</h2>
       <p class="lead">Sie landen direkt bei mir, nicht in einer Warteschleife. Ich melde mich in der Regel innerhalb eines Werktags.</p>
-      <p class="k-ort">In Jena und Umgebung auch vor Ort, sonst per Telefon und E-Mail in Deutschland, Österreich und der Schweiz.</p>
+      <p class="k-ort">Per Telefon und E-Mail in ganz Deutschland, Österreich und der Schweiz. Rund um Jena auch vor Ort.</p>
       <div class="ways">
         <a class="way" data-k-wrap="telefon" data-k="telefon-btn" href="tel:+4915734425980"><svg aria-hidden="true"><use href="#phone"/></svg><span><small>Anrufen</small><b>+49 157 34425980</b></span></a>
         <a class="way" data-k="email-btn" href="mailto:info@jenaisystems.com"><svg aria-hidden="true"><use href="#mail"/></svg><span><small>E-Mail schreiben</small><b>info@jenaisystems.com</b></span></a>
@@ -199,12 +200,12 @@
     <div class="f-grid">
       <div>
         <a class="brand" href="index.html#top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Jen<i>AiSystems</i></span></a>
-        <p>Websites für kleine Betriebe und KI für Unternehmen. Aus Jena, persönlich von Julian Köbele.</p>
+        <p>Websites für kleine Betriebe und KI für Unternehmen. Persönlich von Julian Köbele aus Jena.</p>
         <p class="f-contact"><a data-k="email" href="mailto:info@jenaisystems.com">info@jenaisystems.com</a><br><span data-k-wrap="telefon"><a data-k="telefon" href="tel:+4915734425980">+49 157 34425980</a></span></p>
       </div>
       <nav class="f-links" aria-label="Fußzeile">
         <div><b>Website &amp; Sichtbarkeit</b><a href="index.html#leistungen">Leistungen</a><a href="index.html#preise">Preise</a><a href="index.html#check">Website-Check</a><a href="website-handwerker-jena.html">Website für Handwerker</a></div>
-        <div><b>KI für Unternehmen</b><a href="ki-fuer-unternehmen.html#ki-check">KI-Check</a><a href="ki-fuer-unternehmen.html#angebote">Alle KI-Angebote</a><a href="ki-chatbot-jena.html">KI-Chatbot Jena</a><a href="index.html#demo">Demo</a></div>
+        <div><b>KI für Unternehmen</b><a href="ki-fuer-unternehmen.html#ki-check">KI-Check</a><a href="ki-fuer-unternehmen.html#angebote">Alle KI-Angebote</a><a href="ki-chatbot-jena.html">KI-Chatbot</a><a href="index.html#demo">Demo</a></div>
         <div><b>JenAiSystems</b><a href="index.html#ueber-mich">Über mich</a><a href="index.html#faq">Fragen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
       </nav>
     </div>
@@ -216,7 +217,7 @@
   <a class="l-anf" href="#kontakt">Anfragen</a>
 </div>
 <!-- /teil:fuss -->
-<script src="welt.js?v=20261223h" defer></script>
-<script src="main.js?v=20261223h" defer></script>
+<script src="welt.js?v=20261223l" defer></script>
+<script src="main.js?v=20261223l" defer></script>
 </body>
 </html>

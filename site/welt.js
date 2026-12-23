@@ -23,10 +23,32 @@
   'if(D>.5){float x=max(length(dFdx(u)*R),length(dFdy(u)*R));float y=min(length(dFdx(u)*R),length(dFdy(u)*R));s*=smoothstep(.1,.32,y/x);}\n'+
   'o=vec4(l*s,s);}';
 
-  function Bild(canvas){
+  /* Kopfbild: eigener Schattierer. Texturen: A Licht, B dunkel, T Tiefe, G0/G1 Tag im Schatten/in der Sonne, MA/MB Schattenmasken, SN Schnee */
+  var FSH='#version 300 es\nprecision highp float;in vec2 u;in float t;uniform sampler2D A,B,T,G0,G1,MA,MB,SN;uniform float M,Z,a,ti;uniform vec3 C;uniform vec2 R,K,Q;uniform vec4 hz,sl;uniform vec3 ka,kb,h0,h1,h2,so;out vec4 o;\n'+
+  'float tief(vec2 p){float m=textureLod(T,vec2(p.x,1.-p.y),0.).r;return m*Q.x+Q.y*step(.02,m);}\n'+
+  'vec2 suche(vec2 p){vec2 c=C.xy*K*.5;if(dot(c,c)<1e-7)return p;float h=Q.x+Q.y,d=h/16.,q=h;for(int i=0;i<16;i++){if(tief(p+c*q)>=q)break;q-=d;}q=max(q,0.);float a=q,b=min(q+d,h);for(int i=0;i<5;i++){float e=(a+b)*.5;if(tief(p+c*e)>=e)a=e;else b=e;}return p+c*a;}\n'+
+  'float zu(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+
+  'float ra(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(zu(i),zu(i+vec2(1,0)),f.x),mix(zu(i+vec2(0,1)),zu(i+vec2(1,1)),f.x),f.y);}\n'+
+  'float wo(vec2 p){float s=0.,w=.5;for(int i=0;i<5;i++){s+=w*ra(p);p=p*2.03+vec2(17.,9.);w*=.5;}return s;}\n'+
+  // Himmel: y von oben, 0 oben bis 1 am Horizont
+  'vec3 him(vec2 x){float y=clamp((1.-x.y)/.6,0.,1.);vec3 c=mix(h0,h1,smoothstep(0.,.62,y));c=mix(c,h2,smoothstep(.5,1.,y));vec2 e=(x-sl.xy)*R;float d=length(e);c+=so*vec3(1.,.84,.6)*(exp(-d*d*26.)*.3+exp(-d*5.)*.14)*sl.z;c=mix(c,max(c,vec3(1.22,1.13,.96)*mix(vec3(1.),so,.75)),(smoothstep(.0285,.0262,d)+exp(-max(d-.027,0.)*46.)*.42)*sl.z);'+
+  'vec2 p=x*R*vec2(2.1,4.6)+vec2(ti*.35,0.);float n=wo(p+wo(p*1.7)*.6);float k=smoothstep(.47,.78,n)*smoothstep(1.02,.55,y)*smoothstep(-.1,.3,y);vec3 w=mix(vec3(1.),so*vec3(1.,.9,.82),.55)*(.86+.22*smoothstep(.5,.7,wo(p+vec2(-.12,.2))));return mix(c,w,k*.72);}\n'+
+  'vec3 nacht(vec2 x){float y=clamp((1.-x.y)/.6,0.,1.);vec3 c=mix(vec3(.022,.04,.09),vec3(.075,.13,.25),y*y);vec2 g=x*R*70.,i=floor(g);float s=zu(i);vec2 f=fract(g)-.5-(vec2(zu(i+3.),zu(i+7.))-.5)*.7;c+=vec3(1.,.94,.82)*step(.955,s)*exp(-dot(f,f)*mix(260.,90.,zu(i+5.)))*(.35+.65*zu(i+9.))*(1.-y*.8);'+
+  'float m=wo(x*R*3.+4.),b=(x.x*.8+x.y-1.15);c+=vec3(.16,.17,.26)*exp(-b*b*26.)*m*m*1.3*(1.-y);vec2 e=(x-sl.xy)*R;float d=length(e);c+=vec3(.55,.6,.72)*(exp(-d*d*60.)*.26+exp(-d*6.)*.12)*sl.w;float mo=.93-.16*smoothstep(.4,.62,wo(e*70.+3.));c=mix(c,vec3(.97,.95,.9)*mo,smoothstep(.0245,.0225,d)*sl.w);return c;}\n'+
+  'void main(){vec2 x=suche(u),v=vec2(x.x,1.-x.y);vec3 l=texture(A,v).rgb,d=texture(B,v).rgb;\n'+
+  'float f=texture(T,v).g,g=smoothstep(f,f+.09,Z),k=fract(sin(dot(floor(v*vec2(90.,54.)),vec2(12.99,78.23)))*43758.5);\n'+
+  'g*=1.-.55*step(.86,k)*(1.-smoothstep(f+.09,f+.2,Z));\n'+
+  'vec3 b=max(l-d,0.),c=mix(d,l,g);vec4 sn=texture(SN,v)*hz.w;c=c*(1.-sn.a)+min(sn.rgb*vec3(1.24,1.15,1.05),sn.a)*mix(.62,1.,g);\n'+
+  'if(hz.x+hz.y>0.){vec4 s0=texture(G0,v),s1=texture(G1,v);\n'+
+  'if(hz.x>0.){float m=mix(dot(texture(MA,v).rgb,ka),dot(texture(MB,v).rgb,kb),hz.z);vec3 q=s0.rgb+max(s1.rgb-s0.rgb,-.1)*m*so;q=q*(1.-sn.a)+vec3(.9,.94,1.)*(.6+.42*m*so)*sn.a;'+
+  'c=mix(c,q+him(x)*(1.-s0.a),hz.x);}\n'+
+  'if(hz.y>0.){vec3 q=(d-sn.a*d)*vec3(.4,.49,.74)*s0.a+sn.rgb*vec3(.36,.44,.68)+b*1.02*s0.a*(1.-sn.a*.8)+nacht(x)*(1.-s0.a);c=mix(c,q,hz.y);}}\n'+
+  'o=vec4(c,1.)*a;}';
+
+  function Bild(canvas,held){
     var g=canvas.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'low-power'});if(!g)return null;
     function sh(t,s){var x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw g.getShaderInfoLog(x);return x}
-    var P=g.createProgram();try{g.attachShader(P,sh(g.VERTEX_SHADER,VS));g.attachShader(P,sh(g.FRAGMENT_SHADER,FS))}catch(e){return null}
+    var P=g.createProgram();try{g.attachShader(P,sh(g.VERTEX_SHADER,VS));g.attachShader(P,sh(g.FRAGMENT_SHADER,held?FSH:FS))}catch(e){return null}
     g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return null;g.useProgram(P);
     var nx=200,ny=124,v=new Float32Array((nx+1)*(ny+1)*2),ix=new Uint16Array(nx*ny*6),i=0,x,y;
     for(y=0;y<=ny;y++)for(x=0;x<=nx;x++){v[i++]=x/nx;v[i++]=y/ny}
@@ -34,7 +56,8 @@
     g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,v,g.STATIC_DRAW);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,ix,g.STATIC_DRAW);
     g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'p');g.vertexAttribPointer(g.getAttribLocation(P,'p'),2,g.FLOAT,false,0,0);
     g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
-    var U={};['O','T','C','V','K','Q','S','A','B','M','Z','a','E','D','L','W','R','N','F'].forEach(function(n){U[n]=g.getUniformLocation(P,n)});g.uniform1i(U.A,0);g.uniform1i(U.B,1);g.uniform1i(U.T,2);
+    var U={};['O','T','C','V','K','Q','S','A','B','M','Z','a','E','D','L','W','R','N','F','hz','sl','ka','kb','h0','h1','h2','so','ti'].forEach(function(n){U[n]=g.getUniformLocation(P,n)});g.uniform1i(U.A,0);g.uniform1i(U.B,1);g.uniform1i(U.T,2);
+    if(held){var leer=g.createTexture();g.bindTexture(g.TEXTURE_2D,leer);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4));['G0','G1','MA','MB','SN'].forEach(function(n,i){g.uniform1i(g.getUniformLocation(P,n),4+i);g.activeTexture(g.TEXTURE4+i);g.bindTexture(g.TEXTURE_2D,leer)})}
     return{g:g,U:U,n:ix.length,verloren:function(){return g.isContextLost()},
       textur:function(b){var t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,b);
         g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);return t},
@@ -46,92 +69,139 @@
       zeichne:function(){g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0)}}
   }
   function lade(src){return fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return createImageBitmap(b,{colorSpaceConversion:'none'})})}
-  function quelle(i){return i.currentSrc?Promise.resolve(i.currentSrc):i.decode().then(function(){return i.currentSrc})}
+  function quelle(i){if(i.loading==='lazy')i.loading='eager';return i.currentSrc?Promise.resolve(i.currentSrc):i.decode().then(function(){return i.currentSrc})}
 
-  /* Kopfbild: Die Lichter gehen an. Danach folgt ein warmer Lichtschein dem Zeiger, ein Tippen schickt eine Welle durch die Stadt. */
+  /* Kopfbild: Die Lichter gehen an. Tageszeit und Schnee entstehen in derselben Szene:
+     Tag = Bild im Schatten + Bild in der Sonne, gemischt über gerenderte Schattenmasken für 24 Sonnenstände. */
   var held=$('.buehne:not(.sub)');
-  if(held&&!ruhig)(function(){
-    var c=$('.b-licht',held),b=c&&Bild(c),hell=$('.b-hell',held),dunkel=$('.b-dunkel',held),hoch=matchMedia('(max-aspect-ratio: 3/5)');
-    function ende(){H.classList.remove('abend');H.classList.add('an');if(c)c.remove()}
-    if(!b)return ende();
-    var fertig=false,not=setTimeout(function(){if(!fertig){fertig=true;ende()}},4500);
+  if(held)(function(){
+    var c=$('.b-licht',held),hell=$('.b-hell',held),dunkel=$('.b-dunkel',held),hoch=matchMedia('(max-width: 700px)'),b=null,laedt=null,fertig=false,not;
+    var winter=[11,0,1].indexOf(new Date().getMonth())>=0,ABEND=.755,leiste=$('.b-leiste',held),regler=$('.tageszeit',held);
+    function szene(p){return JSON.parse(c.getAttribute(p?'data-hoch':'data-quer'))}
+    function ende(){clearTimeout(not);H.classList.remove('abend','taghell','daemmer');H.classList.add('an');b=null;if(c)c.hidden=true;if(regler)regler.hidden=true}
+    function anfang(){b=c&&Bild(c,true);if(b)return true;ende();return false}
+    var B,g,U,Z=0,t0=0,ziel=[0,0],ist=[0,0],laeuft=false,sicht=true;
+    var mit=$$('.leben',held),zuvor=0,zaeh=0,traege=0; // Schwache Grafikkarte: weniger Bildpunkte, dann Ruhe
+    var zeit=ABEND,zeitZiel=ABEND,schnee=0,zug=false;
+
     function start(){
-      var p=hoch.matches,d=(p?c.dataset.hoch:c.dataset.quer).split(',').map(Number);
-      return Promise.all([quelle(hell).then(lade),quelle(dunkel).then(lade),lade(p?c.dataset.karteHoch:c.dataset.karteQuer)]).then(function(x){return{t:x.map(b.textur),av:x[0].width/x[0].height,v:[-2*d[0],-2*d[1]*(x[0].width>x[0].height?x[0].width/x[0].height:1)],k:d[2],q:[1/d[3]-1/d[4],1/d[4]],pos:[d[5],d[6]],p:p,g:x[0].width,b:x[0]}});
+      var p=hoch.matches,s=szene(p),d=s.lage;
+      return Promise.all([quelle(hell).then(lade),quelle(dunkel).then(lade),lade(s.karte)]).then(function(x){return{s:s,t:x.map(b.textur),av:x[0].width/x[0].height,v:[-2*d[0],-2*d[1]*(x[0].width>x[0].height?x[0].width/x[0].height:1)],k:d[2],q:[1/d[3]-1/d[4],1/d[4]],pos:[d[5],d[6]],p:p,b:x[0],m:[],tag:null}});
     }
-    var B,g=b.g,U=b.U,Z=0,t0=0,ziel=[0,0],ist=[0,0],licht=[.5,.5,0],lz=0,welle=[0,0,-1],wt=0,laeuft=false,sicht=true,fl=new Float32Array(12),fi=[0,0,0],fz=[0,0,0];
-    var mit=$$('.leben,.sternbild',held);
-    var zuvor=0,zaeh=0; // Schwache Grafikkarte: Nach vielen langsamen Bildern bleibt die Stadt stehen, statt zu ruckeln
+    /* ---- Tageszeit ---- */
+    // [Zeitpunkt, Himmel oben, Mitte, Horizont, Sonnenfarbe]
+    var HIM=[[0,[142,164,194],[222,200,188],[250,214,172],[1.1,.88,.68]],[.09,[128,168,200],[192,212,218],[250,228,196],[1.08,.96,.83]],[.24,[104,154,194],[162,198,216],[220,230,230],[1.04,.99,.93]],[.42,[98,150,194],[156,194,214],[216,228,230],[1.04,.99,.94]],[.57,[104,142,182],[184,196,202],[244,216,180],[1.12,.93,.73]],[.67,[70,92,134],[168,154,164],[240,184,142],[1.16,.77,.55]],[.74,[32,46,78],[92,100,134],[222,172,146],[1.06,.66,.5]]];
+    function misch(a,b_,u){return a.map(function(x,i){return x+(b_[i]-x)*u})}
+    function himmel(t){var i=0;while(i<HIM.length-2&&HIM[i+1][0]<t)i++;var a=HIM[i],e=HIM[i+1],u=klemm((t-a[0])/(e[0]-a[0]),0,1);return[1,2,3,4].map(function(k){return misch(a[k],e[k],u)})}
+    function weich(a,e,x){x=klemm((x-a)/(e-a),0,1);return x*x*(3-2*x)}
+    function pfad(t){return t<.74?Math.sin(Math.PI*Math.pow(t/.74,.94)):.78*Math.sin(Math.PI*.62*(t-.74)/.26)}
+    var NAME=[[.13,'Morgen'],[.34,'Vormittag'],[.44,'Mittag'],[.62,'Nachmittag'],[.84,'Abend'],[2,'Nacht']],ri=regler&&$('input',regler),wort=regler&&$('.zeitwort',regler);
+    function tagLaden(){
+      var X=B;if(!X||X.tag)return X&&X.tag;var s=X.s,z=s.zeit;regler.classList.add('laedt');
+      return X.tag=Promise.all([lade(z+'0.avif'),lade(z+'1.avif'),lade(z+'-s4.avif')]).then(function(x){if(X!==B)return;X.g0=b.textur(x[0]);X.g1=b.textur(x[1]);X.m[4]=b.textur(x[2]);regler.classList.remove('laedt');los();
+        return [6,2,7,1,3,5,0].reduce(function(v,i){return v.then(function(){return lade(z+'-s'+i+'.avif').then(function(q){if(X===B&&b){X.m[i]=b.textur(q);los()}})})},Promise.resolve())}).catch(function(){regler.classList.remove('laedt');X.tag=null});
+    }
+    function stelleZeit(t,sofort){zeitZiel=klemm(t,0,1);if(sofort||ruhig||!sicht)zeit=zeitZiel;if(!sicht&&B)zeigeZeit();los()}
+    function zeigeZeit(){
+      ri.value=Math.round((zug?zeitZiel:zeit)*1000);
+      var n=NAME.filter(function(x){return zeitZiel<x[0]})[0][1],u=6.5+zeitZiel*17;if(wort.textContent!==n)wort.textContent=n;ri.setAttribute('aria-valuetext',n+', etwa '+Math.floor(u)+' Uhr');
+      var tw=B&&B.g0?1-weich(.6,.74,zeit):0,hellT=tw>.86;if(held.hellT!==hellT){held.hellT=hellT;H.classList.toggle('taghell',hellT)}var dm=tw>.02&&!hellT;if(held.dm!==dm){held.dm=dm;H.classList.toggle('daemmer',dm)}
+      return tw;
+    }
+    if(ri){
+      ri.addEventListener('pointerdown',function(){zug=true;wecke()});addEventListener('pointerup',function(){if(!zug)return;zug=false;raste()});addEventListener('pointercancel',function(){zug=false});
+      ['pointerenter','focus'].forEach(function(e){ri.addEventListener(e,function(){wecke().then(tagLaden)})});
+      ri.addEventListener('input',function(){var w=ri.value/1000;zug=zug||!B;zeitZiel=w;wecke().then(function(){tagLaden();stelleZeit(w)})});
+      ri.addEventListener('keydown',function(e){var k={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-4,PageUp:4,Home:-99,End:99}[e.key];if(!k)return;e.preventDefault();var n=zeitZiel+k*.74/23;wecke().then(function(){tagLaden();stelleZeit(n);if(zeitZiel<.7)raste()})});
+      // Nach dem Loslassen gleitet die Sonne an den nächsten gerenderten Stand, dort sind die Schatten gestochen scharf
+      var raste=function(){if(zeitZiel<.7){var f=Math.round(zeitZiel/.74*23);stelleZeit(f/23*.74)}else los()};
+    }
+
     function male(jetzt){
-      if(zuvor&&jetzt-zuvor<120)zaeh=Math.max(0,zaeh+(jetzt-zuvor>26?1:-.5));zuvor=jetzt;if(zaeh>24)ziel=[0,0];
-      laeuft=false;if(b.verloren())return ende();
-      if(!t0)t0=jetzt;var z=(jetzt-t0)/3400;Z=z>=1?1.3:z*1.12;
-      ist[0]+=(ziel[0]-ist[0])*.07;ist[1]+=(ziel[1]-ist[1])*.07;licht[2]+=(lz-licht[2])*.08;if(wt)welle[2]=(jetzt-wt)/1100;if(welle[2]>1){welle[2]=-1;wt=0}
-      var glimmt=false;for(var i=0;i<3;i++){var u=fz[i]-fi[i];if(Math.abs(u)>.01){fi[i]+=klemm(u,-.045,.045);glimmt=true}else fi[i]=fz[i]}
-      g.uniform4fv(U.N,fl);g.uniform3fv(U.F,fi);
-      b.groesse(B.av,B.pos[0],B.pos[1],2400);var s=b.s,o=b.o;
+      laeuft=false;if(!b)return;if(b.verloren())return ende();
+      if(zuvor&&jetzt-zuvor<400){var dt=jetzt-zuvor;zaeh=Math.max(0,zaeh+(dt>40?2:dt>26?1:-.5))}zuvor=jetzt;
+      if(zaeh>24){zaeh=0;traege++;ziel=[0,0];H.classList.toggle('sparsam',traege>0)}
+      if(!t0)t0=jetzt;var z=ruhig?1:(jetzt-t0)/4200;Z=z>=1?1.3:z*1.12;var f=ruhig?1:.045;
+      ist[0]+=(ziel[0]-ist[0])*f;ist[1]+=(ziel[1]-ist[1])*f;
+      zeit+=(zeitZiel-zeit)*(ruhig?1:zug?.3:.09);if(Math.abs(zeitZiel-zeit)<.0006)zeit=zeitZiel;
+      var sn=B.sn?1:0;schnee+=(sn-schnee)*(ruhig?1:.03);if(Math.abs(sn-schnee)<.01)schnee=sn;
+      b.groesse(B.av,B.pos[0],B.pos[1],traege?traege>1?800:1200:2400);var s=b.s,o=b.o;
       g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
       g.uniform3f(U.C,ist[0],ist[1],0);g.uniform2f(U.V,B.v[0],B.v[1]);var kx=B.av>1?B.k/18:B.k/18/B.av;g.uniform2f(U.K,kx,kx*B.av);g.uniform2f(U.Q,B.q[0],B.q[1]);
       g.uniform2f(U.S,s[0]*1.012,s[1]*1.012);g.uniform2f(U.O,o[0],o[1]);
-      var mv=(-2.15*ist[0]).toFixed(3)+'% '+(2.15*B.av*ist[1]).toFixed(3)+'%';if(mv!==mit.v){mit.v=mv;mit.forEach(function(e){e.style.translate=mv})} // Rauch, Bahn und Sternbild gehen mit dem Haus mit
-      g.uniform1f(U.M,1);g.uniform1f(U.Z,Z);g.uniform1f(U.a,1);g.uniform1f(U.E,0);g.uniform1f(U.D,0);g.uniform3fv(U.L,licht);g.uniform3fv(U.W,welle);g.uniform2f(U.R,B.av>1?B.av:1,B.av>1?1:1/B.av);
+      var mv=(-2.15*ist[0]).toFixed(3)+'% '+(2.15*B.av*ist[1]).toFixed(3)+'%';if(mv!==mit.v){mit.v=mv;mit.forEach(function(e){e.style.translate=mv})} // Der Rauch geht mit dem Haus mit
+      g.uniform1f(U.M,1);g.uniform1f(U.Z,Z);g.uniform1f(U.a,1);g.uniform2f(U.R,B.av>1?B.av:1,B.av>1?1:1/B.av);
+      // Tageszeit
+      var tw=ri?zeigeZeit():0,nw=B.g0?weich(.79,.95,zeit):0,hi=himmel(zeit),fm=klemm(zeit/.74,0,1)*23,m0=Math.floor(fm),m1=Math.min(23,m0+1);
+      function maske(n){var k=Math.floor(n/3);if(B.m[k])return[k,n%3];for(var q=1;q<8;q++){if(B.m[k-q])return[k-q,2];if(B.m[k+q])return[k+q,0]}return[4,1]}
+      if(tw>0){var A=maske(m0),E=maske(m1),K=[[1,0,0],[0,1,0],[0,0,1]];b.an(6,B.m[A[0]]);b.an(7,B.m[E[0]]);g.uniform3fv(U.ka,K[A[1]]);g.uniform3fv(U.kb,K[E[1]])}
+      if(B.g0){b.an(4,B.g0);b.an(5,B.g1)}
+      g.uniform4f(U.hz,tw,nw,fm-m0,schnee);hi.slice(0,3).forEach(function(q,i){g.uniform3f(U['h'+i],q[0]/255,q[1]/255,q[2]/255)});g.uniform3fv(U.so,hi[3]);
+      var gs=gestirn();g.uniform4f(U.sl,gs[0],gs[1],weich(0,.05,zeit)*(1-weich(.7,.735,zeit)),weich(.775,.84,zeit));g.uniform1f(U.ti,zeit*3);
+      if(B.sn)b.an(8,B.sn);
       b.an(0,B.t[0]);b.an(1,B.t[1]);b.an(2,B.t[2]);b.zeichne();
-      if(z<1||wt||glimmt||Math.abs(ziel[0]-ist[0])+Math.abs(ziel[1]-ist[1])>.004||Math.abs(lz-licht[2])>.01)los();
+      if(z<1||zeit!==zeitZiel||schnee!==sn||Math.abs(ziel[0]-ist[0])+Math.abs(ziel[1]-ist[1])>.004)los();else zuvor=0;
     }
-    function los(){if(!laeuft&&sicht&&B){laeuft=true;requestAnimationFrame(male)}}
-    start().then(function(x){if(fertig)return;fertig=true;clearTimeout(not);B=x;H.classList.add('faengt-an');los();
-      setTimeout(function(){H.classList.add('an')},1500);setTimeout(leben,3600);
-      new IntersectionObserver(function(e){sicht=e[0].isIntersecting;stand();los()}).observe(held);
-      addEventListener('resize',function(){if(hoch.matches!==B.p){var alt=B;start().then(function(n){alt.t.forEach(function(t){g.deleteTexture(t)});B=n;fi=[0,0,0];fz=[0,0,0];figuren();los()})}else los()});
-      function ort(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=1-(e.clientY-r.top)/r.height;return[((x*2-1-b.o[0])/b.s[0]+1)/2,((y*2-1-b.o[1])/b.s[1]+1)/2,x,y]}
+    // Sonne und Mond ziehen im freien Himmel zwischen Überschrift und Turm ihren Bogen, hinter den Häusern
+    function gestirn(){var q=B.p,x=q?.1+zeit*.8:innerWidth<innerHeight*1.05?.72+zeit*.12:.5+zeit*.27,y=q?.605+.05*pfad(zeit):.69+.15*pfad(zeit);return[((x*2-1-b.o[0])/b.s[0]+1)/2,((y*2-1-b.o[1])/b.s[1]+1)/2]}
+    function los(){if(!laeuft&&sicht&&B&&b){laeuft=true;requestAnimationFrame(male)}}
+    function ort(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=1-(e.clientY-r.top)/r.height;return[((x*2-1-b.o[0])/b.s[0]+1)/2,((y*2-1-b.o[1])/b.s[1]+1)/2,x,y]}
+
+    // Wer Bewegung reduziert hat, sieht das Standbild. Erst wenn er selbst etwas verstellt, wird die Szene lebendig, ohne Eigenbewegung.
+    function wecke(){
+      if(laedt)return laedt;if(!anfang())return laedt=Promise.resolve();g=b.g;U=b.U;b.s=[1,1];b.o=[0,0];
+      return laedt=start().then(function(x){if(!b||(fertig&&!ruhig))return;fertig=true;clearTimeout(not);B=x;H.classList.add(ruhig?'wach':'faengt-an');los();
+        new IntersectionObserver(function(e){sicht=e[0].isIntersecting;stand();los()}).observe(held);
+        addEventListener('resize',function(){if(!b)return;if(hoch.matches!==B.p){var alt=B;start().then(function(n){alt.t.concat(alt.m,[alt.g0,alt.g1,alt.sn]).forEach(function(t){t&&g.deleteTexture(t)});B=n;figuren();if(winter)schneeLaden();if(zeitZiel!==ABEND)tagLaden();los()})}else los()});
+        if(winter)setTimeout(schneeLaden,ruhig?0:1200);if(!ruhig)beginne()});
+    }
+    function schneeLaden(){var X=B;lade(X.s.schnee).then(function(q){if(X===B&&b){X.sn=b.textur(q);los()}}).catch(function(){})}
+    // Leiser Schneefall auf einer eigenen kleinen Zeichenfläche. Pausenknopf, Notbremse und verdeckte Seite halten ihn an.
+    function flocken(){
+      var e=document.createElement('canvas'),x=e.getContext('2d'),F=[],w,h,z=0,an=false;e.className='flocken';$('.b-bild',held).appendChild(e);
+      function mass(){var r=e.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);w=e.width=Math.round(r.width*d);h=e.height=Math.round(r.height*d);x.fillStyle='#fff';if(F.length)return;for(var i=0,n=innerWidth<700?22:36;i<n;i++){var t=Math.random();F.push([Math.random(),Math.random(),(.8+1.7*t*t)*d,.02+.03*t,Math.random()*6.3,.3+.5*t])}}
+      function bild(j){if(!lebt()||traege){an=false;if(traege)e.remove();return}var dt=Math.min(.05,(j-z)/1000);z=j;x.clearRect(0,0,w,h);
+        F.forEach(function(f){f[1]+=f[3]*dt;f[0]+=Math.sin(j/2600+f[4])*.00025+.00004;if(f[1]>1.02){f[1]=-.02;f[0]=Math.random()}if(f[0]>1.01)f[0]=-.01;x.globalAlpha=f[5]*Math.min(1,(1.0-f[1])*5);x.beginPath();x.arc(f[0]*w,f[1]*h,f[2],0,6.3);x.fill()});requestAnimationFrame(bild)}
+      flocken.los=function(){if(!an&&!traege&&lebt()){an=true;z=performance.now();requestAnimationFrame(bild)}};mass();addEventListener('resize',mass);flocken.los();
+    }
+    function beginne(){
+      knopf();
+      if(winter)setTimeout(flocken,2600);
+      setTimeout(function(){H.classList.add('an')},1500);setTimeout(leben,4200);
       if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-        held.addEventListener('pointermove',function(e){var q=ort(e);licht[0]=q[0];licht[1]=q[1];lz=1;ziel=[(q[2]-.5)*.72,(q[3]-.5)*.3];schau(q);los()},{passive:true});
-        held.addEventListener('pointerleave',function(){lz=0;ziel=[0,0];zeig('k',0);los()})}
-      held.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var q=ort(e);welle=[q[0],q[1],0];wt=performance.now();if(!tippt(q))schau(q);los()});
+        held.addEventListener('pointermove',function(e){if(traege)return;var q=ort(e);ziel=[(q[2]-.5)*.34,(q[3]-.5)*.14];los()},{passive:true});
+        held.addEventListener('pointerleave',function(){ziel=[0,0];los()})}
+      held.addEventListener('click',function(e){if(e.target.closest('a,button,input,label'))return;var q=ort(e);if(!kuppel(q))tippt(q)});
+    }
+    function kuppel(q){var k=B.s.kuppel;if(Math.pow((q[0]*100-k[0])/k[2],2)+Math.pow(((1-q[1])*100-k[1])/k[3],2)>1)return false;var a=$('.k-auf',held);if(a)a.click();return true}
 
-      /* Leben in der Stadt: Die Figur winkt, die Katze schaut hin, Fenster gehen aus und an, die Bahn kommt vorbei.
-         Winken und Katze sind kleine gerenderte Ausschnitte, die in die Bildtextur geschrieben werden. */
-      var T,Q,jetztBild={f:0,k:0},c2=document.createElement('canvas'),x2=c2.getContext('2d'),faehrt,lauf={},liest=false,halt=false;
-      function lebt(){return sicht&&!halt&&!document.hidden}
-      function stand(){held.classList.toggle('lebt',sicht&&!halt);if(faehrt)faehrt[sicht&&!halt?'play':'pause']()}
-      // Wer Ruhe möchte, hält die kleinen Bewegungen an. Die Wahl gilt nur für diesen Besuch und wird nicht gespeichert.
-      function knopf(){var k=document.createElement('button');k.type='button';k.className='halt';k.innerHTML='<i aria-hidden="true"></i>';
-        function t(){k.setAttribute('aria-label',halt?'Bewegungen fortsetzen':'Bewegungen anhalten');k.title=k.getAttribute('aria-label');H.classList.toggle('still',halt)}
-        k.addEventListener('click',function(){halt=!halt;t();stand()});t();$('.b-text p',held).insertAdjacentElement('afterend',k)}
+    /* Leben in der Stadt: Die Figur winkt ab und zu, die Katze blinzelt, der Schornstein raucht.
+       Winken und Katze sind kleine gerenderte Ausschnitte, die in die Bildtextur geschrieben werden. */
+    var T,Q,jetztBild={f:0,k:0},c2=document.createElement('canvas'),x2=c2.getContext('2d'),lauf={},halt=false;
+    function lebt(){return sicht&&!halt&&!document.hidden}
+    function stand(){if(flocken.los)flocken.los();held.classList.toggle('lebt',sicht&&!halt)}
+    // Wer Ruhe möchte, hält die kleinen Bewegungen an. Die Wahl gilt nur für diesen Besuch und wird nicht gespeichert.
+    function knopf(){var k=document.createElement('button');k.type='button';k.className='halt';k.innerHTML='<i aria-hidden="true"></i>';
+      function t(){k.setAttribute('aria-label',halt?'Bewegungen fortsetzen':'Bewegungen anhalten');k.title=k.getAttribute('aria-label');H.classList.toggle('still',halt)}
+      k.addEventListener('click',function(){halt=!halt;t();stand()});t();leiste.appendChild(k)}
+    function figuren(){Q=null;jetztBild={f:0,k:0};var d=B.s.teile;if(!d)return Promise.resolve();return lade(d.s).then(function(b){T=b;Q=d}).catch(function(){})}
+    function zeig(t,i){
+      if(!Q||jetztBild[t]===i||b.verloren())return;jetztBild[t]=i;
+      var l=Q[t],W=B.b.width,Hh=B.b.height,X=Math.round(l[0]*W/100),Y=Math.round(l[1]*Hh/100),w=Math.round(l[2]*W/100),h=Math.round(l[3]*Hh/100),m=Q.m;
+      c2.width=w;c2.height=h;x2.drawImage(B.b,X,Y,w,h,0,0,w,h);
+      if(i)x2.drawImage(T,t==='f'?i*m[0]:Q.nf*m[0]+i*m[2],0,t==='f'?m[0]:m[2],t==='f'?m[1]:m[3],0,0,w,h);
+      b.an(0,B.t[0]);g.texSubImage2D(g.TEXTURE_2D,0,X,Y,g.RGBA,g.UNSIGNED_BYTE,c2);los();
+    }
+    function folge(t,liste,ms){clearInterval(lauf[t]);var i=0;lauf[t]=setInterval(function(){if(i>=liste.length){clearInterval(lauf[t]);lauf[t]=0;return}zeig(t,liste[i++])},ms)}
+    function winke(){if(!lauf.f)folge('f',[3,4,3,0,1,2,1,0,3,4,3,0],110)}
+    function tippt(q){if(!Q)return;var y=1-q[1],n=function(t){var l=Q[t],p=B.p?2:.8;return q[0]*100>l[0]-p&&q[0]*100<l[0]+l[2]+p&&y*100>l[1]-p&&y*100<l[1]+l[3]+p*(t==='f'?4:1)};
+      if(n('k')){lauf.k||folge('k',[5,4,5,4,5,0,6,0],170)}else if(n('f'))winke()}
+    function leben(){
+      figuren().then(function(){setTimeout(winke,700);setInterval(function(){if(lebt())winke()},28000);setInterval(function(){if(lebt()&&!lauf.k&&!jetztBild.k)folge('k',[6,0],150)},9000)});
+    }
 
-      function figuren(){Q=null;jetztBild={f:0,k:0};var d=JSON.parse(c.getAttribute(B.p?'data-teile-hoch':'data-teile-quer'));return lade(d.s).then(function(b){T=b;Q=d}).catch(function(){})}
-      function zeig(t,i){
-        if(!Q||jetztBild[t]===i||b.verloren())return;jetztBild[t]=i;
-        var l=Q[t],W=B.b.width,Hh=B.b.height,X=Math.round(l[0]*W/100),Y=Math.round(l[1]*Hh/100),w=Math.round(l[2]*W/100),h=Math.round(l[3]*Hh/100),m=Q.m;
-        c2.width=w;c2.height=h;x2.drawImage(B.b,X,Y,w,h,0,0,w,h);
-        if(i)x2.drawImage(T,t==='f'?i*m[0]:Q.nf*m[0]+i*m[2],0,t==='f'?m[0]:m[2],t==='f'?m[1]:m[3],0,0,w,h);
-        b.an(0,B.t[0]);g.texSubImage2D(g.TEXTURE_2D,0,X,Y,g.RGBA,g.UNSIGNED_BYTE,c2);los();
-      }
-      function folge(t,liste,ms){clearInterval(lauf[t]);var i=0;lauf[t]=setInterval(function(){if(i>=liste.length){clearInterval(lauf[t]);lauf[t]=0;return}zeig(t,liste[i++])},ms)}
-      function mitte(t){var l=Q[t];return[(l[0]+l[2]/2)/100,(l[1]+l[3]/2)/100]}
-      function winke(){if(!lauf.f)folge('f',[3,4,3,0,1,2,1,0,3,4,3,0,1,2,1,0],95)}
-      function schau(q){if(!Q||lauf.k)return;var m=mitte('k'),dx=(q[0]-m[0])*B.av,dy=m[1]-(1-q[1]);zeig('k',Math.abs(dx)<.16&&dy>.06?3:dx<0?1:2)}
-      function tippt(q){if(!Q)return false;var y=1-q[1],n=function(t){var l=Q[t],p=B.p?2:.8;return q[0]*100>l[0]-p&&q[0]*100<l[0]+l[2]+p&&y*100>l[1]-p&&y*100<l[1]+l[3]+p*(t==='f'?4:1)};
-        if(n('k')){lauf.k||folge('k',[5,4,5,4,5,4,5,0,6,0],170);return true}if(n('f')){winke();return true}return false}
-      function fenster(){
-        if(lebt()&&Q){var i=fz.indexOf(1),k=fz.indexOf(0);
-          if(i>=0&&(k<0||Math.random()<.5))fz[i]=0;
-          else if(k>=0&&fi[k]===0){var w=Q.fen[Math.floor(Math.random()*Q.fen.length)];for(var j=0;j<3;j++)if(j!==k&&fl[j*4]===w[0]&&fl[j*4+1]===w[1])return;fl.set(w,k*4);fz[k]=1}los()}
-      }
-      function bahn(kommt){ // Endhaltestelle: Sie kommt von rechts, hält und fährt nach rechts zurück, nie hinter der Schrift durch
-        var e=$('.bahn',held);if(!e||!e.animate||!e.offsetWidth)return;
-        if(!lebt()||liest)return setTimeout(function(){bahn(kommt)},2500);
-        held.classList.add('bahn-da');
-        faehrt=e.animate(kommt?[{transform:'translateX(64%)'},{transform:'none'}]:[{transform:'none'},{transform:'translateX(64%)'}],{duration:kommt?4600:5200,easing:kommt?'cubic-bezier(.22,.7,.3,1)':'cubic-bezier(.6,.04,.7,.6)',fill:'forwards'});
-        faehrt.onfinish=function(){faehrt=null;setTimeout(function(){bahn(!kommt)},kommt?14000:18000)};
-      }
-      function leben(){
-        knopf();
-        figuren().then(function(){setTimeout(winke,500);setInterval(function(){if(lebt())winke()},16000);setInterval(function(){if(lebt()&&!lauf.k&&!jetztBild.k)folge('k',[6,0],150)},7300);setInterval(fenster,2600)});
-        $$('.wege,.b-text',held).forEach(function(t){t.addEventListener('pointerenter',function(){liest=true});t.addEventListener('pointerleave',function(){liest=false})});
-        setTimeout(function(){bahn(true)},1500);
-      }
-    }).catch(function(){if(!fertig){fertig=true;clearTimeout(not);ende()}});
+    if(regler)regler.hidden=false;
+    if(ruhig){H.classList.add('an');if(winter)wecke().catch(function(){})}else{not=setTimeout(function(){if(!fertig){fertig=true;ende()}},4500);wecke().catch(function(){if(!fertig){fertig=true;ende()}})}
   })();
   else H.classList.add('an');
 
@@ -238,78 +308,33 @@
     })});
   })();
 
-  // Selbsttest: vier Fragen, ehrliche Empfehlung
-  var test=$('#test');
-  if(test)(function(){
-    var F={
-      wo:['Was kostet Sie gerade die meisten Nerven?',[['web','Online findet uns kaum jemand'],['auto','Im Büro wiederholt sich dauernd dasselbe'],['wissen','Wissen steckt in Ordnern und Köpfen'],['chat','Kundschaft fragt immer das Gleiche'],['neu','Nichts Bestimmtes, ich bin neugierig']]],
-      seite:['Haben Sie schon eine Website?',[['ja','Ja'],['alt','Ja, aber sie ist alt'],['nein','Nein']]],
-      oft:['Wie oft kommt das vor?',[['tag','Jeden Tag'],['woche','Ein paar Mal pro Woche'],['selten','Eher selten']]],
-      team:['Wie viele Leute arbeiten bei Ihnen?',[['klein','1 bis 4'],['mittel','5 bis 20'],['gross','Mehr als 20']]],
-      ki:['Arbeitet Ihr Team schon mit KI?',[['ja','Ja, regelmäßig'],['probiert','Ausprobiert, mehr nicht'],['nein','Noch gar nicht']]]
-    };
-    var T={erst:'Kostenloses Erstgespräch',check:'KI-Check',wcheck:'Kostenloser Website-Check',web:'Neue Website',schul:'KI-Schulung fürs Team',chat:'KI-Assistent für die Website',auto:'KI-Automatisierung für einen Ablauf',wissen:'Interner Wissensassistent'};
-    function weg(a){return a.wo==='web'?['wo','seite','team','ki']:a.wo==='neu'?['wo','team','ki']:['wo','oft','team','ki']}
-    // [Überschrift, Begründung, Knopf, Thema, Link, Linktext]
-    function rat(a){
-      if(a.wo==='web')return a.seite==='nein'
-        ?['Erst die Website, dann der Rest.','Solange Sie online niemand findet, hilft auch der beste KI-Assistent nicht. Mit einer kleinen, schnellen Seite und einem gepflegten Google-Profil fangen Sie an der richtigen Stelle an.','Website anfragen',T.web,'#preise','Preise ansehen']
-        :['Lassen Sie mich erst draufschauen.','Vielleicht brauchen Sie gar keine neue Website, sondern fünf Verbesserungen an der alten. Der Check kostet nichts. Danach wissen Sie, woran es liegt.','Website-Check anfordern',T.wcheck,'#check','Was ich mir ansehe'];
-      if(a.wo==='neu')return a.team==='klein'
-        ?['Kaufen Sie erst mal nichts.','Ohne konkrete Aufgabe lohnt sich KI eher nicht. Erzählen Sie mir am Telefon, wie Ihr Tag aussieht. Fällt uns dabei nichts ein, war es ein nettes Gespräch.','Erstgespräch vereinbaren',T.erst,'#faq','Häufige Fragen']
-        :a.ki==='ja'?['Ein Blick auf Ihre Abläufe.','Ihr Team kann schon mit KI umgehen, es fehlt die passende Aufgabe. Genau dafür ist der KI-Check da: bis zu drei Abläufe, danach eine Liste mit Prioritäten.','KI-Check anfragen',T.check,'ki-fuer-unternehmen.html#ki-check','Mehr zum KI-Check']
-        :['Fangen Sie mit den Leuten an.','Bevor Sie Technik kaufen, sollte Ihr Team wissen, was KI kann und was nicht. An einem halben Tag üben alle an eigenen Aufgaben. Oft kommen die besten Ideen dabei von selbst.','Schulung anfragen',T.schul,'ki-fuer-unternehmen.html#schulung','Mehr zur Schulung'];
-      if(a.oft==='selten')return['KI lohnt sich hier eher nicht.','Was nur selten vorkommt, rechtfertigt keine eigene Lösung. Eine gute Vorlage oder eine Checkliste bringt Ihnen mehr und kostet fast nichts. Wenn Sie unsicher sind, fragen Sie mich trotzdem.','Kurz nachfragen',T.erst,'#faq','Häufige Fragen',1];
-      if(a.wo==='chat')return a.oft==='tag'
-        ?['Ein KI-Assistent für Ihre Website.','Fragen, die täglich kommen, kann er mit Ihren freigegebenen Angaben beantworten. Alles andere leitet er an Sie weiter. Ihre Website muss dafür nicht neu gebaut werden.','Assistent anfragen',T.chat,'#demo','Demo ausprobieren']
-        :['Schreiben Sie die Antworten erst auf.','Bei ein paar Fragen pro Woche reicht oft eine gute Fragen-Seite auf Ihrer Website. Ich schaue mir kostenlos an, was dort fehlt. Den Assistenten können Sie später immer noch ergänzen.','Website-Check anfordern',T.wcheck,'#demo','Assistent trotzdem testen'];
-      if(a.wo==='wissen')return a.team==='klein'
-        ?['Räumen Sie zuerst den Ordner auf.','Bei bis zu vier Leuten ist ein eigener Wissensassistent meistens zu viel. Eine klare Ablage bringt mehr. Wenn es dann noch hakt, reden wir.','Erstgespräch vereinbaren',T.erst,'ki-fuer-unternehmen.html#wissensassistent','So arbeitet der Assistent',1]
-        :['Erst prüfen, dann bauen.','Ein Wissensassistent könnte passen. Ob Ihre Unterlagen dafür taugen, zeigt der KI-Check. Sein Preis wird 6 Monate lang auf die Umsetzung angerechnet.','KI-Check anfragen',T.check,'ki-fuer-unternehmen.html#wissensassistent','Mehr zum Wissensassistenten'];
-      return a.team==='klein'
-        ?['Erst telefonieren, dann rechnen.','Bei kleinen Teams reicht manchmal eine Einstellung in Programmen, die Sie schon haben. Das finden wir am Telefon heraus. Den KI-Check empfehle ich nur, wenn mehr dahintersteckt.','Erstgespräch vereinbaren',T.erst,'ki-fuer-unternehmen.html#ki-check','Mehr zum KI-Check']
-        :['Der KI-Check passt.','Wiederkehrende Arbeit in einem Team Ihrer Größe ist genau der Fall, den ich mir ansehe. Sie bekommen schriftlich, was sich lohnt und was Sie besser lassen.'+(a.ki==='nein'?' Eine kurze Schulung vorher kann helfen, damit alle mitreden.':''),'KI-Check anfragen',T.check,'ki-fuer-unternehmen.html#ki-check','Mehr zum KI-Check'];
+  // Planetarium: Erst beim Betreten wird geladen. Aus dem Kopfbild fährt die Kamera auf die Kuppel zu.
+  (function(){
+    var tor=$('.k-auf'),b1=$('.k-test'),b2=$('.k-auf2'),lauf;if(!b1||!window.HTMLDialogElement)return;$('.st-auf').hidden=false;
+    function hol(){return window.Kuppel?Promise.resolve():lauf||(lauf=new Promise(function(j,n){var x=document.createElement('script');x.src='kuppel.js'+($('script[src*="welt.js"]').src.match(/\?.*$/)||[''])[0];x.onload=j;x.onerror=function(){lauf=0;n()};document.head.appendChild(x)}))}
+    function rein(e,test,von){
+      e.preventDefault();var bild=von===tor&&bewegt&&$('.buehne .b-bild'),fahrt=Promise.resolve(),an=[];
+      if(bild&&bild.animate){
+        var c=$('.b-licht'),s=JSON.parse(c.getAttribute(matchMedia('(max-width: 700px)').matches?'data-hoch':'data-quer')),st=$('.b-stand',bild).getBoundingClientRect(),r=bild.getBoundingClientRect(),x=st.left-r.left+st.width*s.kuppel[0]/100,y=st.top-r.top+st.height*(s.kuppel[1]-1)/100;
+        // Dunkle Blende: Die Streben der Kuppel ziehen am Blick vorbei. Läuft auf dem Compositor weiter, auch während das Planetarium lädt.
+        var vor=el('div','k-blende'),netz=el('div'),N='http://www.w3.org/2000/svg';vor.appendChild(netz);document.body.appendChild(vor);bild.style.transformOrigin=x+'px '+y+'px';
+        [0,1,2].forEach(function(i){var v=document.createElementNS(N,'svg'),p=document.createElementNS(N,'path'),d='',q;v.setAttribute('viewBox','-100 -100 200 200');
+          for(q=0;q<20;q++){var w=(q+i*.33)*Math.PI/10,A=Math.cos(w),E=Math.sin(w);d+='M'+(9*A).toFixed(2)+' '+(9*E).toFixed(2)+'L'+(99*A).toFixed(2)+' '+(99*E).toFixed(2)}
+          [9,21,38,62,96].forEach(function(r){d+='M'+r+' 0A'+r+' '+r+' 0 1 1 -'+r+' 0A'+r+' '+r+' 0 1 1 '+r+' 0'});p.setAttribute('d',d);v.appendChild(p);netz.appendChild(v);
+          v.animate([{transform:'scale('+[.5,.24,.1][i]+') rotate('+(i*7-10)+'deg)',opacity:[.75,.5,0][i]},{opacity:[.75,.5,.5][i],offset:.8},{transform:'scale('+[3.2,2.2,1.5][i]+') rotate('+(i*7+14)+'deg)',opacity:[.2,.4,.5][i]}],{duration:2700,delay:260,easing:'cubic-bezier(.4,.1,.7,.7)',fill:'both'})});
+        an=[bild.animate([{transform:'none'},{transform:'translate('+(innerWidth/2-x)*.9+'px,'+(innerHeight/2-y-r.top)*.9+'px) scale(5.5)'}],{duration:1050,easing:'cubic-bezier(.6,.02,.7,.4)',fill:'forwards'}),
+          // Das Netz wächst aus der Kuppel heraus zur Bildmitte
+          netz.animate([{transform:'translate('+(x+r.left-innerWidth/2)+'px,'+(y+r.top-innerHeight/2)+'px)'},{transform:'none'}],{duration:1050,easing:'cubic-bezier(.6,.02,.7,.4)',fill:'both'})];
+        $$('.b-text>*,.b-leiste').forEach(function(t){an.push(t.animate([{opacity:1},{opacity:0}],{duration:320,fill:'forwards'}))});
+        an.push(vor.animate([{opacity:0},{opacity:0,offset:.3},{opacity:1,offset:.78},{opacity:1}],{duration:1050,fill:'forwards'}));fahrt=an[0].finished.catch(function(){});
+      }
+      Promise.all([hol(),fahrt]).then(function(){return Kuppel.auf({test:test,von:von})},function(){location.hash='#selbsttest'}).then(function(){setTimeout(function(){an.forEach(function(a){a.cancel()});var v=$('.k-blende');if(v)v.remove()},bild?620:0)});
     }
-    var a={},n=0,sterne=test.closest('.sterne');
-    /* Sternbild: Jede Antwort setzt einen Stern über das Planetarium. Mit dem Ergebnis ordnen sie sich zu einer Figur. */
-    var himmel=$('.figurbild',sterne),NS='http://www.w3.org/2000/svg',WEG=[[52,112],[118,58],[182,98],[248,40]],G={
-      haus:['Haus',[[108,138],[108,78],[150,34],[192,78],[192,138]],'01 12 23 34 40 13'],
-      lupe:['Lupe',[[114,88],[126,46],[166,32],[198,60],[188,102],[146,112],[232,142]],'01 12 23 34 45 50 46'],
-      blase:['Sprechblase',[[88,36],[212,36],[212,102],[152,102],[120,138],[120,102],[88,102]],'01 12 23 34 45 56 60'],
-      buch:['Buch',[[150,58],[80,40],[80,118],[150,136],[220,118],[220,40]],'01 12 23 34 45 50 03'],
-      tasse:['Tasse',[[96,52],[110,132],[170,132],[184,52],[220,66],[212,102],[177,96]],'01 12 23 30 34 45 56'],
-      zettel:['Notizzettel',[[108,24],[108,138],[192,138],[192,54],[162,24],[128,92],[146,110],[174,72]],'01 12 23 34 40 56 67']};
-    function sv(t,o,p){var e=document.createElementNS(NS,t);for(var k in o)e.setAttribute(k,o[k]);p.appendChild(e);return e}
-    function linie(p,q,n,k){return sv('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],pathLength:1,'class':k||'',style:'--n:'+n},himmel)}
-    function stern(p,n,k){var u=sv('g',{'class':'st '+(k||''),style:'--n:'+n+';transform:translate('+p[0]+'px,'+p[1]+'px)'},himmel);sv('circle',{r:9,'class':'hof'},u);sv('path',{d:'M0-6.5 1.5-1.5 6.5 0 1.5 1.5 0 6.5-1.5 1.5-6.5 0-1.5-1.5Z'},u);return u}
-    function bildAus(i,fertig){
-      sterne.setAttribute('data-n',fertig?4:i);if(!himmel)return;himmel.textContent='';himmel.classList.toggle('fertig',!!fertig);
-      var k;for(k=1;k<i&&!fertig;k++)linie(WEG[k-1],WEG[k],0,k===i-1?'neu':'da');
-      if(!fertig){for(k=0;k<4;k++)k<i?stern(WEG[k],0,k===i-1?'neu':'da'):sv('circle',{cx:WEG[k][0],cy:WEG[k][1],r:2.2,'class':'leer'},himmel);return}
-      var f=G[fertig],o=[];f[2].split(' ').forEach(function(e,n){linie(f[1][+e[0]],f[1][+e[1]],n,'zieh')});
-      f[1].forEach(function(p,n){o.push([stern(n<i?WEG[n]:p,n,n<i?'da wandert':'spaet'),p])});
-      sv('text',{x:150,y:166,'text-anchor':'middle'},himmel).textContent='Ihr Sternbild: '+f[0];
-      himmel.getBoundingClientRect();o.forEach(function(x){x[0].style.transform='translate('+x[1][0]+'px,'+x[1][1]+'px)'});
-    }
-    function figur(a,r){return r[3]===T.web?'haus':r[3]===T.check?'lupe':r[3]===T.schul?'buch':r[3]===T.chat?'blase':r[6]||a.wo==='chat'?'zettel':r[3]===T.wcheck?'lupe':'tasse'}
-    // Nach einer Antwort gehört das Sternbild mit ins Bild, die Frage bleibt dabei immer sichtbar
-    function insBild(){if(!himmel)return;var d=Math.min(himmel.getBoundingClientRect().bottom-innerHeight+(innerWidth<901?84:28),test.getBoundingClientRect().top-92);if(d>8)scrollBy({top:d,behavior:sanft})}
-    function zeige(fokus){
-      var w=weg(a);test.textContent='';
-      if(n>=w.length){
-        var r=rat(a),e=el('div','ergebnis'+(r[6]?' nein':''));bildAus(w.length,figur(a,r));
-        var h=el('h3','',r[0]);h.tabIndex=-1;e.appendChild(h);e.appendChild(el('p','',r[1]));
-        var b=el('div','btns'),k=el('a','btn btn-amber',r[2]),l=el('a','mehr-l',r[5]);k.href='#kontakt';k.setAttribute('data-thema',r[3]);l.href=r[4];b.appendChild(k);b.appendChild(l);e.appendChild(b);
-        var z=el('button','zurueck','Noch einmal');z.type='button';z.addEventListener('click',function(){a={};n=0;zeige(true)});e.appendChild(z);test.appendChild(e);if(fokus){h.focus({preventScroll:true});insBild()}return}
-      var q=F[w[n]],f=el('fieldset','frage'),g=el('legend','',q[0]);g.tabIndex=-1;f.appendChild(g);var o=el('div','antworten');
-      q[1].forEach(function(x){var b=el('button','antwort',x[1]);b.type='button';b.addEventListener('click',function(){a[w[n]]=x[0];n++;zeige(true)});o.appendChild(b)});f.appendChild(o);
-      bildAus(n);test.appendChild(f);
-      var u=el('p','schritt','Frage '+(n+1)+' von '+(a.wo?w.length:4));if(n){var z2=el('button','zurueck','Zurück');z2.type='button';z2.addEventListener('click',function(){n--;delete a[w[n]];zeige(true)});u.appendChild(z2)}test.appendChild(u);
-      // Firefox fokussiert eine <legend> erst, wenn sie schon ein Layout hat.
-      if(fokus&&g.offsetWidth>=0){g.focus({preventScroll:true});insBild()}
-    }
-    zeige(false);
+    if(tor)tor.addEventListener('click',function(e){rein(e,false,tor)});
+    b1.addEventListener('click',function(e){rein(e,true,b1)});b2.addEventListener('click',function(e){rein(e,false,b2)});
+    [tor,b1,b2].forEach(function(b){b&&['pointerenter','focus'].forEach(function(n){b.addEventListener(n,function(){hol().catch(function(){})},{once:true})})});
   })();
+
 
   // Zeitrechner (KI-Seite): nur eigene Eingaben, keine Einsparversprechen
   var re=$('#rechner');
@@ -331,5 +356,5 @@
   if(l&&oben&&unten&&'IntersectionObserver'in window){var z={o:true,u:false},io=new IntersectionObserver(function(es){es.forEach(function(e){z[e.target===unten?'u':'o']=e.isIntersecting});l.classList.toggle('da',!z.o&&!z.u)});io.observe(oben);io.observe(unten)}
 
   // Kopfzeile bekommt nach dem Kopfbild einen festen Grund
-  var kopf=$('header');if(kopf&&'IntersectionObserver'in window&&oben){new IntersectionObserver(function(e){kopf.classList.toggle('fest',e[0].intersectionRatio<.94)},{threshold:[0,.94,1]}).observe(oben)}
+  var kopf=$('header');if(kopf&&'IntersectionObserver'in window&&oben){var ks=function(){kopf.classList.toggle('fest',scrollY>Math.min(60,oben.offsetHeight*.06))};addEventListener('scroll',ks,{passive:true});ks()}
 })();

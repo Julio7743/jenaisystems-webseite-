@@ -7,9 +7,9 @@ def lade(p,alpha=True): a=np.asarray(Image.open(p).convert('RGBA'),float)/255; r
 def bild(a): return Image.fromarray(np.clip(a*255+rng.uniform(-.5,.5,a.shape),0,255).round().astype('uint8'))
 def unscharf(a,r):
     return np.stack([np.asarray(Image.fromarray((a[...,i]*255).clip(0,255).astype('uint8')).filter(ImageFilter.GaussianBlur(r)),float)/255 for i in range(a.shape[2])],-1)
-ABEND=[(0,'#101f3d'),(.22,'#1a3560'),(.42,'#35608f'),(.56,'#7d93ab'),(.655,'#e2a583'),(.72,'#f6b57e'),(1,'#f3a76c')]
-NACHT=[(0,'#0a1429'),(.35,'#122447'),(.6,'#22406d'),(.72,'#4d6a90'),(.8,'#a38a8a'),(1,'#c4917a')]
-MORGEN=[(0,'#7fb3d8'),(.3,'#a9cfe4'),(.52,'#dfe6dc'),(.66,'#fbe3bd'),(.78,'#fdd19a'),(1,'#fbc78a')]
+ABEND=[(0,'#17233f'),(.22,'#26375c'),(.40,'#4a5a80'),(.54,'#8d8699'),(.645,'#d3a899'),(.72,'#efc39c'),(1,'#f0bd92')]
+NACHT=[(0,'#101a30'),(.35,'#1a2848'),(.6,'#2f4166'),(.72,'#59698a'),(.8,'#a18f8f'),(1,'#c39c86')]
+MORGEN=[(0,'#93b6d0'),(.3,'#b9d0dc'),(.52,'#e3e4d9'),(.66,'#f5e2c4'),(.78,'#f5d1a4'),(1,'#f2c594')]
 def verlauf(w,h,st,hor=.62):
     y=np.linspace(0,1,h)*(.72/hor); xs=[a for a,_ in st]; c=np.stack([np.interp(y,xs,[H(b)[i] for _,b in st]) for i in range(3)],-1); return np.repeat(c[:,None],w,1)
 def rauschen(w,h,fx,fy,okt=4,seed=1):

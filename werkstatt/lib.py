@@ -12,10 +12,22 @@ def koll(n):
     if n not in bpy.context.scene.collection.children: bpy.context.scene.collection.children.link(COL)
     return COL
 M={}; EMIT=[]; LICHT=[]
+# Eine Palette für alle Bilder: Terrakotta, Salbei, Honig, Nachtblau. Laute Farben werden hier beruhigt, nicht in den Szenen.
+def edel(c,emit=0):
+    r,g,b,_=hexc(c); l=(.4122214708*r+.5363325363*g+.0514459929*b)**(1/3); m=(.2119034982*r+.6806995451*g+.1073969566*b)**(1/3); s=(.0883024619*r+.2817188376*g+.6299787005*b)**(1/3)
+    L=.2104542553*l+.793617785*m-.0040720468*s; A=1.9779984951*l-2.428592205*m+.4505937099*s; B=.0259040371*l+.7827717662*m-.808675766*s
+    C=math.hypot(A,B); h=math.degrees(math.atan2(B,A))%360
+    def um(z,w): return math.exp(-((h-z)/w)**2)
+    k=.95-.20*um(68,26)-.30*um(38,20)-.40*um(140,34)-.22*um(190,24)-.34*um(250,42); C*=k*(.80 if emit else 1); C=C if C<.10 else .10+(C-.10)*.5
+    h+=-14*um(142,26)-3*um(75,18); L=L+(1-L)*.10*um(68,26) if emit else L*(1-.03*um(68,26)-.05*um(140,34))
+    A,B=C*math.cos(math.radians(h)),C*math.sin(math.radians(h)); l=(L+.3963377774*A+.2158037573*B)**3; m=(L-.1055613458*A-.0638541728*B)**3; s=(L-.0894841775*A-1.291485548*B)**3
+    return tuple(max(0,min(1,x)) for x in(4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s))+(1,)
+HOLZ=('#b9793f','#7a4a26','#8a5a30','#c48a4a','#8a6238','#c98f55','#a86b38','#d9a565','#6f4a2a')
 def mat(c,rough=.6,emit=0,bump=0,metal=0,var=0,coat=0,trans=0,scale=8):
     k=(c,rough,emit,bump,metal,var,coat,trans,scale)
     if k in M: return M[k]
-    m=D.materials.new(str(len(M))); m.use_nodes=True; n=m.node_tree; b=n.nodes['Principled BSDF']; f=hexc(c)
+    if c=='#f0982a' and not emit and(metal or coat>=.5): c='#c79a52'; metal,rough,coat=1,.3,0 # Messing
+    m=D.materials.new(str(len(M))); m.use_nodes=True; n=m.node_tree; b=n.nodes['Principled BSDF']; f=edel(c,emit)
     b.inputs['Base Color'].default_value=f; b.inputs['Roughness'].default_value=rough; b.inputs['Metallic'].default_value=metal
     if coat: b.inputs['Coat Weight'].default_value=coat; b.inputs['Coat Roughness'].default_value=.15
     if trans: b.inputs['Transmission Weight'].default_value=trans
@@ -29,6 +41,10 @@ def mat(c,rough=.6,emit=0,bump=0,metal=0,var=0,coat=0,trans=0,scale=8):
         if not var:
             h=n.nodes.new('ShaderNodeHueSaturation'); mr=n.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value=.3; mr.inputs[2].default_value=.7; mr.inputs[3].default_value=.86; mr.inputs[4].default_value=1.08
             t2=n.nodes.new('ShaderNodeTexNoise'); t2.inputs['Scale'].default_value=.9; n.links.new(tc.outputs['Object'],t2.inputs['Vector']); n.links.new(t2.outputs[0],mr.inputs[0]); n.links.new(mr.outputs[0],h.inputs['Value']); h.inputs['Color'].default_value=f; n.links.new(h.outputs[0],b.inputs['Base Color'])
+    if c in HOLZ and not(emit or metal or var or bump): # Maserung, längs gestreckt
+        tc=n.nodes.new('ShaderNodeTexCoord'); mp=n.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.1,14,14); t=n.nodes.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=2.2; t.inputs['Detail'].default_value=5; t.inputs['Distortion'].default_value=.5
+        n.links.new(tc.outputs['Object'],mp.inputs[0]); n.links.new(mp.outputs[0],t.inputs['Vector']); mr=n.nodes.new('ShaderNodeMapRange'); mr.inputs[1].default_value=.32; mr.inputs[2].default_value=.68; mr.inputs[3].default_value=.72; mr.inputs[4].default_value=1.14
+        h=n.nodes.new('ShaderNodeHueSaturation'); h.inputs['Color'].default_value=f; n.links.new(t.outputs[0],mr.inputs[0]); n.links.new(mr.outputs[0],h.inputs['Value']); n.links.new(h.outputs[0],b.inputs['Base Color']); u=n.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=.12; u.inputs['Distance'].default_value=.02; n.links.new(t.outputs[0],u.inputs['Height']); n.links.new(u.outputs[0],b.inputs['Normal'])
     M[k]=m; return m
 P=None # Elternobjekt
 # Bewegung: Teile, die sich im Film ändern, werden je Bild neu gebaut. T_ läuft von 0 (Anfang) bis 1 (Standbild).
@@ -277,3 +293,14 @@ def wand(x0,x1,z0,z1,y,d,loch,m):
             else: lauf=[lauf[0] if lauf else c,e]
         if lauf: box((a+b)/2,y+d/2,lauf[0],b-a,d,lauf[1]-lauf[0],m,0)
 def schornstein(x,y,z,h=1): box(x,y,z,.42,.42,h,mat(BR,.85,bump=.4),.03); box(x,y,z+h,.54,.54,.1,mat(BD,.8),.02); cyl(x,y,z+h+.1,.1,.2,mat(N1,.8))
+
+def schild6(x,y,z,b,h,text='Willkommen',e=1.5):
+    "Neutrales Ladenschild: dunkelgrünes Holz, Messingrahmen, warm hinterleuchtete Buchstaben. Kein Name, kein Bezug zu einem Betrieb."
+    import os
+    box(x,y+.09,z,b,.16,h,mat('#1d3a35',.55,bump=.12,scale=22),.05); me=mat('#d9ab5e',.42,.10,metal=.75); r=h*.04; i=h*.1
+    for k in(z+i,z+h-i): box(x,y-.005,k-r/2,b-2*i,.03,r,me,.008)
+    for k in(-1,1): box(x+k*(b/2-i),y-.005,z+i,r,.03,h-2*i,me,.008)
+    c=D.curves.new('w','FONT'); c.body=text; c.font=D.fonts.load(os.path.abspath('out/schild.ttf')); c.size=h*.56; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=.018; c.bevel_depth=.004; c.space_character=1.06
+    o=D.objects.new('w',c); COL.objects.link(o); o.location=(x,y-.03,z+h*.5); o.rotation_euler=(pi/2,0,0); c.materials.append(mat('#ffd08a',.4,e)); 
+    if P: o.parent=P
+    return o

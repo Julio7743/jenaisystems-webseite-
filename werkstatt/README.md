@@ -18,16 +18,31 @@ Die kleinen Bewegungen kommen aus `leben.py` und `filme.py`:
     ./los.sh heldl '' leben.py && python filme.py heldl                 # Winken und Katze im Kopfbild, heldlp = Handy
     ./runde4.sh                                                         # alles aus Runde 4 nacheinander
 
-Die Lage der Ausschnitte aus `out/heldl_teile.json` und `out/heldlp_teile.json` gehört an die Zeichenfläche in `site/index.html` (`data-teile-quer`, `data-teile-hoch`).
+Kopfbild, Tageszeiten, Schnee und Planetarium kommen aus `runde5.py` und `kuppel5.py`. In `kette6.sh` steht, wie eine ganze Reihe gerendert wird:
+
+    ./kette6.sh h5:runde5 h5p:runde5 l5:runde5 l5p:runde5 tag:runde5 tagp:runde5 schnee:runde5 schneep:runde5 p1:leben laden:mehr rundum:kuppel5 …
+    python ex5.py abend,tag,schnee quer                                 # danach dasselbe mit hoch
+    python teile5.py l5 l5p                                             # Winken und Katze im Kopfbild
+    python ex_kuppel.py rundum projektor publikum
+
+Die Schattenmasken (`sonne`, `sonnep`, Ausgabe mit `ex5.py schatten`) ändern sich nur, wenn sich Häuser verschieben.
+
+Das Schild am Laden (`schild6` in `lib.py`) sagt „Willkommen“ und nennt keinen Betrieb. Die Schriftdatei `out/schild.ttf` entsteht aus der Schrift der Website:
+
+    fonttools varLib.instancer <Bricolage>.woff2 wght=520 opsz=48 -o out/schild.ttf
+
+Gerechnet wird auf einer Grafikkarte, `KARTE=2` nimmt die zweite, `ALLE=1` alle. Mehrere Läufe nacheinander starten, die Kamerafahrt braucht rund 6 GB Arbeitsspeicher.
+
+Die Lage der Ausschnitte aus `out/l5_teile.json` und `out/l5p_teile.json` gehört an die Zeichenfläche in `site/index.html` (`data-quer`, `data-hoch`).
 
 `klein` statt `''` rendert eine schnelle Vorschau.
 
 | Datei | Inhalt |
 |---|---|
-| `lib.py` | Grundformen, Materialien, Figuren, Bäume, Laternen |
+| `lib.py` | Grundformen, Farben (`edel` beruhigt sie), Materialien, Figuren, Bäume, Laternen |
 | `stadt.py` | Firmenhaus mit Zimmern, Bäckerei, Planetarium, JenTower, Stadtkirche, Johannistor |
-| `szene.py`, `mehr.py` | Szenen und Kameras |
-| `leben.py`, `filme.py` | Zimmerfilme, Winken, Katze, Bahn, Preisbilder, Demo-Bildschirm, Fuß |
+| `szene.py`, `mehr.py`, `runde5.py`, `kuppel5.py` | Szenen und Kameras |
+| `leben.py`, `filme.py` | Zimmerfilme, Winken, Katze, Preisbilder, Demo-Bildschirm, Fuß |
 | `rend.py` | Render-Einstellungen |
 | `post*.py`, `export.py` | Nachbearbeitung und Ausgabe |
 

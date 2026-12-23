@@ -6,7 +6,7 @@ def einst(w,h,samples=64,transparent=False,welt=('#2b4a6b',.55),expo=0.):
         try:
             p.compute_device_type=t; p.get_devices(); g=[d for d in p.devices if d.type==t]
             if g:
-                for d in p.devices: d.use=d.type==t
+                for d in p.devices: d.use=d.type==t and((('Ti' in d.name)!=(__import__('os').environ.get('KARTE')=='2')) or not any('Ti' in q.name for q in g) or bool(__import__('os').environ.get('ALLE')))
                 s.cycles.device='GPU'; break
         except Exception as e: print(e)
     c=s.cycles; c.samples=samples; c.use_denoising=True; c.adaptive_threshold=.02; c.max_bounces=6; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False

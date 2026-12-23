@@ -1,11 +1,11 @@
 import sys,os,time; sys.path.insert(0,os.getcwd())
 from stadt import *; from rend import *
 T0=time.time()
-FAR=['#b5563f','#d39a4e','#7f9a8f','#e0cda3','#6d93a0','#c47a5f']; DA=['#8a4636','#7a4438','#3c7f78','#8f4f3c']
-JU=dict(hemd='#e8952b',hose=N1,haar='#2b1d14',haut=0,muetze='#262b36',bart=True)
+FAR=['#b5563f','#d39a4e','#7f9a8f','#e0cda3','#8797a0','#c47a5f']; DA=['#8a4636','#7a4438','#3c7f78','#8f4f3c']
+JU=dict(hemd='#d08f34',hose=N1,haar='#2b1d14',haut=0,muetze='#262b36',bart=True)
 def abend(sonn=1.6,feld=9000,w=.62): # kühles Himmelslicht, warmer Rest der Sonne von rechts hinten
-    sonne((1.28,0,2.45),sonn*1.5,'#ff9058',.06); sonne((.75,0,-.5),.55,'#86aee0',.5); licht(-16,-44,34,feld,'#8fb2e2',typ='AREA',size=46,rot=(.93,0,-.28)); LICHT.pop()
-    return ('#4f7db4',w)
+    sonne((1.28,0,2.45),sonn*1.6,'#ffa878',.09); sonne((.75,0,-.5),.6,'#c3bfd6',.6); licht(-16,-44,34,feld,'#bdbfdc',typ='AREA',size=46,rot=(.93,0,-.28)); LICHT.pop()
+    return ('#7486ae',w)
 def morgen():
     sonne((1.0,0,-.75),4.4,'#ffdcae',.03); sonne((.7,0,.9),.7,'#a9cbea',.6); return ('#bcd6ea',.75)
 def ueber(kind,near,far,horiz=None):
