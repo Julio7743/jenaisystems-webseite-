@@ -2,21 +2,24 @@ import sys
 from lib import *
 import lib
 putz=lambda c: mat(c,.9,bump=.35,scale=14)
-def laden(x=0,y=0):
-    "Laden, 6 breit, Front bei y"
-    with grp(x,y):
-        W=putz('#efe2c6'); d=4.6
+def laden(x=0,y=0,s=1,stock=0):
+    "Laden, 6 breit, Front bei y; stock = zusätzliche Etagen"
+    with grp(x,y,0,0,s):
+        W=putz('#efe2c6'); d=4.6; h=2.85*stock
         wand(-3,3,.35,3.1,0,.28,[(-1.0,.95,3.0,1.75),(1.85,.35,1.3,2.45)],W)
         wand(-3,3,3.1,6.2,0,.28,[(k,3.85,1.05,1.55) for k in(-1.9,0,1.9)],W)
-        for k in(-1,1): box(k*2.88,2.4,.35,.24,4.4,5.85,W,0)
-        box(0,4.7,.35,6,.2,5.85,W,0); box(0,2.3,0,6.1,4.7,.36,mat('#8d8574',.9,bump=.4),.02); box(0,2.3,3.05,5.6,4.4,.12,mat(HO,.7),0)
-        poly([(-3,6.2),(3,6.2),(0,8.9)],0,.25,W); ziegel(0,2.35,6.15,6.3,4.8,2.85,mat('#2b7f78',.55,var=.22,coat=.3))
-        for k in(-1,1): tube([(k*3.3,-.2,5.98),(k*.02,-.2,8.93)],.055,mat(TD,.5))
-        schornstein(1.9,2.6,7.0,1.75)
-        box(0,-.04,3.16,6.16,.16,.16,mat(MI,.7),.03); box(0,-.05,6.08,6.2,.18,.18,mat(MI,.7),.03)
+        for e in range(1,stock+1): # weitere Etagen
+            z=2.85*e; wand(-3,3,3.35+z,6.2+z,0,.28,[(k,3.85+z,1.05,1.55) for k in(-1.9,0,1.9)],W); box(0,-.05,3.23+z,6.2,.18,.18,mat(MI,.7),.03); box(0,2.3,3.2+z,5.6,4.4,.12,mat(HO,.7),0)
+            for i,k in enumerate((-1.9,0,1.9)): fenster(k,.08,3.95+z,.92,1.36,an=1.0 if i!=2 else 1.5,blumen=True,vorhang=i!=2)
+        for k in(-1,1): box(k*2.88,2.4,.35,.24,4.4,5.85+h,W,0)
+        box(0,4.7,.35,6,.2,5.85+h,W,0); box(0,2.3,0,6.1,4.7,.36,mat('#8d8574',.9,bump=.4),.02); box(0,2.3,3.05,5.6,4.4,.12,mat(HO,.7),0)
+        poly([(-3,6.2+h),(3,6.2+h),(0,8.9+h)],0,.25,W); ziegel(0,2.35,6.15+h,6.3,4.8,2.85,mat('#2b7f78',.55,var=.22,coat=.3))
+        for k in(-1,1): tube([(k*3.3,-.2,5.98+h),(k*.02,-.2,8.93+h)],.055,mat(TD,.5))
+        schornstein(1.9,2.6,7.0+h,1.75)
+        box(0,-.04,3.16,6.16,.16,.16,mat(MI,.7),.03); box(0,-.05,6.08+h,6.2,.18,.18,mat(MI,.7),.03)
         for i,k in enumerate((-1.9,0,1.9)): fenster(k,.08,3.95,.92,1.36,an=1.0 if i!=1 else 1.5,blumen=True,vorhang=i!=1)
         # Giebelfenster rund
-        cyl(0,-.03,7.05,.5,.1,mat(WH,.5),rx=pi/2,bev=.02); cyl(0,-.09,7.05,.41,.06,mat('#ffb04f',.4,1.5),rx=pi/2); box(0,-.13,6.66,.05,.05,.86,mat(WH,.5)); box(0,-.13,7.07,.84,.05,.05,mat(WH,.5))
+        cyl(0,-.03,7.05+h,.5,.1,mat(WH,.5),rx=pi/2,bev=.02); cyl(0,-.09,7.05+h,.41,.06,mat('#ffb04f',.4,1.5),rx=pi/2); box(0,-.13,6.66+h,.05,.05,.86,mat(WH,.5)); box(0,-.13,7.07+h,.84,.05,.05,mat(WH,.5))
         # Schaufenster
         f=mat(TD,.4,coat=.6)
         for k in(-2.5,.5): box(k,-.03,.9,.12,.2,1.85,f)

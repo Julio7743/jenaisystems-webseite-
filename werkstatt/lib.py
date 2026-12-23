@@ -210,11 +210,12 @@ def baum(x,y,z=0,s=1,f='#2f6b52',rnd=1):
         for i in range(230):
             a=R.random()*2*pi; u=R.random()*2-1; r=(.75+.3*R.random()); q=math.sqrt(1-u*u); l.append(((r*q*math.cos(a)*1.02,r*q*math.sin(a)*1.02,2.35+u*r*1.05),.13+.13*R.random()))
         kugeln(l,mat(f,.85,var=.28))
-def laterne(x,y,z=0,e=70,s=1):
+def laterne(x,y,z=0,e=70,s=1,tag=False):
     e*=1
     with grp(x,y,z,0,s):
         m=mat(N1,.35,metal=.6); cyl(0,0,0,.14,.22,m,.09,16,.01); cyl(0,0,.2,.045,2.7,m,.035,12); cyl(0,0,1.0,.07,.08,m); 
-        cyl(0,0,2.88,.12,.06,m,.15,6); cyl(0,0,2.94,.13,.42,mat('#ffc46a',.3,5),.2,6); cyl(0,0,3.36,.26,.2,m,.05,6); ball(0,0,3.6,.05,m)
+        cyl(0,0,2.88,.12,.06,m,.15,6); cyl(0,0,2.94,.13,.42,mat('#ef9a1e',.3,.55) if tag else mat('#ffc46a',.3,5),.2,6); cyl(0,0,3.36,.26,.2,m,.05,6); ball(0,0,3.6,.05,m)
+        if tag: [tube([(.135*math.cos(a),.135*math.sin(a),2.93),(.205*math.cos(a),.205*math.sin(a),3.37)],.018,m) for a in[i*pi/3 for i in range(6)]]
         licht(0,-.05,3.0,e,r=.2)
 def rad(x,y,z=0,rot=0,f=BR,s=1):
     with grp(x,y,z,rot,s):
