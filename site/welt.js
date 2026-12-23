@@ -195,7 +195,8 @@
       q[1].forEach(function(x){var b=el('button','antwort',x[1]);b.type='button';b.addEventListener('click',function(){a[w[n]]=x[0];n++;zeige(true)});o.appendChild(b)});f.appendChild(o);
       test.appendChild(fort(w,n));test.appendChild(f);
       var u=el('p','schritt','Frage '+(n+1)+' von '+(a.wo?w.length:4));if(n){var z2=el('button','zurueck','Zurück');z2.type='button';z2.addEventListener('click',function(){n--;delete a[w[n]];zeige(true)});u.appendChild(z2)}test.appendChild(u);
-      if(fokus)g.focus({preventScroll:true});
+      // Firefox fokussiert eine <legend> erst, wenn sie schon ein Layout hat.
+      if(fokus&&g.offsetWidth>=0)g.focus({preventScroll:true});
     }
     zeige(false);
   })();
