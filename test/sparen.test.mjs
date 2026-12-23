@@ -155,3 +155,17 @@ test('Demo: Bestellfragen gehen ans Hauptmodell, Hinweis „erfunden“ wird not
   assert.equal(ensureDemoNotice(CLIENTS.jenaisystems, 'Kann ich bestellen?', 'Ja.'), 'Ja.');
   assert.equal(ensureDemoNotice(CLIENTS.beispiel, 'Habt ihr Kaffee?', 'Ja.'), 'Ja.');
 });
+
+test('Bedingungen KI-Check und Schulung: Anfahrt ohne Behauptung zur Entfernung, Anrechnung mit Frist und Ausnahme', () => {
+  for (const q of ['Kostet die Anfahrt nach Erfurt für den KI-Check extra?', 'Was kostet die Anfahrt für die Schulung?', 'Ist die Anfahrt nach Weimar enthalten?']) {
+    const a = findFastAnswer(CLIENTS.jenaisystems, ask(q));
+    assert.equal(a?.id, 'anfahrt-ki', q);
+    assert.match(a.reply, /bis 30 km ab Jena enthalten.*vorab genannt/);
+    assert.doesNotMatch(a.reply, /Erfurt|Weimar/);
+  }
+  for (const q of ['Wie ist die Anfahrt zu Ihnen?', 'Kostet die Anfahrt für Fotos extra?']) assert.equal(findFastAnswer(CLIENTS.jenaisystems, ask(q)), null, q);
+  assert.match(findFastAnswer(CLIENTS.jenaisystems, ask('Was kostet der KI-Check?')).reply, /6 Monate lang.*Website-Assistent und laufende Betreuung gilt die Anrechnung nicht/);
+  const k = selectKnowledge(CLIENTS.jenaisystems, ask('Kommen Sie für die Schulung nach Erfurt?')).prompt;
+  assert.match(k, /30 km ab Jena enthalten/);
+  assert.match(k, /Du kennst keine Entfernungen/);
+});

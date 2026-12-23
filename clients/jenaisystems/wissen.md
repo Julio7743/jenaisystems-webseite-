@@ -96,8 +96,8 @@
   Antwort: Julian Köbele sieht sich bis zu drei Abläufe in Ihrer Firma an. Danach bekommen Sie eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Der KI-Check kostet 490 € einmalig. Die 490 € werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht.
 - Frage: Wird der KI-Check angerechnet, auch auf den Website-Assistenten?
   Antwort: Die 490 € werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht.
-- Frage: Kommen Sie für KI-Check und KI-Schulung auch vor Ort, zum Beispiel nach Erfurt, und was kostet die Anfahrt?
-  Antwort: Bei KI-Check und KI-Schulung ist die Anfahrt bis 30 km ab Jena enthalten. Darüber wird der Betrag vorab genannt. Diese Regel gilt nur für KI-Check und KI-Schulung.
+- Frage: Kommen Sie für KI-Check und KI-Schulung auch vor Ort, und was kostet die Anfahrt?
+  Antwort: Bei KI-Check und KI-Schulung ist die Anfahrt bis 30 km ab Jena enthalten. Darüber wird der Betrag vorab genannt. Ob ein Ort innerhalb der 30 km liegt, bitte direkt anfragen. Diese Regel gilt nur für KI-Check und KI-Schulung.
 - Frage: Was kostet die KI-Schulung für 10 Personen?
   Antwort: 890 € für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.
 - Frage: Wie führe ich KI in meiner Firma ein?
