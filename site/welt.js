@@ -292,19 +292,21 @@
       himmel.getBoundingClientRect();o.forEach(function(x){x[0].style.transform='translate('+x[1][0]+'px,'+x[1][1]+'px)'});
     }
     function figur(a,r){return r[3]===T.web?'haus':r[3]===T.check?'lupe':r[3]===T.schul?'buch':r[3]===T.chat?'blase':r[6]||a.wo==='chat'?'zettel':r[3]===T.wcheck?'lupe':'tasse'}
+    // Nach einer Antwort gehört das Sternbild mit ins Bild, die Frage bleibt dabei immer sichtbar
+    function insBild(){if(!himmel)return;var d=Math.min(himmel.getBoundingClientRect().bottom-innerHeight+(innerWidth<901?84:28),test.getBoundingClientRect().top-92);if(d>8)scrollBy({top:d,behavior:sanft})}
     function zeige(fokus){
       var w=weg(a);test.textContent='';
       if(n>=w.length){
         var r=rat(a),e=el('div','ergebnis'+(r[6]?' nein':''));bildAus(w.length,figur(a,r));
         var h=el('h3','',r[0]);h.tabIndex=-1;e.appendChild(h);e.appendChild(el('p','',r[1]));
         var b=el('div','btns'),k=el('a','btn btn-amber',r[2]),l=el('a','mehr-l',r[5]);k.href='#kontakt';k.setAttribute('data-thema',r[3]);l.href=r[4];b.appendChild(k);b.appendChild(l);e.appendChild(b);
-        var z=el('button','zurueck','Noch einmal');z.type='button';z.addEventListener('click',function(){a={};n=0;zeige(true)});e.appendChild(z);test.appendChild(e);if(fokus)h.focus({preventScroll:true});return}
+        var z=el('button','zurueck','Noch einmal');z.type='button';z.addEventListener('click',function(){a={};n=0;zeige(true)});e.appendChild(z);test.appendChild(e);if(fokus){h.focus({preventScroll:true});insBild()}return}
       var q=F[w[n]],f=el('fieldset','frage'),g=el('legend','',q[0]);g.tabIndex=-1;f.appendChild(g);var o=el('div','antworten');
       q[1].forEach(function(x){var b=el('button','antwort',x[1]);b.type='button';b.addEventListener('click',function(){a[w[n]]=x[0];n++;zeige(true)});o.appendChild(b)});f.appendChild(o);
       bildAus(n);test.appendChild(f);
       var u=el('p','schritt','Frage '+(n+1)+' von '+(a.wo?w.length:4));if(n){var z2=el('button','zurueck','Zurück');z2.type='button';z2.addEventListener('click',function(){n--;delete a[w[n]];zeige(true)});u.appendChild(z2)}test.appendChild(u);
       // Firefox fokussiert eine <legend> erst, wenn sie schon ein Layout hat.
-      if(fokus&&g.offsetWidth>=0)g.focus({preventScroll:true});
+      if(fokus&&g.offsetWidth>=0){g.focus({preventScroll:true});insBild()}
     }
     zeige(false);
   })();

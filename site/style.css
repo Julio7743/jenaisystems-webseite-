@@ -760,6 +760,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   /* Unterseiten */
   .sub{min-height:0;display:block}
   .sub .s-bild{position:relative;display:block;width:100%;height:82vw;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+  .sub .s-bild:has([src*=auto]) img{object-position:80% 50%}
   .sub .b-text{padding-top:0;margin-top:-34px;padding-bottom:56px}
   .band,.band:nth-of-type(even){grid-template-columns:1fr}
   .band:nth-of-type(even)>picture{order:0}
@@ -779,10 +780,10 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .study{margin-top:22px;padding-top:14px;font-size:1rem;line-height:1.42}
   .reihe .band>picture img{aspect-ratio:16/9}.band-t>p:not(.price):not(.kond){font-size:1.08rem;line-height:1.4;margin-top:10px}.band .ticks{gap:8px;margin-top:14px}
   .nachtteil{padding-bottom:56px}.nachtteil .fine{margin-top:18px}
-  #ablauf{padding:44px 0 36px}#datenschutz{padding-bottom:20px}
+  #ablauf{padding:44px 0 36px}#datenschutz{padding-bottom:36px}
   .zitat{margin-top:16px;gap:6px}.zitat .fr,.zitat .an-t{padding:9px 14px;font-size:1rem;border-radius:15px;max-width:94%}.zitat .fr,.zitat .an-t{border-bottom-right-radius:5px}.zitat .an-t{border-radius:15px 15px 15px 5px}.zitat .an-t b{margin-top:2px}
   .facts.schiene,.steps.flach.schiene{display:flex;margin-top:22px}
-  .facts.schiene{align-items:flex-start}.facts.schiene>div{padding:20px 22px;border-radius:22px}.facts.schiene dd{font-size:1rem;line-height:1.42}.facts+.fine{margin-top:18px}
+  .facts.schiene{display:grid;grid-auto-flow:column;grid-template:auto 1fr/none;grid-auto-columns:min(84vw,380px)}.facts.schiene>div:nth-child(n+3){grid-row:span 2}.facts.schiene>div:last-child .mehr-l{margin-top:4px}.facts.schiene>div{padding:20px 22px;border-radius:22px}.facts.schiene dd{font-size:1rem;line-height:1.42}.facts+.fine{margin-top:18px}
   .papier .betreu{margin-top:26px}
   .steps.flach.schiene{gap:14px}.steps.flach.schiene li:nth-child(n){flex:0 0 min(66vw,280px);display:block;padding:12px 18px 20px;border-radius:22px;background:var(--weiss);box-shadow:0 14px 26px -18px rgba(70,40,10,.4)}
   .steps.flach.schiene picture{margin:0 auto 4px;width:78%}
