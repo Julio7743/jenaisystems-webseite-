@@ -27,6 +27,7 @@ Nur der Ordner `site/` wird veröffentlicht (GitHub Pages, Workflow `.github/wor
 - **Preise:** nur in `content/preise.json` ändern, dann `npm run preise`. Das setzt sie auf allen Seiten, in Meta-Angaben, strukturierten Daten und im Chat-Wissen
   (dort als `{{preis:…}}`). Ein Test prüft, dass nirgends ein anderer Betrag steht.
 - **Kopf, Kontaktbereich, Fuß:** liegen einmal in `site-teile/` und werden mit `npm run build:seiten` in alle Seiten eingesetzt.
+- **Zeichnungen:** `site-teile/bild_*.html` (reines SVG, keine Bilddateien) werden genauso eingesetzt. Die Räume in `bild_raeume.html` (`r-check`, `r-schulung`, `r-chat`, `r-auto`, `r-wissen`, `r-projekt`) lassen sich überall mit `<use href="#r-…"/>` zeigen. Bewegung läuft einmal beim Sichtbarwerden (`.vor`/`.an` in `main.js` und `style.css`) und entfällt bei reduzierter Bewegung.
 - **Chat:** Geändertes Wissen gilt auf der Website erst, wenn der Worker neu veröffentlicht ist (`npx wrangler deploy` in `assistant/worker`).
 
 ### Vor dem offiziellen Start (Launch-Liste)

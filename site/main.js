@@ -94,3 +94,10 @@ var KONTAKT = {
   data.szenarien.forEach(function(sc){var b=document.createElement('button');b.type='button';b.className='tel-tab';b.dataset.id=sc.id;b.textContent=sc.titel;b.addEventListener('click',function(){show(sc,true)});tabs.appendChild(b)});
   show(data.szenarien[0],false);
 })();
+
+// Bewegung: Zeichnungen und Beispiele laufen einmal an, wenn sie ins Bild kommen (Stile: style.css, Klassen .vor und .an)
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.remove('vor');e.target.classList.add('an')})},{threshold:.35});
+  [].forEach.call(document.querySelectorAll('.bewegt,.raumbild,.szene,.haus'),function(el){el.classList.add('vor');io.observe(el)});
+})();
