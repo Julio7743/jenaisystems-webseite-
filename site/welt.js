@@ -82,7 +82,8 @@
       var folge=[0,W.length-1];for(var i=1;i<W.length-1;i++)folge.push(i);
       folge.reduce(function(v,i){return v.then(function(){return Promise.all([lade(c.dataset.pfad+art+i+'.avif'),lade(c.dataset.pfad+art+i+'-t.avif')]).then(function(x){if((hoch.matches?'p':'')!==art)return;av=x[0].width/x[0].height;S[i]=x.map(b.textur);H.classList.add('fahrt-da');los()})})},Promise.resolve()).catch(function(){})
     }
-    function lage(){var w=$('.f-weg',fahrt).offsetHeight;return klemm(-fahrt.getBoundingClientRect().top/(w*.86),0,1)}
+    // Die Fahrt läuft, während das Haus ins Bild kommt, und ist fertig, sobald es ganz zu sehen ist. Sie braucht keinen eigenen Platz auf der Seite.
+    function lage(){var r=klebt.getBoundingClientRect(),a=innerHeight*.85,e=Math.max(innerHeight*.06,innerHeight-r.height-10);return klemm((a-r.top)/(a-e),0,1)}
     function male(){
       laeuft=false;if(b.verloren()){fahrt.classList.remove('faehrt');c.remove();return}
       z=lage();p+=(z-p)*.16;if(Math.abs(z-p)<.0004)p=z;
@@ -264,8 +265,11 @@
   addEventListener('DOMContentLoaded',function(){
     chat=$('[data-jenaisystems]');if(!chat||!chat.shadowRoot||!l)return;l.classList.add('mit-chat');chat.toggleAttribute('data-leiste',l.classList.contains('da'));
     try{var f=new CSSStyleSheet();f.replaceSync(':host([data-theme="night"]) :is(.fab,.btn,.send){background:#e9b872;color:#241a0a}:host([data-theme="night"]) .av{background:rgba(233,184,114,.2);color:#e9b872}.fab{-webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .16s!important}.fab:active{transform:scale(.95)!important;background:#f2cf98!important}'+
+      '@media (min-width:901px){:host([data-klein]) .fab{width:48px;height:48px;padding:0;justify-content:center}:host([data-klein]) .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:host([data-klein]) .wrap:not(:has(.panel:not([hidden]))){right:6px;bottom:14px}}@media (min-width:901px) and (max-width:1240px){:host([data-klein]) .fab{width:40px;height:40px}:host([data-klein]) .wrap:not(:has(.panel:not([hidden]))){right:3px}}'+
       '@media (max-width:900px){textarea{font-size:16px}:host([data-compact]) .fab{box-shadow:none!important;opacity:1!important}:host([data-compact]:not([data-leiste])) .fab{visibility:hidden;transform:translateY(90px)!important;transition:transform .28s cubic-bezier(.23,1,.32,1),visibility 0s .28s!important}:host([data-compact][data-leiste]) .fab{transition:transform .36s cubic-bezier(.23,1,.32,1)!important}.wrap{right:12px;bottom:calc(9px + env(safe-area-inset-bottom,0px))}}@media (prefers-reduced-motion:reduce){.fab{transition:none!important}}');
       chat.shadowRoot.adoptedStyleSheets=[f]}catch(e){}
+    // Am Rechner schrumpft der Knopf nach dem Kopfbild zum runden Symbol am Rand, damit er keine Preise verdeckt
+    var klein=function(){chat.toggleAttribute('data-klein',scrollY>40)};addEventListener('scroll',klein,{passive:true});klein();
   });
 
   // Kopfzeile: oben scrollt sie mit der Seite weg und kann nichts überlagern. Danach fest und deckend:

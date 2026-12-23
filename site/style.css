@@ -249,10 +249,8 @@ nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin:0 auto 0 clamp(6px,1.6vw
 .kiteil{background:var(--nacht);padding-top:clamp(56px,6vw,96px)}
 .ki-kopf{padding-bottom:clamp(16px,2vw,32px)}
 .fahrt{position:relative}
-.f-weg{display:none}
-.faehrt .f-weg{display:block;height:42svh}
-.f-klebt{position:relative;height:100svh;min-height:700px;max-height:1100px;overflow:hidden}
-.faehrt .f-klebt{position:sticky;top:0}
+.fahrt{--fh:clamp(700px,86svh,900px)}
+.f-klebt{position:relative;height:var(--fh);overflow:hidden}
 .f-stand{--a:1.6;--x:0;--y:.5}
 .f-klebt::before,.f-klebt::after{content:"";position:absolute;inset:0 0 auto;height:120px;background:linear-gradient(var(--nacht),transparent);z-index:1;pointer-events:none}
 .f-klebt::after{inset:auto 0 0;height:140px;background:linear-gradient(transparent,var(--nacht))}
@@ -273,7 +271,8 @@ html:not(.js) .haus-ui{display:none}
 .f-licht.ran,.haus-ui.ran{transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .4s ease-out!important}
 @media (hover:hover) and (pointer:fine){.zi:hover::before{opacity:.08}}
 .karten-w{position:absolute;z-index:3;inset:0 max(var(--pad),calc((100vw - 1440px)/2 + var(--pad))) 0 auto;width:min(43vw,600px);pointer-events:none}
-.ki-liste{position:sticky;top:0;height:100svh;min-height:700px;max-height:1100px;display:flex;flex-direction:column;justify-content:center;padding:70px 0 60px}
+.ki-liste{height:var(--fh);display:flex;flex-direction:column;justify-content:center}
+@media (min-width:901px) and (max-width:1150px){.fahrt{--fh:clamp(770px,86svh,900px)}}
 .ki-p{pointer-events:auto;background:var(--papier);color:var(--tinte);border-bottom:1px solid var(--rand)}
 .ki-p:first-child{border-radius:var(--r) var(--r) 0 0}.ki-p:last-child{border:0;border-radius:0 0 var(--r) var(--r)}
 .ki-p>summary{position:relative;display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:clamp(9px,1.45svh,15px) 48px clamp(9px,1.45svh,15px) 22px;cursor:pointer;list-style:none;line-height:1.25}
@@ -327,7 +326,7 @@ html:not(.js) .haus-ui{display:none}
 .karg .ku-name{position:static;opacity:1;pointer-events:auto;background:rgba(6,13,32,.86)}.karg .ku-fuss,.karg .ku-karte{position:fixed}
 
 /* Demo */
-.demoteil{padding:clamp(64px,7vw,120px) 0 var(--luft);background:var(--nacht)}
+.demoteil{padding:clamp(36px,3.6vw,64px) 0 clamp(24px,3vw,56px);background:var(--nacht)}
 .demo{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(32px,5vw,88px);align-items:center}
 .demo-b{margin-left:calc(var(--pad)*-1)}
 .demo-b{position:relative;container-type:inline-size}
@@ -690,9 +689,12 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .laden-bild img{object-fit:cover;object-position:50% 100%}
   .laden-bild,.laden-r{display:none!important}
   .laden-r{right:auto;left:32vw;top:70vw;width:4vw}
-  .laden-in{grid-template-columns:1fr;gap:0;min-height:0;margin-top:0;padding-top:30px}
+  .laden-in{grid-template-columns:minmax(0,1fr) 164px;gap:0 20px;min-height:0;margin-top:0;padding-top:30px}
   .laden-t{display:contents}.laden-t .lead{order:0}
-  .laden-in .handy{display:none}
+  .laden-in>*,.laden-t>*{grid-column:1/-1}.laden-in .laden-t .lead{grid-column:1;order:0;align-self:center}
+  .laden-in .handy{grid-column:2;order:0;align-self:start;width:164px;margin:20px 0 0;padding:5px;border-radius:25px;box-shadow:inset 0 0 0 1px rgba(251,245,233,.24)}
+  .handy .h-in{border-radius:20px}.laden-in .h-bar{padding:10px 12px 7px;font-size:.8rem}.laden-in .h-bar i{width:14px;height:8px;border-width:2px}.laden-in .h-in img{height:78px}.laden-in .h-t{padding:9px 12px 0}.laden-in .h-t b{font-size:1.08rem}.laden-in .h-t span{display:none}
+  .laden-in .h-btn{gap:6px;margin:9px 12px 8px;padding:8px 6px;border-radius:8px;font-size:.86rem}.laden-in .h-btn svg{width:14px;height:14px}.laden-in .h-zeit{display:none}.laden-in .handy figcaption{position:static;margin-top:0;text-align:center;font-size:.86rem;line-height:1.2;padding:5px 0 3px}.laden-in .handy .stamp{padding:0;background:none}
   .laden-in .punkte{order:2;margin:20px 0 0;gap:0}.laden-in .punkte>div{padding:13px 0;border-top:1px solid var(--linie)}
   .laden-in .mehr{order:3;margin-top:0;padding-top:12px;border-top:1px solid var(--linie)}
   .checkband{grid-template-columns:96px 1fr;gap:6px 16px;align-items:end}
@@ -710,7 +712,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .kiteil{padding-top:34px}.ki-kopf{padding-bottom:4px}
   .f-klebt{display:none}
   .karten-w{position:relative;inset:auto;width:auto;margin:16px var(--pad) 0}
-  .ki-liste{position:static;height:auto;min-height:0;max-height:none;padding:0 0 22px}
+  .ki-liste{height:auto;padding:0 0 22px}
   .ki-p>summary{grid-template-columns:1fr;padding:12px 44px 12px 16px}.ki-p>summary span:not([data-preis]){max-width:none;text-align:left}.ki-p>summary::after{right:18px}
   .ki-t{padding:0 16px 16px}
   .plans{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:0;margin-top:18px}.p-haus{display:none}
@@ -830,9 +832,9 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .start .b-text{padding-top:78px;padding-bottom:0}
   .start h1{font-size:clamp(2.05rem,9.6vw,3.6rem);line-height:1.05}
   .start .b-text p{margin-top:10px;font-size:clamp(1rem,4.2vw,1.2rem);line-height:1.4;max-width:36ch}
-  .start .btns{display:none}
+  .start .btns{margin-top:8px}.start .btns .btn{min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:inherit;font-size:1.06rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
   .halt{top:auto;bottom:8px;right:8px;color:var(--hell);background:rgba(14,21,38,.6)}
-  .wege{grid-template-columns:1fr;gap:10px;margin-top:18px;padding-bottom:min(68vw,300px)}
+  .wege{grid-template-columns:1fr;gap:10px;margin-top:8px;padding-bottom:min(68vw,300px)}
   .weg{grid-template-columns:1fr auto;grid-template-rows:none;gap:2px 12px;padding:14px 14px 14px 18px}.weg h2{font-size:1.3rem}.weg p{grid-column:1;font-size:1rem;line-height:1.3}
   .w-p{grid-area:auto;grid-column:1;margin-top:2px;gap:10px}.w-p>span{display:block}.w-p b{font-size:1.36rem}.w-p i{position:absolute;right:14px;top:50%;margin-top:-22px;width:44px;height:44px}
   .weg h2,.weg p{padding-right:52px}
@@ -844,6 +846,8 @@ footer a:hover{color:var(--hell);text-decoration:underline}
 }
 @media (min-width:761px) and (max-width:900px){.leiste.mit-chat{padding-right:196px}}
 @media (max-width:1180px){.start .b-zwei{display:none}}
+@media (min-width:701px) and (max-width:900px){.start .b-text p{max-width:29ch}}
+@media (min-width:901px){.demo>.demo-b{align-self:start;margin-top:clamp(20px,3vw,52px)}}
 @media (min-width:901px) and (max-height:800px){.ki-p>summary{padding-block:9px}}
 @media (max-width:384px){.a-teil .a-p small:not(.a-plus small){display:block}}
 @media (max-width:350px){
