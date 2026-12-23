@@ -117,23 +117,22 @@
 
 <!-- teil:kontakt -->
 <!-- KONTAKT: Formular-Versand über Web3Forms, ersatzweise E-Mail-Programm – Einstellungen (E-Mail, Telefon, Schlüssel) in main.js. -->
-<section id="kontakt" class="contact night" aria-labelledby="kontakt-h">
+<section id="kontakt" class="contact" aria-labelledby="kontakt-h">
+  <picture class="k-bild"><source type="image/avif" srcset="img/welt/morgen-1200.avif 1200w, img/welt/morgen-2400.avif 2400w" sizes="max(100vw,1500px)"><img src="img/welt/morgen-1200.webp" alt="Jena am Morgen als Miniatur: Planetarium, Stadtkirche und JenTower, davor die Saale. Die Julian-Figur steht mit einer Katze auf der Wiese und winkt." width="2400" height="1350" loading="lazy" decoding="async"></picture>
   <div class="wrap contact-grid">
-    <div>
+    <div class="k-t">
       <h2 id="kontakt-h">Schreiben Sie mir oder rufen Sie an.</h2>
-      <p class="lead">Ein paar Sätze genügen. Ich melde mich persönlich, in der Regel innerhalb eines Werktags.</p>
+      <p class="lead">Sie landen direkt bei mir, nicht in einer Warteschleife. Ich melde mich in der Regel innerhalb eines Werktags.</p>
       <div class="ways">
         <a class="way" data-k-wrap="telefon" data-k="telefon-btn" href="tel:+4915734425980"><svg aria-hidden="true"><use href="#phone"/></svg><span><small>Anrufen</small><b>+49 157 34425980</b></span></a>
         <a class="way" data-k="email-btn" href="mailto:info@jenaisystems.com"><svg aria-hidden="true"><use href="#mail"/></svg><span><small>E-Mail schreiben</small><b>info@jenaisystems.com</b></span></a>
       </div>
-      <div class="hello">
-        <span class="photo"><picture><source srcset="img/julian.webp" type="image/webp"><img src="img/julian.jpg" alt="" width="480" height="480" loading="lazy" decoding="async"></picture></span>
-        <p><b>Julian Köbele</b><br>Jena und Umgebung auch vor Ort, sonst per Telefon und E-Mail in Deutschland, Österreich und der Schweiz.</p>
-      </div>
+      <p class="k-ort">In Jena und Umgebung auch vor Ort, sonst per Telefon und E-Mail in Deutschland, Österreich und der Schweiz.</p>
     </div>
 
+
     <form id="contact-form" data-jenaisystems-hide action="https://api.web3forms.com/submit" method="POST" novalidate>
-      <h3>Oder über das Formular</h3>
+      <h3>Ein paar Sätze genügen</h3>
       <input type="hidden" name="access_key" value="">
       <input type="hidden" name="subject" value="Anfrage über jenaisystems.com">
       <input type="hidden" name="from_name" value="JenAiSystems Website">
@@ -199,6 +198,10 @@
     <div class="f-bottom"><span>© <span id="y">2026</span> JenAiSystems · Julian Köbele, Jena</span><span>Kleinunternehmer gemäß § 19 UStG, es wird keine Umsatzsteuer berechnet.</span></div>
   </div>
 </footer>
+<div class="leiste" aria-label="Schneller Kontakt" role="group">
+  <a class="l-tel" data-k-wrap="telefon" data-k="telefon-btn" href="tel:+4915734425980" aria-label="Anrufen: +49 157 34425980"><svg aria-hidden="true"><use href="#phone"/></svg>Anrufen</a>
+  <a class="l-anf" href="#kontakt">Anfragen</a>
+</div>
 <!-- /teil:fuss -->
 <script src="main.js?v=20261223b" defer></script>
 </body>
