@@ -193,3 +193,17 @@ test('KI-Umsetzung: Preisfragen bekommen den Weg zum Festpreis, keinen Betrag', 
     assert.match(p, /Nenne, schätze und bestätige keinen Betrag/, q);
   }
 });
+
+test('Branchenseiten: der Chat kennt beide Seiten und beginnt mit dem kostenlosen Schritt', () => {
+  const voll = CLIENTS.jenaisystems.chat.systemPrompt;
+  for (const [q, url, frei] of [
+    ['Was kann KI in unserem Metallbetrieb vorbereiten?', 'ki-metall-fertigung.html', /Der erste Schritt ist das kostenlose Erstgespräch/],
+    ['Wir sind eine Lohnfertigung, lohnt sich KI für uns?', 'ki-metall-fertigung.html', /Der erste Schritt ist das kostenlose Erstgespräch/],
+    ['Ich habe einen Friseursalon, was bieten Sie an?', 'website-laden-cafe-salon.html', /Der erste Schritt ist der kostenlose Website-Check/],
+    ['Haben Sie etwas für Cafés?', 'website-laden-cafe-salon.html', /Der erste Schritt ist der kostenlose Website-Check/],
+  ]) {
+    assert.equal(fast('jenaisystems', q), null, q);
+    assert.ok(voll.includes(url)); assert.match(voll, frei);
+    assert.ok(selectKnowledge(CLIENTS.jenaisystems, ask(q)).prompt.includes(url), `${q}: ${url} fehlt im Auszug`);
+  }
+});

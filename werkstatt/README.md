@@ -53,6 +53,11 @@ Die Lage der Ausschnitte aus `out/l5_teile.json` und `out/l5p_teile.json` gehör
 
 `klein` statt `''` rendert eine schnelle Vorschau.
 
+Die Bilder der Branchenseiten (Metall und Fertigung, Läden/Cafés/Salons) stehen in `branchen.py`. `kette_branchen.sh` rechnet Szenen und Filme, `export_branchen.py` schreibt sie nach `site/img/welt/` (`b-*`, `film-zeichnung`, `film-salon`):
+
+    ./kette_branchen.sh 1 halle zeichnung film:zeichnung
+    ./kette_branchen.sh 2 zeile zeile-laden zeile-cafe zeile-salon salon film:salon
+
 | Datei | Inhalt |
 |---|---|
 | `lib.py` | Grundformen, Farben (`edel` beruhigt sie), Materialien, Figuren, Bäume, Laternen |

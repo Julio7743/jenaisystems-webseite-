@@ -106,7 +106,7 @@ test('Startseite: drei Wege mit kostenlosem Schritt gleich im ersten Abschnitt, 
 });
 
 test('Namen: „Check“ steht nur noch im kostenlosen Website-Check, der frühere KI-Check heißt KI-Potenzialanalyse', () => {
-  for (const f of ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'kuppel.js']) {
+  for (const f of ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html', 'kuppel.js']) {
     const t = read(`site/${f}`).replace(/<!--[\s\S]*?-->/g, '').replace(/<\/?b>/g, '');
     assert.doesNotMatch(t, /KI(-|&#8209;)Check/, f);
     for (const m of t.matchAll(/.{0,16}Website-Check/g)) assert.match(m[0], /[Kk]ostenlose[rn]? Website-Check/, `${f}: ${m[0]}`);
@@ -124,7 +124,7 @@ test('Bisherige Anker bleiben erhalten, ehrliche Punkte, kein Mitbewerber genann
 
 test('Unterseiten: Titel, Meta, Canonical, CSP, Rechtslinks, verlinkt und in der Sitemap', () => {
   const sitemap = read('site/sitemap.xml');
-  for (const f of ['ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html']) {
+  for (const f of ['ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html']) {
     const p = read(`site/${f}`);
     assert.match(p, /<title>[^<]{15,70}JenAiSystems[^<]*<\/title>/);
     assert.match(p, /<meta name="description" content="[^"]{60,160}"/);
@@ -151,7 +151,7 @@ test('HTTPS-Weiterleitung und Cache-Versionen für JS/CSS', () => {
   assert.match(html, /href="style\.css\?v=\w+"/);
 });
 
-const SEITEN = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html'];
+const SEITEN = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html'];
 
 test('Seitenteile, Preise und strukturierte Daten sind aktuell (npm run preise)', () => {
   execFileSync(process.execPath, [new URL('../scripts/build-seiten.mjs', import.meta.url).pathname, '--check'], { stdio: 'pipe' });
@@ -204,7 +204,7 @@ test('KI-Umsetzung und KI-Betreuung: nirgends ein Betrag, dafür der Weg zum sch
 });
 
 test('Auftritt als JenAiSystems: kein Name, kein Foto, kein „ich“ außerhalb von Beispielen und Rechtstexten', () => {
-  const seiten = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html'];
+  const seiten = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html'];
   for (const s of seiten) {
     const t = readFileSync(new URL('../site/' + s, import.meta.url), 'utf8');
     assert.doesNotMatch(t, /Julian|Köbele|Gründer|founder|Team aus Experten/i, s);
@@ -237,4 +237,22 @@ test('Briefkasten klappt nur nach echtem Erfolg zu', () => {
   assert.equal(m.split("classList.add('zugestellt')").length, 2, 'nur an einer Stelle');
   const d = m.indexOf('function danke()'); assert.ok(m.indexOf("classList.add('zugestellt')") > d && m.indexOf("classList.add('zugestellt')") < m.indexOf("f.addEventListener('submit'"));
   assert.equal((m.match(/danke\(\)/g) || []).length, 2, 'danke() wird nur nach erfolgreichem Versand aufgerufen');
+});
+
+test('Branchenseiten: Musterbericht, Beispiele gekennzeichnet, Quellen, keine Zahl zur KI-Umsetzung, Bilder und Filme vorhanden', () => {
+  const metall = read('site/ki-metall-fertigung.html'), laden = read('site/website-laden-cafe-salon.html');
+  assert.match(metall, /href="musterbericht-ki-potenzialanalyse\.pdf"/); assert.match(metall, /erfundenen Betrieb aus der Haustechnik/);
+  assert.deepEqual([...new Set([...metall.matchAll(/data-preis="(\w+)"/g)].map((m) => m[1]))], ['ki_check'], 'nur die KI-Potenzialanalyse trägt einen Betrag');
+  for (const k of ['website_start', 'ki_website_einrichtung', 'ki_website_monat']) assert.ok(laden.includes(`data-preis="${k}"`), k);
+  assert.match(laden, /in Entwicklung und nicht buchbar/);
+  // Der erste Knopf und das grüne Feld führen zum kostenlosen Schritt, das Feld steht vor dem bezahlten Angebot
+  for (const [p, frei, bezahlt] of [[metall, 'Kostenloses Erstgespräch', 'data-preis="ki_check"'], [laden, 'Kostenloser Website-Check', 'data-preis="website_start"']]) {
+    assert.equal(p.match(/class="btn btn-amber"[^>]*data-thema="([^"]+)"/)[1], frei);
+    assert.ok(p.indexOf('class="frei-band"') > 0 && p.indexOf('class="frei-band"') < p.indexOf(bezahlt, p.indexOf('<main')), frei);
+  }
+  for (const [p, n] of [[metall, 2], [laden, 2]]) {
+    assert.ok((p.match(/Beispiel, erfunden/g) || []).length >= n); assert.match(p, /class="study"[\s\S]*?href="https:/);
+    for (const [, b] of p.matchAll(/(img\/[\w/.-]+\.(?:avif|webp))/g)) assert.ok(existsSync(new URL(`../site/${b}`, import.meta.url)), b);
+    for (const [, f] of p.matchAll(/data-film="([\w-]+)"/g)) assert.ok(existsSync(new URL(`../site/img/welt/film-${f}.avif`, import.meta.url)), f);
+  }
 });

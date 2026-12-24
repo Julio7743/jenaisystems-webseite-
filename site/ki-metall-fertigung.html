@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Sicherheit: GitHub Pages kann keine HTTP-Header setzen, daher als meta. connect-src enthält Web3Forms (Formular) und den KI-Chat-Worker (Adresse wie CHAT_ENDPOINT in main.js). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://jenaisystems-assistant.jenaisystems.workers.dev; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>KI für Metall- und Fertigungsbetriebe – JenAiSystems</title>
+<meta name="description" content="Anfragen, Angebote, alte Aufträge: was KI in Metall- und Fertigungsbetrieben vorbereiten kann. Erstgespräch kostenlos, danach die KI-Potenzialanalyse.">
+<!-- Kopf, Kontakt und Fuß: site-teile/ · Preise: content/preise.json · danach „npm run preise“ (siehe README). -->
+<link rel="canonical" href="https://jenaisystems.com/ki-metall-fertigung.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0f1f3d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="JenAiSystems">
+<meta property="og:title" content="KI für Metall- und Fertigungsbetriebe – JenAiSystems">
+<meta property="og:description" content="Anfragen, Angebote, alte Aufträge: was KI in Metall- und Fertigungsbetrieben vorbereiten kann. Erstgespräch kostenlos, danach die KI-Potenzialanalyse.">
+<meta property="og:url" content="https://jenaisystems.com/ki-metall-fertigung.html">
+<meta property="og:image" content="https://jenaisystems.com/og.png?v=20261224c1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JenAiSystems: Websites und KI für Betriebe, aus Jena">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"KI für Metall- und Fertigungsbetriebe","url":"https://jenaisystems.com/ki-metall-fertigung.html","provider":{"@type":"ProfessionalService","@id":"https://jenaisystems.com/#anbieter","name":"JenAiSystems","url":"https://jenaisystems.com/"},"areaServed":["DE","AT","CH"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"KI für Metall- und Fertigungsbetriebe","itemListElement":[{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#ki-potenzialanalyse","itemOffered":{"@type":"Service","name":"KI-Potenzialanalyse","description":"Wir finden heraus, wo KI Arbeit abnimmt und wo nicht: bis zu drei Abläufe ansehen, schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Wird 6 Monate lang auf eine anschließende Umsetzung angerechnet, nicht auf Website-Assistent und laufende Betreuung. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","price":490}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#umsetzung","itemOffered":{"@type":"Service","name":"KI-Umsetzung","description":"Automatisierung eines wiederkehrenden Ablaufs, interner Wissensassistent mit Quellenangabe oder individuelles Projekt über mehrere Programme. Ein Mensch prüft und gibt frei. Individuell angeboten, mit schriftlichem Festpreis vor dem Start."}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#betreuung","itemOffered":{"@type":"Service","name":"KI-Betreuung","description":"Überwachung, Anpassungen und fester Ansprechpartner für eingerichtete KI-Lösungen. Monatspreis vorab schriftlich im Angebot."}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jenaisystems.com/"},{"@type":"ListItem","position":2,"name":"KI für Metall- und Fertigungsbetriebe","item":"https://jenaisystems.com/ki-metall-fertigung.html"}]}]}
+</script>
+<script src="start.js?v=20261224c1"></script>
+<link rel="stylesheet" href="style.css?v=20261224c1">
+</head>
+<body data-thema-start="Kostenloses Erstgespräch">
+<!-- teil:kopf -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="kuppel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17a9 9 0 0 1 18 0zM12 8v9M7 9.6c-1 2-1.500 4.500-1.500 7.400M17 9.600c1 2 1.500 4.500 1.500 7.400M2 20h20M10.500 5.500h3"/></g></symbol>
+  <symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#f3a83b"/><circle cx="28" cy="12.5" r="4.5" fill="#fffefa"/><path d="M16.5 34V13a3.5 3.5 0 0 1 7 0v21z" fill="#0f1c2e"/><path d="M20 4.5v5" stroke="#0f1c2e" stroke-width="1.8" stroke-linecap="round"/><path d="M5 34c4-4.6 7.6-6.4 11.5-6.6M23.5 27.4c3.9.2 7.5 2 11.5 6.6" stroke="#0f1c2e" stroke-width="2.2" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html#top" aria-label="JenAiSystems – zur Startseite"><svg aria-hidden="true"><use href="#logo"/></svg><span>Jen<i>AiSystems</i></span></a>
+    <nav id="menu" aria-label="Hauptnavigation">
+      <a href="index.html#leistungen">Website</a>
+      <a href="index.html#demo">KI-Assistent</a>
+      <a href="ki-fuer-unternehmen.html">KI für Unternehmen</a>
+      <a href="index.html#so-arbeiten-wir">So arbeiten wir</a>
+      <a class="nav-k" href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-amber cta-top" href="#kontakt" data-thema="Kostenloses Erstgespräch">Erstgespräch</a>
+      <a class="call-top" data-k-wrap="telefon" data-k="telefon-btn" href="tel:+4915734425980" aria-label="Anrufen: +49 157 34425980"><svg aria-hidden="true"><use href="#phone"/></svg></a>
+      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menü öffnen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!-- /teil:kopf -->
+
+<main id="main">
+<section class="buehne sub" id="oben">
+  <picture class="s-bild"><source type="image/avif" srcset="img/welt/b-halle-720.avif 720w, img/welt/b-halle-1440.avif 1440w" sizes="(max-width:900px) 100vw, 72vw"><img src="img/welt/b-halle-720.webp" alt="Kleine Fertigungshalle als Miniatur: Eine Person zeigt auf eine technische Zeichnung an der Wand, eine zweite steht mit Gehörschutz an der Werkbank, dahinter eine Fräsmaschine, ein Regal voller Ordner und eine Katze" width="1680" height="1080" fetchpriority="high" decoding="async"></picture>
+  <div class="wrap b-text">
+    <h1>Zwischen Zeichnung und Angebot liegt <em>viel Büro.</em></h1>
+    <p>Anfragen lesen, Fehlendes nachfragen, den alten Auftrag suchen. Wir finden mit Ihnen heraus, was davon KI in Ihrem Metall- oder Fertigungsbetrieb vorbereiten kann. Machbarkeit und Preis bleiben Ihre Sache.</p>
+    <div class="btns"><a class="btn btn-amber" href="#kontakt" data-thema="Kostenloses Erstgespräch">Kostenloses Erstgespräch</a><a class="btn btn-line" href="#ki-potenzialanalyse">KI&#8209;Potenzial&shy;analyse ansehen</a></div>
+  </div>
+</section>
+
+<section class="papier teil" id="alltag">
+  <div class="wrap">
+    <h2>Vier Sätze, die in der Werkstatt oft fallen.</h2>
+    <dl class="saetze">
+      <div><dt>„Aus welchem Werkstoff denn?“</dt><dd>Die Zeichnung hängt an der E-Mail, Stückzahl und Termin fehlen. Also zurückschreiben, warten, wieder von vorn.</dd></div>
+      <div><dt>„Kannst du da mal draufschauen?“</dt><dd>Ob sich ein Teil gut fertigen lässt, sehen nur wenige auf einen Blick. Und die stehen gerade an der Maschine.</dd></div>
+      <div><dt>„So eins hatten wir doch schon.“</dt><dd>Zeichnung, Einrichteblatt und Preis von damals gibt es noch. Nur der Ordner fehlt, oder der Mensch, der ihn kennt.</dd></div>
+      <div><dt>„Das Angebot mache ich heute Abend.“</dt><dd>Kundendaten, Positionen, Lieferbedingungen: Vieles steht schon irgendwo und wird trotzdem neu getippt.</dd></div>
+    </dl>
+    <p class="study">Das ist kein Einzelfall. Ein vom Bund gefördertes Forschungsprojekt beschreibt, dass gerade kleine und mittlere Lohnfertiger viel Zeit in das Prüfen von Zeichnungen und in Angebote stecken, oft ohne dass ein Auftrag folgt. <a href="https://oa.tib.eu/renate/server/api/core/bitstreams/9b1d57c1-dbdc-4d38-a4e3-c0abf2954265/content" target="_blank" rel="noopener">Schlussbericht AutoOpp 2.0, Kapitel 2 (PDF)</a></p>
+  </div>
+</section>
+
+<section class="einband" id="anfrage">
+  <div class="band">
+    <picture data-film="zeichnung"><source type="image/avif" srcset="img/welt/b-zeichnung-720.avif 720w, img/welt/b-zeichnung-1440.avif 1440w" sizes="(max-width:900px) 100vw, 56vw"><img src="img/welt/b-zeichnung-720.webp" alt="Büro mit großer Tafel: Links hängt eine technische Zeichnung, rechts stehen vier Angaben, drei abgehakt und eine mit Fragezeichen. Eine Person sitzt am Laptop, eine zweite zeigt auf die Tafel" width="1680" height="1080" loading="lazy" decoding="async"></picture>
+    <div class="band-t"><h2 class="wie-h3">Sie sehen sofort, was fehlt.</h2><p>Statt jede E-Mail von vorn zu lesen, beginnt Ihr Team mit einer vorbereiteten Anfrage: Was steht schon da, was muss noch geklärt werden, und wie könnte die Rückfrage lauten?</p><p>Abgeschickt wird erst, wenn jemand von Ihnen darübergeschaut hat.</p></div>
+  </div>
+</section>
+
+<section class="papier teil" id="beispiel">
+  <div class="wrap zwei mittig tausch">
+    <figure class="blatt" aria-labelledby="blatt-t">
+      <figcaption><b id="blatt-t">Anfrage Flansch, 6 Bohrungen</b><span class="stamp">Beispiel, erfunden</span></figcaption>
+      <ol>
+        <li><div><b>Werkstoff: S235</b><p>Steht im Schriftfeld der Zeichnung.</p></div><em class="go">Gefunden</em></li>
+        <li><div><b>Stückzahl: 40</b><p>Steht in der E-Mail, zweiter Absatz.</p></div><em class="go">Gefunden</em></li>
+        <li><div><b>Liefertermin</b><p>Nicht genannt. Eine kurze Rückfrage liegt als Entwurf bereit.</p></div><em>Nachfragen</em></li>
+        <li><div><b>Machbarkeit und Preis</b><p>Dazu macht die KI keinen Vorschlag.</p></div><em class="no">Ihr Team</em></li>
+      </ol>
+    </figure>
+    <div><h2>So könnte eine Anfrage bei Ihnen ankommen.</h2><p class="lead">Zu jeder Angabe steht, woher sie kommt. So lässt sie sich nachprüfen.</p><p class="absatz">Technische Zeichnungen sind für KI anspruchsvoll, vor allem Scans und Handskizzen. Ob es mit Ihren Unterlagen gut genug klappt, sagt nur ein Test. Den machen wir, bevor Ihr Team damit arbeitet.</p></div>
+  </div>
+</section>
+
+<section class="einband" id="wissen">
+  <div class="band">
+    <picture data-film="wissen"><source type="image/avif" srcset="img/welt/z-wissen-720.avif 720w, img/welt/z-wissen-1440.avif 1440w" sizes="(max-width:900px) 100vw, 56vw"><img src="img/welt/z-wissen-720.webp" alt="Bibliothek mit hohem Bücherregal und Leiter, eine Person liest am Schreibtisch" width="1680" height="1080" loading="lazy" decoding="async"></picture>
+    <div class="band-t"><h2 class="wie-h3">Fragen statt Ordner wälzen</h2><p>Einrichteblätter, Prüfpläne, Wartungshefte: Ein interner Wissensassistent sucht in den Unterlagen, die Sie freigeben, und nennt zu jeder Antwort die Stelle.</p>
+      <figure class="zitat"><p class="fr">Wie haben wir den Flansch letztes Mal gespannt?</p><p class="an-t">In weichen Backen, zuerst die Dichtfläche. <b>Einrichteblatt, Seite 2</b></p><figcaption><span class="stamp">Beispiel, erfunden</span></figcaption></figure>
+      <p>Was nur im Kopf steckt, findet auch er nicht. Das muss vorher jemand aufschreiben.</p></div>
+  </div>
+</section>
+
+<section class="papier frei-teil" aria-label="Kostenloser erster Schritt">
+  <div class="wrap">
+    <div class="frei-band">
+      <div><p class="gratis">Erster Schritt</p><h3>Kostenloses Erstgespräch</h3><p>Rund 30 Minuten am Telefon, rund um Jena gern auch bei Ihnen im Betrieb. Sie erzählen, wo es im Büro klemmt. Danach wissen Sie, ob wir helfen können.</p></div>
+      <a class="btn btn-amber" href="#kontakt" data-thema="Kostenloses Erstgespräch">Erstgespräch vereinbaren</a>
+    </div>
+  </div>
+</section>
+
+<section class="papier teil" id="ki-potenzialanalyse">
+  <div class="wrap zwei">
+    <div>
+      <h2>KI&#8209;Potenzial&shy;analyse</h2>
+      <p class="unterzeile">Wir finden heraus, wo KI Ihnen Arbeit abnimmt und wo nicht.</p>
+      <p class="lead"><b>Passt zu Ihnen, wenn</b> zwischen Anfrage und Angebot viel Büroarbeit liegt, aber offen ist, wo KI hilft. Wir gehen bis zu drei Abläufe mit den Leuten durch, die sie täglich machen. Zum Beispiel Anfrageeingang, Angebotsvorbereitung und die Suche nach alten Aufträgen.</p>
+      <p class="bigprice"><b><span data-preis="ki_check">490&nbsp;€</span></b><span>einmalig</span></p>
+      <ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Schriftliche Liste: womit anfangen, was warten kann, was Sie besser lassen</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Aufwand und Nutzen, für jeden Ablauf begründet</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Welche Daten die KI sehen darf und was vorher zu klären ist</span></li></ul>
+      <p class="p-dann">Setzen wir danach etwas um, rechnen wir den Betrag 6&nbsp;Monate lang an. Ob und was, entscheiden Sie.</p>
+      <div class="btns"><a class="btn btn-amber" href="#kontakt" data-thema="KI-Potenzialanalyse">KI&#8209;Potenzial&shy;analyse anfragen</a></div>
+      <p class="kond">Endpreis, gemäß §&nbsp;19 UStG berechnen wir keine Umsatzsteuer.</p>
+      <details class="bed"><summary>Bedingungen</summary><div class="konds"><p class="kond"><b>Anrechnung:</b> Die <span data-preis="ki_check">490&nbsp;€</span> werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht.</p><p class="kond"><b>Anfahrt:</b> Bis 30&nbsp;km ab Jena enthalten. Darüber nennen wir den Betrag vorab.</p></div></details>
+    </div>
+    <a class="muster" href="musterbericht-ki-potenzialanalyse.pdf" target="_blank" rel="noopener"><picture><source type="image/avif" srcset="img/musterbericht-280.avif"><img src="img/musterbericht-280.webp" alt="Titelseite des Musterberichts" width="280" height="396" loading="lazy" decoding="async"></picture><span><b>Musterbericht ansehen <span class="nb">(PDF, 6 Seiten)</span></b><small>Er zeigt einen erfundenen Betrieb aus der Haustechnik. Ihr Bericht ist genauso aufgebaut, nur mit Ihren Abläufen.</small></span></a>
+  </div>
+</section>
+
+<section class="papier teil dicht" id="grenzen">
+  <div class="wrap kacheln">
+    <div class="kachel dunkel"><h2 class="wie-h3">Das bleibt in Ihrer Hand</h2><ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Ob ein Teil machbar ist, beurteilt Ihr Team.</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Den Preis kalkulieren und verantworten Sie.</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Kein Angebot geht ohne Freigabe hinaus.</span></li></ul><p>KI kann sich irren, auch bei einer einzelnen Ziffer. Deshalb bleibt die Prüfung fester Teil des Ablaufs.</p></div>
+    <div class="kachel warm"><h2 class="wie-h3">Zeichnungen Ihrer Kundschaft</h2><p>Viele Zeichnungen sind vertraulich, manche durch eine Vereinbarung geschützt. Bevor eine davon einen <span class="nb">KI-Dienst</span> erreicht, halten wir schriftlich fest, was hineindarf, wer es verarbeitet und welche Verträge es dafür braucht.</p><p>Was nicht hineindarf, bleibt draußen. Dann kann sich der Weg trotzdem lohnen, etwa nur für den Text der <span class="nb">E-Mails</span>.</p></div>
+  </div>
+</section>
+
+<section class="papier teil dicht" id="ablauf">
+  <div class="wrap">
+    <h2>Vom Gespräch in die Halle</h2>
+    <ol class="steps flach drei"><li><picture><source type="image/avif" srcset="img/welt/s1-480.avif 480w, img/welt/s1-960.avif 960w" sizes="(max-width:900px) 130px, 380px"><img src="img/welt/s1-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Kostenloses Erstgespräch</h3><p>Rund 30 Minuten. Sie erzählen, wo es im Büro klemmt.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s2-480.avif 480w, img/welt/s2-960.avif 960w" sizes="(max-width:900px) 130px, 380px"><img src="img/welt/s2-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>KI&#8209;Potenzial&shy;analyse</h3><p>Sie bekommen die Liste und entscheiden, ob es weitergeht.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s3-480.avif 480w, img/welt/s3-960.avif 960w" sizes="(max-width:900px) 130px, 380px"><img src="img/welt/s3-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Umsetzung</h3><p>Umfang und Festpreis stehen schriftlich fest, bevor wir anfangen. Dann testen wir an einem Ablauf.</p></div></li></ol>
+    <p class="fine">Der Festpreis für eine Umsetzung hängt davon ab, wie viele Schritte und Programme beteiligt sind und wie Ihre Unterlagen vorliegen. Laufende Kosten für KI-Dienste kommen hinzu und stehen vorab getrennt im Angebot. Mehr dazu unter <a href="ki-fuer-unternehmen.html#umsetzung">KI für Unternehmen</a>.</p>
+  </div>
+</section>
+
+<section class="hell" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-l">
+      <h2>Häufige Fragen</h2>
+      <picture class="faq-b"><source type="image/avif" srcset="img/welt/frage-480.avif 480w, img/welt/frage-960.avif 960w" sizes="(max-width:900px) 70vw, 460px"><img src="img/welt/frage-480.webp" alt="" width="1100" height="1040" loading="lazy" decoding="async"></picture>
+      <p>Etwas anderes auf dem Herzen? <a href="#kontakt">Schreiben Sie uns</a> oder rufen Sie an.</p>
+    </div>
+    <div class="faq">
+      <details><summary>Kalkuliert die KI unsere Preise?</summary><p>Nein, so bauen wir das nicht. Sie kann Angaben zusammentragen und einen Angebotsentwurf vorbereiten. Zeiten, Zuschläge und Preis setzen Sie ein.</p></details>
+      <details><summary>Unsere Unterlagen liegen zum Teil auf Papier. Geht das trotzdem?</summary><p>Papier muss zuerst gescannt werden, und nicht jeder Scan ist gut lesbar. In der KI&#8209;Potenzial&shy;analyse sehen wir uns Beispiele an und sagen Ihnen, ob sich der Aufwand lohnt.</p></details>
+      <details><summary>Funktioniert das mit unserem <span class="nb">ERP-Programm</span>?</summary><p>Das hängt vom Programm und seinen Schnittstellen ab. Wir prüfen es vorher. Geht es nicht sinnvoll, steht das so im Bericht.</p></details>
+      <details><summary>Sind wir dafür zu klein?</summary><p>Die KI&#8209;Potenzial&shy;analyse ist für Betriebe mit etwa 5 bis 100 Beschäftigten gedacht. Kommen nur wenige Anfragen im Monat, lohnt sich eine Automatisierung vielleicht nicht. Auch das sagen wir Ihnen.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- teil:kontakt -->
+<!-- KONTAKT: Formular-Versand über Web3Forms, ersatzweise E-Mail-Programm – Einstellungen (E-Mail, Telefon, Schlüssel) in main.js. -->
+<section id="kontakt" class="contact" aria-labelledby="kontakt-h">
+  <picture class="k-bild"><source media="(max-width:900px)" type="image/avif" srcset="img/welt/morgenp-900.avif"><source media="(max-width:900px)" srcset="img/welt/morgenp-900.webp"><source type="image/avif" srcset="img/welt/morgen-1200.avif 1200w, img/welt/morgen-2400.avif 2400w" sizes="max(100vw,1500px)"><img src="img/welt/morgen-1200.webp" alt="Jena am Morgen als Miniatur: Planetarium, Stadtkirche und JenTower, davor die Saale. Auf der Wiese stehen zwei Figuren mit einer Katze, eine winkt." width="2400" height="1520" loading="lazy" decoding="async"></picture>
+  <div class="wrap contact-grid">
+    <div class="k-t">
+      <h2 id="kontakt-h">Schreiben Sie uns oder rufen Sie an.</h2>
+      <p class="lead">Keine Warteschleife, kein Callcenter. Wir melden uns in der Regel innerhalb eines Werktags.</p>
+      <p class="k-ort">Per Telefon und E-Mail in ganz Deutschland, Österreich und der Schweiz. Rund um Jena auch vor Ort.</p>
+      <div class="ways">
+        <a class="way" data-k-wrap="telefon" data-k="telefon-btn" href="tel:+4915734425980"><svg aria-hidden="true"><use href="#phone"/></svg><span><small>Anrufen</small><b>+49 157 34425980</b></span></a>
+        <a class="way" data-k="email-btn" href="mailto:info@jenaisystems.com"><svg aria-hidden="true"><use href="#mail"/></svg><span><small>E-Mail schreiben</small><b>info@jenaisystems.com</b></span></a>
+      </div>
+    </div>
+
+
+    <form id="contact-form" data-jenaisystems-hide action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <span class="post" aria-hidden="true"><span><img src="img/welt/postkasten.webp" alt="" width="5600" height="493" loading="lazy" decoding="async"></span></span>
+      <h3>Ein paar Sätze genügen</h3>
+      <input type="hidden" name="access_key" value="">
+      <input type="hidden" name="subject" value="Anfrage über jenaisystems.com">
+      <input type="hidden" name="from_name" value="JenAiSystems Website">
+      <div class="f"><label for="f-topic">Worum geht es?</label>
+        <select id="f-topic" name="thema">
+          <optgroup label="Kostenlos beginnen">
+            <option>Kostenloses Erstgespräch</option>
+            <option>Kostenloser Website-Check</option>
+          </optgroup>
+          <optgroup label="Gefunden werden">
+            <option>Neue Website</option>
+            <option>Laufende Website-Betreuung</option>
+            <option>Google-Profil &amp; lokale Sichtbarkeit</option>
+            <option>Werbung &amp; Social Media</option>
+            <option>Fotos / Drohnenaufnahmen</option>
+          </optgroup>
+          <optgroup label="Erreichbar bleiben">
+            <option>KI-Assistent für die Website</option>
+          </optgroup>
+          <optgroup label="Entlastet werden">
+            <option value="KI-Potenzialanalyse">KI-Potenzialanalyse, 490 €</option>
+            <option>KI-Umsetzung</option>
+            <option>KI-Betreuung</option>
+            <option>KI-Schulung fürs Team</option>
+          </optgroup>
+          <option>Etwas anderes</option>
+        </select>
+      </div>
+      <div class="f-row">
+        <div class="f"><label for="f-name">Ihr Name</label><input id="f-name" name="name" autocomplete="name" maxlength="100" required></div>
+        <div class="f"><label for="f-firma">Firma <span>(optional)</span></label><input id="f-firma" name="betrieb" autocomplete="organization" maxlength="120"></div>
+      </div>
+      <div class="f-row">
+        <div class="f"><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        <div class="f"><label for="f-tel">Telefon <span>(optional)</span></label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" maxlength="40"></div>
+      </div>
+      <div class="f"><label for="f-msg">Ihre Nachricht</label><textarea id="f-msg" name="nachricht" maxlength="5000" aria-describedby="f-hint"></textarea><p class="f-hint" id="f-hint">Hilfreich: was Ihr Betrieb macht und was Sie sich vorstellen.</p></div>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><!-- Spam-Falle (Honeypot) für Web3Forms -->
+      <label class="consent"><input type="checkbox" id="f-ok" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+      <button class="btn btn-amber" type="submit">Anfrage senden</button>
+      <p class="f-note" id="f-note" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<!-- /teil:kontakt -->
+</main>
+<!-- teil:fuss -->
+<footer>
+  <picture class="erde"><source type="image/avif" srcset="img/welt/erde-1200.avif 1200w, img/welt/erde-2400.avif 2400w" sizes="max(100vw,1500px)"><img src="img/welt/erde-1200.webp" alt="" width="2400" height="620" loading="lazy" decoding="async"></picture>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="brand" href="index.html#top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Jen<i>AiSystems</i></span></a>
+        <p>Websites für kleine Betriebe und KI für Unternehmen. Aus Jena, für Betriebe in Deutschland, Österreich und der Schweiz.</p>
+        <p class="f-contact"><a data-k="email" href="mailto:info@jenaisystems.com">info@jenaisystems.com</a><br><span data-k-wrap="telefon"><a data-k="telefon" href="tel:+4915734425980">+49 157 34425980</a></span></p>
+      </div>
+      <nav class="f-links" aria-label="Fußzeile">
+        <div><b>Gefunden werden</b><a href="index.html#leistungen">Leistungen</a><a href="index.html#preise">Preise</a><a href="index.html#check">Kostenloser Website-Check</a><a href="website-handwerker-jena.html">Website für Handwerker</a><a href="website-laden-cafe-salon.html">Für Läden, Cafés und Salons</a></div>
+        <div><b>Erreichbar und entlastet</b><a href="index.html#demo">KI-Assistent ausprobieren</a><a href="ki-chatbot-jena.html">Mehr zum KI-Chatbot</a><a href="ki-fuer-unternehmen.html#ki-potenzialanalyse">KI&#8209;Potenzial&shy;analyse</a><a href="ki-fuer-unternehmen.html">KI für Unternehmen</a><a href="ki-metall-fertigung.html">Für Metall und Fertigung</a></div>
+        <div><b>JenAiSystems</b><a href="index.html#so-arbeiten-wir">So arbeiten wir</a><a href="index.html#faq">Fragen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+      </nav>
+    </div>
+    <div class="f-bottom"><span>© <span id="y">2026</span> JenAiSystems, Jena</span><span>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</span></div>
+  </div>
+</footer>
+<div class="leiste" aria-label="Schneller Kontakt" role="group">
+  <a class="l-tel" data-k-wrap="telefon" data-k="telefon-btn" href="tel:+4915734425980" aria-label="Anrufen: +49 157 34425980"><svg aria-hidden="true"><use href="#phone"/></svg>Anrufen</a>
+  <a class="l-anf" href="#kontakt">Anfragen</a>
+</div>
+<!-- /teil:fuss -->
+<script src="welt.js?v=20261224c1" defer></script>
+<script src="main.js?v=20261224c1" defer></script>
+</body>
+</html>

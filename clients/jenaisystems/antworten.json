@@ -289,6 +289,14 @@
       "antwort": "Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht."
     },
     {
+      "frage": "Was kann KI in einem Metall- oder Fertigungsbetrieb (CNC, Lohnfertigung, Zerspanung) vorbereiten?",
+      "antwort": "KI kann Anfragen mit Zeichnung vorbereiten: was schon dasteht, was fehlt und wie die Rückfrage lauten könnte. Sie kann Angebotsentwürfe vorbereiten und in freigegebenen Unterlagen wie Einrichteblättern und Prüfplänen suchen, mit Quellenangabe. Machbarkeit, Kalkulation und Preis bleiben bei Ihrem Team, und kein Angebot geht ohne Freigabe hinaus. Technische Zeichnungen sind für KI anspruchsvoll, vor allem Scans und Handskizzen. Ob es mit Ihren Unterlagen klappt, zeigt nur ein Test. Der erste Schritt ist das kostenlose Erstgespräch, danach auf Wunsch die KI-Potenzialanalyse für {{preis:ki_check}} einmalig. Mehr dazu: https://jenaisystems.com/ki-metall-fertigung.html"
+    },
+    {
+      "frage": "Was bieten Sie für Läden, Cafés und Salons (Friseur, Kosmetik)?",
+      "antwort": "Website und Google-Profil mit denselben Angaben: Öffnungszeiten, auch an Feiertagen und in den Betriebsferien, Anfahrt und was es bei Ihnen gibt. Der erste Schritt ist der kostenlose Website-Check, ohne eigene Website das kostenlose Erstgespräch. Danach, wenn Sie möchten: Website ab {{preis:website_start}} einmalig, laufende Betreuung ab {{preis:rundum_betreut}} pro Monat, KI-Assistent für häufige Fragen auf Ihrer Website mit Einrichtung ab {{preis:ki_website_einrichtung}} einmalig und Betrieb ab {{preis:ki_website_monat}} pro Monat. Der KI-Assistent bucht keine Termine oder Tische, er verweist auf Telefon, Formular oder Ihre Buchungsseite. Terminbuchung, Gutscheine und Shop sind einzeln möglich, nach Angebot. Mehr dazu: https://jenaisystems.com/website-laden-cafe-salon.html"
+    },
+    {
       "frage": "Kommen Sie für KI-Potenzialanalyse und KI-Schulung auch vor Ort, und was kostet die Anfahrt?",
       "antwort": "Bei KI-Potenzialanalyse und KI-Schulung ist die Anfahrt bis 30 km ab Jena enthalten. Darüber wird der Betrag vorab genannt. Ob ein Ort innerhalb der 30 km liegt, bitte direkt anfragen. Diese Regel gilt nur für KI-Potenzialanalyse und KI-Schulung."
     },
