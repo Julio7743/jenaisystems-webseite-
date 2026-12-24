@@ -67,8 +67,8 @@
 .jena{--tal:url(img/th/tal-jena.avif)}.huegel{--tal:url(img/th/tal-huegel.avif)}.saale{--tal:url(img/th/tal-saale.avif)}.daecher{--tal:url(img/th/tal-daecher.avif)}.wiese{--tal:url(img/th/tal-wiese.avif)}
 .th-c.land{margin-top:calc(min(1360px,100vw - 60px)/29.2*5.1)}
 .th-c.land:not(.jena){margin-top:calc(min(1360px,100vw - 60px)/29.2*3.6)}
-.th-c.land::before{content:"";position:absolute;z-index:-3;left:50%;width:100vw;margin-left:-50vw;top:calc(-4.45*var(--v));bottom:0;background:var(--tal) calc(50% + .4*var(--v)) 0/calc(55*var(--v)) auto no-repeat,linear-gradient(transparent calc(12*var(--v)),#a09cbc calc(20*var(--v)))}
-.th-c::after{content:"";position:absolute;z-index:-2;left:50%;width:100vw;margin-left:-50vw;bottom:0;height:calc(2.094*var(--v));background:url(img/th/weg.avif) 50% 100%/calc(24*var(--v)) 100% repeat-x}
+.th-c.land::before{content:"";position:absolute;z-index:-3;left:50%;width:100vw;margin-left:-50vw;top:calc(-4.45*var(--v));bottom:0;background:var(--tal) calc(50% + .4*var(--v)) 0/calc(55*var(--v)) auto no-repeat,linear-gradient(transparent calc(12*var(--v)),var(--hang1) calc(20*var(--v)))}
+.th-c::after{content:"";position:absolute;z-index:-2;left:50%;width:100vw;margin-left:-50vw;bottom:0;height:calc(3.41*var(--v));background:url(img/th/weg.avif) 50% 100%/calc(24*var(--v)) 100% repeat-x}
 .th-reihe::before,.th-zwei::before{content:"";position:absolute;z-index:-1;left:calc(-3.8*var(--u));right:calc(-3.8*var(--u));bottom:0;height:calc(5.373*var(--u));--g:url(img/th/luecke.avif);background:var(--g) calc(10.6*var(--u)) 100%,var(--g) calc(21.2*var(--u)) 100%,var(--g) 0 100%,var(--g) 100% 100%;background-size:calc(5*var(--u)) 100%;background-repeat:no-repeat}
 .th-zwei::before{background:var(--g) calc(10.6*var(--u)) 100%,var(--g) 0 100%,var(--g) 100% 100%;background-size:calc(5*var(--u)) 100%;background-repeat:no-repeat}
 .saale .th-zwei::before{background-position:calc(21.2*var(--u)) 100%,0 100%,100% 100%}
@@ -82,14 +82,15 @@
  .th{padding:calc(9.62*var(--u)) calc(.55*var(--u)) calc(4.78*var(--u))}
  .drei{grid-row:auto;grid-template-rows:none}.eins{background:#1a2744}
  .land .th{margin-top:calc(3.4*var(--u));--l:var(--tal)}
- .land .th.th::before{content:"";position:absolute;z-index:-3;top:calc(-3.7*var(--u));left:calc(-.48*var(--u));width:100cqw;bottom:0;background:var(--l) 0 0/100% auto no-repeat,linear-gradient(transparent 300px,#7d779e 420px,#6a6a94 calc(100% - 160px),#565d86)}
+ .land .th.th::before{content:"";position:absolute;z-index:-3;top:calc(-3.7*var(--u));left:calc(-.48*var(--u));width:100cqw;bottom:0;background:url(img/th/weg.avif) 50% 100%/calc(24*var(--u)) calc(3.41*var(--u)) repeat-x,var(--l) 0 0/100% auto no-repeat,linear-gradient(transparent 300px,var(--hang2) 420px,var(--hang3) calc(100% - 160px),var(--hang4))}
  .huegel{--tal:url(img/th/tal-huegel-m2.avif)}.saale{--tal:url(img/th/tal-saale-m2.avif)}.daecher{--tal:url(img/th/tal-daecher-m2.avif)}.wiese{--tal:url(img/th/tal-wiese-m2.avif)}
  .land .th.wweb{--l:url(img/th/tal-jena-m1.avif)}.land .th.wchat{--l:url(img/th/tal-jena-m2.avif)}.land .th.wki{--l:url(img/th/tal-jena-m3.avif)}
  .breit{grid-template-columns:minmax(0,1fr)}.breit>.th-s{left:0;right:0;width:auto}.breit>.tf{order:3;margin:calc(.06*var(--u)) calc(-.4*var(--u)) 0}.tf{margin-inline:calc(-.4*var(--u))}
  .breit>.th-t,.breit>.tf.tf{grid-column:1;grid-row:auto}
  .um-k{order:0;margin:0 0 12px}.fo{order:1;margin-bottom:10px}
  .umset>.tf.quer{order:3;width:calc(7.7*var(--u));margin:calc(.06*var(--u)) calc(-.4*var(--u)) 0;padding-inline:calc(.85*var(--u));--to:url(img/th/tafel-o.avif);--tm:url(img/th/tafel-m.avif);--tu:url(img/th/tafel-u.avif)}.tf.quer ol{grid-template-columns:1fr;gap:8px}
- .th-c.brett.brett{margin-top:0}.th-c.brett.brett::before{top:auto;height:calc(10*var(--v));bottom:calc(.9*var(--v));background:url(img/th/tal-wiese-m2.avif) 0 0/100% auto no-repeat}.entlastung .th-c.brett.brett::before{background-image:url(img/th/tal-huegel-m2.avif)}
+ .th-c.brett.brett{margin-top:0}.th-c.brett.brett::before{top:auto;height:calc(10*var(--v));bottom:calc(.9*var(--v));background:url(img/th/tal-wiese-m2.avif) 0 0/100% auto no-repeat,linear-gradient(transparent calc(3*var(--v)),var(--hang2) calc(6.4*var(--v)))}.entlastung .th-c.brett.brett::before{background-image:url(img/th/tal-huegel-m2.avif),linear-gradient(transparent calc(3*var(--v)),var(--hang2) calc(6.4*var(--v)))}
+ .th-c.brett::after{display:block}
  .th-handy.handy{margin:26px auto 0}
  .tb{width:calc(8*var(--u));grid-template-columns:minmax(0,1fr);padding-inline:calc(.75*var(--u));--o:url(img/th/brettn-o.avif);--m:url(img/th/brettn-m.avif);--e:url(img/th/brettn-u.avif)}.tb .btn{margin-top:14px}
 }
@@ -131,7 +132,8 @@
 .th .btn:active{transform:scale(.97)}
 .fig{transition:opacity .28s}.fig.weg{opacity:0}
 .jena>.dunst{position:absolute;z-index:-3;left:50%;width:100vw;margin-left:-50vw;top:calc(-4.45*var(--v));bottom:0;background:calc(50% + .4*var(--v)) 0/calc(55*var(--v)) auto no-repeat;transition:opacity 1.3s cubic-bezier(.4,0,.2,1);pointer-events:none}
-.jena>.weg.aus{position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;bottom:0;height:calc(2.094*var(--v));background:50% 100%/calc(24*var(--v)) 100% repeat-x;transition:opacity 1.3s;pointer-events:none}
+.jena>.weg.aus::before,.jena>.weg.aus::after{content:none}
+.jena>.weg.aus{border:0;border-radius:0;box-shadow:none;outline:0;padding:0;margin:0;filter:none;transform:none;min-height:0;position:absolute;z-index:-1;left:50%;width:100vw;margin-left:-50vw;bottom:0;height:calc(3.41*var(--v));background:50% 100%/calc(24*var(--v)) 100% repeat-x;transition:opacity 1.3s;pointer-events:none}
 .jena>.luecke.aus{position:absolute;z-index:-1;left:calc(-3.8*var(--v));right:calc(-3.8*var(--v));bottom:0;height:calc(5.373*var(--v));background-position:calc(10.6*var(--v)) 100%,calc(21.2*var(--v)) 100%,0 100%,100% 100%;background-size:calc(5*var(--v)) 100%;background-repeat:no-repeat;transition:opacity 1.3s;pointer-events:none}
 .jena>.aus.an{opacity:0}
 .jena>.turm{left:calc(50% + 3.492*var(--v));top:calc(-4.45*var(--v));width:calc(2.491*var(--v));height:calc(7.903*var(--v))}.jena>.planeten{left:calc(50% - 7.245*var(--v));top:calc(.36*var(--v));width:calc(5.154*var(--v));height:calc(4.553*var(--v))}
@@ -164,15 +166,17 @@ html:not(.winter) .jena .leine.zwei{display:none}
 @media (min-width:561px) and (max-width:900px){
  .th-c{--v:min(100cqw/8.96,60px)}
  .land .th.th{margin-top:calc(100cqw*.36)}
- .land .th.th::before{left:50%;width:100vw;margin-left:-50vw;top:calc(100cqw*-.4);background:url(img/th/weg.avif) 50% 100%/calc(24*var(--u)) calc(2.094*var(--u)) repeat-x,var(--l) 0 0/100% auto no-repeat,linear-gradient(transparent 300px,#7d779e 520px,#6a6a94 calc(100% - 160px),#565d86)}
+ .land .th.th::before{left:50%;width:100vw;margin-left:-50vw;top:calc(100cqw*-.4);background:url(img/th/weg.avif) 50% 100%/calc(24*var(--u)) calc(3.41*var(--u)) repeat-x,var(--l) 0 0/100% auto no-repeat,linear-gradient(transparent 300px,var(--hang2) 520px,var(--hang3) calc(100% - 160px),var(--hang4))}
  .land .th::after{left:50%;width:100vw;margin-left:-50vw}
- .th-c.brett::after{display:block}
 }
 @media (min-width:901px) and (max-width:1100px){.th,.tf{hyphens:auto}.eng1 .zwei-preise{gap:0 6px}.eng1 .zwei-preise dt{font-size:.82rem}.eng1 .tf .zwei-preise b{font-size:1.3rem}}
 .jena>.tanne{position:absolute;z-index:-2;pointer-events:none;background-repeat:no-repeat}.jena>.tanne[hidden]{display:none}@media (max-width:900px){.jena>.tanne{display:none}}
-@media (min-width:901px){.th-c.jena{clip-path:inset(-60vw -100vw 0)}}
+@media (min-width:901px){.th-c.jena{clip-path:inset(-60vw -100vw -1px)}}
 @media (min-width:2480px){.th-c.land{width:54.4vw}}
 /* Feinschliff aus der Schlusskontrolle: Abstand nach den Häusern, Schilder überall gleich, Musterbericht ohne Sandfläche, Link bündig, Straße läuft am Handy weich aus */
 .thx+.papier.dicht,.thx.dicht+#faq{padding-top:var(--luft)}
 .sub-th .th-s{color:#ffe3b0;font-weight:600}.th .muster picture{padding:0;background:none}.tb .mehr-l{padding-left:0;margin-left:0}
 @media (max-width:900px){.tb.mittel>.th-u{-webkit-mask:linear-gradient(#000 84%,transparent 99%);mask:linear-gradient(#000 84%,transparent 99%)}}
+/* Hang zwischen Tal und Straße: Farben unter dem Talbild je Jahreszeit */
+.th-c{--hang1:#82836c;--hang2:#6f745c;--hang3:#5f684f;--hang4:#4e5b4a}.winter .th-c{--hang1:#a09cbc;--hang2:#7d779e;--hang3:#6a6a94;--hang4:#565d86}
+@media (max-width:900px){.tb.mittel>.th-u{background:var(--e) 0 100%/100% auto no-repeat,url(img/th/weg.avif) 50% 100%/calc(24*var(--u)) calc(3.41*var(--u)) repeat-x,linear-gradient(transparent 4%,var(--hang2) 46%)}}

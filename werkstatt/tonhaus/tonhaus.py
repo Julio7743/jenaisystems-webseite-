@@ -212,8 +212,59 @@ def tuerteil(x):
 def klein_(x): # Fenster im Erdgeschoss
     box(x,-.03,1.18,1.45,.08,1.15,scheibe(e=.75),0); rahmen(x,1.18,1.45,1.15,mat(CR_,.6),y=-.08,d=.24,b=.17,sprossen=(.5,),quer=(.55,)); SCHNEE and klump(x,-.32,1.0,.85,.16,.08)
 def laterne2(x,y): laterne(x,y,e=170,s=.92); klump(x,y,3.32,.19,.19,.08)
-def boden(b):
-    x0,x1=-b/2-RAND-2,b/2+RAND+2; box(0,2.0,-.12,x1-x0,4.4,.12,sm_() if SCHNEE else mat('#4c5a54',.95),.03)
+def welle(seed,n,L=24.): # Rauschen in x, das sich nach L wiederholt (-1..1)
+    R=random.Random(seed); W=[(k,R.uniform(.5,1)/k**.45,R.uniform(0,2*pi)) for k in n]; g=sum(w[1] for w in W)
+    return lambda x:sum(a*math.sin(2*pi*k*x/L+p) for k,a,p in W)/g
+def hangmat(vorn,hinten): # vorn wie die Straße beleuchtet, hinten im Ton des Tals
+    m=D.materials.new('hang'); m.use_nodes=True; n=m.node_tree; b=n.nodes['Principled BSDF']; b.inputs['Roughness'].default_value=.92; L=n.links.new
+    g=n.nodes.new('ShaderNodeNewGeometry'); t=n.nodes.new('ShaderNodeSeparateXYZ'); L(g.outputs['Position'],t.inputs[0]); z=n.nodes.new('ShaderNodeTexNoise'); z.inputs['Scale'].default_value=1.1; L(g.outputs['Position'],z.inputs['Vector'])
+    a=n.nodes.new('ShaderNodeMath'); a.operation='MULTIPLY_ADD'; a.inputs[1].default_value=1.3; L(z.outputs[0],a.inputs[0]); L(t.outputs[1],a.inputs[2])
+    r=n.nodes.new('ShaderNodeMapRange'); r.interpolation_type='SMOOTHSTEP'; r.inputs[1].default_value=.7; r.inputs[2].default_value=2.9; L(a.outputs[0],r.inputs[0])
+    c=n.nodes.new('ShaderNodeMix'); c.data_type='RGBA'; c.inputs[6].default_value=lib.edel(vorn,0); c.inputs[7].default_value=lib.edel(hinten,0); L(r.outputs[0],c.inputs[0]); L(c.outputs[2],b.inputs['Base Color'])
+    lib.M[('hang'+vorn,.92,0,0,0,0,0,0,8)]=m; return m
+BUSCH=[(-10.6,1.5,.9,.5),(-6.3,1.1,.6,.34),(-1.9,1.7,1.3,.5),(3.1,1.2,.7,.36),(7.4,1.6,1.0,.55),(10.2,1.0,.5,.3)]
+def grpz(x,y,z,fn):
+    with grp(x,y,z): fn()
+def hang(x0,x1): # Böschung hinter dem Pflaster: Schneewehen oder Gras, wiederholt sich alle 24 Einheiten
+    n1,n2,n3=welle(3,(2,3,5,7,10)),welle(5,(1,3,4,7)),welle(8,(5,8,11,17,23)); n4,n5=welle(11,(3,5,8)),welle(13,(4,7,11,13)); st=lambda t:(lambda u:u*u*(3-2*u))(min(1,max(0,t)))
+    vk=lambda x:-.3+.55*n3(x)
+    def H(x,y):
+        yr=2.5+.7*n2(x); zr=.62+.62*n1(x); h=zr*st((y-.5)/(yr-.5)) if y<yr else zr*(1-.8*st((y-yr)/2.2))
+        yv=.75+.22*n4(x); zv=max(.05,.24+.34*n5(x)); v=zv*math.exp(-((y-yv)/.42)**2) # vordere Wehe
+        return (max(h,v)+.35*min(h,v)+.15)*st((y-vk(x))/.3)-.09*(1-st((y-vk(x))/.16))
+    N=int((x1-x0)/.075); Y=[-.7+i*.05 for i in range(38)]+[1.25+i*.12 for i in range(32)]; v=[(x0+(x1-x0)*i/N,y,H(x0+(x1-x0)*i/N,y)) for i in range(N+1) for y in Y]; k=len(Y)
+    me=D.meshes.new('m'); me.from_pydata(v,[],[(i*k+j,(i+1)*k+j,(i+1)*k+j+1,i*k+j+1) for i in range(N) for j in range(k-1)]); me.update(); obj(me,hangmat('#e4dfe6','#a9aed0') if SCHNEE else hangmat('#5a8a50','#889163'),smooth=True)
+    R=random.Random(21); X=[]; wd=lambda x:[q for q in(x-24,x,x+24) if x0+.5<q<x1-.5]
+    def halme(l,m): # Grasbüschel als ein Netz
+        V=[];F=[]
+        for x,y,z,h,bx,by,r in l:
+            for j,(dx,dz,w) in enumerate(((0,0,r),(bx*.35,h*.55,r*.8),(bx,h,0.004))): i0=len(V); V+=[(x+dx+w*math.cos(a),y+by*(dz/h)+w*math.sin(a),z+dz) for a in(0,2.1,4.2)]; j and F.extend([(i0-3+q,i0-3+(q+1)%3,i0+(q+1)%3,i0+q) for q in range(3)])
+        if V: me=D.meshes.new('m'); me.from_pydata(V,[],F); me.update(); obj(me,m,smooth=True)
+    def bueschel(k,yb,hh,m,je=(5,9),dichte=None):
+        l=[]
+        for i in range(k):
+            x=R.uniform(-12,12); y=yb(x)+R.gauss(0,.12); s_=R.uniform(.65,1.25)
+            for j in range(R.randint(*je)): a=R.gauss(0,.11); h=hh*s_*R.uniform(.55,1.1); q=(a*1.6+R.gauss(0,.05),R.gauss(0,.04),R.uniform(.036,.056)); [l.append((p+a,y+R.gauss(0,.05),H(x+a,y)-.03,h,*q)) for p in wd(x)]
+        halme(l,m)
+    H0=H; kamm=lambda x:2.3+.7*n2(x)
+    if SCHNEE:
+        bueschel(9,lambda x:1.3,.32,mat('#8d7a5c',.9),(3,5))
+        for i,(x,y,w,h) in enumerate(BUSCH): [grpz(p,y,H(x,y)-.24,lambda:T.hecke(-w/2,w/2,0,h,40+i)) for p in wd(x)]
+    else:
+        bueschel(120,lambda x:vk(x)+.22,.2,mat('#4f8f56',.85)); bueschel(150,lambda x:R.uniform(.5,2.),.23,mat('#649a55',.85)); bueschel(150,kamm,.27,mat('#74935c',.9))
+        [grpz(p,y,H(x,y)-.24,lambda:T.hecke(-w/2,w/2,0,h,40+i)) for i,(x,y,w,h) in enumerate(BUSCH) for p in wd(x)]
+        ku=[[],[],[]]
+        for i in range(34): # niedrige Blattkissen
+            x=R.uniform(-12,12); y=R.choice((.45,.9,1.6,2.2))+R.gauss(0,.12); g=R.randrange(3)
+            for j in range(R.randint(4,8)): a,c=R.gauss(0,.2),R.gauss(0,.08); r=R.uniform(.09,.17); [ku[g].append(((p+a,y+c,H(x+a,y+c)+r*.45),r)) for p in wd(x)]
+        [kugeln(l,mat(c,.85)) for l,c in zip(ku,('#3c8a5c','#4f9a58','#5d8a52'))]
+        for i in range(74):
+            x=R.uniform(-12,12); y=R.choice((.4,.8,1.3,1.9))+R.gauss(0,.15); h=R.uniform(.22,.44); c=mat(R.choice((AM,'#f4c8b4','#fbf3e0',BR,'#c98fb8','#fbf3e0')),.7)
+            for p in wd(x):
+                z=H(x,y); tube([(p,y,z-.02),(p+.02,y-.02,z+h)],.013,mat('#3c8a5c',.8),res=2); [ball(p+.02+.052*math.cos(a*1.257),y-.05,z+h+.052*math.sin(a*1.257),.04,c,(1,.5,1),8) for a in range(5)]; ball(p+.02,y-.075,z+h,.032,mat('#e0a23a',.6),seg=8)
+def boden(b,hinten=False,nur_schatten=False):
+    x0,x1=-b/2-RAND-2,b/2+RAND+2; hang(x0,x1) if hinten else fang(box(0,2.0,-.12,x1-x0,4.4,.12,mat('#777777',.9),.03))
+    if nur_schatten: fang(box(0,-1.3,-.1,x1-x0,2.9,.16,mat('#777777',.9),0)); return # Straße kommt aus dem durchgehenden Bild
     pflaster(x0,x1,-2.7,.15,.0,mat('#a3957c',.8,var=.1),.5,21,.12); box(0,-2.88,-.1,x1-x0,.3,.2,mat('#a7a08f',.85),.06)
     R=random.Random(7); Q=[]
     for j in range(2):
@@ -264,7 +315,7 @@ def brett(b): # Stehendes Schild am Weg: der kostenlose erste Schritt
     box(0,-.14,z0,w,.24,z1-z0,mat('#1a2c33',.6,bump=.1,scale=16),.12); r=mat('#c9a060',.45)
     for zz in(z0-.05,z1-.09): box(0,-.2,zz,w+.14,.28,.14,r,.06)
     for s_ in(-1,1): box(s_*w/2,-.2,z0-.05,.14,.28,z1-z0+.1,r,.06)
-    haube(teile_([(-w/2-.02,z1+.06),(w/2+.02,z1+.06)],int(b)),-.4,.05,.15,6); boden(b)
+    haube(teile_([(-w/2-.02,z1+.06),(w/2+.02,z1+.06)],int(b)),-.4,.05,.15,6); boden(b,nur_schatten=True)
     R=random.Random(int(b)); figur(b/2-2.4,-1.6,.06,-.5,pose='geh',s=1.22,**PF) if b>10 else None; topf(-b/2+.5,-1.0,.06,1.35,BR,'#3c8a5c',8,'#f4c8b4')
 HAUS['brett']=dict(k=0,b=27); HAUS['brettm']=dict(k=0,b=18.6); HAUS['brettn']=dict(k=0,b=8); HAUS['weg']=dict(k=0,b=27)
 def fang(o): o.is_shadow_catcher=True; return o
@@ -345,7 +396,7 @@ def bau(n):
     if n=='luecke': return luecke()
     if n=='leine': return leine()
     if n[:4]=='efeu': return efeu(3 if n=='efeu' else 8,4.4 if n=='efeu' else 3.4)
-    if n=='weg': return boden(b)
+    if n=='weg': return boden(b,True)
     if n[:5]=='brett': return brett(b)
     wm=putz(h['f']); G=GES[h['g']]; breit=b>10
     FW=6.3 if not breit or len(G)==1 else 4.9; FX=[0] if not breit else ([-b/2+4.4] if len(G)==1 else [-6,0,6]); TX=[0]; G=G if breit else G[:1]
@@ -379,7 +430,7 @@ if __name__=='__main__':
     sc=bpy.context.scene
     for z_,o_ in((0,TAF),):
         for t in TAF: t.hide_render=True
-    if n in LEUTE or n=='leine' or n[:4]=='efeu' or n in('luecke','weg'): r=sc.render; r.use_border=True; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=0,1,0,(5.6 if n not in('weg','leine') and n[:4]!='efeu' else 3 if n=='weg' else 10 if n=='leine' else 8.6)/HH
+    if n in LEUTE or n=='leine' or n[:4]=='efeu' or n in('luecke','weg'): r=sc.render; r.use_border=True; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=0,1,0,(5.6 if n not in('weg','leine') and n[:4]!='efeu' else 4.6 if n=='weg' else 10 if n=='leine' else 8.6)/HH
     s=('' if SCHNEE else '_s')+('_aus' if AUS else '')
     if FILM: exec(open('th_film.py').read())
     else: render(f'out/th/{n}{s}.png')
