@@ -173,6 +173,8 @@ html:not(.winter) .jena .leine.zwei{display:none}
 }
 @media (min-width:901px) and (max-width:1100px){.th,.tf{hyphens:auto}.eng1 .zwei-preise{gap:0 6px}.eng1 .zwei-preise dt{font-size:.82rem}.eng1 .tf .zwei-preise b{font-size:1.3rem}}
 .jena>.tanne{position:absolute;z-index:-2;pointer-events:none;background-repeat:no-repeat}.jena>.tanne[hidden]{display:none}@media (max-width:900px){.jena>.tanne{display:none}}
+@media (min-width:901px){.th-c.jena{clip-path:inset(-60vw -100vw 0)}}
+@media (min-width:2480px){.th-c.land{width:54.4vw}}
 .t-web{--b:8;--d:var(--i-d-web);--w:var(--i-w-rot);--e:var(--i-e-rot)}
 .t-start{--b:8;--d:var(--i-d-start);--w:var(--i-w-rot);--e:var(--i-e-rot)}
 .t-chat{--b:8;--d:var(--i-d-chat);--w:var(--i-w-blau);--e:var(--i-e-blau)}
