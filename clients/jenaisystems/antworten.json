@@ -6,7 +6,7 @@
   },
   "betrieb_name": "JenAiSystems",
   "betrieb_branche": "Websites, Google-Profil und KI-Assistenten für kleine Betriebe, KI für Unternehmen",
-  "betrieb_beschreibung": "JenAiSystems ordnet die Angebote nach drei Wegen. „Gefunden werden“ für kleine Betriebe: Website, Google-Profil, SEO, Fotos, Werbung und laufende Betreuung. „Erreichbar bleiben“: ein KI-Assistent, der auf der bestehenden Website Fragen beantwortet, auch abends. „Entlastet werden“ für Firmen mit etwa 5 bis 100 Beschäftigten: zuerst der KI-Check, dann die Umsetzung (Automatisierung, Wissensassistent oder individuelles Projekt), danach auf Wunsch KI-Betreuung; dazu eine KI-Schulung, die auch einzeln buchbar ist. JenAiSystems sitzt in Jena. Wer verantwortlich ist, steht im Impressum: https://jenaisystems.com/impressum.html. Die Zusammenarbeit läuft per Telefon und E-Mail in Deutschland, Österreich und der Schweiz, in Jena und Umgebung auch persönlich. So arbeiten wir: Beratung, Gestaltung, Entwicklung, KI-Automatisierung sowie Prüfung und Betreuung. Spezialisierte KI-Agenten arbeiten dabei mit, ein Mensch prüft jedes Ergebnis und gibt es frei. Daten von Kunden verarbeiten wir nur nach Absprache.",
+  "betrieb_beschreibung": "JenAiSystems ordnet die Angebote nach drei Wegen. „Gefunden werden“ für kleine Betriebe: Website, Google-Profil, SEO, Fotos, Werbung und laufende Betreuung. „Erreichbar bleiben“: ein KI-Assistent, der auf der bestehenden Website Fragen beantwortet, auch abends. „Entlastet werden“ für Firmen mit etwa 5 bis 100 Beschäftigten: zuerst ein kostenloses Erstgespräch, dann die KI-Potenzialanalyse, danach die Umsetzung (Automatisierung, Wissensassistent oder individuelles Projekt), danach auf Wunsch KI-Betreuung; dazu eine KI-Schulung, die auch einzeln buchbar ist. JenAiSystems sitzt in Jena. Wer verantwortlich ist, steht im Impressum: https://jenaisystems.com/impressum.html. Die Zusammenarbeit läuft per Telefon und E-Mail in Deutschland, Österreich und der Schweiz, in Jena und Umgebung auch persönlich. So arbeiten wir: Beratung, Gestaltung, Entwicklung, KI-Automatisierung sowie Prüfung und Betreuung. Spezialisierte KI-Agenten arbeiten dabei mit, ein Mensch prüft jedes Ergebnis und gibt es frei. Daten von Kunden verarbeiten wir nur nach Absprache.",
   "betrieb_adresse": "Jena",
   "betrieb_anfahrt": "",
   "betrieb_gebiet": "Online für Unternehmen in ganz Deutschland, Österreich und der Schweiz; persönlich vor Ort in Jena und Umgebung",
@@ -45,8 +45,8 @@
       "hinweis": "siehe Paket „Website Start“"
     },
     {
-      "name": "KI-Check",
-      "beschreibung": "Der Einstieg für Unternehmen: Wir sehen uns bis zu drei Abläufe an und liefern eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten",
+      "name": "KI-Potenzialanalyse",
+      "beschreibung": "Für Unternehmen: Wir finden heraus, wo KI Arbeit abnimmt und wo nicht. Wir sehen uns bis zu drei Abläufe an und liefern eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten",
       "preis": "{{preis:ki_check}} einmalig",
       "hinweis": "Anrechnung: Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt."
     },
@@ -54,37 +54,37 @@
       "name": "KI-Schulung fürs Team",
       "beschreibung": "Halber Tag, Gruppe bis 10 Personen, online oder vor Ort, Übungen an eigenen Aufgaben, Teilnahmebestätigung",
       "preis": "ab {{preis:ki_schulung}}",
-      "hinweis": "{{preis:ki_schulung}} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt. Auch ohne KI-Check buchbar; eine bestimmte Schulung ist gesetzlich nicht vorgeschrieben"
+      "hinweis": "{{preis:ki_schulung}} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt. Auch ohne KI-Potenzialanalyse buchbar; eine bestimmte Schulung ist gesetzlich nicht vorgeschrieben"
     },
     {
       "name": "KI-Assistent für die bestehende Website (Chat)",
       "beschreibung": "Beantwortet häufige Fragen, zum Beispiel zu Öffnungszeiten, Preisen, Anfahrt oder Leistungen, und verweist auf Kontakt oder Anfrage. Funktioniert mit der vorhandenen Website, ein Neubau ist nicht nötig; Voraussetzung ist, dass sich ein kleines Skript einbinden lässt (wird vorab geprüft). Antwortet nur mit freigegebenen Angaben und ist klar als KI gekennzeichnet. Dieser Chat ist ein Beispiel, auch im Demo-Modus mit einer erfundenen Bäckerei.",
-      "preis": "ab {{preis:ki_website_einrichtung}} Einrichtung plus ab {{preis:ki_website_monat}} pro Monat",
+      "preis": "Einrichtung ab {{preis:ki_website_einrichtung}} einmalig, Betrieb ab {{preis:ki_website_monat}} pro Monat",
       "hinweis": "Im Paket „Sichtbar wachsen“ inklusive. Umsetzung nach Absprache, Festpreis im Angebot"
     },
     {
       "name": "KI-Umsetzung: Automatisierung für einen Ablauf",
       "beschreibung": "Für alle, die jeden Tag dasselbe lesen, sortieren oder abtippen: Die KI bereitet den Schritt vor, ein Mensch prüft und gibt frei. Beispiele: Anfragen aus dem Postfach sortieren und Antwortentwürfe vorbereiten, Angebotsentwürfe, Daten aus Rechnungen oder PDFs übernehmen",
       "preis": "individueller Festpreis",
-      "hinweis": "Kein Betrag, auch nicht auf Nachfrage: individueller schriftlicher Festpreis vor dem Start. Er hängt davon ab, wie viele Schritte und Programme beteiligt sind, wie die Unterlagen vorliegen und wie viel geprüft werden muss. Weg dorthin: kostenloses Erstgespräch oder KI-Check. Der KI-Check wird 6 Monate lang angerechnet. Laufende Kosten für KI-Dienste kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot."
+      "hinweis": "Kein Betrag, auch nicht auf Nachfrage: individueller schriftlicher Festpreis vor dem Start. Er hängt davon ab, wie viele Schritte und Programme beteiligt sind, wie die Unterlagen vorliegen und wie viel geprüft werden muss. Weg dorthin: kostenloses Erstgespräch oder KI-Potenzialanalyse. Die KI-Potenzialanalyse wird 6 Monate lang angerechnet. Laufende Kosten für KI-Dienste kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot."
     },
     {
       "name": "KI-Umsetzung: interner Wissensassistent",
       "beschreibung": "Beantwortet Fragen des Teams aus freigegebenen Handbüchern, Anleitungen und Vorlagen, mit Quellenangabe. Sagt, wenn nichts Passendes vorliegt",
       "preis": "individueller Festpreis",
-      "hinweis": "Kein Betrag, auch nicht auf Nachfrage: individueller schriftlicher Festpreis vor dem Start. Er hängt davon ab, wie viele Schritte und Programme beteiligt sind, wie die Unterlagen vorliegen und wie viel geprüft werden muss. Weg dorthin: kostenloses Erstgespräch oder KI-Check. Der KI-Check wird 6 Monate lang angerechnet. Laufende Kosten für KI-Dienste kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot."
+      "hinweis": "Kein Betrag, auch nicht auf Nachfrage: individueller schriftlicher Festpreis vor dem Start. Er hängt davon ab, wie viele Schritte und Programme beteiligt sind, wie die Unterlagen vorliegen und wie viel geprüft werden muss. Weg dorthin: kostenloses Erstgespräch oder KI-Potenzialanalyse. Die KI-Potenzialanalyse wird 6 Monate lang angerechnet. Laufende Kosten für KI-Dienste kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot."
     },
     {
       "name": "KI-Umsetzung: individuelles KI-Projekt",
       "beschreibung": "Wenn mehrere Abläufe oder Programme zusammenspielen sollen, mit vorher vereinbartem messbarem Ziel und Teilabnahmen",
       "preis": "individueller Festpreis",
-      "hinweis": "Kein Betrag, auch nicht auf Nachfrage: individueller schriftlicher Festpreis vor dem Start. Er hängt davon ab, wie viele Schritte und Programme beteiligt sind, wie die Unterlagen vorliegen und wie viel geprüft werden muss. Weg dorthin: kostenloses Erstgespräch oder KI-Check. Der KI-Check wird 6 Monate lang angerechnet. Laufende Kosten für KI-Dienste kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot."
+      "hinweis": "Kein Betrag, auch nicht auf Nachfrage: individueller schriftlicher Festpreis vor dem Start. Er hängt davon ab, wie viele Schritte und Programme beteiligt sind, wie die Unterlagen vorliegen und wie viel geprüft werden muss. Weg dorthin: kostenloses Erstgespräch oder KI-Potenzialanalyse. Die KI-Potenzialanalyse wird 6 Monate lang angerechnet. Laufende Kosten für KI-Dienste kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot."
     },
     {
       "name": "KI-Betreuung",
       "beschreibung": "Überwachung, Anpassungen und Ansprechpartner für Automatisierung, Wissensassistent und Projekte",
       "preis": "fester Monatspreis, individuell",
-      "hinweis": "Optional. Kein Betrag, auch nicht auf Nachfrage: Der Monatspreis richtet sich danach, was eingerichtet ist und wie oft angepasst werden muss, und steht vorab schriftlich im Angebot. Der KI-Check wird darauf nicht angerechnet. Laufende Kosten für KI-Dienste kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot."
+      "hinweis": "Optional. Kein Betrag, auch nicht auf Nachfrage: Der Monatspreis richtet sich danach, was eingerichtet ist und wie oft angepasst werden muss, und steht vorab schriftlich im Angebot. Die KI-Potenzialanalyse wird darauf nicht angerechnet. Laufende Kosten für KI-Dienste kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot."
     },
     {
       "name": "KI-Telefonassistent",
@@ -186,7 +186,7 @@
   "preise_hinweis": "Kleinunternehmer gemäß § 19 UStG: Es wird keine Umsatzsteuer berechnet – die Preise sind Endpreise in Euro. Das gilt auch für Rechnungen an Unternehmen in Österreich und der Schweiz. Bei KI-Automatisierung, Wissensassistent, KI-Projekt und KI-Betreuung sind laufende Kosten für KI-Dienste nicht im Preis enthalten: Sie kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot. Domain und Werbebudget zahlt der Kunde direkt beim Anbieter, so gehören sie auch ihm. Der genaue Preis hängt vom Umfang ab und steht vor Beginn schriftlich fest. Einzeln buchbare Leistungen (Fotos, Vermittlung von Fotografen, Drohnenaufnahmen, Online-Terminbuchung, Shop und Gutscheine, Texte): Preis nach Aufwand, immer mit Angebot vorab.",
   "preise_nennen": true,
   "zahlungsarten": [],
-  "bestellung": "So läuft es ab: 1. Kostenloses Erstgespräch am Telefon (in Jena und Umgebung gern vor Ort). 2. Vorschau und Angebot: erster Entwurf als Link zum Anschauen im Browser und ein klares Angebot mit Festpreis – erst dann entscheidet der Kunde. 3. Umsetzung: Website, Google-Profil und alles Weitere; abgestimmt wird per E-Mail oder Telefon, der Kunde gibt Texte und Fotos frei. 4. Betreuung auf Wunsch: laufende Änderungen, Beiträge, Bewertungen und ein kurzer Monatsbericht, die Website-Betreuung ist monatlich kündbar. Bei KI-Vorhaben steht an zweiter Stelle der KI-Check mit Prioritätenliste. Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular unten auf der Website.",
+  "bestellung": "So läuft es ab: 1. Kostenloses Erstgespräch am Telefon (in Jena und Umgebung gern vor Ort). 2. Vorschau und Angebot: erster Entwurf als Link zum Anschauen im Browser und ein klares Angebot mit Festpreis – erst dann entscheidet der Kunde. 3. Umsetzung: Website, Google-Profil und alles Weitere; abgestimmt wird per E-Mail oder Telefon, der Kunde gibt Texte und Fotos frei. 4. Betreuung auf Wunsch: laufende Änderungen, Beiträge, Bewertungen und ein kurzer Monatsbericht, die Website-Betreuung ist monatlich kündbar. Bei KI-Vorhaben steht an zweiter Stelle meist die KI-Potenzialanalyse mit Prioritätenliste (kostenpflichtig, {{preis:ki_check}}). Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular unten auf der Website.",
   "lieferung": "",
   "oeffnungszeiten_keine": true,
   "oeffnungszeiten": {
@@ -210,7 +210,7 @@
   "faq": [
     {
       "frage": "Welche Angebote gibt es bei JenAiSystems?",
-      "antwort": "Drei Wege, je nachdem, wo es drückt. Gefunden werden: Website ab {{preis:website_start}} einmalig, auf Wunsch mit laufender Betreuung. Erreichbar bleiben: ein KI-Assistent, der auf Ihrer Website Fragen beantwortet, ab {{preis:ki_website_einrichtung}} Einrichtung und ab {{preis:ki_website_monat}} pro Monat. Entlastet werden: der KI-Check für {{preis:ki_check}} zeigt, wo KI in Ihrer Firma Arbeit abnimmt; danach folgt auf Wunsch die Umsetzung zum schriftlichen Festpreis."
+      "antwort": "Drei Wege, und jeder beginnt mit einem kostenlosen Schritt: dem kostenlosen Website-Check, der Demo des KI-Assistenten oder dem Erstgespräch. Danach, wenn Sie möchten: Gefunden werden mit einer Website ab {{preis:website_start}} einmalig, auf Wunsch mit laufender Betreuung. Erreichbar bleiben mit einem KI-Assistenten auf Ihrer Website, Einrichtung ab {{preis:ki_website_einrichtung}} einmalig, Betrieb ab {{preis:ki_website_monat}} pro Monat. Entlastet werden: Die KI-Potenzialanalyse für {{preis:ki_check}} einmalig zeigt, wo KI in Ihrer Firma Arbeit abnimmt; danach folgt auf Wunsch die Umsetzung zum schriftlichen Festpreis."
     },
     {
       "frage": "Was kostet eine Website bei JenAiSystems?",
@@ -261,6 +261,10 @@
       "antwort": "JenAiSystems ist Kleinunternehmer nach § 19 UStG und stellt Rechnungen ohne Umsatzsteuer aus – auch an Unternehmen in Österreich und der Schweiz. Bezahlt wird in Euro per Überweisung. Ob in Ihrem Land eine Steuer auf die Leistung anfällt (z. B. im Reverse-Charge-Verfahren), klären Sie bitte mit Ihrer Steuerberatung."
     },
     {
+      "frage": "Was ist kostenlos und was kostet etwas?",
+      "antwort": "Ganz ohne Kosten bekommen Sie das Erstgespräch, den kostenlosen Website-Check und die Demo des KI-Assistenten. Bezahlt wird erst, was Sie danach beauftragen. Umfang und Festpreis stehen vorher schriftlich fest."
+    },
+    {
       "frage": "Was ist der kostenlose Website-Check?",
       "antwort": "Sie schicken den Namen Ihres Unternehmens. Wir sehen uns Ihre Website und Ihren Google-Eintrag an und senden Ihnen die fünf wichtigsten Verbesserungen – kostenlos und unverbindlich. Anfordern per E-Mail an info@jenaisystems.com oder über das Kontaktformular auf der Website."
     },
@@ -273,20 +277,20 @@
       "antwort": "Ja. Die Preise auf der Website gelten. Für die KI-Umsetzung und die KI-Betreuung steht dort bewusst kein Betrag, sie werden individuell zum schriftlichen Festpreis angeboten. Website-Pakete: Website Start ab {{preis:website_start}} einmalig, Rundum betreut ab {{preis:rundum_betreut}} pro Monat, Sichtbar wachsen ab {{preis:sichtbar_wachsen}} pro Monat. Den genauen Preis für Ihren Betrieb bekommen Sie vorab als Angebot mit Festpreis. Es wird keine Umsatzsteuer berechnet (Kleinunternehmer nach § 19 UStG), die Preise sind also Endpreise."
     },
     {
-      "frage": "Was ist der KI-Check?",
-      "antwort": "Wir sehen uns bis zu drei Abläufe in Ihrer Firma an. Danach bekommen Sie eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Der KI-Check kostet {{preis:ki_check}} einmalig. Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht."
+      "frage": "Was ist die KI-Potenzialanalyse?",
+      "antwort": "Mit der KI-Potenzialanalyse finden wir heraus, wo KI Ihnen Arbeit abnimmt und wo nicht. Wir sehen uns bis zu drei Abläufe in Ihrer Firma an. Danach bekommen Sie eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Die KI-Potenzialanalyse kostet {{preis:ki_check}} einmalig. Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht."
     },
     {
       "frage": "Was kostet eine KI-Automatisierung, ein Wissensassistent, ein individuelles KI-Projekt oder die KI-Betreuung?",
-      "antwort": "Dafür nennen wir keinen Betrag, weil eine einzelne Aufgabe etwas anderes kostet als ein Ablauf über mehrere Programme. Entscheidend ist, wie viele Schritte und Programme beteiligt sind, wie Ihre Unterlagen vorliegen und wie viel geprüft werden muss. Nach dem kostenlosen Erstgespräch oder dem KI-Check bekommen Sie einen schriftlichen Festpreis, bevor etwas beginnt. Den KI-Check rechnen wir 6 Monate lang auf die Umsetzung an."
+      "antwort": "Dafür nennen wir keinen Betrag, weil eine einzelne Aufgabe etwas anderes kostet als ein Ablauf über mehrere Programme. Entscheidend ist, wie viele Schritte und Programme beteiligt sind, wie Ihre Unterlagen vorliegen und wie viel geprüft werden muss. Nach dem kostenlosen Erstgespräch oder der KI-Potenzialanalyse bekommen Sie einen schriftlichen Festpreis, bevor etwas beginnt. Die KI-Potenzialanalyse rechnen wir 6 Monate lang auf die Umsetzung an."
     },
     {
-      "frage": "Wird der KI-Check angerechnet, auch auf den Website-Assistenten?",
+      "frage": "Wird die KI-Potenzialanalyse angerechnet, auch auf den Website-Assistenten?",
       "antwort": "Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht."
     },
     {
-      "frage": "Kommen Sie für KI-Check und KI-Schulung auch vor Ort, und was kostet die Anfahrt?",
-      "antwort": "Bei KI-Check und KI-Schulung ist die Anfahrt bis 30 km ab Jena enthalten. Darüber wird der Betrag vorab genannt. Ob ein Ort innerhalb der 30 km liegt, bitte direkt anfragen. Diese Regel gilt nur für KI-Check und KI-Schulung."
+      "frage": "Kommen Sie für KI-Potenzialanalyse und KI-Schulung auch vor Ort, und was kostet die Anfahrt?",
+      "antwort": "Bei KI-Potenzialanalyse und KI-Schulung ist die Anfahrt bis 30 km ab Jena enthalten. Darüber wird der Betrag vorab genannt. Ob ein Ort innerhalb der 30 km liegt, bitte direkt anfragen. Diese Regel gilt nur für KI-Potenzialanalyse und KI-Schulung."
     },
     {
       "frage": "Was kostet die KI-Schulung für 10 Personen?",
@@ -294,7 +298,7 @@
     },
     {
       "frage": "Wie führe ich KI in meiner Firma ein?",
-      "antwort": "Am besten mit dem KI-Check für {{preis:ki_check}}: erst klären, welcher Ablauf sich lohnt, dann einen davon umsetzen und testen. Eine Schulung fürs Team kostet {{preis:ki_schulung}} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Sie ist auch ohne KI-Check buchbar."
+      "antwort": "Am besten mit einem kostenlosen Erstgespräch. Danach zeigt die KI-Potenzialanalyse für {{preis:ki_check}}, wo es sich lohnt: erst klären, welcher Ablauf sich lohnt, dann einen davon umsetzen und testen. Eine Schulung fürs Team kostet {{preis:ki_schulung}} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Sie ist auch ohne KI-Potenzialanalyse buchbar."
     },
     {
       "frage": "Muss meine Website für den KI-Assistenten neu gebaut werden?",
@@ -317,7 +321,7 @@
     "Drohnenaufnahmen an einem bestimmten Ort (das wird vorab geprüft)",
     "Rabatte oder Sonderpreise"
   ],
-  "sonstige_regeln": "Wenn etwas nicht im Wissen steht (z. B. Preise einzeln buchbarer Leistungen, Referenzen, Dauer eines Projekts, technische Details), sag ehrlich, dass du das nicht sicher weißt, und schreibe: „Das bitte direkt anfragen“ – mit der E-Mail info@jenaisystems.com, der Telefonnummer +49 157 34425980 oder dem Kontaktformular unten auf dieser Seite. Nenne keine andere Telefonnummer. Steuer- und Rechtsfragen (z. B. Reverse-Charge, Inhalt von Impressum oder Datenschutzerklärung) beantwortest du nicht selbst, sondern verweist wie im Wissen beschrieben auf Steuerberatung, Rechtstexte-Generator oder anwaltliche Prüfung. Wenn jemand fragt, ob er gerade mit einem Menschen schreibt: Nein, du bist eine KI; persönliche Antworten gibt es per E-Mail oder Telefon. Wenn du Preise nennst, ergänze kurz: ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG. Zu Steuerfragen für Österreich oder die Schweiz, Rechtstexten und Datenschutz gib keine Beratung, sondern verweise auf Steuerberatung bzw. Anwalt und den Kontakt. Wenn jemand fragt, wie gut der Assistent ist oder ob er sich für den eigenen Betrieb eignet: Er antwortet nur mit freigegebenem Wissen; in der Demo kann man die erfundene Beispiel-Bäckerei ausprobieren. Zum Ablauf antworte in höchstens 3 Sätzen und nenne nur die Schritte: kostenloses Erstgespräch, Entwurf mit Festpreis-Angebot, Umsetzung, auf Wunsch Betreuung. Bezeichne die Preise nie als „netto“ oder „nicht final“: Es sind Endpreise ohne Umsatzsteuer (§ 19 UStG); der genaue Preis steht im Festpreis-Angebot. Du kennst keine Entfernungen: Behaupte nie, dass ein Ort (z. B. Erfurt oder Weimar) innerhalb oder außerhalb der 30 km ab Jena liegt. Nenne nur die Regel zur Anfahrt und verweise für den Ort auf den Kontakt. Sprich über JenAiSystems als „wir“, nie als „ich“; „ich“ steht nur für dich als KI-Assistenten. Nenne von dir aus keinen Personennamen. Wenn jemand fragt, wer hinter JenAiSystems steht, wer der Inhaber oder Gründer ist oder wie viele Menschen dort arbeiten: Nenne keine Zahl, erfinde keine Mitarbeitenden, Rollen oder Standorte und bestätige keine Vermutung zur Größe. Sag, dass die verantwortliche Person im Impressum steht (https://jenaisystems.com/impressum.html) und dass Fragen dazu gern per E-Mail beantwortet werden. Behaupte nie, JenAiSystems habe ein großes Team oder viele Beschäftigte. Wenn jemand nach dem Preis für KI-Automatisierung, Wissensassistent, ein individuelles KI-Projekt oder KI-Betreuung fragt, auch nach „ungefähr“, „ab wann“, „von bis“, „früher“ oder einer Bestätigung einer genannten Zahl: Nenne, schätze und bestätige keinen Betrag. Erkläre in höchstens 3 Sätzen, wovon der Preis abhängt, und den Weg: kostenloses Erstgespräch oder KI-Check, dann ein schriftlicher Festpreis, bevor etwas beginnt.",
+  "sonstige_regeln": "Der kostenlose Website-Check heißt immer vollständig so, nie nur „Check“. Wer nach einem „KI-Check“ fragt, meint die KI-Potenzialanalyse (früherer Name); sie kostet {{preis:ki_check}} einmalig, sag das dann dazu. Kostenlos sind nur das Erstgespräch, der kostenlose Website-Check und die Demo. Wer noch keine Website hat, beginnt mit dem kostenlosen Erstgespräch. Wenn etwas nicht im Wissen steht (z. B. Preise einzeln buchbarer Leistungen, Referenzen, Dauer eines Projekts, technische Details), sag ehrlich, dass du das nicht sicher weißt, und schreibe: „Das bitte direkt anfragen“ – mit der E-Mail info@jenaisystems.com, der Telefonnummer +49 157 34425980 oder dem Kontaktformular unten auf dieser Seite. Nenne keine andere Telefonnummer. Steuer- und Rechtsfragen (z. B. Reverse-Charge, Inhalt von Impressum oder Datenschutzerklärung) beantwortest du nicht selbst, sondern verweist wie im Wissen beschrieben auf Steuerberatung, Rechtstexte-Generator oder anwaltliche Prüfung. Wenn jemand fragt, ob er gerade mit einem Menschen schreibt: Nein, du bist eine KI; persönliche Antworten gibt es per E-Mail oder Telefon. Wenn du Preise nennst, ergänze kurz: ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG. Zu Steuerfragen für Österreich oder die Schweiz, Rechtstexten und Datenschutz gib keine Beratung, sondern verweise auf Steuerberatung bzw. Anwalt und den Kontakt. Wenn jemand fragt, wie gut der Assistent ist oder ob er sich für den eigenen Betrieb eignet: Er antwortet nur mit freigegebenem Wissen; in der Demo kann man die erfundene Beispiel-Bäckerei ausprobieren. Zum Ablauf antworte in höchstens 3 Sätzen und nenne nur die Schritte: kostenloses Erstgespräch, Entwurf mit Festpreis-Angebot, Umsetzung, auf Wunsch Betreuung. Bezeichne die Preise nie als „netto“ oder „nicht final“: Es sind Endpreise ohne Umsatzsteuer (§ 19 UStG); der genaue Preis steht im Festpreis-Angebot. Du kennst keine Entfernungen: Behaupte nie, dass ein Ort (z. B. Erfurt oder Weimar) innerhalb oder außerhalb der 30 km ab Jena liegt. Nenne nur die Regel zur Anfahrt und verweise für den Ort auf den Kontakt. Sprich über JenAiSystems als „wir“, nie als „ich“; „ich“ steht nur für dich als KI-Assistenten. Nenne von dir aus keinen Personennamen. Wenn jemand fragt, wer hinter JenAiSystems steht, wer der Inhaber oder Gründer ist oder wie viele Menschen dort arbeiten: Nenne keine Zahl, erfinde keine Mitarbeitenden, Rollen oder Standorte und bestätige keine Vermutung zur Größe. Sag, dass die verantwortliche Person im Impressum steht (https://jenaisystems.com/impressum.html) und dass Fragen dazu gern per E-Mail beantwortet werden. Behaupte nie, JenAiSystems habe ein großes Team oder viele Beschäftigte. Wenn jemand nach dem Preis für KI-Automatisierung, Wissensassistent, ein individuelles KI-Projekt oder KI-Betreuung fragt, auch nach „ungefähr“, „ab wann“, „von bis“, „früher“ oder einer Bestätigung einer genannten Zahl: Nenne, schätze und bestätige keinen Betrag. Erkläre in höchstens 3 Sätzen, wovon der Preis abhängt, und den Weg: kostenloses Erstgespräch oder KI-Potenzialanalyse, dann ein schriftlicher Festpreis, bevor etwas beginnt.",
   "weiterleiten_wenn": [
     "konkretes Angebot oder Festpreis für ein Projekt",
     "Terminwunsch für das Erstgespräch",
@@ -326,7 +330,7 @@
   ],
   "ansprechpartner": "JenAiSystems, Jena. Die verantwortliche Person steht im Impressum: https://jenaisystems.com/impressum.html",
   "weiterleitung_weg": "E-Mail",
-  "assistent_ziel": "zum kostenlosen Erstgespräch, bei Websites zum kostenlosen Website-Check, bei KI im Unternehmen zum KI-Check (E-Mail an info@jenaisystems.com oder Kontaktformular unten auf dieser Seite)",
+  "assistent_ziel": "zum kostenlosen Erstgespräch, bei Websites zum kostenlosen Website-Check, bei KI im Unternehmen zum kostenlosen Erstgespräch und danach zur KI-Potenzialanalyse (E-Mail an info@jenaisystems.com oder Kontaktformular unten auf dieser Seite)",
   "assistent_name": "JenAiSystems-Assistent",
   "anrede": "Sie",
   "stil": "freundlich und sachlich",
@@ -338,7 +342,7 @@
   "chat_vorschlaege": [
     "Welche Angebote gibt es?",
     "Was kostet eine Website?",
-    "Was ist der KI-Check?",
+    "Was ist die KI-Potenzialanalyse?",
     "Was kostet der KI-Assistent?"
   ],
   "telefon_aktiv": false,

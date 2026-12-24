@@ -32,27 +32,27 @@ window.Kuppel=(function(){
     team:['Wie viele Leute arbeiten bei Ihnen?',[['klein','1 bis 4'],['mittel','5 bis 20'],['gross','Mehr als 20']]],
     ki:['Arbeitet Ihr Team schon mit KI?',[['ja','Ja, regelmäßig'],['probiert','Ausprobiert, mehr nicht'],['nein','Noch gar nicht']]]
   };
-  var T={erst:'Kostenloses Erstgespräch',check:'KI-Check',wcheck:'Kostenloser Website-Check',web:'Neue Website',schul:'KI-Schulung fürs Team',chat:'KI-Assistent für die Website'};
+  var T={erst:'Kostenloses Erstgespräch',check:'KI-Potenzialanalyse',wcheck:'Kostenloser Website-Check',web:'Neue Website',schul:'KI-Schulung fürs Team',chat:'KI-Assistent für die Website'};
   function wegF(a){return a.wo==='web'?['wo','seite','team','ki']:a.wo==='neu'?['wo','team','ki']:['wo','oft','team','ki']}
   // [Überschrift, Begründung, Knopf, Thema, Link, Linktext]
   function rat(a){
     if(a.wo==='web')return a.seite==='nein'
-      ?['Erst die Website, dann der Rest.','Solange Sie online niemand findet, hilft auch der beste KI-Assistent nicht. Mit einer kleinen, schnellen Seite und einem gepflegten Google-Profil fangen Sie an der richtigen Stelle an.','Website anfragen',T.web,'#preise','Preise ansehen']
-      :['Lassen Sie uns erst draufschauen.','Vielleicht brauchen Sie gar keine neue Website, sondern fünf Verbesserungen an der alten. Der Check kostet nichts. Danach wissen Sie, woran es liegt.','Website-Check anfordern',T.wcheck,'#check','Was wir uns ansehen'];
+      ?['Erst die Website, dann der Rest.','Solange Sie online niemand findet, hilft auch der beste KI-Assistent nicht. Mit einer kleinen, schnellen Seite und einem gepflegten Google-Profil fangen Sie an der richtigen Stelle an. Das erste Gespräch dazu ist kostenlos.','Website anfragen',T.web,'#preise','Was dabei ist']
+      :['Lassen Sie uns erst draufschauen.','Vielleicht brauchen Sie gar keine neue Website, sondern fünf Verbesserungen an der alten. Nach dem kostenlosen Website-Check wissen Sie, woran es liegt.','Kostenlos anfordern',T.wcheck,'#check','Was wir uns ansehen'];
     if(a.wo==='neu')return a.team==='klein'
       ?['Kaufen Sie erst mal nichts.','Ohne konkrete Aufgabe lohnt sich KI eher nicht. Erzählen Sie uns am Telefon, wie Ihr Tag aussieht. Fällt uns dabei nichts ein, war es ein nettes Gespräch.','Erstgespräch vereinbaren',T.erst,'#faq','Häufige Fragen']
-      :a.ki==='ja'?['Ein Blick auf Ihre Abläufe.','Ihr Team kann schon mit KI umgehen, es fehlt die passende Aufgabe. Genau dafür ist der KI-Check da: bis zu drei Abläufe, danach eine Liste mit Prioritäten.','KI-Check anfragen',T.check,'#k-check-angebot','Was Sie bekommen']
+      :a.ki==='ja'?['Ein Blick auf Ihre Abläufe.','Ihr Team kann schon mit KI umgehen, es fehlt die passende Aufgabe. Genau dafür ist die KI\u2011Potenzial\u00adanalyse da: bis zu drei Abläufe, danach eine Liste mit Prioritäten.','KI\u2011Potenzial\u00adanalyse anfragen',T.check,'#ki-potenzialanalyse','Was Sie bekommen']
       :['Fangen Sie mit den Leuten an.','Bevor Sie Technik kaufen, sollte Ihr Team wissen, was KI kann und was nicht. An einem halben Tag üben alle an eigenen Aufgaben. Oft kommen die besten Ideen dabei von selbst.','Schulung anfragen',T.schul,'#schulung','Was geübt wird'];
     if(a.oft==='selten')return['KI lohnt sich hier eher nicht.','Was nur selten vorkommt, rechtfertigt keine eigene Lösung. Eine gute Vorlage oder eine Checkliste bringt Ihnen mehr und kostet fast nichts. Wenn Sie unsicher sind, fragen Sie uns trotzdem.','Kurz nachfragen',T.erst,'#faq','Häufige Fragen',1];
     if(a.wo==='chat')return a.oft==='tag'
       ?['Ein KI-Assistent für Ihre Website.','Fragen, die täglich kommen, kann er mit Ihren freigegebenen Angaben beantworten. Alles andere leitet er an Sie weiter. Ihre Website muss dafür nicht neu gebaut werden.','Assistent anfragen',T.chat,'#demo','Demo ausprobieren']
-      :['Schreiben Sie die Antworten erst auf.','Bei ein paar Fragen pro Woche reicht oft eine gute Fragen-Seite auf Ihrer Website. Wir schauen uns kostenlos an, was dort fehlt. Den Assistenten können Sie später immer noch ergänzen.','Website-Check anfordern',T.wcheck,'#demo','Assistent trotzdem testen'];
+      :['Schreiben Sie die Antworten erst auf.','Bei ein paar Fragen pro Woche reicht oft eine gute Fragen-Seite auf Ihrer Website. Wir schauen uns kostenlos an, was dort fehlt. Den Assistenten können Sie später immer noch ergänzen.','Kostenlos anfordern',T.wcheck,'#demo','Assistent trotzdem testen'];
     if(a.wo==='wissen')return a.team==='klein'
       ?['Räumen Sie zuerst den Ordner auf.','Bei bis zu vier Leuten ist ein eigener Wissensassistent meistens zu viel. Eine klare Ablage bringt mehr. Wenn es dann noch hakt, reden wir.','Erstgespräch vereinbaren',T.erst,'ki-fuer-unternehmen.html#wissensassistent','So arbeitet der Assistent',1]
-      :['Erst prüfen, dann bauen.','Ein Wissensassistent könnte passen. Ob Ihre Unterlagen dafür taugen, zeigt der KI-Check. Sein Preis wird 6 Monate lang auf die Umsetzung angerechnet.','KI-Check anfragen',T.check,'ki-fuer-unternehmen.html#wissensassistent','Mehr zum Wissensassistenten'];
+      :['Erst prüfen, dann bauen.','Ein Wissensassistent könnte passen. Ob Ihre Unterlagen dafür taugen, zeigt die KI\u2011Potenzial\u00adanalyse. Ihr Preis wird 6 Monate lang auf die Umsetzung angerechnet.','KI\u2011Potenzial\u00adanalyse anfragen',T.check,'ki-fuer-unternehmen.html#wissensassistent','Mehr zum Wissensassistenten'];
     return a.team==='klein'
-      ?['Erst telefonieren, dann rechnen.','Bei kleinen Teams reicht manchmal eine Einstellung in Programmen, die Sie schon haben. Das finden wir am Telefon heraus. Den KI-Check empfehlen wir nur, wenn mehr dahintersteckt.','Erstgespräch vereinbaren',T.erst,'#k-check-angebot','Was Sie bekommen']
-      :['Der KI-Check passt.','Wiederkehrende Arbeit in einem Team Ihrer Größe ist genau der Fall, den wir uns ansehen. Sie bekommen schriftlich, was sich lohnt und was Sie besser lassen.'+(a.ki==='nein'?' Eine kurze Schulung vorher kann helfen, damit alle mitreden.':''),'KI-Check anfragen',T.check,'#k-check-angebot','Was Sie bekommen'];
+      ?['Erst telefonieren, dann rechnen.','Bei kleinen Teams reicht manchmal eine Einstellung in Programmen, die Sie schon haben. Das finden wir am Telefon heraus. Die KI\u2011Potenzial\u00adanalyse empfehlen wir nur, wenn mehr dahintersteckt.','Erstgespräch vereinbaren',T.erst,'#ki-potenzialanalyse','Was Sie bekommen']
+      :['Die KI\u2011Potenzial\u00adanalyse passt.','Wiederkehrende Arbeit in einem Team Ihrer Größe ist genau der Fall, den wir uns ansehen. Sie bekommen schriftlich, was sich lohnt und was Sie besser lassen.'+(a.ki==='nein'?' Eine kurze Schulung vorher kann helfen, damit alle mitreden.':''),'KI\u2011Potenzial\u00adanalyse anfragen',T.check,'#ki-potenzialanalyse','Was Sie bekommen'];
   }
   var ZIEL={};ZIEL[T.erst]='tasse';ZIEL[T.check]='lupe';ZIEL[T.wcheck]='rohr';ZIEL[T.web]='haus';ZIEL[T.schul]='hut';ZIEL[T.chat]='blase';
 

@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mockAnswer } from '../scripts/dev-server-mock.mjs';
 import { PREISE, preisText } from '../scripts/preise.mjs';
 import { CLIENTS } from '../assistant/worker/src/clients.generated.js';
+import { findFastAnswer } from '../assistant/worker/src/sparen.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const html = read('site/index.html');
@@ -97,10 +98,22 @@ test('Livegang: keine Entwurfs-Leiste, keine offenen Preis-Bestätigungen, Preis
   for (const p of ['490&nbsp;€', '69&nbsp;€', '199&nbsp;€']) assert.ok(html.includes(p), p);
 });
 
-test('Startseite: drei Wege mit Einstiegspreis gleich im ersten Abschnitt', () => {
+test('Startseite: drei Wege mit kostenlosem Schritt gleich im ersten Abschnitt, dort ohne Preis', () => {
   const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="angebote"'));
   for (const [k, ziel] of [['w-web', '#leistungen'], ['w-chat', '#demo'], ['w-ki', '#entlastung']]) assert.match(hero, new RegExp(`class="weg ${k}"[^>]*href="${ziel}"`), k);
-  assert.match(hero, /data-preis="website_start"[\s\S]*data-preis="ki_website_einrichtung"[\s\S]*data-preis="ki_check"/);
+  assert.match(hero, /Kostenloser<\/b> Website-Check[\s\S]*Kostenlose<\/b> Demo[\s\S]*Kostenloses<\/b> Erstgespräch/);
+  assert.doesNotMatch(hero, /data-preis|€/);
+});
+
+test('Namen: „Check“ steht nur noch im kostenlosen Website-Check, der frühere KI-Check heißt KI-Potenzialanalyse', () => {
+  for (const f of ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'kuppel.js']) {
+    const t = read(`site/${f}`).replace(/<!--[\s\S]*?-->/g, '').replace(/<\/?b>/g, '');
+    assert.doesNotMatch(t, /KI(-|&#8209;)Check/, f);
+    for (const m of t.matchAll(/.{0,16}Website-Check/g)) assert.match(m[0], /[Kk]ostenlose[rn]? Website-Check/, `${f}: ${m[0]}`);
+  }
+  for (const [f, id] of [['index.html', 'k-check-angebot'], ['ki-fuer-unternehmen.html', 'ki-check']]) assert.match(read(`site/${f}`), new RegExp(`id="ki-potenzialanalyse"[\\s\\S]{0,60}id="${id}"`), 'alte Sprungadresse');
+  for (const k of ['Was ist der KI-Check?', 'Was kostet der KI-Check?', 'Was ist die KI-Potenzialanalyse?', 'Was kostet eine KI-Potenzialanalyse?']) assert.match(findFastAnswer(CLIENTS.jenaisystems, [{ role: 'user', content: k }])?.reply || '', /KI-Potenzialanalyse[\s\S]*490 €/, k);
+  for (const k of ['Was kostet der Website-Check?', 'Was kostet der Check?']) assert.match(findFastAnswer(CLIENTS.jenaisystems, [{ role: 'user', content: k }])?.reply || '', /kostenlose Website-Check kostet nichts/, k);
 });
 
 test('Bisherige Anker bleiben erhalten, ehrliche Punkte, kein Mitbewerber genannt', () => {
@@ -160,7 +173,7 @@ test('Preise: jeder Euro-Betrag auf Seiten und im Chat-Wissen stammt aus content
 test('Formular-Vorauswahl: jedes data-thema gibt es als Auswahl', () => {
   for (const f of SEITEN) {
     const p = read(`site/${f}`);
-    const optionen = new Set([...p.matchAll(/<option>([^<]+)<\/option>/g)].map((m) => m[1]));
+    const optionen = new Set([...p.matchAll(/<option(?: value="([^"]+)")?>([^<]+)<\/option>/g)].map((m) => m[1] || m[2]));
     for (const m of p.matchAll(/data-thema(?:-start)?="([^"]+)"/g)) assert.ok(optionen.has(m[1]), `${f}: ${m[1]}`);
   }
 });

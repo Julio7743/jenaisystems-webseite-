@@ -80,7 +80,7 @@ test('JenAiSystems selbst: gültig, nur Angaben von der Website, nur die freigeg
   assert.equal((w.match(/\+49 ?\d[\d ]+/g) || []).filter((t) => t.trim() !== '+49 157 34425980').length, 0, 'nur die von Julian freigegebene Telefonnummer');
   const p = baueChatPrompt(jenaisystems, w);
   assert.match(p, /KI, kein Mensch/);
-  assert.match(p, /einladen: zum kostenlosen Erstgespräch, bei Websites zum kostenlosen Website-Check, bei KI im Unternehmen zum KI-Check/);
+  assert.match(p, /einladen: zum kostenlosen Erstgespräch, bei Websites zum kostenlosen Website-Check, bei KI im Unternehmen zum kostenlosen Erstgespräch und danach zur KI-Potenzialanalyse/);
   assert.match(p, /bitte direkt anfragen/i);
   assert.match(p, /Nenne keine andere Telefonnummer/);
   const c = baueKundenConfig(jenaisystems, p, '');

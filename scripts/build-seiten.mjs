@@ -33,7 +33,7 @@ const CHAT = [
   angebot('KI-Assistent für die bestehende Website – Betrieb', 'Laufender Betrieb und Pflege des Chat-Assistenten. Pro Monat.', 'ki_website_monat', { monat: true, url: `${K}#website-assistent` }),
 ];
 const KI = [
-  angebot('KI-Check', 'Bis zu drei Abläufe ansehen, schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Wird 6 Monate lang auf eine anschließende Umsetzung angerechnet, nicht auf Website-Assistent und laufende Betreuung. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.', 'ki_check', { ab: false, url: `${K}#ki-check` }),
+  angebot('KI-Potenzialanalyse', 'Wir finden heraus, wo KI Arbeit abnimmt und wo nicht: bis zu drei Abläufe ansehen, schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Wird 6 Monate lang auf eine anschließende Umsetzung angerechnet, nicht auf Website-Assistent und laufende Betreuung. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.', 'ki_check', { ab: false, url: `${K}#ki-potenzialanalyse` }),
   angebot('KI-Schulung fürs Team', `Halber Tag, online oder vor Ort. ${preisText('ki_schulung')} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.`, 'ki_schulung', { url: `${K}#schulung` }),
   ...CHAT,
   angebot('KI-Umsetzung', 'Automatisierung eines wiederkehrenden Ablaufs, interner Wissensassistent mit Quellenangabe oder individuelles Projekt über mehrere Programme. Ein Mensch prüft und gibt frei. Individuell angeboten, mit schriftlichem Festpreis vor dem Start.', null, { url: `${K}#umsetzung` }),
@@ -65,6 +65,7 @@ export function baue(datei, html) {
   html = html.replace(/(<!-- teil:(\w+) -->)[\s\S]*?(<!-- \/teil:\2 -->)/g, (_, a, name, b) => {
     const teil = lies(`site-teile/${name}.html`).trim()
       .replaceAll('{{start}}', start)
+      .replace(/\{\{preis:\w+\}\}/g, (p) => setzePreise(p))
       .replace(/\{\{aktiv:([\w.-]+)\}\}/g, (_m, f) => (f === datei ? ' aria-current="page"' : ''));
     return `${a}\n${teil}\n${b}`;
   });

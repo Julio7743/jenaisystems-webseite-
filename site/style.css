@@ -1087,3 +1087,56 @@ html:not(.js) .uhr{display:none}
 
 @media (max-width:345px){.weg{padding-inline:6px}.w-p{font-size:.74rem;letter-spacing:-.01em}}
 @media (max-width:900px){.brief{width:34px;height:25.5px;margin:-13px 0 0 -17px}.brief::before{inset:-44px -40px}}
+
+/* ==== Angebote klar: erst kostenlos (grün), darunter getrennt das bezahlte Angebot ==== */
+.gratis{display:table;width:fit-content;padding:4px 11px;border-radius:7px;background:var(--saale-l);color:#10251f;font-size:.95rem;font-weight:600;line-height:1.35}
+.alt-ziel{position:absolute;top:0;left:0}.papier:has(>.alt-ziel){position:relative}
+.w-p b{font-weight:600;color:#cfe8df}
+.unterzeile{font-weight:600;text-wrap:balance}
+.haus .h-ein b{margin-bottom:5px}
+.p-dann{line-height:1.45}
+.zwei-preise{display:flex;flex-wrap:wrap;gap:14px clamp(28px,3vw,48px);margin-top:24px}
+.zwei-preise dt{font-size:1rem;line-height:1.35}.zwei-preise dd{margin:4px 0 0}
+.zwei-preise>div+div{padding-left:clamp(28px,3vw,48px);border-left:1px solid var(--linie)}
+.zwei-preise dd b{font-size:2.35rem;font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap;color:var(--amber-l)}
+/* Band mit dem kostenlosen Schritt */
+.frei-band{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px clamp(28px,5vw,88px);align-items:center;padding:clamp(24px,2.6vw,40px) clamp(22px,3vw,48px);border-radius:var(--r);background:#24443f;color:var(--hell)}
+.frei-band.mit-figur{grid-template-columns:auto minmax(0,1fr) auto;padding-block:0}
+.frei-band.mit-figur>div{padding-block:clamp(24px,2.6vw,40px)}
+.frei-band .figur{align-self:end;width:150px;height:190px;overflow:hidden}.frei-band .figur img{width:164px;max-width:none;margin:-8px 0 0 -10px}
+.frei-band h3{margin-top:12px;font-size:clamp(1.6rem,2.1vw,2.1rem)}
+.frei-band p:not(.gratis){margin-top:8px;max-width:60ch;line-height:1.5;color:#e2ebe4}
+.preisteil .frei-band{margin-bottom:clamp(64px,7vw,112px)}
+.entlastung .frei-band{margin-top:clamp(32px,3.4vw,52px)}
+.frei-teil{padding-top:clamp(40px,4.4vw,72px)}.frei-teil+.teil{padding-top:clamp(48px,5vw,84px)}
+/* Häuser */
+.h-ein .gratis,.h-ein span.gratis:not([data-preis]){display:table;margin-bottom:10px;font-size:.95rem;color:#10251f}
+.haustuer{grid-row:5/6}
+.haus>.h-da{grid-column:1/-1;margin-top:26px;padding-top:20px;border-top:1px solid rgba(251,245,233,.24)}
+.h-da span:not([data-preis]){display:block;font-size:1rem;color:#e9dcc6}
+.h-da b{display:block;margin-top:2px;font-size:1.2rem;font-weight:600;line-height:1.3;color:var(--hell)}
+.h-da i{display:block;font-style:normal;font-size:1.1rem}
+.h-da a{display:inline-block;padding:8px 0 4px;font-weight:600}
+/* Website-Pakete */
+.rat{margin-top:18px;max-width:52ch}.rat b{color:var(--hell)}
+.plan .ticks{margin-bottom:20px}.plan .p-dann{margin:auto 0 18px;padding-top:16px;border-top:1px solid var(--rand);color:var(--text)}.plan .p-dann b{color:var(--tinte)}
+.plan .p-dann+*{margin-top:0}.p-nutz{min-height:7.4em}
+.gets.schon{margin-top:34px;padding-top:0;border-top:0}.schon svg{color:var(--amber-l)!important}
+.preis-fuss{margin-top:22px}
+.preis-fuss .bed p{margin-top:6px}
+.stufe p.unterzeile:not(.st-nr,.price,.kond),.unterzeile{margin-top:8px;font-size:1.2rem;line-height:1.35}
+.stufe p.p-dann:not(.st-nr,.price,.kond){margin-top:8px;font-size:1.06rem;color:var(--text)}
+.papier .p-dann{margin-top:12px;color:var(--text);max-width:46ch}
+.papier .zwei .bed{margin-top:14px}
+.demo-t .gratis{margin-bottom:16px}
+@media (max-width:900px){
+  .frei-band,.frei-band.mit-figur{grid-template-columns:minmax(0,1fr);gap:18px;padding:22px 20px}
+  .frei-band.mit-figur{position:relative}.frei-band.mit-figur>div{padding:0}
+  .frei-band .figur{position:absolute;right:8px;top:-34px;width:104px;height:132px}.frei-band .figur img{width:112px;margin:0 0 0 -4px}
+  .frei-band .btn{width:100%}
+  .preisteil .frei-band{margin:24px 0 44px}
+  .p-nutz{min-height:0}.plan .p-dann{margin-bottom:14px;padding-top:14px}
+}
+@media (max-width:700px){.w-p b{display:block}.w-p{font-size:min(.86rem,3.25vw)}.zwei-preise{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 16px}.zwei-preise>div+div{padding-left:16px}.zwei-preise dt{font-size:.95rem}.zwei-preise dd b{font-size:1.9rem}}
+.unterzeile+.lead{margin-top:14px}.papier .ticks+.p-dann{margin-top:22px}
+@media (min-width:901px){.frei-teil+.teil{padding-top:156px}.frei-teil+.teil .zeiger{top:-118px}}
