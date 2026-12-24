@@ -209,3 +209,19 @@ test('Tageszeit: zu jeder Stunde liegt das passende Anfangs- und Endbild bereit'
   assert.equal(w.Himmel.bild(23 * 60, w.Himmel.sonne(new Date(2026, 5, 21))), 'nacht');
   for (const n of Object.keys(w.Himmel.wert)) for (const s of ['', '-schnee']) for (const a of ['', '-aus']) for (const f of ['1600', '2560', 'hoch']) assert.ok(existsSync(new URL(`../site/img/welt/held-${n}${a}${s}-${f}.avif`, import.meta.url)), n + a + s + f);
 });
+
+test('Leben auf der Seite: leben.js kommt erst nach dem Kopfbild, hält bei Pause an und findet alle Bilder', () => {
+  const l = read('site/leben.js'), w = read('site/welt.js'), html = read('site/index.html');
+  assert.doesNotMatch(html, /<script[^>]+leben\.js/, 'leben.js wird nicht im HTML geladen, sondern von welt.js');
+  assert.match(w, /leben\.js/); assert.match(w, /new Event\('ruhe'\)/); assert.match(l, /classList\.contains\('still'\)/); assert.match(l, /document\.hidden/);
+  for (const q of ['quer', 'hoch']) { assert.ok(existsSync(new URL(`../site/img/welt/vorne-${q}.avif`, import.meta.url))); for (const z of ['abend', 'tag0', 'tag1']) assert.ok(existsSync(new URL(`../site/img/welt/gesten-${q}-${z}.avif`, import.meta.url))); }
+  for (const g of ['hund', 'tasche']) for (const z of ['abend', 'tag']) assert.ok(existsSync(new URL(`../site/img/welt/geher-${g}-${z}.avif`, import.meta.url)));
+  assert.equal((html.match(/class="haustuer" aria-hidden="true"/g) || []).length, 3);
+});
+
+test('Briefkasten klappt nur nach echtem Erfolg zu', () => {
+  const m = read('site/main.js');
+  assert.equal(m.split("classList.add('zugestellt')").length, 2, 'nur an einer Stelle');
+  const d = m.indexOf('function danke()'); assert.ok(m.indexOf("classList.add('zugestellt')") > d && m.indexOf("classList.add('zugestellt')") < m.indexOf("f.addEventListener('submit'"));
+  assert.equal((m.match(/danke\(\)/g) || []).length, 2, 'danke() wird nur nach erfolgreichem Versand aufgerufen');
+});

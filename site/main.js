@@ -62,14 +62,16 @@ var KONTAKT = {
     location.href='mailto:'+K.email+'?subject='+encodeURIComponent('Anfrage über JenAiSystems: '+g('f-topic'))+'&body='+encodeURIComponent(body);
     n.className='f-note';n.textContent='Ihr E-Mail-Programm sollte sich jetzt öffnen. Falls nicht, schreiben Sie direkt an '+K.email+'.';
   }
-  // Nach dem Senden: Zwei Figuren winken, das Formular macht Platz
+  // Nach dem Senden: Zwei Figuren winken, das Formular macht Platz, der Briefkasten klappt zu
   function danke(){
     var d=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p'),i=new Image(),k=document.createElement('button');
     d.className='danke';d.setAttribute('role','status');h.tabIndex=-1;h.textContent='Danke, ist angekommen.';p.textContent='Ihre Nachricht liegt jetzt in unserem Postfach. Wir melden uns in der Regel innerhalb eines Werktags.';
     i.src='img/welt/jwink-320.webp';i.alt='';i.width=320;i.height=450;k.type='button';k.className='zurueck';k.textContent='Noch eine Nachricht schreiben';
-    k.addEventListener('click',function(){d.remove();f.style.minHeight='';f.classList.remove('gesendet');n.className='f-note';n.textContent='Ihre Nachricht geht direkt an JenAiSystems.';document.getElementById('f-name').focus()});
+    k.addEventListener('click',function(){d.remove();f.style.minHeight='';f.classList.remove('gesendet','zugestellt');n.className='f-note';n.textContent='Ihre Nachricht geht direkt an JenAiSystems.';document.getElementById('f-name').focus()});
     if(innerWidth>900)f.style.minHeight=f.offsetHeight+'px';d.append(i,h,p,k);f.appendChild(d);f.classList.add('gesendet');h.focus({preventScroll:true});
-    if(d.getBoundingClientRect().top<70)f.scrollIntoView({block:'center'});
+    // Der Briefkasten klappt zu, im Haus geht Licht an. Nur hier, also nur nach echtem Erfolg.
+    var q=f.querySelector('.post');if((q||d).getBoundingClientRect().top<70)(q||f).scrollIntoView({block:q?'start':'center'});
+    setTimeout(function(){if(f.classList.contains('gesendet'))f.classList.add('zugestellt')},300);
   }
   f.addEventListener('submit',function(e){
     e.preventDefault();

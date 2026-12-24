@@ -30,6 +30,13 @@ Die sechs Räume im Abschnitt „So arbeiten wir“ kommen aus `runde9.py`:
     ./kette9.sh runde9:beratung runde9:gestaltung …                     # Standbilder an und aus, mit FILM=1 je 36 Einzelbilder
     python raeume.py && python filme.py w-beratung w-gestaltung …       # nach site/img/welt/
 
+Das Leben auf der Seite (`site/leben.js`: Gesten der Figuren, Passanten, Haustüren, Briefkasten, Brief) kommt aus `runde10.py`:
+
+    ./kette10.sh 1 fig-quer-abend fig-quer-tag0 fig-quer-tag1 vorne-quer geher-hund-abend geher-hund-tag tuer-web tuer-chat tuer-ki
+    ./kette10.sh 2 fig-hoch-abend fig-hoch-tag0 fig-hoch-tag1 vorne-hoch geher-tasche-abend geher-tasche-tag post brief
+    python post10.py tueren post brief geher vorne figuren              # Bildbögen nach site/img/welt/
+    python gesten_ein.py                                                # Orte der Gesten in site/leben.js eintragen
+
 Das Kopfbild lädt zuerst ein fertiges Bild zur Uhrzeit des Besuchers (`held-<zeit>[-aus][-schnee]-<größe>.avif`). `backen.mjs` nimmt es aus der laufenden Szene auf (Vorschau auf Port 8787, `PW` zeigt auf den Ordner mit `playwright-core`), `ausgeben.py` schreibt die Dateien. Nach jeder Änderung an `welt.js`, `start.js` oder den Bildern des Kopfbilds neu ausführen:
 
     node backen.mjs quer && python ausgeben.py quer ../site/img/welt     # danach dasselbe mit hoch

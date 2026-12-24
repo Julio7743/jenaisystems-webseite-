@@ -148,7 +148,7 @@ class grp:
 # Farben
 CR,WH,MI='#efe4cc','#fbf6ea','#d8c9ab'; AM,AL,AD='#f0982a','#ffd27a','#c9730f'; TE,TD,TL='#2a7a74','#17524f','#86bdb3'; BR,BD='#c4552f','#8f3a1f'; N1,N2,N3='#141c28','#22324a','#34496a'; HO,HD='#b9793f','#7a4a26'
 SK=['#f2c3a0','#c98a5c','#80502f','#e9b58d']
-def figur(x,y,z=0,rot=0,hemd=TE,hose=N2,haar='#3a2519',haut=0,pose='steh',s=1,frisur='kurz',muetze=None,bart=False,schuerze=None,th=.125,hand=(0,0),meld=0):
+def figur(x,y,z=0,rot=0,hemd=TE,hose=N2,haar='#3a2519',haut=0,pose='steh',s=1,frisur='kurz',muetze=None,bart=False,schuerze=None,th=.125,hand=(0,0),meld=0,kopf=(0,0,0),gang=None,gw=.24,zug=None):
     sk=mat(SK[haut],.55); h=mat(hemd,.8,bump=.15,scale=40); ho=mat(hose,.85); ha=mat(haar,.7,bump=.3,scale=30); sch=mat(N1,.4)
     with grp(x,y,z,rot,s):
         sitz=pose in('sitz','tippsitz'); zb=.0
@@ -158,11 +158,14 @@ def figur(x,y,z=0,rot=0,hemd=TE,hose=N2,haar='#3a2519',haut=0,pose='steh',s=1,fr
         else:
             for k in(-1,1):
                 f=.14*k if pose=='geh' else 0
+                if gang is not None: # Gehen: Phase 0 bis 1, der Fuß steht und wandert nach hinten, dann schwingt er vor
+                    p_=(gang+(.5 if k>0 else 0))*2*pi; f=-gw*math.cos(p_); he=max(0,-math.sin(p_))*.12
+                    arm([(k*.1,0,.82),(k*.105,f*.5-.05-he*.5,.46+he*.35),(k*.1,f+he*.25,.08+he)],.085,ho); ball(k*.1,f-.05+he*.2,.05+he,.09,sch,(1,1.6,.7),rot=(he*3.2,0,0)); continue
                 arm([(k*.1,0,.82),(k*.11,f*.6-.02,.45),(k*.11,f,.08)],.085,ho); ball(k*.11,f-.05,.05,.09,sch,(1,1.6,.7))
         # Rumpf
         o=cyl(0,0,.72+zb,.235,.62,h,.165,32); ball(0,0,1.34+zb,.165,h,(1.05,1,.6)); ball(0,0,.74+zb,.235,h if not sitz else ho,(1,1,.45))
         if schuerze: poly([(-.17,.55+zb),(.17,.55+zb),(.13,1.18+zb),(-.13,1.18+zb)],-.255,.03,mat(schuerze,.8),.01)
-        cyl(0,0,1.36+zb,.06,.12,sk); K=1.6+zb; ball(0,0,K,.202,sk,(1,.97,1.06),32)
+        cyl(0,0,1.36+zb,.06,.12,sk); K=1.6+zb; g1=grp(0,0,K); g1.__enter__().rotation_euler=(kopf[1],kopf[2],kopf[0]); g2=grp(0,0,-K); g2.__enter__(); ball(0,0,K,.202,sk,(1,.97,1.06),32)
         for k in(-1,1):
             ball(k*.074,-.18,K+.022,.026,mat(N1,.15),(.9,.6,1.15),12); ball(k*.074+.009,-.197,K+.034,.008,mat('#ffffff',.2,.6),seg=8)
             ball(k*.198,0,K-.01,.042,sk,(.6,1,1),12); ball(k*.115,-.158,K-.04,.034,mat(('#e58f76','#a85a3a','#5e3420','#dd8068')[haut],.7),(1,.35,.7),12)
@@ -191,6 +194,7 @@ def figur(x,y,z=0,rot=0,hemd=TE,hose=N2,haar='#3a2519',haut=0,pose='steh',s=1,fr
             for k in(-1,1): tube([(k*.006,-.212,K-.05),(k*.045,-.211,K-.056),(k*.088,-.186,K-.072)],.0135,ha)
             poly([(.05*math.cos(t*pi/8),-.024*math.sin(t*pi/8)) for t in range(9)],0,.02,mat('#fbeee6',.35),.004,loc=(0,-.214,K-.074),rot=(.12,0,0))
         else: tube([(-.052,-.184,K-.074),(0,-.197,K-.1),(.052,-.184,K-.074)],.0095,mat('#8a3b2a',.6))
+        g2.__exit__(); g1.__exit__()
         S=1.27+zb; l=lambda k,p:[(k*.19,0,S)]+p; A=lambda p:arm(p,.062,h,sk)
         if pose=='zeig': A(l(1,[(.38,-.08,S+.08),(.56+hand[0],-.12,S+.34+hand[1])])); A(l(-1,[(-.29,-.05,S-.25),(-.24,-.14,S-.46)]))
         elif pose=='zeigl': A(l(-1,[(-.38+hand[0]*.4,-.08,S+.08+hand[1]*.4),(-.56+hand[0],-.12,S+.34+hand[1])])); A(l(1,[(.29,-.05,S-.25),(.24,-.14,S-.46)]))
@@ -203,7 +207,11 @@ def figur(x,y,z=0,rot=0,hemd=TE,hose=N2,haar='#3a2519',haut=0,pose='steh',s=1,fr
         elif pose=='arbeit': A(l(1,[(.3,-.18,S-.16),(.2,-.5,S-.1)])); A(l(-1,[(-.3,-.18,S-.18),(-.12,-.48,S-.2)]))
         else:
             f=.12 if pose=='geh' else 0
-            for k in(-1,1): A(l(k,[(k*.27,k*f*.5,S-.26+(.3*meld if k>0 else 0)),(k*.25,-k*f-.04,S-.5+(1.15*meld if k>0 else 0))]))
+            for k in(-1,1):
+                if k>0 and zug: A(l(1,[(.27,-.04,S-.24),(.24,-.2,S-.36)])); continue
+                if gang is not None:
+                    f=gw*.95*math.cos((gang+(.5 if k>0 else 0))*2*pi); A(l(k,[(k*.27,f*.35+.03,S-.25),(k*.24,-(-f)-.05,S-.47+abs(f)*.12)])); continue
+                A(l(k,[(k*.27,k*f*.5,S-.26+(.3*meld if k>0 else 0)),(k*.25,-k*f-.04,S-.5+(1.15*meld if k>0 else 0))]))
 def pflanze(x,y,z,s=1,f=TE,topf=BR):
     with grp(x,y,z,0,s):
         cyl(0,0,0,.13,.26,mat(topf,.7,bump=.1),.18,24,.01); R=random.Random(int(x*99+y*7))
@@ -241,6 +249,24 @@ def rad(x,y,z=0,rot=0,f=BR,s=1):
             for i in range(8): a=i*pi/8; tube([(k-.31*math.cos(a),0,.35-.31*math.sin(a)),(k+.31*math.cos(a),0,.35+.31*math.sin(a))],.004,si)
         for q in([(-.52,0,.35),(-.12,0,.33)],[(-.12,0,.33),(-.24,0,.82)],[(-.12,0,.33),(.36,0,.76)],[(-.22,0,.74),(.36,0,.78)],[(-.52,0,.35),(-.22,0,.74)],[(.52,0,.35),(.34,0,.92)]): tube(q,.024,m)
         box(-.26,0,.84,.24,.12,.05,mat(HD,.6),.02); tube([(.22,-.0,.98),(.34,0,.95),(.4,0,1.0)],.018,g); box(.55,0,.72,.26,.22,.2,mat(HO,.9,bump=.6,scale=30),.02)
+def hund(x,y,z=0,rot=0,f='#8a4f26',s=1,gang=None,wedel=0,kopf=(0,0,0),sitz=False,hals=TE):
+    "Kleiner Hund, schaut nach -y. gang wie bei figur, wedel -1 bis 1"
+    with grp(x,y,z,rot,s):
+        m=mat(f,.85,bump=.25,scale=40); d=mat('#4a2a18',.85); w=mat('#f1dcc0',.85); bob=.012*math.sin((gang or 0)*4*pi)
+        with grp(0,0,bob) as g:
+            if sitz: g.rotation_euler=(-.42,0,0)
+            ball(0,.02,.3,.145,m,(.92,1.75,.95)); ball(0,-.17,.33,.13,m,(1,1,1.05)); ball(0,-.2,.27,.1,w,(.8,.75,.9))
+            with grp(0,.26,.37) as t: t.rotation_euler=(0,wedel*.75,0); tube([(0,0,0),(0,.07,.1),(0,.09,.24)],.027,m); ball(0,.09,.24,.03,w,seg=10)
+        for k in(-1,1):
+            for v in(-1,1):
+                if sitz and v>0: arm([(k*.09,.18,.16),(k*.12,.08,.07),(k*.12,-.02,.04)],.045,m); continue
+                a=0;h=0
+                if gang is not None: p_=(gang+(0 if k*v>0 else .5))*2*pi; a=-.11*math.cos(p_); h=max(0,-math.sin(p_))*.06
+                arm([(k*.08,v*.17,.26),(k*.085,v*.17+a*.4,.15+h*.5),(k*.085,v*.17+a,.045+h)],.042,m); ball(k*.085,v*.17+a-.015,.035+h,.045,w,(1,1.25,.75),12)
+        with grp(0,-.27,.5+bob) as g:
+            g.rotation_euler=(kopf[1],kopf[2],kopf[0]); ball(0,0,0,.135,m,(1,1,.95)); ball(0,-.13,-.035,.075,w,(1,1.15,.8)); ball(0,-.215,-.01,.028,mat(N1,.25),seg=10)
+            for k in(-1,1): ball(k*.052,-.113,.04,.019,mat(N1,.15),seg=10); ball(k*.058,-.129,.048,.006,mat('#ffffff',.2,.6),seg=6); ball(k*.125,.0,.0,.07,d,(.42,.8,1.35),14,(0,k*-.25,0))
+        cyl(0,-.215,.385+bob,.095,.035,mat(hals,.5),rx=.5,bev=.01)
 def katze(x,y,z=0,rot=0,f=AM,s=1,sitz=True,kopf=(0,0,0),pfote=0,schw=0,zu=False):
     with grp(x,y,z,rot,s):
         m=mat(f,.85,bump=.2,scale=40)

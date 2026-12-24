@@ -144,7 +144,6 @@ html:not(.abend) .b-aus{opacity:0}
 .halt:active{transform:scale(.94)}
 .still .rauch b{animation:none!important}
 .wach .b-licht{opacity:1}
-.flocken{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* Ruhiger zweiter Knopf und die schmale Leiste am unteren Bildrand: Planetarium, Tageszeit, Pause */
 .b-zwei{display:inline-flex;align-items:center;min-height:54px;padding:0 6px;font-weight:500;font-size:1.06rem;text-underline-offset:.32em}
 .b-leiste{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);max-width:1440px;margin:0 auto;padding:0 max(var(--pad),190px - max(0px,(100vw - 1440px)/2)) 18px var(--pad);color:var(--hell);font-size:1rem}
@@ -161,6 +160,26 @@ html:not(.abend) .b-aus{opacity:0}
 .tageszeit input:active::-webkit-slider-thumb{transform:scale(1.12)}
 .tageszeit.laedt input{animation:warte 1s ease-in-out infinite alternate}@keyframes warte{to{opacity:.6}}
 .flocken{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.qualm,.passanten{position:absolute;pointer-events:none}
+/* Der leuchtende Brief: eine Anfrage auf dem Weg durch die Seite (leben.js). Er fliegt immer hinter Texten und Knöpfen. */
+.bahn{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.b-bild>.bahn{z-index:auto}
+.brief,.bahn>u{position:absolute;left:0;top:0;pointer-events:none}
+.brief{width:46px;height:34.5px;margin:-17px 0 0 -23px;opacity:0;transition:opacity .35s}
+.brief.da{opacity:1}
+.brief::before{content:"";position:absolute;inset:-64px -58px;background:radial-gradient(closest-side,rgba(255,214,140,.55),rgba(255,190,104,.2) 45%,transparent);animation:brieflicht 3.4s ease-in-out infinite alternate}
+@keyframes brieflicht{to{opacity:.62}}
+.still .brief::before{animation-play-state:paused}
+.brief b{position:absolute;inset:0;background:url(img/welt/brief.avif) 50% 0/700% 100%}
+.bahn>u{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,232,178,.95),rgba(255,206,122,.35) 50%,transparent);opacity:0}
+.taghell .b-bild .brief::before{opacity:.75}
+.haeuser{position:relative;isolation:isolate}
+.puff{position:absolute;top:-34px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(closest-side,rgba(244,236,232,.6),rgba(230,224,230,.25) 55%,transparent);pointer-events:none;animation:puff 2.4s ease-out both}
+@keyframes puff{0%{transform:scale(.35);opacity:0}18%{opacity:1}100%{transform:translate(26px,-64px) scale(1.7);opacity:0}}
+.still .zimmer .brief{transition:none}
+.zimmer .brief{z-index:3;transition:transform 1.15s cubic-bezier(.5,.05,.2,1),opacity .4s}
+.zi.post-hier::before{opacity:.04}
+.funkeln{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 /* Drei Schilder auf dem Platz, für jeden Weg eines. Lesbar von Anfang an, zum Schluss gehen sie an. */
 .wege{position:absolute;inset:auto 0 clamp(14px,2.2svh,26px);display:grid;grid-template-columns:repeat(3,clamp(232px,18.6vw,310px));justify-content:center;gap:clamp(12px,1.4vw,22px);pointer-events:none;color:var(--hell)}
 .weg{--f:#17403b;--k:#d9ab5e;position:relative;padding:13px 18px 14px;border-radius:12px;text-decoration:none;pointer-events:auto;
@@ -445,9 +464,27 @@ html:not(.abend) .b-aus{opacity:0}
 .h-ein b{display:block;font-size:1.4rem;line-height:1.25;letter-spacing:-.014em;color:var(--amber-l)}
 .h-da{margin-top:8px;font-size:1.02rem;line-height:1.42;color:#ebe2d2}
 .haus .btn{margin-top:22px;padding-inline:16px}
+/* Haustür neben dem Einstieg: Beim Überfahren, Antippen oder per Tastatur geht sie auf, jemand schaut heraus und winkt. Zehn gerenderte Bilder nebeneinander. */
+.haus{grid-template-columns:minmax(0,1fr) auto;column-gap:6px}
+.haus::before,.haus>*{grid-column:1/-1}.haus>:is(.h-ein,.h-da){grid-column:1}
+.haustuer{position:relative;grid-column:2!important;grid-row:5/7;align-self:end;width:clamp(92px,10.4vw,154px);margin:0 -8px -23px 0}
+.haustuer>span{position:relative;display:block;overflow:hidden;aspect-ratio:320/336}
+.haustuer img,.post img{position:absolute;left:0;top:0;width:1000%;max-width:none;height:100%;transition:transform .42s steps(6)}
+.haustuer::before{content:"";position:absolute;inset:-46% -34% -4% -58%;background:radial-gradient(closest-side,rgba(255,190,104,.34),rgba(255,176,86,.12) 58%,transparent);opacity:0;transition:opacity .5s}
+.haus.wach .haustuer img{transform:translateX(-60%);transition-duration:.55s;animation:tuerwink 2.1s .6s step-end 2}
+.haus.wach .haustuer::before{opacity:1}
+.haus picture{transition:filter .5s,box-shadow .5s}
+.haus.wach picture{filter:brightness(1.09) saturate(1.1);box-shadow:0 8px 0 -1px var(--kante),0 14px 16px -4px rgba(0,0,0,.45),0 0 70px 6px rgba(255,190,104,.5)}
+@keyframes tuerwink{0%,100%{transform:translateX(-60%)}7%{transform:translateX(-70%)}16%{transform:translateX(-80%)}25%{transform:translateX(-90%)}34%{transform:translateX(-80%)}43%{transform:translateX(-70%)}52%{transform:translateX(-80%)}61%{transform:translateX(-90%)}70%{transform:translateX(-80%)}79%{transform:translateX(-60%)}}
+.haus.post-da .haustuer::before{opacity:.7}
 .h-reihe.dunkel picture{filter:brightness(.34) saturate(.7);box-shadow:0 8px 0 -1px var(--kante),0 14px 16px -4px rgba(0,0,0,.45)}
 .h-reihe.dunkel .hell-an picture{filter:none;box-shadow:0 8px 0 -1px var(--kante),0 14px 16px -4px rgba(0,0,0,.45),0 0 44px rgba(255,186,98,.26);transition:filter .6s var(--nach,0s),box-shadow .6s var(--nach,0s)}
 .haeuser .fine{margin-top:clamp(36px,3.6vw,56px);color:var(--hell-2)}
+@media (hover:hover) and (pointer:fine){.haus:hover .haustuer img{transform:translateX(-60%);transition-duration:.55s;animation:tuerwink 2.1s .6s step-end 2}.haus:hover .haustuer::before{opacity:1}
+  .haus:hover picture{filter:brightness(1.09) saturate(1.1);box-shadow:0 8px 0 -1px var(--kante),0 14px 16px -4px rgba(0,0,0,.45),0 0 70px 6px rgba(255,190,104,.5)}
+}
+.haus:has(:focus-visible) .haustuer img{transform:translateX(-60%);transition-duration:.55s;animation:tuerwink 2.1s .6s step-end 2}.haus:has(:focus-visible) .haustuer::before{opacity:1}
+.still .haustuer img{animation:none!important;transition:none!important}.still .haus .haustuer img{transform:none!important}
 @media (hover:hover) and (pointer:fine){.haus:hover picture::after{opacity:0}.haus:hover picture img{transform:scale(1.05)}.h-web:hover picture img{transform:scale(1.1)}}
 
 /* Weg 2: das Angebot als Bürofenster bei Nacht */
@@ -609,10 +646,19 @@ html:not(.js) :is(.r-leiste,.r-wahl,.r-hilfe){display:none}
 .f-note.err{color:#8f1f16;font-weight:600}
 .contact form .btn[disabled]{background:#eadfca;color:var(--text);box-shadow:none;cursor:progress}
 .gesendet{display:grid;align-content:center}
-.gesendet>:not(.danke){display:none!important}
+.gesendet>:not(.danke,.post){display:none!important}
 .danke{text-align:center;padding:12px 0 8px;animation:auf .3s ease-out}
 .danke img{width:190px;margin:0 auto 14px}
 .contact form .danke h3{font-size:2.4rem;margin-bottom:12px;outline:0}
+.contact form{position:relative}
+/* Kleines Haus mit Briefkasten auf der Formularkarte. Offen, bis eine Nachricht wirklich angekommen ist (main.js). */
+.post{position:absolute;right:clamp(14px,2.6vw,34px);bottom:calc(100% - 9px);width:262px;pointer-events:none}
+.post>span{position:relative;display:block;overflow:hidden;aspect-ratio:560/493}
+.post img{transition:none}
+.zugestellt .post img{transform:translateX(-70%);animation:zugestellt 5.4s step-end forwards}
+.still .zugestellt .post img{animation:none;transform:translateX(-70%)}
+@keyframes zugestellt{0%{transform:none}5%{transform:translateX(-10%)}7%{transform:translateX(-20%)}9%{transform:translateX(-30%)}11%{transform:translateX(-40%)}14%{transform:translateX(-50%)}24%{transform:translateX(-60%)}28%{transform:translateX(-70%)}40%{transform:translateX(-80%)}43%{transform:translateX(-70%)}46%{transform:translateX(-90%)}49%{transform:translateX(-70%)}52%{transform:translateX(-80%)}55%{transform:translateX(-70%)}58%{transform:translateX(-90%)}61%{transform:translateX(-70%)}76%{transform:translateX(-80%)}79%{transform:translateX(-70%)}82%{transform:translateX(-90%)}85%,100%{transform:translateX(-70%)}}
+@media (min-width:901px){.contact form{margin-top:128px}}
 .danke p{max-width:32ch;margin:0 auto 12px;font-size:1.14rem;color:var(--text)}
 
 /* Fuß */
@@ -904,7 +950,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .contact{padding-top:40px;padding-bottom:0;background:linear-gradient(var(--papier),#dbe3e1 9%,#b9d0dc 18%,#e6e3d6 40%,#eee3cd)}
   .k-bild{position:absolute;top:var(--kb,290px);bottom:auto;width:100%;-webkit-mask:linear-gradient(transparent,#000 30% 74%,transparent);mask:linear-gradient(transparent,#000 30% 74%,transparent)}
   .contact-grid{gap:0}
-  .contact form{margin:42vw 0 70px}
+  .contact form{margin:max(42vw,176px) 0 70px}.post{width:190px;right:10px}
   .contact h2{max-width:none}
   .contact form{border-radius:var(--r)}
   /* Unterseiten */
@@ -1002,7 +1048,7 @@ html:not(.js) .uhr{display:none}
 @media (max-width:900px){
   .h-reihe{grid-template-columns:minmax(0,1fr);gap:0;margin-top:62px}.haus:nth-child(n+2){margin-top:66px}.h-reihe::after{margin:0 -4px}
   .haus{--dach:56px;--innen:20px;margin:0 10px;grid-row:auto;grid-template-rows:none}
-  .haus picture{aspect-ratio:1.62}.h-ein{margin-top:0}
+  .haustuer{width:118px;margin-right:-4px}.haus picture{aspect-ratio:1.62}.h-ein{margin-top:0}
   .tafel{grid-template-columns:minmax(0,1fr);gap:0;margin:92px -8px 0;padding:26px 20px 40px}.tafel::before{left:-12px;right:-12px}.handy.ta-h{order:2;margin:34px 0 -8px}
   .tafel p{margin-top:10px}.tafel .btn,.stufe .btn,.ergaenzung .btn{width:100%}
   .entlastung{padding-top:40px}.en-kopf{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -1029,4 +1075,5 @@ html:not(.js) .uhr{display:none}
 @media (min-width:701px) and (max-width:1100px) and (max-aspect-ratio:1/1){.buehne:not(.sub)>.b-bild{bottom:44px}.buehne:not(.sub){max-height:max(684px,104vw + 44px)}}
 @media (max-width:360px){.uhr .tageszeit{flex-wrap:wrap;gap:0 14px}}
 
-@media (max-width:345px){.weg{padding-inline:8px}.w-p{font-size:.78rem}}
+@media (max-width:345px){.weg{padding-inline:6px}.w-p{font-size:.74rem;letter-spacing:-.01em}}
+@media (max-width:900px){.brief{width:34px;height:25.5px;margin:-13px 0 0 -17px}.brief::before{inset:-44px -40px}}
