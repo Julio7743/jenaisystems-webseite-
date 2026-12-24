@@ -107,7 +107,7 @@
   var J=G.filter(function(g){return g.classList.contains('jena')})[0];
   if(J)(function(){
     var h=J.H,ziel=h[0].e.querySelector('.th-s');
-    if(eng.matches){h.forEach(function(q){sieh(q.e.querySelector('.th-s'),function(){warte(.25).then(function(){return hausHell(q)}).then(function(){return warte(.9)}).then(function(){q.kurzLicht();return q.fenster()}).then(function(){leise(q)});if(GES[q.n]&&q.n!=='ki'){tor(q);OFFEN.push(q)}},{rootMargin:'20000px 0px -30% 0px'});q.kurzLicht=function(){stumm=true;q.kurz();stumm=false}});return}
+    if(eng.matches){warte(2,h[0].e).then(rauchen);h.forEach(function(q){sieh(q.e.querySelector('.th-s'),function(){warte(.25).then(function(){return hausHell(q)}).then(function(){return warte(.9)}).then(function(){q.kurzLicht();return q.fenster()}).then(function(){leise(q)});if(GES[q.n]&&q.n!=='ki'){tor(q);OFFEN.push(q)}},{rootMargin:'20000px 0px -30% 0px'});q.kurzLicht=function(){stumm=true;q.kurz();stumm=false}});return}
     sieh(ziel,function(){
       var A=J.A||{};stumm=true;
       warte(.35).then(function(){hell(A.dunst);hell(A.weg);hell(A.luecke);return warte(.6)}).then(function(){hausHell(h[0]);return warte(.5)}).then(function(){hausHell(h[1]);return warte(.42)}).then(function(){hausHell(h[2]);return warte(.95)})
@@ -155,13 +155,14 @@
 
   /* Rauch aus den Schornsteinen, Schnee oder Glühwürmchen zwischen den Häusern */
   function tupfer(f,st){var c=D.createElement('canvas'),x=c.getContext('2d'),v;c.width=c.height=64;v=x.createRadialGradient(32,32,0,32,32,32);st.forEach(function(s){v.addColorStop(s[0],'rgba('+f+','+s[1]+')')});x.fillStyle=v;x.fillRect(0,0,64,64);return c}
-  function leben(){
+  function rauchen(){
     var rauch=tupfer('214,208,224',[[0,.3],[.4,.2],[.75,.05],[1,0]]);
     [[0,2.52,1.15],[1,2.38,1.05]].forEach(function(o,i){
       var h=J.H[o[0]],c=neu('canvas','',h.e,h.e.firstChild),x=c.getContext('2d'),L=[],n=0,ruhe=i*3,k=0,wd=0,w,hh;c.style.cssText='left:calc('+(4+o[1]-1.2)+'*var(--u));top:calc('+(o[2]-4.6)+'*var(--u));width:calc(4*var(--u));height:calc(4.7*var(--u));z-index:-2';w=c.width=200;hh=c.height=235;
       tue(function(dt){wd+=dt;var wind=.5+.35*Math.sin(wd*.23+i*2);if(ruhe>0)ruhe-=dt;else if((n-=dt)<0){n=zw(.2,.42);L.push({x:0,t:0,l:zw(4.5,6.5),g:zw(.8,1.25)});if(++k>zw(14,40)){k=0;ruhe=zw(3,8)}}
-        x.clearRect(0,0,w,hh);L=L.filter(function(p){p.t+=dt;var u=p.t/p.l;if(u>=1)return false;p.x+=dt*(4+20*wind*u);var g=(20+74*Math.pow(u,.8))*p.g,y=hh-6-u*(1.35-.45*u)*185;x.globalAlpha=Math.min(1,u*9)*Math.pow(1-u,1.4)*1.5>1?1:Math.min(1,u*9)*Math.pow(1-u,1.4);x.drawImage(rauch,60+p.x-g/2,y-g/2,g,g);return true})},sicht(h.e))});
-    var c=neu('canvas','flocken',J,J.querySelector('.th-reihe')),x=c.getContext('2d'),N=[],w,h,t=0,sch=0,s=winter?tupfer('255,255,255',[[0,1],[.35,.9],[.65,.35],[1,0]]):tupfer('255,226,140',[[0,1],[.12,.95],[.3,.35],[1,0]]);
+        x.clearRect(0,0,w,hh);L=L.filter(function(p){p.t+=dt;var u=p.t/p.l;if(u>=1)return false;p.x+=dt*(4+20*wind*u);var g=(15+79*Math.pow(u,.8))*p.g,y=hh-1-u*(1.35-.45*u)*188,a=Math.min(1,u*45)*Math.pow(1-u,1.4);x.globalAlpha=a;x.drawImage(rauch,60+p.x-g/2,y-g/2,g,g);if(u<.3){x.globalAlpha=a*(1-u/.3);x.drawImage(rauch,60+p.x-g/2,y-g/2,g,g)}return true})},sicht(h.e))})}
+  function leben(){
+    rauchen();var c=neu('canvas','flocken',J,J.querySelector('.th-reihe')),x=c.getContext('2d'),N=[],w,h,t=0,sch=0,s=winter?tupfer('255,255,255',[[0,1],[.35,.9],[.65,.35],[1,0]]):tupfer('255,226,140',[[0,1],[.12,.95],[.3,.35],[1,0]]);
     function mass(){var r=c.getBoundingClientRect();w=c.width=Math.round(Math.min(r.width,1700));h=c.height=Math.round(r.height*w/r.width);N=[];for(var i=0;i<(winter?56:20);i++)N.push({x:Math.random(),y:winter?Math.random():zw(.42,.92),g:winter?zw(2.4,6):zw(9,17),v:zw(.02,.045),f:zw(0,6.3),a:zw(.4,.85),r:zw(.4,1.1)})}
     mass();addEventListener('resize',function(){clearTimeout(sch);sch=setTimeout(mass,200)});
     tue(function(dt){t+=dt;x.clearRect(0,0,w,h);N.forEach(function(f){var a=f.a;if(winter){f.y+=f.v*dt;f.x+=dt*Math.sin(t*f.r+f.f)*.006;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}else{f.x+=dt*.012*Math.sin(t*f.r*.7+f.f);f.y+=dt*.012*Math.cos(t*f.r+f.f*2);a=Math.pow(Math.max(0,Math.sin(t*f.r*1.3+f.f*3)),2)}x.globalAlpha=a;x.drawImage(s,f.x*w-f.g/2,f.y*h-f.g/2,f.g,f.g)})},sicht(J));
