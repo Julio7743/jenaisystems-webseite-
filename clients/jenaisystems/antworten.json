@@ -34,7 +34,7 @@
     },
     {
       "name": "Paket „Sichtbar wachsen“",
-      "beschreibung": "Für Betriebe, die aktiv neue Kundschaft gewinnen möchten: alles aus „Rundum betreut“; Google Ads oder Instagram-/Facebook-Werbung betreut; 4 Social-Media-Beiträge pro Monat; laufende Suchmaschinenoptimierung; KI-Assistent für die Website inklusive",
+      "beschreibung": "Für Betriebe, die aktiv neue Kundschaft gewinnen möchten: alles aus „Rundum betreut“; Google Ads oder Instagram-/Facebook-Werbung betreut; 4 Social-Media-Beiträge pro Monat; KI-Assistent für die Website inklusive",
       "preis": "ab {{preis:sichtbar_wachsen}} pro Monat",
       "hinweis": "zzgl. Werbebudget, monatlich kündbar"
     },
@@ -102,7 +102,7 @@
       "name": "Suchmaschinenoptimierung (SEO)",
       "beschreibung": "Optimierung für die wichtigsten Suchbegriffe des Betriebs",
       "preis": "",
-      "hinweis": "Grundlegende SEO in „Website Start“, laufende SEO in „Sichtbar wachsen“"
+      "hinweis": "Grundlegende SEO in „Website Start“"
     },
     {
       "name": "Fotos in Jena und Umgebung",
