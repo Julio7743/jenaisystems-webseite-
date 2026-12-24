@@ -175,6 +175,10 @@ html:not(.winter) .jena .leine.zwei{display:none}
 .jena>.tanne{position:absolute;z-index:-2;pointer-events:none;background-repeat:no-repeat}.jena>.tanne[hidden]{display:none}@media (max-width:900px){.jena>.tanne{display:none}}
 @media (min-width:901px){.th-c.jena{clip-path:inset(-60vw -100vw 0)}}
 @media (min-width:2480px){.th-c.land{width:54.4vw}}
+/* Feinschliff aus der Schlusskontrolle: Abstand nach den Häusern, Schilder überall gleich, Musterbericht ohne Sandfläche, Link bündig, Straße läuft am Handy weich aus */
+.thx+.papier.dicht,.thx.dicht+#faq{padding-top:var(--luft)}
+.sub-th .th-s{color:#ffe3b0;font-weight:600}.th .muster picture{padding:0;background:none}.tb .mehr-l{padding-left:0;margin-left:0}
+@media (max-width:900px){.tb.mittel>.th-u{-webkit-mask:linear-gradient(#000 84%,transparent 99%);mask:linear-gradient(#000 84%,transparent 99%)}}
 .t-web{--b:8;--d:var(--i-d-web);--w:var(--i-w-rot);--e:var(--i-e-rot)}
 .t-start{--b:8;--d:var(--i-d-start);--w:var(--i-w-rot);--e:var(--i-e-rot)}
 .t-chat{--b:8;--d:var(--i-d-chat);--w:var(--i-w-blau);--e:var(--i-e-blau)}
