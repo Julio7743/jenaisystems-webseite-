@@ -178,7 +178,7 @@
     function wecke(){
       if(laedt)return laedt;if(!anfang())return laedt=Promise.resolve();g=b.g;U=b.U;b.s=[1,1];b.o=[0,0];
       var st=start();st.catch(function(){});
-      return laedt=b.da.then(function(gut){if(!gut){fertig=true;ende()}return st}).then(function(x){if(!b||(fertig&&!ruhig))return;fertig=true;clearTimeout(not);B=x;H.classList.add(ruhig?'wach':'faengt-an');los();
+      return laedt=b.da.then(function(gut){if(!gut){fertig=true;ende()}return st}).then(function(x){return b&&!ruhig&&held.vorab?held.vorab().then(function(){return x}):x}).then(function(x){if(!b||(fertig&&!ruhig))return;fertig=true;clearTimeout(not);B=x;H.classList.add(ruhig?'wach':'faengt-an');los();
         new IntersectionObserver(function(e){sicht=e[0].isIntersecting;stand();los()}).observe(held);
         addEventListener('resize',function(){if(!b)return;if(hoch.matches!==B.p){var alt=B;start().then(function(n){alt.t.concat(alt.m,[alt.g0,alt.g1,alt.sn]).forEach(function(t){t&&g.deleteTexture(t)});B=n;if(stadt.neu)stadt.neu();los()})}else los()});
         if(!ruhig)beginne()});
@@ -218,10 +218,10 @@
     var c=$('.f-licht',fahrt),b,g,U;if(!c)return;
     var klebt=$('.f-klebt',fahrt),titel=$('.f-titel',fahrt),ui=$('.haus-ui',fahrt),hoch=matchMedia('(max-aspect-ratio: 4/5)'),W=JSON.parse(c.dataset.weg),S=[],p=0,z=0,laeuft=false,sicht=false,geladen=false,bereit=false,av=1.6,ruhe=0,gescrollt=0;
     fahrt.classList.add('faehrt');
-    // Die zweite Zeichenfläche entsteht erst, wenn das Kopfbild fertig ist oder jemand in die Nähe scrollt. Beides zugleich ließe den Start stocken.
+    // Die zweite Zeichenfläche entsteht nach der ersten, solange das Kopfbild noch stillsteht (höchstens 0,6 s), oder wenn jemand in die Nähe scrollt.
     function weg(){fahrt.classList.remove('faehrt');c.remove()}
     function bau(){if(b!==undefined)return b;b=Bild(c);if(!b){weg();return b}g=b.g;U=b.U;b.da.then(function(gut){if(gut){bereit=true;los()}else weg()});return b}
-    setTimeout(function(){(window.requestIdleCallback||setTimeout)(bau)},4600);
+    if(held)held.vorab=function(){return Promise.race([bau()&&b.da,new Promise(function(f){setTimeout(f,600)})])};
     function laden(){
       if(geladen||!bau())return;geladen=true;var art=hoch.matches?'p':'';S=[];
       var folge=[0,W.length-1];for(var i=1;i<W.length-1;i++)folge.push(i);
