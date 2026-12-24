@@ -221,7 +221,8 @@
     // Die zweite Zeichenfläche entsteht nach der ersten, solange das Kopfbild noch stillsteht (höchstens 0,6 s), oder wenn jemand in die Nähe scrollt.
     function weg(){fahrt.classList.remove('faehrt');c.remove()}
     function bau(){if(b!==undefined)return b;b=Bild(c);if(!b){weg();return b}g=b.g;U=b.U;b.da.then(function(gut){if(gut){bereit=true;los()}else weg()});return b}
-    if(held)held.vorab=function(){return Promise.race([bau()&&b.da,new Promise(function(f){setTimeout(f,600)})])};
+    if(!held||!H.classList.contains('abend')){if(!bau())return} // Kopfbild ohne WebGL: gleich klären, ob es hier geht
+    else held.vorab=function(){return Promise.race([bau()&&b.da,new Promise(function(f){setTimeout(f,600)})])};
     function laden(){
       if(geladen||!bau())return;geladen=true;var art=hoch.matches?'p':'';S=[];
       var folge=[0,W.length-1];for(var i=1;i<W.length-1;i++)folge.push(i);
