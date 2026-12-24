@@ -76,6 +76,7 @@ def firma():
     ersetz(t,kopf(t.replace(RE,f'<div class="th-c land huegel"><div class="th-zwei schmalrechts">{o}</div></div>'),'thx sub-th baender-th')); fertig('ki-fuer-unternehmen.html')
 def fertig(f):
     global s
+    s=s.replace('Suchmaschinenoptimierung</span>','Suchmaschinen&shy;optimierung</span>')
     s=s.replace('<link rel="stylesheet" href="style.css?v=20261224c1">','<link rel="stylesheet" href="style.css?v=20261224c1">\n<link rel="stylesheet" href="haeuser.css?v=20261224c1">').replace('<script src="main.js','<script src="haeuser.js?v=20261224c1" defer></script>\n<script src="main.js',1).replace('v=20261224c1','v='+V)
     open(R+'site/'+f,'w').write(s); print(f,len(s))
 start(); laden(); karte('website-handwerker-jena.html','class="nachtkarte"','startb','Website Start','huegel'); karte('ki-chatbot-jena.html','class="nachtkarte"','assi','KI-Assistent','saale'); metall(); firma()

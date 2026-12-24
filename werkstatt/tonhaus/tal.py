@@ -15,7 +15,7 @@ def glatt(P,n=6):
         for k in range(n): t=k/n; Q.append(tuple(.5*((2*p[1])+(p[2]-p[0])*t+(2*p[0]-5*p[1]+4*p[2]-p[3])*t*t+(3*p[1]-p[0]-3*p[2]+p[3])*t**3)))
     return Q+[tuple(P[-1])]
 T.Land.weg=lambda L,P,b=1.0: L.wege.append(([(bei(X,y),y) for X,y in glatt(P)],b))
-WEGE_=[]; kk=lambda y:(46+y)/42.3 # Weltgröße je Bildeinheit in der Tiefe y
+BAEUME=[]; WEGE_=[]; kk=lambda y:(46+y)/42.3 # Weltgröße je Bildeinheit in der Tiefe y
 def tief(Z): return 8.2*42.3/(8.2-Z)-46 # Bildhöhe -> Tiefe auf dem ebenen Talboden
 def pfad(L,P,br,seed,zaun_=None,haufen=()):
     "Weg aus Ton: gewölbtes Band mit Platten, Rand aus Steinen und Schnee. P: Weltpunkte, br(y): halbe Breite"
@@ -88,8 +88,9 @@ def vorn(L,seed=1,weg=True,lue=LUE,vorne=99):
             if y>vorne or R.random()<.12: continue
             e=R.uniform(.25,.8) if i<2 else R.uniform(.3,(b-a)*.85); x=bei((a+e) if R.random()<.5 else (b-e),y)
             if L.wege and L.naht(x,y)<.75*kk(y): x=max((bei(a+.05+c_*(b-a-.1)/12,y) for c_ in range(13)),key=lambda u:L.naht(u,y)); s*=.8
+            vor_=set(D.objects)
             with grp(x,y,L.H(x,y)-.1*s,0,s): (baum_ton(0,0,1,seed+i*5+n_) if R.random()<.5 and not(i<2 and y<-9) else tanne2(4.3,1.05,seed+i+n_))
-            L.steht.append((x,y,1.4*s))
+            L.steht.append((x,y,1.4*s)); i<2 and BAEUME.append((i,y,[o.name for o in D.objects if o not in vor_]))
 exec('def tanne2('+open('tonhaus.py').read().split('def tanne2(')[1].split('def luecke()')[0]) # dieselbe Tanne wie im Bausatz
 def bruecke(x0,x1,y,h=2.1):
     L_=x1-x0; n=4; b=L_/n; K=[(rund(x0+(i+.5)*b,.25,b*.38),-1,4) for i in range(n)]; tonform([([(x0-3,0),(x0-3,h*.72),(x0+L_*.25,h),(x1-L_*.25,h),(x1+3,h*.72),(x1+3,0)],0,2.4)],K,mat('#b09a80',.85),.09,4,.03,3)
@@ -148,4 +149,15 @@ if __name__=='__main__':
             if n_: n_.inputs['Emission Strength'].default_value*=.02
     __import__('json').dump(WEGE_,open(f'out/th/weg-{name}.json','w')); T.dunst(); sonne((-1.15,0,2.6),1.1,'#a9c4ff',.12); rend.FIT='HORIZONTAL'
     B=64.; HH=40.; oben=14.6-1.12; un=oben-HH; W_=3200; D_=46; Z=8.2; v=-3.7
-    kamera((0,-D_,Z),(0,0,Z),36*(D_+v)/B,(0,(un+HH/2-Z)/B)); einst(int(W_*f),int(W_*f*HH/B),S,True,w,.36 if SCHNEE else .62); render(f"out/th/tal-{name}{'' if SCHNEE else '_s'}{'_aus' if AUS else ''}.png")
+    BAUM=os.environ.get('BAUM')=='1' # nur die vorderen Bäume, damit Spaziergänger dahinter verschwinden
+    kamera((0,-D_,Z),(0,0,Z),36*(D_+v)/B,(0,(un+HH/2-Z)/B))
+    if BAUM:
+        from bpy_extras.object_utils import world_to_camera_view as wc
+        dr={n for b_ in BAEUME for n in b_[2]}; bpy.context.view_layer.update(); J=[]
+        for i,y,N in BAEUME:
+            P=[o_.matrix_world@Vector(c) for n in N for o_ in[D.objects[n]] if o_.type in('MESH','CURVE') for c in o_.bound_box]
+            bpy.context.scene.render.resolution_x,bpy.context.scene.render.resolution_y=3200,2000; Q=[wc(bpy.context.scene,bpy.context.scene.camera,p) for p in P]; J.append([i,8.2-8.2*42.3/(y+46),(min(p.x for p in Q)-.5)*B,(max(p.x for p in Q)-.5)*B,oben-(1-min(p.y for p in Q))*HH,oben-(1-max(p.y for p in Q))*HH])
+        __import__('json').dump(J,open(f'out/th/baum-{name}.json','w'))
+        for o_ in D.objects:
+            if o_.type in('MESH','CURVE','SURFACE','META') and o_.name not in dr: o_.is_holdout=True
+    einst(int(W_*f),int(W_*f*HH/B),S,True,w,.36 if SCHNEE else .62); render(f"out/th/tal-{name}{'' if SCHNEE else '_s'}{'_aus' if AUS else ''}{'_baum' if BAUM else ''}.png")

@@ -20,8 +20,8 @@ HAUS=dict(
  wachs=dict(f='#8a4658',d='mansard',m='#5a4058',k=-.16,b=8,g='wachs'),
  assi =dict(f='#3560ac',d='walm',  m='#46567c',k=.0,b=18.6,g='nacht'),
  poten=dict(f='#23745a',d='giebel',  m='#2f6b60',k=-.16,b=8,g='poten'),
- umset=dict(f='#23745a',d='shed',  m='#2f6b60',k=.0,b=18.6,g='umset'),
- betreu=dict(f='#23745a',d='mansard',m='#2f6b60',k=-.16,b=8,g='betreu'),
+ umset=dict(f='#1f6177',d='shed',  m='#335f72',k=.0,b=18.6,g='umset'),
+ betreu=dict(f='#8a4658',d='mansard',m='#5a4058',k=-.16,b=8,g='betreu'),
  schul=dict(f='#8b5824',d='walm',m='#6e4a34',k=.0,b=18.6,g='schul'),
 )
 HAUS['startb']={**HAUS['start'],'b':18.6,'k':.0}; HAUS['potenb']={**HAUS['poten'],'b':18.6,'k':.0}

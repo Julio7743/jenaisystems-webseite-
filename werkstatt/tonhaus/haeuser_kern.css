@@ -142,7 +142,7 @@
 .jena .leine{position:absolute;left:calc((var(--x) - 2)*var(--v));--u:var(--v);z-index:-1;width:calc(4*var(--u));height:calc(1.62*var(--u));top:calc(10.06*var(--u));background:url(img/th/leine.avif) 0 0/100% 100% no-repeat;transform-origin:50% -20%}
 html:not(.winter) .jena .leine.zwei{display:none}
 .jena .geher{position:absolute;z-index:-2;pointer-events:none;background-size:1200% 100%;transform-origin:50% 100%;opacity:0;transition:opacity 1s}
-.vogel{position:absolute;z-index:0;width:calc(1.3*var(--u));height:calc(1.031*var(--u));background-size:700% 100%;pointer-events:none;opacity:0}
+.th>i.vogel{position:absolute;inset:auto;z-index:0;width:calc(1.3*var(--u));height:calc(1.031*var(--u));background-size:700% 100%;pointer-events:none;opacity:0}
 .jena .planet{position:absolute;z-index:-1;left:calc(50% - 7*var(--v));top:calc(.5*var(--v));width:calc(4.7*var(--v));height:calc(3.6*var(--v));border-radius:50% 50% 12% 12%;outline-offset:4px;background:radial-gradient(closest-side,rgba(190,240,215,.5),rgba(255,205,130,.22) 62%,transparent);opacity:0;transition:opacity .5s}
 .jena .planet:focus-visible{opacity:1}
 @media (hover:hover) and (pointer:fine){.jena .planet:hover{opacity:1}}
@@ -159,3 +159,14 @@ html:not(.winter) .jena .leine.zwei{display:none}
  .nach-blatt{grid-template-columns:minmax(0,1fr)}.nach-blatt .blatt{grid-row:auto}
 }
 .sub-th.frei-teil .th-c.brett{margin-bottom:0}.frei-teil+.sub-th{padding-top:12px}
+.th.post-da>i.glut{opacity:.8}
+/* Tablet: Die Häuser wachsen nicht weiter mit, Tal und Straße laufen bis an den Rand */
+@media (min-width:561px) and (max-width:900px){
+ .th-c{--v:min(100cqw/8.96,60px)}
+ .land .th.th{margin-top:calc(100cqw*.36)}
+ .land .th.th::before{left:50%;width:100vw;margin-left:-50vw;top:calc(100cqw*-.4);background:url(img/th/weg.avif) 50% 100%/calc(24*var(--u)) calc(2.094*var(--u)) repeat-x,var(--l) 0 0/100% auto no-repeat,linear-gradient(transparent 300px,#7d779e 520px,#6a6a94 calc(100% - 160px),#565d86)}
+ .land .th::after{left:50%;width:100vw;margin-left:-50vw}
+ .th-c.brett::after{display:block}
+}
+@media (min-width:901px) and (max-width:1100px){.th,.tf{hyphens:auto}.eng1 .zwei-preise{gap:0 6px}.eng1 .zwei-preise dt{font-size:.82rem}.eng1 .tf .zwei-preise b{font-size:1.3rem}}
+.jena>.tanne{position:absolute;z-index:-2;pointer-events:none;background-repeat:no-repeat}.jena>.tanne[hidden]{display:none}@media (max-width:900px){.jena>.tanne{display:none}}
