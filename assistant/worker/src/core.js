@@ -10,7 +10,7 @@ export const MAX_ANSWER_TOKENS = 350;
 export const DEFAULT_WORKERS_AI_MODEL = '@cf/mistralai/mistral-small-3.1-24b-instruct';
 export const FALLBACK_WORKERS_AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 // Empfohlenes kleines Modell für kurze, einfache Fragen (Test Okt. 2026: flüssiges Deutsch, Sie-Form, ≈ 5× weniger Neurons
-// als Mistral, aber ungenauer: spricht teils als „ich“ statt über Julian Köbele, vergisst Pflicht-Hinweise).
+// als Mistral, aber ungenauer: spricht teils als „ich“ statt über JenAiSystems, vergisst Pflicht-Hinweise).
 // Deshalb standardmäßig AUS; einschalten mit WORKERS_AI_SMALL_MODEL in wrangler.toml.
 // Llama 3.1 8B wurde verworfen: duzt trotz Anweisung und widerspricht sich auf Deutsch.
 export const SMALL_WORKERS_AI_MODEL = '@cf/qwen/qwen3-30b-a3b-fp8';

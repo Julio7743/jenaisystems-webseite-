@@ -97,19 +97,15 @@ test('Livegang: keine Entwurfs-Leiste, keine offenen Preis-Bestätigungen, Preis
   for (const p of ['490&nbsp;€', '69&nbsp;€', '199&nbsp;€']) assert.ok(html.includes(p), p);
 });
 
-test('Startseite: zwei Wege mit Einstiegspreis gleich im ersten Abschnitt', () => {
-  const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="leistungen"'));
-  assert.match(hero, /<h1>Websites und KI, die Ihrem Betrieb/);
-  assert.match(hero, /class="weg w-web" href="#leistungen"><h2>Website/);
-  assert.match(hero, /data-preis="website_start"[\s\S]*data-preis="ki_check"/);
-  assert.match(hero, /<h2>KI für Unternehmen<\/h2>/);
-  assert.match(hero, /href="ki-fuer-unternehmen\.html"/);
-  assert.match(html, /id="check"/);
+test('Startseite: drei Wege mit Einstiegspreis gleich im ersten Abschnitt', () => {
+  const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="angebote"'));
+  for (const [k, ziel] of [['w-web', '#leistungen'], ['w-chat', '#demo'], ['w-ki', '#entlastung']]) assert.match(hero, new RegExp(`class="weg ${k}"[^>]*href="${ziel}"`), k);
+  assert.match(hero, /data-preis="website_start"[\s\S]*data-preis="ki_website_einrichtung"[\s\S]*data-preis="ki_check"/);
 });
 
 test('Bisherige Anker bleiben erhalten, ehrliche Punkte, kein Mitbewerber genannt', () => {
   for (const id of ['top', 'leistungen', 'preise', 'check', 'demo', 'vorteile', 'ablauf', 'ueber-mich', 'faq', 'kontakt']) assert.ok(html.includes(`id="${id}"`), id);
-  for (const s of ['Offene Preise', 'Keine Tracker', 'Alle Zugänge gehören Ihnen', 'monatlich kündbar', 'Noch nicht buchbar']) assert.ok(html.includes(s), s);
+  for (const s of ['Festpreis vor dem Start', 'Keine Tracker', 'Alle Zugänge gehören Ihnen', 'monatlich kündbar', 'Noch nicht buchbar']) assert.ok(html.includes(s), s);
   assert.doesNotMatch(html, /MA Productions|ma-productions/i);
 });
 
@@ -174,11 +170,24 @@ test('KI-Seite: Quellen, keine Rechtsberatung, Förderung nur als Möglichkeit',
   for (const s of ['57 %', '85 %', 'bitkom.org', 'foerderdatenbank.de', 'Digitalbonus Thüringen infrage kommen', 'prüfen Sie bitte bei der Thüringer Aufbaubank', 'Rechtsanspruch besteht nicht', 'keine Rechtsberatung', 'nicht vorgeschrieben', 'Beispiel, erfunden']) assert.ok(p.includes(s), s);
 });
 
-test('Übersicht: alle zehn Angebote mit Preis, Erlebnis-Abschnitte bleiben daneben bestehen', () => {
+test('Angebote: drei Häuser mit je genau einer Hauptaktion, jedes Angebot nur einmal ausführlich', () => {
   const u = html.slice(html.indexOf('id="angebote"'), html.indexOf('id="leistungen"'));
-  assert.equal((u.match(/<li[ >]/g) || []).length, 10);
-  for (const k of ['website_start', 'rundum_betreut', 'sichtbar_wachsen', 'ki_check', 'ki_schulung', 'ki_website_einrichtung', 'ki_website_monat', 'ki_automatisierung', 'ki_wissen', 'ki_projekt', 'ki_betreuung']) assert.ok(u.includes(`data-preis="${k}"`), k);
-  for (const s of ['class="ladenteil"', 'class="preisteil"', 'class="fahrt"', 'class="sterne"', 'class="demoteil"', 'class="morgen"', 'class="werkstatt"']) assert.ok(html.includes(s), s);
+  const haeuser = u.split(/<li class="haus /).slice(1);
+  assert.equal(haeuser.length, 3);
+  for (const h of haeuser) assert.equal((h.match(/class="btn/g) || []).length, 1);
+  for (const id of ['leistungen', 'preise', 'assistent', 'entlastung', 'k-check-angebot', 'umsetzung', 'schulung']) assert.equal(html.split(`id="${id}"`).length, 2, id);
+  for (const s of ['class="ladenteil"', 'class="fahrt"', 'class="sterne"', 'class="demoteil"', 'class="morgen"', 'class="werkstatt"']) assert.ok(html.includes(s), s);
+});
+
+test('KI-Umsetzung und KI-Betreuung: nirgends ein Betrag, dafür der Weg zum schriftlichen Festpreis', () => {
+  const weg = /2[.\s\u00a0]?490\b|4[.\s\u00a0]?900\b|10[.\s\u00a0]?000\s*(€|Euro|EUR|&)|\b149\s*(€|Euro|EUR|&)/;
+  const chat = JSON.stringify(CLIENTS.jenaisystems);
+  for (const f of [...SEITEN, 'impressum.html', 'datenschutz.html', 'main.js', 'kuppel.js', 'welt.js', 'start.js']) assert.doesNotMatch(read(`site/${f}`), weg, f);
+  for (const f of ['antworten.json', 'schnellantworten.json', 'wissen.md', 'chat-prompt.md', 'client.json']) assert.doesNotMatch(read(`clients/jenaisystems/${f}`), weg, f);
+  assert.doesNotMatch(chat, weg);
+  for (const k of ['ki_automatisierung', 'ki_wissen', 'ki_projekt', 'ki_betreuung']) assert.ok(!(k in PREISE), k);
+  for (const f of ['index.html', 'ki-fuer-unternehmen.html']) assert.match(read(`site/${f}`), /So kommen Sie zu Ihrem Festpreis/, f);
+  for (const m of [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]) for (const o of JSON.stringify(JSON.parse(m[1])).split('"@type":"Offer"').slice(1)) if (/"name":"KI-(Umsetzung|Betreuung)"/.test(o)) assert.doesNotMatch(o.split('"@type":"OfferCatalog"')[0], /priceSpecification|"price"/);
 });
 
 test('Auftritt als JenAiSystems: kein Name, kein Foto, kein „ich“ außerhalb von Beispielen und Rechtstexten', () => {

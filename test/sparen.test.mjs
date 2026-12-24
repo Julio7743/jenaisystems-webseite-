@@ -169,3 +169,27 @@ test('Bedingungen KI-Check und Schulung: Anfahrt ohne Behauptung zur Entfernung,
   assert.match(k, /30 km ab Jena enthalten/);
   assert.match(k, /Du kennst keine Entfernungen/);
 });
+
+test('Chat spricht als „wir“: keine Teamgröße, keine Person, Verweis aufs Impressum', () => {
+  const c = CLIENTS.jenaisystems;
+  for (const f of ['Wie viele Mitarbeiter haben Sie?', 'Wer ist der Inhaber?', 'Wer steckt hinter JenAiSystems?', 'Wie viele Leute arbeiten bei Ihnen?']) {
+    const a = findFastAnswer(c, [{ role: 'user', content: f }]);
+    assert.ok(a, f);
+    assert.match(JSON.stringify(a), /impressum\.html/);
+    assert.doesNotMatch(JSON.stringify(a).replace(/"id".*?,/, ''), /\d+ (Mitarbeit|Personen|Leute)|Experten/);
+  }
+  assert.doesNotMatch(JSON.stringify(c), /Köbele|Julian|Ein-Personen/);
+});
+
+test('KI-Umsetzung: Preisfragen bekommen den Weg zum Festpreis, keinen Betrag', () => {
+  for (const q of ['Was kostet eine KI-Automatisierung?', 'Was kostet ein Wissensassistent ungefähr?', 'Preis Automatisierung?']) {
+    const a = findFastAnswer(CLIENTS.jenaisystems, ask(q));
+    assert.equal(a?.id, 'ki-festpreis', q);
+    assert.deepEqual(a.reply.match(/\d[\d.]* €/g), ['490 €'], q);
+    assert.match(a.reply, /Erstgespräch oder KI-Check.*schriftlich, bevor etwas beginnt/);
+  }
+  for (const q of ['Was kostet die KI-Betreuung im Monat?', 'Was kostet ein individuelles KI-Projekt?', 'Kostet die Automatisierung mehr als 3000 Euro?']) {
+    const p = planChat(CLIENTS.jenaisystems, ask(q), {}).messages[0].content;
+    assert.match(p, /Nenne, schätze und bestätige keinen Betrag/, q);
+  }
+});

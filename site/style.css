@@ -95,7 +95,7 @@ nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin:0 auto 0 clamp(6px,1.6vw
 .ticks svg,.gets svg{width:20px;height:20px;flex:none;margin-top:.12em;color:var(--saale)}
 .fine{font-size:1rem;line-height:1.5;color:var(--hell-2);max-width:86ch}
 .hell .fine,.papier .fine{color:var(--text)}
-.price{line-height:1.3}
+.price{line-height:1.3}.price b{margin-right:.12em}
 .price b{font-size:2.35rem;font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap}
 .kond{font-size:1rem;line-height:1.45;margin-top:10px;max-width:60ch}
 .karten .kond{font-size:.98rem}
@@ -161,11 +161,11 @@ html:not(.abend) .b-aus{opacity:0}
 .tageszeit input:active::-webkit-slider-thumb{transform:scale(1.12)}
 .tageszeit.laedt input{animation:warte 1s ease-in-out infinite alternate}@keyframes warte{to{opacity:.6}}
 .flocken{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-/* Zwei Schilder auf dem Platz: eines vor dem Laden, eines vor dem Firmenhaus. Lesbar von Anfang an, zum Schluss gehen sie an. */
-.wege{position:absolute;inset:0;container-type:size;pointer-events:none;color:var(--hell)}
-.weg{--sz:max(100cqw,100cqh*1.70667);--b:clamp(250px,var(--sz)*.215,350px);position:absolute;bottom:clamp(14px,2.2cqh,26px);left:max(14px,50% + var(--sz)*var(--ort) - var(--b)/2);width:var(--b);padding:13px 18px 14px;border-radius:12px;text-decoration:none;pointer-events:auto;
-  background:#16302f;box-shadow:inset 0 0 0 2px #d9ab5e,inset 0 1px 0 2px rgba(255,236,200,.35),0 16px 30px -14px rgba(5,9,20,.8);transition:transform .18s var(--aus)}
-.w-web{--ort:-.166}.w-ki{--ort:.1185}
+/* Drei Schilder auf dem Platz, für jeden Weg eines. Lesbar von Anfang an, zum Schluss gehen sie an. */
+.wege{position:absolute;inset:auto 0 clamp(14px,2.2svh,26px);display:grid;grid-template-columns:repeat(3,clamp(232px,18.6vw,310px));justify-content:center;gap:clamp(12px,1.4vw,22px);pointer-events:none;color:var(--hell)}
+.weg{--f:#17403b;--k:#d9ab5e;position:relative;padding:13px 18px 14px;border-radius:12px;text-decoration:none;pointer-events:auto;
+  background:var(--f);box-shadow:inset 0 0 0 2px var(--k),inset 0 1px 0 2px rgba(255,236,200,.35),0 16px 30px -14px rgba(5,9,20,.8);transition:transform .18s var(--aus)}
+.w-web{--f:#57291b}.w-chat{--f:#22325c}
 .weg::before{content:"";position:absolute;inset:-46px -34px -30px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,110,.6),rgba(255,180,90,.22) 56%,transparent);pointer-events:none}
 .weg::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 160% at 50% -30%,rgba(255,206,128,.36),rgba(255,190,100,.1) 60%,transparent);pointer-events:none}
 .weg h2{font-size:clamp(1.16rem,1.45vw,1.36rem);line-height:1.2;letter-spacing:-.014em;color:#ffdfa6;white-space:nowrap}
@@ -174,7 +174,7 @@ html:not(.abend) .b-aus{opacity:0}
 .abend:not(.faengt-an) .weg:is(*,#x)::before,.abend:not(.faengt-an) .weg::after{opacity:0}
 .abend.faengt-an .weg :is(h2){animation:schild .55s var(--an) both ease-out}
 .abend.faengt-an .weg::before,.abend.faengt-an .weg::after{animation:schein .6s var(--an) both ease-out}
-.w-web{--an:1.5s}.w-ki{--an:1.85s}
+.w-web{--an:1.4s}.w-chat{--an:1.62s}.w-ki{--an:1.84s}
 @keyframes schild{from{color:var(--hell);text-shadow:none}45%{color:#fff0cf;text-shadow:0 0 22px rgba(255,206,122,.85)}}
 @keyframes schein{from{opacity:0}45%{opacity:1.0}70%{opacity:.8}}
 .weg:active{transform:scale(.98)}
@@ -224,17 +224,21 @@ html:not(.abend) .b-aus{opacity:0}
 .preisteil h2{max-width:11em}
 .preisteil::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 46% at 50% 47%,rgba(86,104,150,.34),transparent)}
 .preisteil{isolation:isolate}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;padding-top:clamp(270px,31.5vw,452px)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);padding-top:clamp(270px,31.5vw,452px)}
 .p-haus{position:absolute;left:0;right:0;bottom:calc(100% - 1px)}.p-haus img{width:100%}
 .plan{position:relative;display:flex;flex-direction:column;padding:clamp(28px,2.6vw,42px);background:var(--papier);color:var(--tinte);min-height:436px}
 .plan:first-child{border-radius:0 0 0 var(--r)}.plan:last-child{border-radius:0 0 var(--r) 0}
 .plan h3{font-size:1.6rem}
-.plan .price{margin:10px 0 24px;color:var(--text)}
+.plan .price{margin:10px 0 16px;color:var(--text)}
 .plan .price b{color:var(--tinte)}
 .plan .ticks{margin-bottom:28px}
 .plan .btn{margin-top:auto}
-.plan.feat{border-radius:0 0 var(--r) var(--r);margin-bottom:-20px;min-height:480px;background:var(--weiss);box-shadow:inset 0 3px 0 var(--amber),0 30px 60px -40px #000;z-index:1}
-.plans+.fine{margin-top:58px}
+.plan.start{background:var(--weiss);box-shadow:inset 0 4px 0 var(--amber)}
+.plan+.plan{border-left:1px solid var(--rand)}
+.plan .tag{margin-left:0;vertical-align:.3em}
+.p-nutz{line-height:1.48;margin-bottom:22px;color:var(--tinte);min-height:6em}
+.plan .mehr-l{margin-top:auto;padding:16px 0;width:fit-content}
+.plans+.fine{margin-top:34px}
 .checkband{display:grid;grid-template-columns:auto auto 1fr;gap:clamp(16px,4vw,72px);align-items:center;margin-top:clamp(56px,6vw,96px);border-bottom:1px solid var(--linie)}
 .checkband .figur{width:132px;height:190px;overflow:hidden}
 .checkband .figur img{width:164px;max-width:none;margin:-8px 0 0 -14px}
@@ -409,38 +413,107 @@ html:not(.abend) .b-aus{opacity:0}
 .gets{display:flex;flex-wrap:wrap;gap:14px clamp(24px,4vw,64px);margin-top:clamp(48px,5vw,80px);padding-top:26px;border-top:1px solid rgba(28,36,55,.25);font-size:1.1rem}
 
 /* So arbeiten wir */
-/* Übersicht: zwei Häuser, zehn Fenster. Hinter jedem Fenster ein Angebot mit Preis. */
-.haeuser{background:linear-gradient(var(--nacht),#1a2744 34%,#26365c);padding:clamp(44px,5vw,84px) 0 clamp(56px,6vw,96px);color:var(--hell)}
-.haeuser .lead{margin-top:12px;max-width:none}
-.h-reihe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);gap:clamp(18px,2vw,30px);align-items:end;margin-top:clamp(34px,4vw,60px)}
-.haus{--dach:clamp(58px,5.4vw,84px);--w:#63301f;--w2:#4c2418;--d:#24333f;position:relative;height:100%;display:flex;flex-direction:column;padding:0 clamp(14px,1.5vw,24px) 26px;background:linear-gradient(var(--w),var(--w2)) 0 100%/100% calc(100% - var(--dach) + 8px) no-repeat}
-.haus::after{content:"";position:absolute;z-index:-1;top:-14px;right:21%;width:34px;height:var(--dach);background:linear-gradient(#a9604a 0 8px,#7a3b2c 0);border-radius:3px 3px 0 0}.h-ki::after{right:15%;width:40px;top:-22px}.h-reihe{position:relative;z-index:0}
-.h-ki{--w:#1f4a47;--w2:#163533}
-.haus::before{content:"";flex:none;height:var(--dach);margin:0 calc(clamp(14px,1.5vw,24px)*-1 - 12px);clip-path:polygon(50% 0,100% 88%,100% 100%,0 100%,0 88%);background:repeating-linear-gradient(transparent 0 9px,rgba(5,9,20,.32) 9px 11px),repeating-linear-gradient(90deg,rgba(255,240,215,.05) 0 13px,transparent 13px 26px),#8a4636}
-.h-ki::before{clip-path:polygon(7% 0,93% 0,100% 88%,100% 100%,0 100%,0 88%);background:repeating-linear-gradient(transparent 0 9px,rgba(5,9,20,.32) 9px 11px),repeating-linear-gradient(90deg,rgba(255,240,215,.05) 0 13px,transparent 13px 26px),#2b6f68}
-.haus h3{padding:18px 0 16px;font-size:clamp(1.3rem,1.6vw,1.55rem)}
-.haus h3 span{display:block;margin-top:3px;font-size:1rem;font-weight:400;letter-spacing:0;color:#e6d9c6}
-.haus ul{display:grid;gap:20px clamp(12px,1.3vw,20px);flex:1}
-.h-web ul{grid-template-rows:repeat(3,auto);align-content:space-between}.h-ki ul{grid-template-columns:repeat(4,minmax(0,1fr))}
-.haus li{position:relative}
-.haus picture{position:relative;display:block;aspect-ratio:1.5;overflow:hidden;background:#131c31;border:6px solid #f1e6cf;border-radius:3px;box-shadow:0 7px 0 -1px #d2c0a0,0 12px 14px -4px rgba(0,0,0,.5),0 0 34px rgba(255,186,98,.34);transition:box-shadow .3s}
-.haus picture::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - 2px),#f1e6cf 0 calc(50% + 2px),transparent 0),linear-gradient(transparent calc(34% - 2px),#f1e6cf 0 calc(34% + 2px),transparent 0);opacity:.92;transition:opacity .3s}
+/* Übersicht: drei Häuser, drei Wege. Laden aus Ziegel, Büro bei Nacht, Firmenhaus in Grün. */
+.haeuser{background:linear-gradient(var(--nacht),#1a2744 34%,#26365c 86%,var(--nacht));padding:clamp(56px,6.4vw,104px) 0 clamp(64px,7vw,112px);color:var(--hell)}
+.haeuser .lead{max-width:none}
+.h-reihe{position:relative;z-index:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(30px,3.4vw,56px);margin-top:clamp(56px,6vw,92px)}
+.haus,.stufen,.ergaenzung{--rahmen:#f1e6cf;--kante:#d2c0a0;--innen:clamp(20px,2vw,32px)}
+.haus{--dach:clamp(62px,5.8vw,92px);grid-row:span 7;--w:#6b3522;--w2:#54281a;--z:#9a4f3c;position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;padding:0 var(--innen) calc(var(--innen) + 10px);background:linear-gradient(transparent calc(100% - 10px),rgba(5,9,20,.34) 0),linear-gradient(var(--w),var(--w2)) 0 100%/100% calc(100% - var(--dach) + 8px) no-repeat}
+.h-chat{--w:#2c3d6e;--w2:#212e56;--z:#5a71ad}.h-ki{--w:#23524d;--w2:#193d3a;--z:#357d74}
+/* Dach mit Ziegelreihen, jedes Haus hat seine eigene Form */
+.haus::before{content:"";flex:none;height:var(--dach);margin:0 calc(var(--innen)*-1 - 14px);clip-path:polygon(50% 0,100% 88%,100% 100%,0 100%,0 88%);background:repeating-linear-gradient(transparent 0 9px,rgba(5,9,20,.3) 9px 11px),repeating-linear-gradient(90deg,rgba(255,240,215,.06) 0 13px,transparent 13px 26px),var(--z)}
+.h-chat::before{clip-path:polygon(16% 0,84% 0,100% 88%,100% 100%,0 100%,0 88%)}
+.h-ki::before{clip-path:polygon(26% 0,38% 52%,50% 0,62% 52%,74% 0,100% 88%,100% 100%,0 100%,0 88%)}
+.haus::after{content:"";position:absolute;z-index:-1;top:-12px;right:20%;width:34px;height:var(--dach);background:linear-gradient(#a9604a 0 8px,#7a3b2c 0);border-radius:3px 3px 0 0}
+.h-chat::after{right:26%;top:-26px;background:linear-gradient(#6d7fae 0 8px,#3f4f80 0)}.h-ki::after{right:auto;left:8%;top:-4px;background:linear-gradient(#4b8f85 0 8px,#2a5f58 0)}
+/* Gehweg vor den Häusern */
+.h-reihe::after{content:"";grid-column:1/-1;height:14px;margin:0 -14px;border-radius:3px;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(5,9,20,.4) 46px 48px),linear-gradient(#66708d 0 4px,#454f6d 0)}
+.haus h3{padding:clamp(18px,1.8vw,26px) 0 clamp(16px,1.5vw,22px);font-size:clamp(1.6rem,2.1vw,2.1rem);letter-spacing:-.02em}
+.haus picture,.st-b,.formen picture{position:relative;display:block;overflow:hidden;background:#131c31;border:7px solid var(--rahmen);border-radius:4px;box-shadow:0 8px 0 -1px var(--kante),0 14px 16px -4px rgba(0,0,0,.45),0 0 44px rgba(255,186,98,.26)}
+.haus picture{aspect-ratio:1.5}
+/* Fenstersprossen: Laden mit Kreuz, Büro mit zwei Flügeln, Firmenhaus mit schmalem Oberlicht */
+.haus picture::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - 2.5px),var(--rahmen) 0 calc(50% + 2.5px),transparent 0),linear-gradient(transparent calc(34% - 2.5px),var(--rahmen) 0 calc(34% + 2.5px),transparent 0);transition:opacity .3s}
+.h-chat picture::after{background:linear-gradient(90deg,transparent calc(50% - 2.5px),var(--rahmen) 0 calc(50% + 2.5px),transparent 0)}
+.h-ki picture::after{background:linear-gradient(90deg,transparent calc(33.3% - 2.5px),var(--rahmen) 0 calc(33.3% + 2.5px),transparent 0 calc(66.6% - 2.5px),var(--rahmen) 0 calc(66.6% + 2.5px),transparent 0)}
 .haus picture img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--aus)}
-.h-web picture{background:#22304f}.h-web picture img{object-position:50% 78%;transform:scale(1.12)}
-.fe-t{margin-top:18px}
-.haus h4{margin:0;font-size:1.12rem;font-weight:620;line-height:1.24;letter-spacing:-.01em}
-.haus h4 a{text-decoration:none}.haus h4 a::after{content:"";position:absolute;inset:-6px;border-radius:8px}
-.haus h4 a:focus-visible{outline:0}.haus h4 a:focus-visible::after{outline:3px solid var(--amber-l)}
-.haus li p{margin-top:5px;font-size:1rem;line-height:1.42;color:#efe6d6}
-.haus li .a-p{margin-top:8px;color:var(--hell)}
-.a-p b{font-size:1.2rem;color:var(--amber-l);white-space:nowrap}.a-p small{font-size:1rem}.a-plus{display:block}
-.h-web li{display:grid;grid-template-columns:47% 1fr;gap:18px;align-items:center}.h-web picture{aspect-ratio:1.06}.h-web .fe-t{margin-top:0}
-.a-tipp{grid-column:span 2}.a-tipp picture{aspect-ratio:auto;height:clamp(150px,14.6vw,226px)}
-.a-tipp .tag{margin:0 0 0 6px;vertical-align:.1em}
-.h-reihe.dunkel picture{filter:brightness(.34) saturate(.7);box-shadow:0 7px 0 -1px #d2c0a0,0 12px 14px -4px rgba(0,0,0,.5)}
-.h-reihe.dunkel .hell-an picture{filter:none;box-shadow:0 7px 0 -1px #d2c0a0,0 12px 14px -4px rgba(0,0,0,.5),0 0 34px rgba(255,186,98,.34);transition:filter .5s var(--nach,0s),box-shadow .5s var(--nach,0s)}
-.haeuser .fine{margin-top:clamp(28px,3vw,44px);color:var(--hell-2)}
-@media (hover:hover) and (pointer:fine){.haus li:hover picture::after{opacity:0}.haus li:hover picture img{transform:scale(1.06)}.h-web li:hover picture img{transform:scale(1.2)}.haus li:hover h4 a{text-decoration:underline}}
+.h-web picture{background:#22304f}.h-web picture img{object-position:50% 82%;transform:scale(1.04)}.h-ki picture img{object-position:80% 50%}
+.h-pr{margin-top:clamp(28px,2.4vw,36px);font-size:clamp(1.15rem,1.4vw,1.3rem);line-height:1.4;font-weight:500}
+.h-ein{padding-top:24px;font-size:1.1rem;line-height:1.4}
+.h-ein::before{content:"";display:block;height:1px;margin-bottom:18px;background:rgba(251,245,233,.24)}
+.h-ein i{display:block;margin-top:2px;font-style:normal;font-size:1.2rem;font-weight:600}
+.h-ein span:not([data-preis]){display:block;font-size:1rem;color:#e9dcc6}
+.h-ein b{display:block;font-size:1.4rem;line-height:1.25;letter-spacing:-.014em;color:var(--amber-l)}
+.h-da{margin-top:8px;font-size:1.02rem;line-height:1.42;color:#ebe2d2}
+.haus .btn{margin-top:22px;padding-inline:16px}
+.h-reihe.dunkel picture{filter:brightness(.34) saturate(.7);box-shadow:0 8px 0 -1px var(--kante),0 14px 16px -4px rgba(0,0,0,.45)}
+.h-reihe.dunkel .hell-an picture{filter:none;box-shadow:0 8px 0 -1px var(--kante),0 14px 16px -4px rgba(0,0,0,.45),0 0 44px rgba(255,186,98,.26);transition:filter .6s var(--nach,0s),box-shadow .6s var(--nach,0s)}
+.haeuser .fine{margin-top:clamp(36px,3.6vw,56px);color:var(--hell-2)}
+@media (hover:hover) and (pointer:fine){.haus:hover picture::after{opacity:0}.haus:hover picture img{transform:scale(1.05)}.h-web:hover picture img{transform:scale(1.1)}}
+
+/* Weg 2: das Angebot als Bürofenster bei Nacht */
+.tafel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,4vw,72px);align-items:center;margin:clamp(130px,13vw,200px) 14px 0;padding:clamp(34px,4vw,64px) clamp(22px,4vw,64px);background:linear-gradient(transparent calc(100% - 10px),rgba(5,9,20,.34) 0),linear-gradient(#2c3d6e,#212e56)}
+.tafel::before{content:"";position:absolute;left:-14px;right:-14px;bottom:calc(100% - 1px);height:clamp(48px,5.4vw,84px);clip-path:polygon(4% 0,96% 0,100% 89%,100% 100%,0 100%,0 89%);background:repeating-linear-gradient(transparent 0 11px,rgba(5,9,20,.3) 11px 13px),repeating-linear-gradient(90deg,rgba(255,240,215,.06) 0 17px,transparent 17px 34px),#5a71ad}
+.handy.ta-h{justify-self:center;align-self:end;width:min(100%,318px);margin:-96px 0 -20px}
+.ta-h .h-bar{padding:20px 20px 13px;background:#22325c;color:var(--hell)}.ta-h .h-bar span{font-size:.95rem;color:#dfe3ef}
+.h-chatv{display:grid;gap:10px;padding:18px 14px 12px;background:#eee8dc}
+.h-chatv .fr,.h-chatv .an-t{margin-top:0!important;padding:10px 14px;font-size:1rem;line-height:1.36;max-width:90%}.h-chatv .an-t{background:#fff}
+.tafel .h-ki-h{margin:0;padding:8px 16px 20px;background:#eee8dc;color:var(--text);font-size:.94rem;text-align:center;max-width:none}
+.handy.ta-h figcaption{right:auto;left:50%;translate:-50%;bottom:-14px}.ta-h .stamp{background:var(--nacht-2)}
+.tafel h3{font-size:clamp(1.7rem,2.4vw,2.4rem);line-height:1.1}
+.tafel p{margin-top:14px;max-width:48ch;font-size:1.13rem;line-height:1.5}
+.tafel .ticks{margin-top:20px}.tafel .ticks svg{color:var(--amber-l)}
+.tafel .price{margin-top:24px}.tafel .price b,.st-t .price b{color:var(--amber-l)}
+.tafel .btns{margin-top:20px}
+.demoteil .tel{margin-top:clamp(28px,3vw,44px)}
+
+/* Weg 3: das Firmenhaus. Jeder Schritt ist ein Stockwerk, beim Einstieg brennt schon Licht. */
+.entlastung{position:relative;padding:clamp(24px,3vw,48px) 0 clamp(72px,8vw,130px);background:linear-gradient(var(--nacht),#1a2744 30%,#1f2c4c 70%,var(--nacht))}
+.en-kopf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px clamp(32px,5vw,88px);align-items:end}
+.en-kopf .lead{max-width:48ch;margin:0}
+.stufen{position:relative;z-index:0;margin:clamp(72px,8vw,124px) 14px 0}
+.stufe.bau{background:linear-gradient(#23524d,#1d4541)}
+.stufen::before{content:"";display:block;height:clamp(54px,6.6vw,104px);margin:0 -14px;clip-path:polygon(5% 0,95% 0,100% 90%,100% 100%,0 100%,0 90%);background:repeating-linear-gradient(transparent 0 11px,rgba(5,9,20,.3) 11px 13px),repeating-linear-gradient(90deg,rgba(255,240,215,.05) 0 17px,transparent 17px 34px),#357d74}
+.stufen::after{content:"";position:absolute;z-index:-1;top:-30px;right:16%;width:52px;height:80px;border-radius:4px 4px 0 0;background:linear-gradient(#a9604a 0 10px,#7a3b2c 0);box-shadow:calc(-58vw + 8px) 14px 0 -4px #6b3427}
+.stufe{position:relative;padding:clamp(30px,3.8vw,60px) clamp(22px,4vw,64px)}
+/* Geschossdecke in Creme, wie im 3D-Haus */
+.stufe+.stufe{border-top:12px solid var(--rahmen);box-shadow:inset 0 8px 0 -2px rgba(5,9,20,.22)}
+.stufe:last-child{border-bottom:12px solid var(--rahmen)}
+.st-nr{font-size:1.02rem;font-weight:600;line-height:1.3;color:var(--amber-l)}
+.stufe h3,.ergaenzung h3{margin-top:6px;font-size:clamp(1.75rem,2.6vw,2.6rem);line-height:1.08;letter-spacing:-.022em}
+.stufe p:not(.st-nr,.price,.kond),.ergaenzung p:not(.st-nr,.price,.kond){margin-top:14px;font-size:1.13rem;line-height:1.52;max-width:58ch}
+.st-t .ticks{margin-top:20px;font-size:1.08rem}
+.st-t .price{margin-top:24px}.st-t .btns{margin-top:18px}
+.stufe.eins{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:clamp(28px,4vw,68px);align-items:center;background:var(--papier);color:var(--tinte)}
+.eins .st-nr,.ergaenzung .st-nr{color:var(--ziegel)}.eins .price b,.ergaenzung .price b{color:var(--tinte)}
+.eins .kond,.ergaenzung .kond{color:var(--text)}
+.st-b{align-self:stretch}.st-b img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.eins .st-b{--rahmen:#fffaf0;box-shadow:0 8px 0 -1px var(--kante),0 18px 30px -12px rgba(60,42,18,.4)}.eins .st-b img{object-position:44% 50%}
+.formen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,40px);margin-top:clamp(28px,3vw,44px)}
+.formen li,.formen li>div{display:flex;flex-direction:column}.formen li>div{flex:1}
+.formen picture{aspect-ratio:1.5}.formen img{width:100%;height:100%;object-fit:cover}
+.formen h4,.festpreis h4{margin:0;font-size:1.32rem;line-height:1.2;font-weight:600;letter-spacing:-.014em}
+.formen h4{margin-top:28px}
+.stufe .formen p{margin-top:8px;font-size:1.06rem;line-height:1.48}
+.formen a{margin-top:auto;padding:14px 0 0;font-weight:600;width:fit-content}
+/* Der Festpreis hängt als Zettel an der Wand */
+.festpreis{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px clamp(28px,4vw,68px);margin-top:clamp(34px,3.6vw,56px);padding:clamp(28px,2.8vw,42px) clamp(22px,3vw,48px);background:repeating-linear-gradient(transparent 0 35px,rgba(43,85,79,.07) 35px 36px),#fdf6e4;color:var(--tinte);border-radius:3px;box-shadow:0 18px 30px -18px rgba(5,9,20,.75)}
+.festpreis :is(h2,h4){text-wrap:balance}
+.festpreis ol{grid-row:span 2;display:grid;gap:14px;counter-reset:f}
+.festpreis li{counter-increment:f;position:relative;padding-left:46px;font-size:1.06rem;line-height:1.42}
+.festpreis li::before{content:counter(f);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--saale);color:#fff;font-weight:600;font-size:1rem;line-height:1}
+.festpreis li b{display:block;font-size:1.14rem;font-weight:600}
+.festpreis .mehr-l{align-self:end;justify-self:start;padding:8px 0}
+.festpreis::before,.festpreis::after{content:"";position:absolute;top:10px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#f0a48c,var(--ziegel) 62%);box-shadow:0 3px 3px rgba(5,9,20,.32)}.festpreis::before{left:12px}.festpreis::after{right:12px}
+.festpreis h4{font-size:clamp(1.4rem,1.8vw,1.75rem)}
+.stufe .festpreis p{margin-top:12px;font-size:1.06rem;line-height:1.48;max-width:44ch}
+.festpreis :focus-visible,.eins :focus-visible,.ergaenzung :focus-visible{outline-color:var(--saale)}
+.stufe.drei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px clamp(28px,4vw,68px);align-items:center;background:#193d3a}
+.stufe.drei p:not(.st-nr){margin-top:0}.stufe.drei .mehr-l{display:inline-block;padding-left:0}
+/* Das Schulungshaus steht daneben */
+.ergaenzung{position:relative;margin:clamp(88px,9vw,140px) 14px 0;background:#f6e6c8;color:var(--tinte);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(28px,4vw,68px);align-items:center;padding:clamp(30px,3.6vw,56px) clamp(22px,4vw,64px)}
+.ergaenzung::before{content:"";position:absolute;left:-14px;right:-14px;bottom:calc(100% - 1px);height:clamp(40px,4.6vw,72px);clip-path:polygon(3.5% 0,96.5% 0,100% 88%,100% 100%,0 100%,0 88%);background:repeating-linear-gradient(transparent 0 11px,rgba(60,30,5,.22) 11px 13px),repeating-linear-gradient(90deg,rgba(255,240,215,.1) 0 17px,transparent 17px 34px),#c08436}
+.ergaenzung .st-b{order:2;--rahmen:#fffaf0;box-shadow:0 8px 0 -1px #cdb283,0 18px 30px -12px rgba(60,42,18,.4)}
+.entlastung>.wrap>.fine{margin-top:clamp(28px,3vw,44px)}
 .arbeitsweise{position:relative;background:var(--papier);color:var(--tinte);padding:clamp(40px,5vw,80px) 0 var(--luft)}
 .so-kopf{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:clamp(20px,4vw,72px);align-items:end}
 .raeume{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(34px,3.4vw,56px) 0;margin-top:clamp(36px,4vw,64px)}
@@ -648,6 +721,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
 .rechner input{width:88px;min-height:48px;border-radius:12px;border:1.5px solid var(--linie);background:var(--papier);color:var(--tinte);font:600 1.2rem/1 var(--font);padding:8px 12px;text-align:center}
 .rechner output{font-size:2.2rem;font-weight:600;line-height:1;color:var(--amber-l)}
 .rechner p{font-size:1rem;color:var(--hell-2);margin-top:10px}
+.fp-weit .stufe{padding:0;background:none}.fp-weit .festpreis{margin-top:0}.fp-weit .festpreis h2{color:var(--tinte)}.fp-weit+.betreu{margin-top:clamp(44px,5vw,80px)}
 .betreu{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;padding:clamp(28px,3vw,44px) 0;border-block:1px solid var(--linie)}
 .betreu h3{font-size:clamp(1.5rem,1.9vw,1.9rem)}
 .betreu p{margin-top:8px;max-width:60ch}
@@ -737,9 +811,8 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .schiene{margin-inline:calc(var(--pad)*-1);padding:6px var(--pad) 14px;scroll-padding-inline:var(--pad);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
   .schiene::-webkit-scrollbar{display:none}
   .schiene>*{flex:0 0 min(84vw,380px);scroll-snap-align:start}
-  .plan,.plan.feat{min-height:0;padding:26px 24px}
-  .plan.feat{box-shadow:inset 0 3px 0 var(--amber);margin-bottom:0}
-  .plan,.plan.feat{border-radius:0 0 var(--r) var(--r)!important}
+  .plan{min-height:0;padding:26px 24px;border-left:0!important}.p-nutz{min-height:0}
+  .plan{border-radius:0 0 var(--r) var(--r)!important}
   .plans.schiene{margin-top:-30px;padding-top:min(83.4vw,378px);align-items:stretch}
   /* Laden */
   .ladenteil{padding-top:0}
@@ -881,16 +954,16 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .l-anf{background:var(--amber);color:#241a0a}
 }
 @media (max-width:700px){
-  .buehne:not(.sub){height:100svh;min-height:calc(506px + 96vw);max-height:1000px}
+  .buehne:not(.sub){height:100svh;min-height:calc(530px + 96vw);max-height:1000px}
   .buehne:not(.sub) .b-text{padding-top:84px}
   .buehne:not(.sub) .b-text h1{font-size:clamp(2.15rem,10vw,3.7rem);line-height:1.06}
   .buehne:not(.sub) .b-text p{margin-top:14px;font-size:clamp(1.04rem,4.4vw,1.25rem);max-width:34ch}
   .buehne:not(.sub) .b-text .btns{margin-top:20px;gap:2px 16px}
   .buehne:not(.sub) .btn{flex:1 1 100%}
   .buehne:not(.sub) .b-text{position:static}.buehne:not(.sub) .b-zwei{position:absolute;right:calc(var(--pad) + 40px);bottom:4px;min-height:44px;font-size:.98rem;white-space:nowrap}.b-zwei .br{display:none}.taghell .buehne:not(.sub) .b-zwei{color:var(--hell)}
-  .wege{position:relative;inset:auto;container-type:normal;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px var(--pad) 0}
-  .weg{position:relative;left:auto;bottom:auto;width:auto;padding:11px 11px 12px}.weg .br{display:none}.weg::before{inset:-30px -10px -20px}
-  .weg h2{font-size:min(1.06rem,4.35vw);letter-spacing:-.02em}.w-p{margin-top:2px;font-size:clamp(.92rem,4.1vw,1rem)}
+  .wege{position:relative;inset:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px var(--pad) 0}
+  .weg{padding:10px 10px 11px;border-radius:10px}.weg .br{display:none}.weg::before{inset:-26px -8px -18px}
+  .weg h2{font-size:min(1.04rem,4.2vw);line-height:1.14;letter-spacing:-.02em;white-space:normal}.w-p{margin-top:5px;font-size:min(1rem,3.95vw);letter-spacing:-.01em}
   .b-leiste{position:relative;width:100%;margin-top:auto;padding:0 var(--pad) 4px;gap:10px;font-size:.98rem}
   .k-auf{white-space:nowrap}.k-auf .br{display:none}
   .buehne:not(.sub)>.b-bild{top:auto;bottom:calc(36px - 40vw);height:203.7vw;-webkit-mask:linear-gradient(transparent,#000 40vw);mask:linear-gradient(transparent,#000 40vw)}
@@ -927,16 +1000,24 @@ html:not(.js) .uhr{display:none}
 .checkband .figur{width:190px}.checkband .figur img{width:190px;margin:-2px 0 0}
 @media (max-width:1100px) and (min-width:901px){.h-ki ul{grid-template-columns:repeat(3,minmax(0,1fr))}.h-web li{grid-template-columns:1fr;gap:16px}.a-tipp{grid-column:span 3}.a-tipp picture{height:228px}}
 @media (max-width:900px){
-  .h-reihe{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:26px}
-  .haus{--dach:46px;height:auto;margin:0 -4px;padding:0 16px 24px}.haus::before{margin:0 -24px}
-  .haus ul,.h-ki ul,.h-web ul{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:22px}
-  .haus li,.h-web li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}.a-tipp{grid-column:auto}
-  .haus picture,.a-tipp picture{height:auto;aspect-ratio:1.2;border-width:5px}.fe-t{margin-top:-3px}
-  .a-tipp .tag{display:inline-block;margin:4px 0 0}.haus li p{margin-top:3px}.haus li .a-p{margin-top:4px}
+  .h-reihe{grid-template-columns:minmax(0,1fr);gap:0;margin-top:62px}.haus:nth-child(n+2){margin-top:66px}.h-reihe::after{margin:0 -4px}
+  .haus{--dach:56px;--innen:20px;margin:0 10px;grid-row:auto;grid-template-rows:none}
+  .haus picture{aspect-ratio:1.62}.h-ein{margin-top:0}
+  .tafel{grid-template-columns:minmax(0,1fr);gap:0;margin:92px -8px 0;padding:26px 20px 40px}.tafel::before{left:-12px;right:-12px}.handy.ta-h{order:2;margin:34px 0 -8px}
+  .tafel p{margin-top:10px}.tafel .btn,.stufe .btn,.ergaenzung .btn{width:100%}
+  .entlastung{padding-top:40px}.en-kopf{grid-template-columns:minmax(0,1fr);gap:16px}
+  .stufen,.ergaenzung{margin-inline:-8px}.stufen::before{margin-inline:-12px}.stufen::after{box-shadow:none;width:40px;top:-22px}
+  .stufe{padding:26px 20px 30px}.stufe.eins,.stufe.drei,.ergaenzung,.festpreis{grid-template-columns:minmax(0,1fr);gap:24px}
+  .st-b img{min-height:0;aspect-ratio:1.5}
+  .stufe p:not(.st-nr,.price,.kond),.ergaenzung p:not(.st-nr,.price,.kond){margin-top:10px;font-size:1.0625rem;line-height:1.48}
+  .stufe.drei{gap:10px}.formen{grid-template-columns:minmax(0,1fr);gap:30px}.formen h4{margin-top:20px}.formen a{padding:8px 0 0}
+  .formen picture{aspect-ratio:1.7}
+  .festpreis{gap:22px;padding:32px 20px 18px}.festpreis .mehr-l{margin-top:-6px}
+  .ergaenzung{padding:26px 20px 28px;margin-top:92px}.ergaenzung::before{left:-12px;right:-12px}.ergaenzung .st-b{order:0}
   .so-kopf,.wort{grid-template-columns:minmax(0,1fr)}.so-kopf{gap:12px}.wort{margin-top:30px}
   .checkband .figur{width:112px;height:150px}.checkband .figur img{width:112px}
 }
-@media (min-width:701px) and (max-width:900px){.haus ul,.h-ki ul,.h-web ul{grid-template-columns:1fr 1fr}.raeume{grid-template-columns:1fr 1fr}}
+@media (min-width:701px) and (max-width:900px){.raeume{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){
   .raeume{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:26px}
   .raeume li .ra-b,.raeume li:nth-child(n) .ra-b{border-width:9px;border-radius:12px}
@@ -944,6 +1025,8 @@ html:not(.js) .uhr{display:none}
   .b-jetzt i{background-image:var(--an-h)}.b-jetzt .b-aus{background-image:var(--aus-h)}
 }
 /* Schmale und sehr breite Fenster: Die Schilder stehen über der Leiste, nicht daneben */
-@media (min-width:701px) and (max-width:1240px),(min-width:701px) and (min-aspect-ratio:2/1){.weg{bottom:62px}}
+@media (min-width:701px) and (max-width:1240px),(min-width:701px) and (min-aspect-ratio:2/1){.wege{bottom:62px}}
 @media (min-width:701px) and (max-width:1100px) and (max-aspect-ratio:1/1){.buehne:not(.sub)>.b-bild{bottom:44px}.buehne:not(.sub){max-height:max(684px,104vw + 44px)}}
-@media (max-width:360px){.uhr .tageszeit{flex-wrap:wrap;gap:0 14px}.a-tipp .tag{padding-inline:6px;font-size:.84rem}.haus li,.h-web li{grid-template-columns:96px minmax(0,1fr);gap:13px}}
+@media (max-width:360px){.uhr .tageszeit{flex-wrap:wrap;gap:0 14px}}
+
+@media (max-width:345px){.weg{padding-inline:8px}.w-p{font-size:.78rem}}

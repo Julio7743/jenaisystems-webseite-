@@ -14,10 +14,13 @@ const BASIS = 'https://jenaisystems.com/';
 export const SEITEN = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html'];
 
 const anbieter = { '@type': 'ProfessionalService', '@id': `${BASIS}#anbieter`, name: 'JenAiSystems', url: BASIS };
+// key = null: individuell angeboten, ohne Zahl
 function angebot(name, beschreibung, key, { ab = true, monat = false, url } = {}) {
+  const o = { '@type': 'Offer', ...(url && { url: BASIS + url }), itemOffered: { '@type': 'Service', name, description: beschreibung } };
+  if (!key) return o;
   const p = { '@type': monat ? 'UnitPriceSpecification' : 'PriceSpecification', priceCurrency: 'EUR', [ab ? 'minPrice' : 'price']: betrag(key) };
   if (monat) p.unitCode = 'MON';
-  return { '@type': 'Offer', ...(url && { url: BASIS + url }), itemOffered: { '@type': 'Service', name, description: beschreibung }, priceSpecification: p };
+  return { ...o, priceSpecification: p };
 }
 const K = 'ki-fuer-unternehmen.html';
 const WEB = [
@@ -33,10 +36,8 @@ const KI = [
   angebot('KI-Check', 'Bis zu drei Abläufe ansehen, schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Wird 6 Monate lang auf eine anschließende Umsetzung angerechnet, nicht auf Website-Assistent und laufende Betreuung. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.', 'ki_check', { ab: false, url: `${K}#ki-check` }),
   angebot('KI-Schulung fürs Team', `Halber Tag, online oder vor Ort. ${preisText('ki_schulung')} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.`, 'ki_schulung', { url: `${K}#schulung` }),
   ...CHAT,
-  angebot('KI-Automatisierung für einen Ablauf', 'Die KI bereitet einen wiederkehrenden Arbeitsschritt vor, ein Mensch gibt frei.', 'ki_automatisierung', { url: `${K}#automatisierung` }),
-  angebot('Interner Wissensassistent', 'Beantwortet Fragen aus freigegebenen Handbüchern, Anleitungen und Vorlagen mit Quellenangabe.', 'ki_wissen', { url: `${K}#wissensassistent` }),
-  angebot('Individuelles KI-Projekt', 'Nach dem KI-Check, mit vorher vereinbartem messbarem Ziel und Teilabnahmen.', 'ki_projekt', { url: `${K}#projekt` }),
-  angebot('KI-Betreuung', 'Überwachung, Anpassungen und fester Ansprechpartner für eingerichtete KI-Lösungen. Pro Monat.', 'ki_betreuung', { monat: true, url: `${K}#betreuung` }),
+  angebot('KI-Umsetzung', 'Automatisierung eines wiederkehrenden Ablaufs, interner Wissensassistent mit Quellenangabe oder individuelles Projekt über mehrere Programme. Ein Mensch prüft und gibt frei. Individuell angeboten, mit schriftlichem Festpreis vor dem Start.', null, { url: `${K}#umsetzung` }),
+  angebot('KI-Betreuung', 'Überwachung, Anpassungen und fester Ansprechpartner für eingerichtete KI-Lösungen. Monatspreis vorab schriftlich im Angebot.', null, { url: `${K}#betreuung` }),
 ];
 const katalog = (name, offers) => ({ '@type': 'OfferCatalog', name, itemListElement: offers });
 const krumen = (name, datei) => ({ '@type': 'BreadcrumbList', itemListElement: [
@@ -52,7 +53,7 @@ const LD = {
     address: { '@type': 'PostalAddress', addressLocality: 'Jena', addressRegion: 'Thüringen', addressCountry: 'DE' },
     areaServed: [{ '@type': 'City', name: 'Jena' }, { '@type': 'Country', name: 'Deutschland', identifier: 'DE' }, { '@type': 'Country', name: 'Österreich', identifier: 'AT' }, { '@type': 'Country', name: 'Schweiz', identifier: 'CH' }],
     knowsLanguage: 'de',
-    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Angebote', itemListElement: [katalog('Website & Sichtbarkeit', WEB), katalog('KI für Unternehmen', KI)] },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Angebote', itemListElement: [katalog('Gefunden werden', WEB), katalog('Erreichbar bleiben', CHAT), katalog('Entlastet werden', KI.filter((o) => !CHAT.includes(o)))] },
   },
   'ki-fuer-unternehmen.html': leistung('KI für Unternehmen', K, KI),
   'ki-chatbot-jena.html': leistung('KI-Chatbot für die Website', 'ki-chatbot-jena.html', CHAT),

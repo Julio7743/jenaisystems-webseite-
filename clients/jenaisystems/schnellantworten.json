@@ -66,7 +66,7 @@
         "seo",
         "app*"
       ],
-      "answer": "Unsere Website-Pakete: „Website Start“ ab {{preis:website_start}} einmalig (Website mit 1–5 Seiten, Texte, Google-Unternehmensprofil und grundlegende Suchmaschinenoptimierung), „Rundum betreut“ ab {{preis:rundum_betreut}} pro Monat (Hosting, Updates, kleine Änderungen, Google-Beiträge, Monatsbericht) und „Sichtbar wachsen“ ab {{preis:sichtbar_wachsen}} pro Monat (zzgl. Werbebudget, KI-Assistent inklusive). Den genauen Festpreis bekommen Sie nach dem kostenlosen Erstgespräch schriftlich im Angebot – die Betreuung ist monatlich kündbar. Preise für KI-Angebote beginnen beim KI-Check für {{preis:ki_check}}. Alle Preise ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG."
+      "answer": "Unsere Website-Pakete: „Website Start“ ab {{preis:website_start}} einmalig (Website mit 1–5 Seiten, Texte, Google-Unternehmensprofil und grundlegende Suchmaschinenoptimierung), „Rundum betreut“ ab {{preis:rundum_betreut}} pro Monat (Hosting, Updates, kleine Änderungen, Google-Beiträge, Monatsbericht) und „Sichtbar wachsen“ ab {{preis:sichtbar_wachsen}} pro Monat (zzgl. Werbebudget, KI-Assistent inklusive). Den genauen Festpreis bekommen Sie nach dem kostenlosen Erstgespräch schriftlich im Angebot – die Betreuung ist monatlich kündbar. Bei KI in der Firma ist der KI-Check für {{preis:ki_check}} der Einstieg. Alle Preise ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG."
     },
     {
       "id": "ablauf",
@@ -178,7 +178,7 @@
         "nachts",
         "uhr*"
       ],
-      "answer": "Sie erreichen Julian Köbele telefonisch unter +49 157 34425980 oder per E-Mail an info@jenaisystems.com – oder über das Kontaktformular unten auf dieser Seite. Er meldet sich persönlich, in der Regel innerhalb eines Werktags."
+      "answer": "Sie erreichen uns telefonisch unter +49 157 34425980 oder per E-Mail an info@jenaisystems.com – oder über das Kontaktformular unten auf dieser Seite. Wir melden uns in der Regel innerhalb eines Werktags."
     },
     {
       "id": "website-check",
@@ -218,7 +218,66 @@
         "kost",
         "kostet"
       ],
-      "answer": "Beim kostenlosen Website-Check schicken Sie den Namen Ihres Unternehmens. Julian Köbele schaut sich Ihre Website und Ihren Google-Eintrag an und sendet Ihnen die fünf wichtigsten Verbesserungen – kostenlos und unverbindlich, in der Regel innerhalb eines Werktags. Anfordern per E-Mail an info@jenaisystems.com (Betreff „Kostenloser Website-Check“) oder über das Kontaktformular auf der Website."
+      "answer": "Beim kostenlosen Website-Check schicken Sie den Namen Ihres Unternehmens. Wir sehen uns Ihre Website und Ihren Google-Eintrag an und senden Ihnen die fünf wichtigsten Verbesserungen – kostenlos und unverbindlich, in der Regel innerhalb eines Werktags. Anfordern per E-Mail an info@jenaisystems.com (Betreff „Kostenloser Website-Check“) oder über das Kontaktformular auf der Website."
+    },
+    {
+      "id": "ki-festpreis",
+      "keys": [
+        "automatisierung",
+        "automatisierungen",
+        "kiautomatisierung",
+        "automation",
+        "wissensassistent",
+        "wissensassistenten",
+        "kiprojekt",
+        "kibetreuung",
+        "kiumsetzung"
+      ],
+      "fill": [
+        "ki",
+        "kostet",
+        "kosten",
+        "preis",
+        "preise",
+        "teuer",
+        "ungefaehr",
+        "etwa",
+        "circa",
+        "ca",
+        "ab",
+        "interner",
+        "internen",
+        "individuelles",
+        "individuelle",
+        "einen",
+        "eine",
+        "ein",
+        "ablauf",
+        "fuer",
+        "monat",
+        "pro",
+        "im",
+        "viel",
+        "grob",
+        "mindestens",
+        "geld",
+        "euro",
+        "umsetzung",
+        "projekt",
+        "betreuung",
+        "und"
+      ],
+      "block": [
+        "website*",
+        "webseite*",
+        "chat*",
+        "bot*",
+        "telefon*",
+        "rabatt*",
+        "beispiel*",
+        "funktioniert"
+      ],
+      "answer": "Dafür nennen wir bewusst keinen Betrag: Eine einzelne Aufgabe kostet etwas anderes als ein Ablauf über mehrere Programme. Es kommt darauf an, wie viele Schritte und Programme beteiligt sind, wie Ihre Unterlagen vorliegen und wie viel geprüft werden muss. Der Weg zu Ihrem Festpreis: kostenloses Erstgespräch oder KI-Check für {{preis:ki_check}}, dann haben Sie Umfang und Preis schriftlich, bevor etwas beginnt. Der KI-Check wird 6 Monate lang auf die Umsetzung angerechnet, nicht auf die laufende Betreuung. Anfragen gern an info@jenaisystems.com oder über das Kontaktformular."
     },
     {
       "id": "ki-check",
@@ -256,7 +315,7 @@
         "kann",
         "kannst"
       ],
-      "answer": "Im KI-Check sieht sich Julian Köbele bis zu drei Abläufe in Ihrer Firma an. Sie bekommen eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Er kostet {{preis:ki_check}} einmalig (ohne Umsatzsteuer, Kleinunternehmer nach § 19 UStG). Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt. Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular."
+      "answer": "Im KI-Check sehen wir uns bis zu drei Abläufe in Ihrer Firma an. Sie bekommen eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Er kostet {{preis:ki_check}} einmalig (ohne Umsatzsteuer, Kleinunternehmer nach § 19 UStG). Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt. Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular."
     },
     {
       "id": "anfahrt-ki",
@@ -428,7 +487,7 @@
         "check*",
         "rabatt*"
       ],
-      "answer": "JenAiSystems hat zwei Bereiche: „Website & Sichtbarkeit“ für kleine Betriebe (Website ab {{preis:website_start}} einmalig, Betreuung ab {{preis:rundum_betreut}} pro Monat, dazu Google-Profil, Fotos und Werbung) und „KI für Unternehmen“ (KI-Check für {{preis:ki_check}}, Schulung ab {{preis:ki_schulung}} für eine Gruppe bis 10 Personen, KI-Assistent für die Website, Automatisierung und Wissensassistent). Alle Preise ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG. Anfragen gern an info@jenaisystems.com."
+      "answer": "Drei Wege, je nachdem, wo es drückt. „Gefunden werden“: Website ab {{preis:website_start}} einmalig, Betreuung ab {{preis:rundum_betreut}} pro Monat, dazu Google-Profil, Fotos und Werbung. „Erreichbar bleiben“: ein KI-Assistent für Ihre Website, ab {{preis:ki_website_einrichtung}} Einrichtung und ab {{preis:ki_website_monat}} pro Monat. „Entlastet werden“: der KI-Check für {{preis:ki_check}}, danach auf Wunsch die Umsetzung zum schriftlichen Festpreis, dazu eine Schulung ab {{preis:ki_schulung}} für eine Gruppe bis 10 Personen. Alle Preise ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG. Anfragen gern an info@jenaisystems.com."
     },
     {
       "id": "mensch-oder-ki",
@@ -471,7 +530,63 @@
         "welche*",
         "wofuer"
       ],
-      "answer": "Ich bin ein KI-Assistent, kein Mensch. Persönliche Antworten gibt Julian Köbele: telefonisch unter +49 157 34425980 oder per E-Mail an info@jenaisystems.com."
+      "answer": "Ich bin ein KI-Assistent, kein Mensch. Persönliche Antworten bekommen Sie telefonisch unter +49 157 34425980 oder per E-Mail an info@jenaisystems.com."
+    },
+    {
+      "id": "wer-dahinter",
+      "keys": [
+        "mitarbeiter",
+        "mitarbeitende",
+        "mitarbeitern",
+        "beschaeftigte",
+        "angestellte",
+        "leute",
+        "inhaber",
+        "gruender",
+        "geschaeftsfuehrer",
+        "chef",
+        "steckt",
+        "teamgroesse"
+      ],
+      "fill": [
+        "wer",
+        "wie",
+        "viele",
+        "viel",
+        "gross",
+        "ist",
+        "sind",
+        "arbeiten",
+        "arbeitet",
+        "bei",
+        "hinter",
+        "dahinter",
+        "der",
+        "die",
+        "von",
+        "ihr",
+        "euer",
+        "eure",
+        "ihre",
+        "team",
+        "firma",
+        "jenaisystems",
+        "hat",
+        "haben",
+        "habt",
+        "sie",
+        "denn",
+        "eigentlich",
+        "das"
+      ],
+      "block": [
+        "ki",
+        "schulung*",
+        "kost*",
+        "preis*",
+        "check"
+      ],
+      "answer": "Wer für JenAiSystems verantwortlich ist, steht im Impressum: https://jenaisystems.com/impressum.html. Bei uns arbeiten spezialisierte KI-Agenten mit, ein Mensch prüft jedes Ergebnis und gibt es frei. Weitere Fragen dazu beantworten wir gern per E-Mail an info@jenaisystems.com."
     },
     {
       "id": "hallo",
