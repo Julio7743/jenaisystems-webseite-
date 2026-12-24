@@ -185,7 +185,7 @@ test('KI-Seite: Quellen, keine Rechtsberatung, Förderung nur als Möglichkeit',
 
 test('Angebote: drei Häuser mit je genau einer Hauptaktion, jedes Angebot nur einmal ausführlich', () => {
   const u = html.slice(html.indexOf('id="angebote"'), html.indexOf('id="leistungen"'));
-  const haeuser = u.split(/<li class="haus /).slice(1);
+  const haeuser = u.split(/<li class="th t-/).slice(1);
   assert.equal(haeuser.length, 3);
   for (const h of haeuser) assert.equal((h.match(/class="btn/g) || []).length, 1);
   for (const id of ['leistungen', 'preise', 'assistent', 'entlastung', 'k-check-angebot', 'umsetzung', 'schulung']) assert.equal(html.split(`id="${id}"`).length, 2, id);
@@ -229,7 +229,7 @@ test('Leben auf der Seite: leben.js kommt erst nach dem Kopfbild, hält bei Paus
   assert.match(w, /leben\.js/); assert.match(w, /new Event\('ruhe'\)/); assert.match(l, /classList\.contains\('still'\)/); assert.match(l, /document\.hidden/);
   for (const q of ['quer', 'hoch']) { assert.ok(existsSync(new URL(`../site/img/welt/vorne-${q}.avif`, import.meta.url))); for (const z of ['abend', 'tag0', 'tag1']) assert.ok(existsSync(new URL(`../site/img/welt/gesten-${q}-${z}.avif`, import.meta.url))); }
   for (const g of ['hund', 'tasche']) for (const z of ['abend', 'tag']) assert.ok(existsSync(new URL(`../site/img/welt/geher-${g}-${z}.avif`, import.meta.url)));
-  assert.equal((html.match(/class="haustuer" aria-hidden="true"/g) || []).length, 3);
+  assert.match(l, /\$\('\.eins'\)/, 'der Brief besucht die Tonhäuser');
 });
 
 test('Briefkasten klappt nur nach echtem Erfolg zu', () => {
@@ -248,11 +248,30 @@ test('Branchenseiten: Musterbericht, Beispiele gekennzeichnet, Quellen, keine Za
   // Der erste Knopf und das grüne Feld führen zum kostenlosen Schritt, das Feld steht vor dem bezahlten Angebot
   for (const [p, frei, bezahlt] of [[metall, 'Kostenloses Erstgespräch', 'data-preis="ki_check"'], [laden, 'Kostenloser Website-Check', 'data-preis="website_start"']]) {
     assert.equal(p.match(/class="btn btn-amber"[^>]*data-thema="([^"]+)"/)[1], frei);
-    assert.ok(p.indexOf('class="frei-band"') > 0 && p.indexOf('class="frei-band"') < p.indexOf(bezahlt, p.indexOf('<main')), frei);
+    assert.ok(p.indexOf('class="tb"') > 0 && p.indexOf('class="tb"') < p.indexOf(bezahlt, p.indexOf('<main')), frei);
   }
   for (const [p, n] of [[metall, 2], [laden, 2]]) {
     assert.ok((p.match(/Beispiel, erfunden/g) || []).length >= n); assert.match(p, /class="study"[\s\S]*?href="https:/);
     for (const [, b] of p.matchAll(/(img\/[\w/.-]+\.(?:avif|webp))/g)) assert.ok(existsSync(new URL(`../site/${b}`, import.meta.url)), b);
     for (const [, f] of p.matchAll(/data-film="([\w-]+)"/g)) assert.ok(existsSync(new URL(`../site/img/welt/film-${f}.avif`, import.meta.url)), f);
   }
+});
+
+test('Tonhäuser: ein Bausatz auf allen Seiten, keine gezeichneten Häuser mehr, Bilder für Winter und Sommer vorhanden', () => {
+  const css = read('site/haeuser.css'), js = read('site/haeuser.js'), seiten = SEITEN.filter((f) => read(`site/${f}`).includes('class="th t-'));
+  assert.ok(seiten.length >= 6, seiten.join());
+  for (const f of seiten) {
+    const p = read(`site/${f}`);
+    assert.match(p, /haeuser\.css/, f); assert.match(p, /haeuser\.js/, f);
+    assert.doesNotMatch(p, /class="(haus|plan|tafel|stufe|nachtkarte|frei-band|haustuer|p-haus)[ "]/, f);
+    // Schild und Tafel sind echter Text, Zierbilder tragen keinen Inhalt
+    for (const h of p.split(/class="th t-/).slice(1)) assert.match(h, /class="th-s">[^<]{4,}/, f);
+  }
+  for (const [, b] of css.matchAll(/url\((img\/[^)]+)\)/g)) assert.ok(existsSync(new URL(`../site/${b}`, import.meta.url)), b);
+  for (const s of ['', '-s']) {
+    const liste = JSON.parse(read(`site/img/haus/filme${s}.json`));
+    for (const [, n] of js.matchAll(/'([fs]_[a-z0-9]+-[a-z]+)'/g)) { assert.ok(liste[n], n + s); assert.ok(existsSync(new URL(`../site/img/haus/${n}${s}.avif`, import.meta.url)), n + s); }
+    for (const n of ['web', 'chat', 'ki', 'pflege', 'wachs', 'poten']) assert.ok(liste[`s_tuer-${n}`], n + s);
+  }
+  for (const s of ["classList.contains('still')", 'prefers-reduced-motion', 'D.hidden', 'focus-visible']) assert.ok(js.includes(s), s);
 });

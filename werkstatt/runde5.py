@@ -92,8 +92,18 @@ TURM=dict(quer=(16.4,9,.92,19.2,3.0),hoch=(-1.2,15,.86,18.2,3.0)); TE_,TN=.56,72
 def turm(art): x,y,s,h,r=TURM[art]; g=grp(x,y,0,0,s); g.__enter__(); jentower(0,0,h,r,e=TE_,n=TN); g.__exit__()
 LAD=dict(quer=(-7.75,-.4,1.3),hoch=(-5.75,-1.6,1.22))
 def hugel(x,y,z,r):
-    ball(x,y,0,1,mat('#3c6a43',.95,bump=.6,scale=5),(r,r*.8,z),64); R=random.Random(4)
-    for i in range(34): a=R.uniform(pi,2*pi); d=R.uniform(.55,.97); X,Y=x+r*d*math.cos(a),y+r*.8*d*math.sin(a); ball(X,Y,z*math.sqrt(1-d*d)+.1,R.uniform(.45,.85),mat(R.choice(['#2f6b52','#3a7a55','#27604f']),.9,bump=.8,scale=6),(1.1,1,.85),16)
+    "Hügel mit ebener Kuppe: Was oben steht, steht mit ganzer Grundfläche. Nach links läuft das Gelände aus dem Bild weiter."
+    from mathutils import noise
+    def H(X,Y):
+        dx,dy=X-x,Y-y; d=math.hypot(dx/(1.9 if dx<0 else 1),dy/(.92 if dy<0 else 1.3))/r; t=max(0,min(1,(d-.80)/.62)); t=t*t*(3-2*t); return z*(1-t)+noise.noise(Vector((X*.25,Y*.25,5)))*.55*min(1,t*4)*(1-t)
+    nx,ny=150,90; x0,x1,y0,y1=x-26,x+r*1.5,y-r*1.4,y+r*1.9; v=[]; f=[]
+    for j in range(ny+1):
+        for i in range(nx+1): X,Y=x0+(x1-x0)*i/nx,y0+(y1-y0)*j/ny; v.append((X,Y,H(X,Y)-.03))
+    for j in range(ny):
+        for i in range(nx): k=j*(nx+1)+i; f.append((k,k+1,k+nx+2,k+nx+1))
+    me=D.meshes.new('hugel'); me.from_pydata(v,[],f); me.polygons.foreach_set('use_smooth',[True]*len(f)); obj(me,mat('#3c6a43',.95,bump=.6,scale=5)); R=random.Random(4); n=0
+    while n<30:
+        a=R.uniform(pi*1.02,1.98*pi); d=R.uniform(.92,1.3)*r; X,Y=x+d*math.cos(a)*(1.5 if math.cos(a)<0 else 1),y+d*.92*math.sin(a); n+=1; q=R.uniform(.45,.85); ball(X,Y,H(X,Y)+q*.45,q,mat(R.choice(['#2f6b52','#3a7a55','#27604f']),.9,bump=.8,scale=6),(1.1,1,.85),16)
 def hero5(portrait=False,br='baeckerei'):
     koll('h'); boden(); berge(); a='hoch' if portrait else 'quer'
     if not portrait:
@@ -108,7 +118,7 @@ def hero5(portrait=False,br='baeckerei'):
         for i,(x,y) in enumerate(((-9,34),(-3,33),(2,32),(8,34),(13,33))): haus(x,y,5,5.6+i%3,3.2,FAR[(i+2)%6],DA[(i+1)%4],rnd=50+i)
         strasse(-17,17,-38,0)
         with grp(3.75,0,0,0,.84): firmenhaus(0,0)
-        turm(a); hugel(-7.5,16,9.0,8.5)
+        turm(a); hugel(-7.3,15.5,8.3,8.2)
         with grp(-7.3,14.5,8.3,0,1): planetarium(0,0,.86,park=False)
         betrieb(*LAD[a],br=br); haus(10.4,1,3.6,4.8,2.7,FAR[1],DA[2],rnd=7); laterne(-1.35,-2.4,e=95); laterne(8.7,-1.5,e=95); laterne(-10.1,-2.6,e=80)
         figur(-1.45,-5.3,0,.1,pose='wink',s=1.45,**PD); figur(-2.65,-5.0,0,.42,pose='halt',s=1.5,**PB); licht(-1.4,-9,3.4,130,'#ffc48a',r=.6); katze(-.3,-5.0,0,.4,s=1.6); figur(5.6,-3.4,0,-1.2,BR,N2,'#17100c',2,'geh',frisur='locken',s=1.1)

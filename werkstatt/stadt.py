@@ -438,7 +438,13 @@ def huegel(y,prof,c,band=None,d=14,x0=-60,x1=60,rnd=1,baeume=0):
         l=[]
         for i in range(baeume):
             x=R.uniform(x0,x1); v=R.random()**.7*.8; q=math.sin(v*pi/2)**.8; l.append(((x,y-d*(1-v),H(x)*q+.1),R.uniform(.35,.8)))
-        kugeln(l,mat('#1f4a42',.95,var=.3))
+        # kleine Nadelbäume mit klarer Form: Kugeln wurden im Schnee zu grauen Platten
+        v=[];fl=[]; S=11
+        for (X,Y,Z),r in l[::3]:
+            r*=1.15; w=R.random()*6
+            for z0,rr,hh in((-.6,r,r*2.3),(r*1.0,r*.72,r*2.0)):
+                k=len(v); v+=[(X+rr*math.cos(w+j*2*pi/S),Y+rr*math.sin(w+j*2*pi/S),Z+z0) for j in range(S)]+[(X,Y,Z+z0+hh)]; fl+=[(k+j,k+(j+1)%S,k+S) for j in range(S)]
+        me=D.meshes.new('wald'); me.from_pydata(v,[],fl); me.update(); obj(me,mat('#1f4a42',.95))
     return H
 def strasse(x0=-22,x1=22,y0=-14,y1=0,gehweg=2.2,rnd=2):
     R=random.Random(rnd); q=[]; s=.42; y=y0; r=0

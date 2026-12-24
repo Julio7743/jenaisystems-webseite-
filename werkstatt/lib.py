@@ -47,6 +47,7 @@ def mat(c,rough=.6,emit=0,bump=0,metal=0,var=0,coat=0,trans=0,scale=8):
         h=n.nodes.new('ShaderNodeHueSaturation'); h.inputs['Color'].default_value=f; n.links.new(t.outputs[0],mr.inputs[0]); n.links.new(mr.outputs[0],h.inputs['Value']); n.links.new(h.outputs[0],b.inputs['Base Color']); u=n.nodes.new('ShaderNodeBump'); u.inputs['Strength'].default_value=.12; u.inputs['Distance'].default_value=.02; n.links.new(t.outputs[0],u.inputs['Height']); n.links.new(u.outputs[0],b.inputs['Normal'])
     M[k]=m; return m
 P=None # Elternobjekt
+FEST=False # Gehen ohne Rutschen: Der Standfuß wandert genau so schnell nach hinten, wie die Figur vorankommt
 # Bewegung: Teile, die sich im Film ändern, werden je Bild neu gebaut. T_ läuft von 0 (Anfang) bis 1 (Standbild).
 T_=1.; RAUM=None; ZIEL=None; BEW=[]
 def ph(a,b,t=None):
@@ -160,6 +161,7 @@ def figur(x,y,z=0,rot=0,hemd=TE,hose=N2,haar='#3a2519',haut=0,pose='steh',s=1,fr
                 f=.14*k if pose=='geh' else 0
                 if gang is not None: # Gehen: Phase 0 bis 1, der Fuß steht und wandert nach hinten, dann schwingt er vor
                     p_=(gang+(.5 if k>0 else 0))*2*pi; f=-gw*math.cos(p_); he=max(0,-math.sin(p_))*.12
+                    if FEST: u=(p_%(2*pi))/pi; w=u-1; f,he=(-gw+2*gw*u,0) if u<1 else (gw-2*gw*w*w*(3-2*w),math.sin(pi*w)*.5*gw)
                     arm([(k*.1,0,.82),(k*.105,f*.5-.05-he*.5,.46+he*.35),(k*.1,f+he*.25,.08+he)],.085,ho); ball(k*.1,f-.05+he*.2,.05+he,.09,sch,(1,1.6,.7),rot=(he*3.2,0,0)); continue
                 arm([(k*.1,0,.82),(k*.11,f*.6-.02,.45),(k*.11,f,.08)],.085,ho); ball(k*.11,f-.05,.05,.09,sch,(1,1.6,.7))
         # Rumpf

@@ -27,6 +27,7 @@
   var WERT={morgen:1.4/23*.74,vormittag:6.2/23*.74,mittag:11/23*.74,nachmittag:17/23*.74,gold:21/23*.74,abend:.755,nacht:.88};
   var jetzt=new Date(),winter=[11,0,1].indexOf(jetzt.getMonth())>=0,n=bild(jetzt.getHours()*60+jetzt.getMinutes(),sonne(jetzt));
   function datei(n,art){return'img/welt/held-'+n+(winter?'-schnee':'')+'-'+art+'.avif'}
+  if(winter)h.classList.add('winter');
   w.Himmel={sonne:sonne,bild:bild,wert:WERT,jetzt:n,winter:winter};
 
   if(!ich||!ich.hasAttribute('data-held'))return;

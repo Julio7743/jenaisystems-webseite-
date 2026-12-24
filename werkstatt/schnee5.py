@@ -78,12 +78,16 @@ def frei(boxen):
     def sm(v,a,e): x=n.nodes.new('ShaderNodeMapRange'); x.interpolation_type='SMOOTHSTEP'; x.inputs[1].default_value=a; x.inputs[2].default_value=e; L(v,x.inputs[0]); return x.outputs[0]
     k=ma('MULTIPLY',sm(ma('ADD',sn.outputs[2],ma('MULTIPLY',ma('SUBTRACT',t.outputs[0],.5),.5)),.3,.5),sm(sp.outputs[2],1.6,2.2))
     ho=n.nodes.new('ShaderNodeHoldout'); mi=n.nodes.new('ShaderNodeMixShader'); L(k,mi.inputs[0]); L(ho.outputs[0],mi.inputs[1]); L(b.outputs[0],mi.inputs[2]); L(mi.outputs[0],out.inputs[0])
+    hg=m.copy() # Handy-Hügel: Schnee nur auf der Kuppe und mit klarer Kante, nicht als Schleier auf dem steilen Hang
+    for x in hg.node_tree.nodes:
+        if x.type=='MAP_RANGE' and abs(x.inputs[1].default_value-.3)<1e-4: x.inputs[1].default_value=.80; x.inputs[2].default_value=.86
+        if x.type=='TEX_NOISE': x.inputs['Scale'].default_value=.5; x.inputs['Detail'].default_value=1
     z=[0,0,0]
     for o in D.objects:
         if o.type not in('MESH','CURVE'): continue
         if any(s.material==c for s in o.material_slots): z[0]+=1; continue
         k_=[o.matrix_world@Vector(q) for q in o.bound_box]; mx=sum((q.x for q in k_))/8; my=sum((q.y for q in k_))/8
-        weg=my<-1.5 and max(q.x for q in k_)-min(q.x for q in k_)<4 or any(x0<mx<x1 and y0<my<y1 for x0,x1,y0,y1 in boxen); z[1 if weg else 2]+=1; q=h if weg else m
+        weg=my<-1.5 and max(q.x for q in k_)-min(q.x for q in k_)<4 or any(x0<mx<x1 and y0<my<y1 for x0,x1,y0,y1 in boxen); z[1 if weg else 2]+=1; q=h if weg else hg if o.data.name.startswith('hugel') else m
         if not o.data.materials: o.data.materials.append(q)
         for i in range(len(o.data.materials)): o.data.materials[i]=q
     print('SCHNEE hauben/frei/neigung',z)

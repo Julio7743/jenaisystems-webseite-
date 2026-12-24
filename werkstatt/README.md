@@ -69,3 +69,18 @@ Die Bilder der Branchenseiten (Metall und Fertigung, Läden/Cafés/Salons) stehe
 
 Gebäude sind frei nachgebaut, ohne Logos und Schriftzüge. Alle Betriebe in den Bildern sind erfunden.
 Nach einem neuen Render der Kamerafahrt gehören die Zimmerpositionen aus `out/lage.json` und `out/lagep.json` an die Zimmer-Knöpfe in `site/index.html` (`--l`, `--o`, `--b`, `--h`, hochkant mit `p`).
+
+## Tonhäuser (`tonhaus/`)
+
+Alle Angebote stehen in Häusern aus einem Bausatz: Dach mit Schild und Fenster, Wandstück, Tür mit Straße, dazu Figuren, Tafeln und das Tal dahinter. Texte, Preise und Knöpfe sind immer echter Text der Seite. Ein Achtel der Hausbreite heißt im CSS `--u`.
+
+    tonhaus.py c_web c_chat …            # Bausatz rendern; SCHNEE=0/1, AUS=1 = Lichter aus, FILM=<name> = Bewegung
+    tal.py                               # Tal mit Wegen und Laternen (jena, huegel, saale, daecher, wiese)
+    ./stapel.sh <karte> liste.txt        # Warteschlange, eine Zeile je Auftrag
+    ./kacheln.sh "" _s _aus _s_aus       # Standbilder zuschneiden, nach site/img/haus/
+    ./streifen.sh && ./filmbogen.sh      # Katze, Hund, Vogel, Spaziergänger; Filme als Unterschiede zum Standbild
+    python daten.py                      # filme.json, dunkle Ausschnitte, Wege in site/haeuser.js
+    python stil.py                       # haeuser_kern.css → site/haeuser.css mit Winter- und Sommerbildern
+    node bild.mjs | film.mjs | schuss.mjs  # Ansehen: Abschnitt, Ablauf, Bildschirm (Vorschau auf Port 8792)
+
+`seiten.py` hat die Seiten einmal vom alten Aufbau in die Häuser umgebaut (Grundlage 598f35c). Danach werden die Seiten von Hand gepflegt.

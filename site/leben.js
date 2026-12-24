@@ -160,20 +160,20 @@
   }
 
   // Vom Marktplatz zu den drei Häusern
-  var haeuser=$('.haeuser');
+  var haeuser=$('.eins'),strasse=haeuser&&$('.th-c',haeuser);
   if(S&&haeuser)(function(){
-    var H3=$$('.haus',haeuser),text=$('.lead',haeuser),kopf=$('h2',haeuser),stand=$('.b-stand.leben',held),A=Brief($('.b-bild',held),true),B=Brief(haeuser),K=[],P0,W=[],o1,o2,ende1,schmal,p=null,vx=0,vy=0,wahl=-1,ziel_=-1,qs=null,qv=0,wartet=0,drin=-1;
+    var H3=$$('.th',haeuser),SCHLOT={web:[2.52,1.15],chat:[2.38,1.05],ki:[2.6,1.2]},text=$('.lead',haeuser),kopf=$('h2',haeuser),stand=$('.b-stand.leben',held),A=Brief($('.b-bild',held),true),B=Brief(strasse),K=[],P0,W=[],o1,o2,ende1,schmal,p=null,vx=0,vy=0,wahl=-1,ziel_=-1,qs=null,qv=0,wartet=0,drin=-1,bx=0,o3=0;B.bahn.style.cssText='overflow:visible;z-index:-2'; // hinter den Häusern: Der Brief sinkt in den Schornstein
     function mess(){
       var sy=scrollY,r=stand.getBoundingClientRect(),a=held.getBoundingClientRect(),b=haeuser.getBoundingClientRect(),t=text.getBoundingClientRect(),h=S.szene().p,vw=document.documentElement.clientWidth,g=document.createRange();
-      g.selectNodeContents(text);var rechts=g.getBoundingClientRect().right;o1=$('.b-bild',held).getBoundingClientRect().top+sy;o2=b.top+sy;ende1=a.bottom+sy;
-      K=H3.map(function(e,i){var q=e.getBoundingClientRect(),c=getComputedStyle(e,'::after'),d=getComputedStyle(e,'::before');return{x:i===2?q.left+q.width*.08+17:q.right-q.width*(i?.26:.2)-17,y:q.top+sy+parseFloat(c.top),dach:parseFloat(d.height)||70}});
+      g.selectNodeContents(text);var rechts=g.getBoundingClientRect().right;o1=$('.b-bild',held).getBoundingClientRect().top+sy;o3=b.top+sy;var tc=strasse.getBoundingClientRect();o2=tc.top+sy;bx=tc.left;ende1=a.bottom+sy;
+      K=H3.map(function(e){var q=e.getBoundingClientRect(),u=q.width/8,c=SCHLOT[e.dataset.h];return{x:q.left+(4+c[0])*u,y:q.top+sy+c[1]*u,dach:u*1.7}});
       schmal=K[2].y-K[0].y>200;var z=schmal?K[0]:K[2],xr=schmal?vw-13:Math.min(vw-40,Math.max(z.x,rechts+70));
       P0=[r.left+r.width*(h?.505:.4825),r.top+sy+r.height*(h?.672:.683)];
       W=[P0,[xr,kopf.getBoundingClientRect().top+sy-(schmal?70:26)],[xr,t.bottom+sy+(schmal?26:-6)],[z.x,z.y-34]];
     }
     function weg(q){var y=W[0][1]+(W[3][1]-W[0][1])*q,i=0;while(i<2&&y>W[i+1][1])i++;var u=weich(0,1,(y-W[i][1])/(W[i+1][1]-W[i][1]));return[W[i][0]+(W[i+1][0]-W[i][0])*u,y]}
     H3.forEach(function(e,i){e.addEventListener('pointerenter',function(v){if(v.pointerType==='mouse')wahl=i});e.addEventListener('pointerleave',function(){wahl=-1});e.addEventListener('focusin',function(){wahl=i});e.addEventListener('focusout',function(){wahl=-1});e.addEventListener('pointerdown',function(){wahl=i})});
-    function ankunft(i){H3.forEach(function(e,j){e.classList.toggle('post-da',i===j)});if(i<0)return;var w=el('i','puff',H3[i]);w.style.left=(K[i].x-H3[i].getBoundingClientRect().left)+'px';w.addEventListener('animationend',function(){w.remove()})}
+    function ankunft(i){H3.forEach(function(e,j){e.classList.toggle('post-da',i===j)});if(i<0)return;var w=el('i','puff',H3[i]);w.style.left=(K[i].x-H3[i].getBoundingClientRect().left)+'px';w.style.top=(K[i].y-H3[i].getBoundingClientRect().top-scrollY-34)+'px';w.addEventListener('animationend',function(){w.remove()})}
     var uhr;addEventListener('resize',function(){clearTimeout(uhr);uhr=setTimeout(function(){mess();p=qs=null;qv=0},200)});
     var m=baustein(haeuser,function(dt,t){
       if(t<.9)return;if(!K.length)mess();
@@ -188,8 +188,8 @@
       var k=bahn?22:4.6;vx+=(k*k*(z[0]-p[0])-2*k*vx)*dt;vy+=(k*k*(z[1]-p[1])-2*k*vy)*dt;p[0]+=vx*dt;p[1]+=vy*dt;
       var tief=-1;K.forEach(function(c,j){if(Math.abs(p[0]-c.x)<30&&p[1]>c.y-24&&p[1]<c.y+c.dach*1.2){g=1-.62*weich(c.y-24,c.y+8,p[1]);if(p[1]>c.y+14)tief=j}});
       if(tief!==drin&&(tief<0||wartet>0)){drin=tief;ankunft(drin)}
-      A.da(p[1]<ende1+50);B.da(p[1]>o2-50&&tief<0);
-      if(p[1]<ende1+80)A.setze(p[0],p[1]-o1,t,dt,g);if(p[1]>o2-80)B.setze(p[0],p[1]-o2,t,dt,g);
+      A.da(p[1]<ende1+50);B.da(p[1]>o3-50&&tief<0);
+      if(p[1]<ende1+80)A.setze(p[0],p[1]-o1,t,dt,g);if(p[1]>o3-80)B.setze(p[0]-bx,p[1]-o2,t,dt,g);
     },0,'0px 0px 130% 0px');m.sicht=function(d){if(d)mess()};
   })();
 
@@ -223,12 +223,6 @@
       if(u>=1&&t-t0>3.4){m.fertig=true;B.bahn.remove()}
     },0,'0px 0px -12% 0px');
   })();
-
-  /* ---- Die drei Häuser auf Geräten ohne Maus: Die Tür geht einmal beim Hineinscrollen auf und bei jedem Antippen ---- */
-  if(haeuser&&!matchMedia('(hover:hover) and (pointer:fine)').matches)$$('.haus',haeuser).forEach(function(e){
-    var uhr;function wach(){if(H.classList.contains('still'))return;clearTimeout(uhr);e.classList.add('wach');uhr=setTimeout(function(){e.classList.remove('wach')},5000)}
-    var io=new IntersectionObserver(function(x){if(x[x.length-1].isIntersecting){io.disconnect();setTimeout(wach,250)}},{threshold:1,rootMargin:'0px 0px -16% 0px'});io.observe($('.haustuer',e));e.addEventListener('pointerdown',wach);
-  });
 
   /* ---- Himmel über dem Planetarium: funkelnde Sterne, Sternbilder Linie für Linie, selten eine Sternschnuppe ---- */
   var himmel=$('.sterne');
