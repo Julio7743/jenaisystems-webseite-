@@ -27,7 +27,7 @@
       "hinweis": "Der genaue Festpreis steht nach dem kostenlosen Erstgespräch schriftlich im Angebot"
     },
     {
-      "name": "Paket „Rundum betreut“ (empfohlen)",
+      "name": "Paket „Rundum betreut“",
       "beschreibung": "Hosting, Updates und Sicherheit; kleine Änderungen jederzeit per Nachricht; 2 Beiträge pro Monat auf dem Google-Profil; Antworten auf Bewertungen, vorbereitet zur Freigabe; kurzer Monatsbericht in verständlicher Sprache",
       "preis": "ab {{preis:rundum_betreut}} pro Monat",
       "hinweis": "monatlich kündbar"
@@ -230,7 +230,7 @@
     },
     {
       "frage": "Kann ich den KI-Assistenten hier ausprobieren?",
-      "antwort": "Ja. Dieser Chat ist selbst ein Beispiel. Über „Demo“ im Chatfenster oder im Abschnitt „Demo“ auf der Startseite können Sie zu einer erfundenen Beispiel-Bäckerei wechseln. Dort gibt es auch eine Telefon-Demo als Text-Simulation; der Telefonassistent ist noch in Entwicklung."
+      "antwort": "Ja. Dieser Chat ist selbst ein Beispiel. Über „Demo“ im Chatfenster oder auf der Startseite im Abschnitt „Erreichbar bleiben“ können Sie zu einer erfundenen Beispiel-Bäckerei wechseln. Dort gibt es auch eine Telefon-Demo als Text-Simulation; der Telefonassistent ist noch in Entwicklung."
     },
     {
       "frage": "Garantieren Sie Platz 1 bei Google?",

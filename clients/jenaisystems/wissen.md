@@ -16,7 +16,7 @@
 
 ## Leistungen und Produkte
 - Paket „Website Start“: Website mit 1–5 Seiten, fürs Handy optimiert; Texte und Bildbearbeitung inklusive; Google-Unternehmensprofil einrichten oder überarbeiten; grundlegende Suchmaschinenoptimierung; Kontaktformular und Einbindung der Rechtstexte des Kunden | Preis: ab 490 € einmalig | Hinweis: Der genaue Festpreis steht nach dem kostenlosen Erstgespräch schriftlich im Angebot
-- Paket „Rundum betreut“ (empfohlen): Hosting, Updates und Sicherheit; kleine Änderungen jederzeit per Nachricht; 2 Beiträge pro Monat auf dem Google-Profil; Antworten auf Bewertungen, vorbereitet zur Freigabe; kurzer Monatsbericht in verständlicher Sprache | Preis: ab 69 € pro Monat | Hinweis: monatlich kündbar
+- Paket „Rundum betreut“: Hosting, Updates und Sicherheit; kleine Änderungen jederzeit per Nachricht; 2 Beiträge pro Monat auf dem Google-Profil; Antworten auf Bewertungen, vorbereitet zur Freigabe; kurzer Monatsbericht in verständlicher Sprache | Preis: ab 69 € pro Monat | Hinweis: monatlich kündbar
 - Paket „Sichtbar wachsen“: Für Betriebe, die aktiv neue Kundschaft gewinnen möchten: alles aus „Rundum betreut“; Google Ads oder Instagram-/Facebook-Werbung betreut; 4 Social-Media-Beiträge pro Monat; laufende Suchmaschinenoptimierung; KI-Assistent für die Website inklusive | Preis: ab 199 € pro Monat | Hinweis: zzgl. Werbebudget, monatlich kündbar
 - Websites: Schnell, gut lesbar auf dem Handy und modern gestaltet, mit klaren Texten und einem Knopf zum direkten Anrufen, Schreiben oder Buchen. Neu erstellt oder die alte Seite überarbeitet. Barrierearm und ohne unnötige Tracker. | Preis: nicht hinterlegt (auf Kontakt verweisen) | Hinweis: siehe Paket „Website Start“
 - KI-Check: Der Einstieg für Unternehmen: Wir sehen uns bis zu drei Abläufe an und liefern eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten | Preis: 490 € einmalig | Hinweis: Anrechnung: Die 490 € werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.
@@ -71,7 +71,7 @@
 - Frage: Was genau macht der KI-Assistent?
   Antwort: Er beantwortet auf Ihrer Website häufige Fragen, zum Beispiel zu Öffnungszeiten, Leistungen oder Anfahrt, und leitet zur Buchung oder Anfrage weiter. Er nutzt nur die Informationen, die Sie freigeben, ist klar als KI gekennzeichnet und wird datenschutzfreundlich eingebunden.
 - Frage: Kann ich den KI-Assistenten hier ausprobieren?
-  Antwort: Ja. Dieser Chat ist selbst ein Beispiel. Über „Demo“ im Chatfenster oder im Abschnitt „Demo“ auf der Startseite können Sie zu einer erfundenen Beispiel-Bäckerei wechseln. Dort gibt es auch eine Telefon-Demo als Text-Simulation; der Telefonassistent ist noch in Entwicklung.
+  Antwort: Ja. Dieser Chat ist selbst ein Beispiel. Über „Demo“ im Chatfenster oder auf der Startseite im Abschnitt „Erreichbar bleiben“ können Sie zu einer erfundenen Beispiel-Bäckerei wechseln. Dort gibt es auch eine Telefon-Demo als Text-Simulation; der Telefonassistent ist noch in Entwicklung.
 - Frage: Garantieren Sie Platz 1 bei Google?
   Antwort: Nein – und seien Sie vorsichtig bei Anbietern, die das versprechen. JenAiSystems sorgt dafür, dass Ihr Google-Profil und Ihre Website die wichtigen Voraussetzungen erfüllen, und zeigt Ihnen jeden Monat, wie sich Aufrufe und Anfragen entwickeln.
 - Frage: Schreiben Sie auch Impressum und Datenschutzerklärung?

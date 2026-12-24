@@ -54,18 +54,24 @@
 
   function Bild(canvas,held){
     var g=canvas.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'low-power'});if(!g)return null;
-    function sh(t,s){var x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw g.getShaderInfoLog(x);return x}
-    var P=g.createProgram();try{g.attachShader(P,sh(g.VERTEX_SHADER,VS));g.attachShader(P,sh(g.FRAGMENT_SHADER,held?FSH:FS))}catch(e){return null}
-    g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return null;g.useProgram(P);
+    // Die Grafikkarte übersetzt die Schattierer nebenher. Erst nachfragen, wenn sie fertig ist, sonst steht die Seite so lange still.
+    var P=g.createProgram(),U={},neben=g.getExtension('KHR_parallel_shader_compile');
+    [[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,held?FSH:FS]].forEach(function(q){var x=g.createShader(q[0]);g.shaderSource(x,q[1]);g.compileShader(x);g.attachShader(P,x)});
+    g.bindAttribLocation(P,0,'p');g.linkProgram(P);
+    var da=new Promise(function(ja){(function frag(){if(neben&&!g.isContextLost()&&!g.getProgramParameter(P,neben.COMPLETION_STATUS_KHR))return setTimeout(frag,12);var gut=!!g.getProgramParameter(P,g.LINK_STATUS);if(gut)richte();ja(gut)})()});
+    function richte(){
+      g.useProgram(P);
+      ['O','T','C','V','K','Q','S','A','B','M','Z','a','E','D','L','W','R','N','F','hz','sl','ka','kb','h0','h1','h2','so','ti','zr','zt','lt','fo','wa','fe','fw','pf'].forEach(function(n){U[n]=g.getUniformLocation(P,n)});g.uniform1i(U.A,0);g.uniform1i(U.B,1);g.uniform1i(U.T,2);
+      if(held)['G0','G1','MA','MB','SN'].forEach(function(n,i){g.uniform1i(g.getUniformLocation(P,n),4+i)});
+    }
     var nx=200,ny=124,v=new Float32Array((nx+1)*(ny+1)*2),ix=new Uint16Array(nx*ny*6),i=0,x,y;
     for(y=0;y<=ny;y++)for(x=0;x<=nx;x++){v[i++]=x/nx;v[i++]=y/ny}
     for(i=0,y=0;y<ny;y++)for(x=0;x<nx;x++){var k=y*(nx+1)+x;ix[i++]=k;ix[i++]=k+1;ix[i++]=k+nx+1;ix[i++]=k+1;ix[i++]=k+nx+2;ix[i++]=k+nx+1}
     g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,v,g.STATIC_DRAW);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,ix,g.STATIC_DRAW);
-    g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'p');g.vertexAttribPointer(g.getAttribLocation(P,'p'),2,g.FLOAT,false,0,0);
+    g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
     g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
-    var U={};['O','T','C','V','K','Q','S','A','B','M','Z','a','E','D','L','W','R','N','F','hz','sl','ka','kb','h0','h1','h2','so','ti','zr','zt','lt','fo','wa','fe','fw','pf'].forEach(function(n){U[n]=g.getUniformLocation(P,n)});g.uniform1i(U.A,0);g.uniform1i(U.B,1);g.uniform1i(U.T,2);
-    if(held){var leer=g.createTexture();g.bindTexture(g.TEXTURE_2D,leer);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4));['G0','G1','MA','MB','SN'].forEach(function(n,i){g.uniform1i(g.getUniformLocation(P,n),4+i);g.activeTexture(g.TEXTURE4+i);g.bindTexture(g.TEXTURE_2D,leer)})}
-    return{g:g,U:U,n:ix.length,verloren:function(){return g.isContextLost()},
+    if(held){var leer=g.createTexture();g.bindTexture(g.TEXTURE_2D,leer);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4));for(i=0;i<5;i++){g.activeTexture(g.TEXTURE4+i);g.bindTexture(g.TEXTURE_2D,leer)}}
+    return{g:g,U:U,da:da,n:ix.length,verloren:function(){return g.isContextLost()},
       textur:function(b){var t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,b);
         g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);return t},
       an:function(n,t){g.activeTexture(g.TEXTURE0+n);g.bindTexture(g.TEXTURE_2D,t)},
@@ -76,6 +82,8 @@
       zeichne:function(){g.drawElements(g.TRIANGLES,ix.length,g.UNSIGNED_SHORT,0)}}
   }
   function lade(src){return fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return createImageBitmap(b,{colorSpaceConversion:'none'})})}
+  // Bilder einzeln an die Grafikkarte geben, je Bildwechsel eines. Im verdeckten Tab gibt es keinen Bildwechsel, dann geht es nach kurzer Zeit weiter.
+  function nacheinander(b,l){var r=[];return l.reduce(function(v,x,i){return v.then(function(){if(!x)return;r[i]=b.textur(x);return new Promise(function(f){var u=setTimeout(f,60);requestAnimationFrame(function(){clearTimeout(u);f()})})})},Promise.resolve()).then(function(){return r})}
   function quelle(i){if(i.loading==='lazy')i.loading='eager';return i.currentSrc?Promise.resolve(i.currentSrc):i.decode().then(function(){return i.currentSrc})}
 
   /* Kopfbild: Die Lichter gehen an. Tageszeit und Schnee entstehen in derselben Szene:
@@ -102,7 +110,7 @@
     function start(){
       var p=hoch.matches,s=szene(p),d=s.lage,z=s.zeit,t=zeitZiel,k=Math.floor(Math.round(klemm(t/.74,0,1)*230)/30),nichts=Promise.resolve();
       // Alles, was das erste Bild zur aktuellen Tageszeit braucht, kommt vor dem ersten Strich
-      return Promise.all([quelle(hell).then(lade),quelle(dunkel).then(lade),lade(s.karte),winter?lade(s.schnee):nichts,t!==ABEND?lade(z+'0.avif'):nichts,t<.74?lade(z+'1.avif'):nichts,t<.74?lade(z+'-s'+k+'.avif'):nichts]).then(function(y){var x=y.slice(0,3),m=[];if(y[6])m[k]=b.textur(y[6]);return{sn:y[3]&&b.textur(y[3]),g0:y[4]&&b.textur(y[4]),g1:y[5]&&b.textur(y[5]),s:s,t:x.map(b.textur),b0:y[4],b1:y[5],av:x[0].width/x[0].height,v:[-2*d[0],-2*d[1]*(x[0].width>x[0].height?x[0].width/x[0].height:1)],k:d[2],q:[1/d[3]-1/d[4],1/d[4]],pos:[d[5],d[6]],p:p,b:x[0],d:x[1],m:m,tag:null}});
+      return Promise.all([quelle(hell).then(lade),quelle(dunkel).then(lade),lade(s.karte),winter?lade(s.schnee):nichts,t!==ABEND?lade(z+'0.avif'):nichts,t<.74?lade(z+'1.avif'):nichts,t<.74?lade(z+'-s'+k+'.avif'):nichts]).then(function(y){return nacheinander(b,y).then(function(q){var x=y.slice(0,3),m=[];if(q[6])m[k]=q[6];return{sn:q[3],g0:q[4],g1:q[5],s:s,t:q.slice(0,3),b0:y[4],b1:y[5],av:x[0].width/x[0].height,v:[-2*d[0],-2*d[1]*(x[0].width>x[0].height?x[0].width/x[0].height:1)],k:d[2],q:[1/d[3]-1/d[4],1/d[4]],pos:[d[5],d[6]],p:p,b:x[0],d:x[1],m:m,tag:null}})});
     }
     /* ---- Tageszeit ---- */
     // [Zeitpunkt, Himmel oben, Mitte, Horizont, Sonnenfarbe]
@@ -169,7 +177,8 @@
     // Wer Bewegung reduziert hat, sieht das Standbild. Erst wenn er selbst etwas verstellt, wird die Szene lebendig, ohne Eigenbewegung.
     function wecke(){
       if(laedt)return laedt;if(!anfang())return laedt=Promise.resolve();g=b.g;U=b.U;b.s=[1,1];b.o=[0,0];
-      return laedt=start().then(function(x){if(!b||(fertig&&!ruhig))return;fertig=true;clearTimeout(not);B=x;H.classList.add(ruhig?'wach':'faengt-an');los();
+      var st=start();st.catch(function(){});
+      return laedt=b.da.then(function(gut){if(!gut){fertig=true;ende()}return st}).then(function(x){if(!b||(fertig&&!ruhig))return;fertig=true;clearTimeout(not);B=x;H.classList.add(ruhig?'wach':'faengt-an');los();
         new IntersectionObserver(function(e){sicht=e[0].isIntersecting;stand();los()}).observe(held);
         addEventListener('resize',function(){if(!b)return;if(hoch.matches!==B.p){var alt=B;start().then(function(n){alt.t.concat(alt.m,[alt.g0,alt.g1,alt.sn]).forEach(function(t){t&&g.deleteTexture(t)});B=n;if(stadt.neu)stadt.neu();los()})}else los()});
         if(!ruhig)beginne()});
@@ -206,17 +215,21 @@
   /* Kamerafahrt durch die Gasse bis vor das Firmenhaus. Zwischen den gerenderten Standorten rechnet die Grafikkarte die Bewegung aus den Tiefenkarten. */
   var fahrt=$('.fahrt');
   if(fahrt&&!ruhig)(function(){
-    var c=$('.f-licht',fahrt),b=c&&Bild(c);if(!b)return;
-    var klebt=$('.f-klebt',fahrt),titel=$('.f-titel',fahrt),ui=$('.haus-ui',fahrt),g=b.g,U=b.U,hoch=matchMedia('(max-aspect-ratio: 4/5)'),W=JSON.parse(c.dataset.weg),S=[],p=0,z=0,laeuft=false,sicht=false,geladen=false,av=1.6,ruhe=0,gescrollt=0;
+    var c=$('.f-licht',fahrt),b,g,U;if(!c)return;
+    var klebt=$('.f-klebt',fahrt),titel=$('.f-titel',fahrt),ui=$('.haus-ui',fahrt),hoch=matchMedia('(max-aspect-ratio: 4/5)'),W=JSON.parse(c.dataset.weg),S=[],p=0,z=0,laeuft=false,sicht=false,geladen=false,bereit=false,av=1.6,ruhe=0,gescrollt=0;
     fahrt.classList.add('faehrt');
+    // Die zweite Zeichenfläche entsteht erst, wenn das Kopfbild fertig ist oder jemand in die Nähe scrollt. Beides zugleich ließe den Start stocken.
+    function weg(){fahrt.classList.remove('faehrt');c.remove()}
+    function bau(){if(b!==undefined)return b;b=Bild(c);if(!b){weg();return b}g=b.g;U=b.U;b.da.then(function(gut){if(gut){bereit=true;los()}else weg()});return b}
+    setTimeout(function(){(window.requestIdleCallback||setTimeout)(bau)},4600);
     function laden(){
-      if(geladen)return;geladen=true;var art=hoch.matches?'p':'';S=[];
+      if(geladen||!bau())return;geladen=true;var art=hoch.matches?'p':'';S=[];
       var folge=[0,W.length-1];for(var i=1;i<W.length-1;i++)folge.push(i);
       folge.reduce(function(v,i){return v.then(function(){return Promise.all([lade(c.dataset.pfad+art+i+'.avif'),lade(c.dataset.pfad+art+i+'-t.avif')]).then(function(x){if((hoch.matches?'p':'')!==art)return;av=x[0].width/x[0].height;S[i]=x.map(b.textur);H.classList.add('fahrt-da');los()})})},Promise.resolve()).catch(function(){})
     }
     function lage(){var w=$('.f-weg',fahrt).offsetHeight;return klemm(-fahrt.getBoundingClientRect().top/(w*(innerWidth>900?.72:.78)),0,1)}
     function male(){
-      laeuft=false;if(b.verloren()){fahrt.classList.remove('faehrt');c.remove();return}
+      laeuft=false;if(b.verloren())return weg();
       z=lage();p+=(z-p)*.16;if(Math.abs(z-p)<.0004)p=z;
       var e=p*p*(3-2*p)*.35+p*.65,n=W.length-1,y0=W[0][0],y1=W[n][0],y=y0+(y1-y0)*(1-Math.pow(1-e,1.35)),i=0;while(i<n-1&&W[i+1][0]<=y)i++;
       // Steht der Finger still, gleitet die Kamera an den nächsten gerenderten Standort. Dort ist das Bild gestochen scharf.
@@ -237,7 +250,7 @@
     function heran(){var r=$('input:checked+.zi',ui),t='',k=.05;if(r&&ui.classList.contains('auf')){var x=0,y=0,e=r;while(e&&e!==ui){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}x+=r.offsetWidth/2;y+=r.offsetHeight/2;t='translate('+(-x*k).toFixed(1)+'px,'+(-y*k).toFixed(1)+'px) scale('+(1+k)+')'}
       [c,ui].forEach(function(e){e.classList.add('ran');e.style.transform=t})}
     ui.addEventListener('change',heran);fahrt.addEventListener('zimmer',heran);
-    function los(){if(!laeuft&&sicht){laeuft=true;requestAnimationFrame(male)}}
+    function los(){if(!laeuft&&sicht&&bereit){laeuft=true;requestAnimationFrame(male)}}
     new IntersectionObserver(function(e){if(e[0].isIntersecting)laden()},{rootMargin:'120% 0px'}).observe(fahrt);
     new IntersectionObserver(function(e){sicht=e[0].isIntersecting;if(sicht&&!laeuft){p=lage();los()}}).observe(fahrt);
     addEventListener('scroll',function(){gescrollt=performance.now();los()},{passive:true});addEventListener('resize',function(){var a=hoch.matches;if(a!==fahrt.p){fahrt.p=a;geladen=false;S.forEach(function(s){s&&s.forEach(function(t){g.deleteTexture(t)})});S=[];if(sicht)laden()}los()});fahrt.p=hoch.matches;

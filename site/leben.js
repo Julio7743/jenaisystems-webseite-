@@ -88,7 +88,7 @@
       j:[[1,[2,1.5],1,0],[3,4,3,0,3,4,3,0],[1,[2,.6],3,4,3,[2,.4],1,0]],
       v:[[1,2,1,0,3,4,3,0,1,2,1,0],[3,4,3,0,3,4,3,0]],
       k:[[[6,.16],0],[[6,.14],[0,.18],[6,.14],0],[[1,1.8],0],[[2,1.6],0],[[3,.9],0],[5,[4,.5],5,4,5,4,5,0,[6,.16],0]]},HAEUFIG=['f','f','b','b','c','c','j','j','v','k','k','k'];
-    var c2=el('canvas'),x2=c2.getContext('2d'),steht={},spielt={},naechste=.9,letzte='',nr=0;
+    var c2=el('canvas'),x2=c2.getContext('2d',{willReadFrequently:true}),steht={},spielt={},naechste=.9,letzte='',nr=0;
     function bogen(n){if(T[n]===undefined){T[n]=null;var q=nr;lade('gesten-'+(P?'hoch':'quer')+'-'+n).then(function(b){if(q===nr)T[n]=b}).catch(function(){})}return T[n]}
     function zeig(n,i){
       var B=S.szene(),l=F&&F[n];if(!l||steht[n]===i)return;steht[n]=i;var nacht=S.zeit()>.79;

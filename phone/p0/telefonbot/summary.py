@@ -3,6 +3,7 @@ In P0 wird nichts versendet: Die Texte werden nur erzeugt (und auf Wunsch in ein
 """
 import datetime as dt
 import json
+import textwrap
 import uuid
 
 from .extract import vorlesen
@@ -64,7 +65,7 @@ def email_text(bot, start: dt.datetime = None) -> str:
     if nummer:
         rueckruf = vorlesen(nummer) + (" (bestätigt)" if a["rueckruf_bestaetigt"] else
                                        " (Anrufernummer, nicht bestätigt)" if not a["rueckruf"] else " (nicht bestätigt)")
-    betreff = f"[Telefon] {DR[a['dringlichkeit']].split(' ')[0]} – {(a['anliegen'] or 'Anruf ohne Anliegen')[:50]} – {a['name'] or 'ohne Namen'}"
+    betreff = f"[Telefon] {DR[a['dringlichkeit']].split(' ')[0]} – {textwrap.shorten(a['anliegen'] or 'Anruf ohne Anliegen', 52, placeholder=' …')} – {a['name'] or 'ohne Namen'}"
     dauer = int(bot.log[-1][2]) if bot.log else 0
     tage = bot.c["transkript_aufbewahrung_tage"]
     z = [f"Betreff: {betreff}", "",
