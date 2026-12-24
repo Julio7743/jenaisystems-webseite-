@@ -25,6 +25,15 @@ Kopfbild, Tageszeiten, Schnee und Planetarium kommen aus `runde5.py` und `kuppel
     python teile5.py l5 l5p                                             # Winken und Katze im Kopfbild
     python ex_kuppel.py rundum projektor publikum
 
+Die sechs Räume im Abschnitt „So arbeiten wir“ kommen aus `runde9.py`:
+
+    ./kette9.sh runde9:beratung runde9:gestaltung …                     # Standbilder an und aus, mit FILM=1 je 36 Einzelbilder
+    python raeume.py && python filme.py w-beratung w-gestaltung …       # nach site/img/welt/
+
+Das Kopfbild lädt zuerst ein fertiges Bild zur Uhrzeit des Besuchers (`held-<zeit>[-aus][-schnee]-<größe>.avif`). `backen.mjs` nimmt es aus der laufenden Szene auf (Vorschau auf Port 8787, `PW` zeigt auf den Ordner mit `playwright-core`), `ausgeben.py` schreibt die Dateien. Nach jeder Änderung an `welt.js`, `start.js` oder den Bildern des Kopfbilds neu ausführen:
+
+    node backen.mjs quer && python ausgeben.py quer ../site/img/welt     # danach dasselbe mit hoch
+
 Die Schattenmasken (`sonne`, `sonnep`, Ausgabe mit `ex5.py schatten`) ändern sich nur, wenn sich Häuser verschieben.
 
 Das Schild am Laden (`schild6` in `lib.py`) sagt „Willkommen“ und nennt keinen Betrieb. Die Schriftdatei `out/schild.ttf` entsteht aus der Schrift der Website:

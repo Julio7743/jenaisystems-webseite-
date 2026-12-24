@@ -27,7 +27,7 @@ def platz(portrait=False):
     figur(4.3,-47,0,2.5,'#c4552f',N2,'#b06a2a',0,'geh',frisur='dutt',s=1.1); figur(3.5,-46.6,0,2.4,'#d9c49a',N2,'#3a2519',1,'steh',s=.8); figur(-4.6,-59,0,.5,N3,N1,'#17100c',2,'geh',frisur='locken',s=1.1); rad(b-1.1,-53.4,0,1.4)
     for x,y in((-6.4,-3),(7.2,-3),(12.5,-6),(-10,-9)): laterne(x,y,e=130)
     baum(8.2,-1.2,s=1.2,rnd=3); baum(-7.9,-1.4,s=1.05,rnd=9); baum(13.4,-2.2,s=1.1,rnd=12); rad(-3.9,-.75,.1); 
-    jx,jy=(-1.0,-8.6) if portrait else (-.5,-4.9); figur(jx,jy,0,.05,pose='wink',s=1.2,**JU); licht(jx+.6,jy-4.1,3.2,110,'#ffc48a',r=.6); katze(jx+1.7,jy+.4,0,-.4,s=1.25); figur(9.6,-4.6,0,-.9,TE,N2,'#6b3a1e',3,'halt',frisur='lang',s=1.15)
+    jx,jy=(-1.0,-8.6) if portrait else (-.5,-4.9); figur(jx,jy,0,.05,pose='wink',s=1.15,**PD); figur(jx-1.1,jy+.3,0,.4,pose='halt',s=1.18,**PB); figur(jx+1.1,jy+.3,0,-.4,pose='steh',s=1.15,**PC); licht(jx+.6,jy-4.1,3.2,110,'#ffc48a',r=.6); katze(jx+2.1,jy+.4,0,-.4,s=1.25); figur(9.6,-4.6,0,-.9,TE,N2,'#6b3a1e',3,'halt',frisur='lang',s=1.15)
 WEG=[(-86,4.2),(-79,4.3),(-72,4.45),(-65,4.65),(-58,4.9),(-52,5.2),(-46,5.6),(-40.5,6.0),(-36,6.35),(-32,6.65),(-28,6.9)]
 if q[:4]=='gang':  # gang0..gang6, gangp0..gangp6
     p=q[4]=='p'; w=abend(.5,3600,.30); platz(p)
@@ -63,7 +63,7 @@ if q in('laden','ladenp'):
     w=abend(1.3,7000,.6); boden(); berge(); strasse(-26,26,-22,0); laden(0,0); haus(-6.2,.6,5,5.4,2.6,FAR[1],DA[2],rnd=7); haus(5.6,.8,4.2,4.9,2.5,FAR[0],DA[0],rnd=3,fach=True); haus(10.6,.6,4.8,5.6,2.8,FAR[4],DA[1],rnd=9); haus(-11.8,1,5,5,2.8,FAR[3],DA[3],rnd=10); haus(15.8,.8,4.8,5,2.8,FAR[5],DA[2],rnd=15)
     planetarium(-15.5,12,.8); kirche(8.5,20,s=.8)
     for i,x in enumerate((-9,-3,3,14,20)): haus(x,15,4.8,6,3.2,FAR[(i+3)%6],DA[i%4],rnd=70+i)
-    laterne(-3.5,-1.4,e=120); laterne(7.9,-1.4,e=110); rad(4.4,-.75,.1,.05); figur(1.15,-4.6,0,-.18,pose='wink',s=1.12,**JU); licht(.2,-8,2.9,110,'#ffc48a',r=.6); katze(-.1,-4.2,0,.35,s=1.15); figur(-2.6,-1.5,.1,.9,TE,N2,'#6b3a1e',3,'halt',frisur='lang',s=1.02); baum(-4.9,-1.0,s=1.0,rnd=2); baum(9.4,-.9,s=1.15,rnd=5)
+    laterne(-3.5,-1.4,e=120); laterne(7.9,-1.4,e=110); rad(4.4,-.75,.1,.05); figur(1.15,-4.6,0,-.18,pose='wink',s=1.08,**PB); figur(2.42,-4.2,0,-.45,pose='halt',s=1.06,**PD); licht(.2,-8,2.9,110,'#ffc48a',r=.6); katze(-.1,-4.2,0,.35,s=1.15); figur(-2.6,-1.5,.1,.9,TE,N2,'#6b3a1e',3,'halt',frisur='lang',s=1.02); baum(-4.9,-1.0,s=1.0,rnd=2); baum(9.4,-.9,s=1.15,rnd=5)
     if q=='laden': kamera((-3.4,-16.5,2.5),(-3.4,0,2.5),46,(.17,.095),dof=14.2,blende=1.0); paket(q,F(2200),F(1500),S,w,.5,near=6,far=130,was='lit tiefe')
     else: kamera((-1.2,-15,2.4),(-1.2,0,2.4),50,(.1,.14),dof=12.6,blende=1.0); paket(q,F(1080),F(1240),S,w,.5,near=6,far=130,was='lit tiefe')
 if q in('stern','sternp'):
@@ -73,7 +73,7 @@ if q in('stern','sternp'):
     for i,(x,y) in enumerate(((-10,-1),(-13.5,2),(-17,-1),(-21,1),(10,-1),(13.2,2),(17,-1),(21.5,1),(-26,-2),(26,-2),(-8.2,6),(8.4,6))): baum(x,y,s=1.25+.25*(i%3),rnd=30+i)
     with grp(24.5,20,0,0,.8): jentower(0,0,19,3.0)
     box(0,-9,-.12,90,13,.13,mat('#33573f',.95,bump=.7),0); box(0,-8,-.02,5.6,11,.06,mat('#a39a86',.85,bump=.4),.02)
-    figur(1.5,-5.2,.05,.5,pose='zeig',s=1.3,**JU); figur(-.6,-5.0,.05,2.6,BR,N2,'#241711',1,'steh',s=1.2); figur(-1.7,-5.1,.05,2.9,'#d9c49a',N2,'#6b3a1e',3,'steh',s=.85,frisur='dutt'); katze(2.7,-5.3,0,2.6,s=1.4); box(6.2,-4.2,.42,2.2,.5,.08,mat(HD,.7),.02); [box(6.2+a*.8,-4.2,0,.1,.4,.42,mat(N1,.5),.01) for a in(-1,1)]
+    figur(1.5,-5.2,.05,.5,pose='zeig',s=1.25,**PB); figur(-.6,-5.0,.05,2.6,BR,N2,'#241711',1,'steh',s=1.2); figur(-1.7,-5.1,.05,2.9,'#d9c49a',N2,'#6b3a1e',3,'steh',s=.85,frisur='dutt'); katze(2.7,-5.3,0,2.6,s=1.4); box(6.2,-4.2,.42,2.2,.5,.08,mat(HD,.7),.02); [box(6.2+a*.8,-4.2,0,.1,.4,.42,mat(N1,.5),.01) for a in(-1,1)]
     if p: gerade(0,-40,3.6,66,.36); paket(q,F(900),F(1500),S,w,.62,near=12,far=140,was='lit tiefe')
     else: gerade(0,-46,3.6,42,.19); paket(q,F(2400),F(1400),S,w,.62,near=12,far=140,was='lit tiefe')
 if q in('morgen','morgenp'):
@@ -143,7 +143,7 @@ if q in('morgen','morgenp'):
             for i in range(n): b.faces.new((g[j][i],g[j][i+1],g[j+1][i+1],g[j+1][i]))
     obj(meshf(hang),mat('#6fa054',.95,bump=.9,scale=9),smooth=True)
     X0=-6.6 if not p else -5.2
-    figur(X0,-6.2,1.75,.12,pose='wink',s=1.25,**JU); katze(X0+1.5,-6.0,1.72,-.35,s=1.3)
+    figur(X0,-6.2,1.75,.12,pose='wink',s=1.2,**PD); figur(X0+1.05,-5.9,1.75,-.3,pose='steh',s=1.22,**PE); figur(X0-2.3,-5.55,1.68,.3,pose='sitz',s=1.2,**PA); katze(X0+2.2,-6.0,1.7,-.35,s=1.3)
     box(X0-2.6,-5.6,2.15,2.4,.6,.1,mat(HD,.7),.03); [box(X0-2.6+a*.9,-5.6,1.5,.12,.5,.68,mat(HD,.7),.02) for a in(-1,1)]; box(X0-2.6,-5.3,2.5,2.4,.08,.4,mat(HD,.7),.03)
     for i in range(130):
         x=R.uniform(-13,13); y=R.uniform(-9,-4.0); h=1.9-.012*(x+5)**2*.55-max(0,(y+3))**1.7*.16
@@ -157,31 +157,31 @@ def klein_szene(w_=2.6):
 if q in('tisch','s1','s2','s3','s4'):
     W=2.6 if q=='tisch' else 2.1; w=klein_szene(W)
     if q=='tisch':
-        tisch(0,-.35,0,2.3,.9,.8,HO); laptop(.1,-.42,.8,pi); figur(.05,.45,0,0,pose='tippsitz',s=1.1,**JU); stuhl(.05,.5,0,0,TE); cyl(.85,-.5,.8,.07,.15,mat(BR,.4)); papier(-.75,-.4,.8,.2); papier(-.7,-.35,.812,-.1); box(-.95,-.15,.8,.34,.25,.065,mat(TE,.7),.01); box(-.93,-.15,.865,.3,.24,.06,mat(AM,.7),.01)
+        tisch(0,-.35,0,2.3,.9,.8,HO); laptop(.1,-.42,.8,pi); figur(.05,.45,0,0,pose='tippsitz',s=1.1,**PF); stuhl(.05,.5,0,0,TE); cyl(.85,-.5,.8,.07,.15,mat(BR,.4)); papier(-.75,-.4,.8,.2); papier(-.7,-.35,.812,-.1); box(-.95,-.15,.8,.34,.25,.065,mat(TE,.7),.01); box(-.93,-.15,.865,.3,.24,.06,mat(AM,.7),.01)
         with grp(1.0,-.1,.8): cyl(0,0,0,.1,.03,mat(AM,.3,metal=.8)); tube([(0,0,0),(.05,0,.35),(-.14,-.03,.52)],.016,mat(AM,.3,metal=.8)); kappe(-.18,-.04,.43,.14,mat(TE,.4),0,(1,1,.9))
         katze(-1.35,-1.1,0,.4,s=1.25); pflanze(1.75,.5,0,1.7); 
         with grp(-1.5,.95,0,.35): box(0,0,0,1.2,.35,1.35,mat(HD,.6),.02); [box(0,-.05,.08+i*.42,1.06,.3,.36,mat('#5b2f18',.7),0) for i in range(3)]; [box(-.42+i*.1,-.09,.1+j*.42,.075,.24,.22+.08*((i*7+j)%3)/2,mat((BR,AM,TE,CR,N3)[(i+j)%5],.7),.006) for i in range(8) for j in range(3) if (i+2*j)%6]
         with grp(-1.5,.95,1.35,.35): 
             jt=grp(.25,0,0,0,.05); jt.__enter__(); jentower(0,0,15,3); jt.__exit__()
     if q=='s1':
-        figur(-.62,0,0,.75,pose='zeig',s=1.1,**JU); figur(.75,.1,0,-.75,TE,N2,'#6b3a1e',3,'steh',s=1.08,frisur='lang'); tisch(.08,-.55,0,.8,.6,.62,HO); [cyl(.08+k*.2,-.55,.62,.06,.12,mat(c,.4)) for k,c in((-1,BR),(1,AM))]; pflanze(-1.45,.5,0,1.4)
+        figur(-.62,0,0,.75,pose='zeig',s=1.1,**PE); figur(.75,.1,0,-.75,TE,N2,'#6b3a1e',3,'steh',s=1.08,frisur='lang'); tisch(.08,-.55,0,.8,.6,.62,HO); [cyl(.08+k*.2,-.55,.62,.06,.12,mat(c,.4)) for k,c in((-1,BR),(1,AM))]; pflanze(-1.45,.5,0,1.4)
     if q=='s2':
         with grp(.45,.45,0,-.12):
             tafel(0,0,.75,1.7,1.15); [box(k*.7,.05,0,.06,.06,1.9,mat(HD,.7),.01) for k in(-1,1)]
             for i,c in enumerate((TE,TE,AM)): haken(-.6,-.08,1.7-i*.3,.085,c); strich(-.4,-.07,1.7-i*.3,(.9,.7,.8)[i],'#8b8069',.022)
-        figur(-.95,-.1,0,.3,pose='zeig',s=1.1,**JU); papier(1.3,-.6,.02,.4)
+        figur(-.95,-.1,0,.3,pose='zeig',s=1.1,**PC); figur(1.4,-.55,0,-.7,pose='halt',s=1.08,**PD)
     if q=='s3':
         with grp(.2,.35,0): # Seite entsteht aus Bausteinen
             box(0,.05,.1,2.0,.14,1.5,mat('#0f1c2e',.4),.05); box(0,-.04,.17,1.88,.03,1.36,mat('#fdf6e6',.6),.02); box(0,-.07,1.35,1.8,.04,.13,mat(TE,.5),.02); box(-.42,-.09,.72,.94,.07,.52,mat(AM,.5),.03); [box(.5,-.08,1.1-i*.17,(.62,.5,.56)[i],.05,.08,mat('#a79c85',.7),.02) for i in range(3)]; [box(-.62+i*.62,-.09,.25,.54,.07,.36,mat((BR,'#86bdb3',TE)[i],.5),.03) for i in range(2)]
             box(1.25,-.35,.62,.54,.1,.36,mat(TE,.5),.03,rot=.1); tube([(1.25,-.35,.98),(1.25,-.35,2.05)],.012,mat(N1)); k=mat(AM,.4,coat=.4); box(1.62,.1,0,.12,.12,2.2,k,.02); box(1.3,-.12,2.05,1.0,.09,.09,k,.02,rot=.6)
-        figur(-1.2,-.5,0,.55,pose='arbeit',s=1.05,**JU)
+        figur(-1.2,-.5,0,.55,pose='arbeit',s=1.05,**PB); figur(1.0,-1.0,0,-.5,pose='halt',s=1.02,**PE)
     if q=='s4':
         haus_=grp(.55,.2,0,0,.285); haus_.__enter__(); laden(0,0); haus_.__exit__()
-        figur(-1.0,-.35,0,.55,pose='arbeit',s=1.05,**JU); cyl(-.62,-.95,.92,.13,.24,mat(TE,.4,coat=.5)); tube([(-.5,-.97,.98),(-.3,-1.0,1.12)],.03,mat(TE,.4)); pflanze(-.18,-1.05,0,1.0)
+        figur(-1.0,-.35,0,.55,pose='arbeit',s=1.05,**PA); figur(1.55,-.95,0,-.5,pose='halt',s=1.02,**PC); cyl(-.62,-.95,.92,.13,.24,mat(TE,.4,coat=.5)); tube([(-.5,-.97,.98),(-.3,-1.0,1.12)],.03,mat(TE,.4)); pflanze(-.18,-1.05,0,1.0)
     kamera((-3.2,-10.5,4.7),(0,0,.86 if q!='tisch' else .85),80 if q!='tisch' else 70); paket(q,F(1100),F(900 if q!='tisch' else 1000),S,w,.1,was='lit')
-if q in('jwink','jzeig','jhalt'): # freigestellte Begleiterfigur
-    w=morgen() if q=='jwink' else abend(1,3000,.7); figur(0,0,0,.2 if q!='jzeig' else .35,pose=q[1:],s=1,**JU); licht(2,-4,3,180,'#ffc890',r=.5); kamera((0,-9,1.35),(0,0,1.02),128); paket(q,F(640),F(900),S,w,.35,was='lit')
+if q in('jwink','jzeig'): # freigestelltes Paar
+    w=morgen() if q=='jwink' else abend(1,3000,.7); figur(.26,0,0,.1 if q!='jzeig' else .3,pose=q[1:],s=.9,**(PD if q=='jwink' else PC)); figur(-.5,.25,0,.35,pose='halt',s=.93,**(PE if q=='jwink' else PA)); licht(2,-4,3,180,'#ffc890',r=.5); kamera((0,-9,1.35),(0,0,1.02),128); paket(q,F(640),F(900),S,w,.35,was='lit')
 if q=='werk':
-    w=abend(.8,5200,.5); boden(); firmenhaus(0,0); strasse(-14,14,-12,0); laterne(-6.6,-1.4,e=110); baum(7,-1,s=1.1,rnd=8); figur(-2,-2.6,0,.1,pose='wink',s=1.3,**JU); gerade(1.2,-44,6.4,82,.045); paket(q,F(1500),F(1300),S,w,.5,near=30,far=130,was='lit ton draht tiefe')
+    w=abend(.8,5200,.5); boden(); firmenhaus(0,0); strasse(-14,14,-12,0); laterne(-6.6,-1.4,e=110); baum(7,-1,s=1.1,rnd=8); figur(-2,-2.6,0,.1,pose='wink',s=1.25,**PD); figur(-3.15,-2.3,0,.4,pose='halt',s=1.28,**PB); gerade(1.2,-44,6.4,82,.045); paket(q,F(1500),F(1300),S,w,.5,near=30,far=130,was='lit ton draht tiefe')
 if q=='og':
     w=abend(); hero(); gerade(4.2,-62,4.2,59,.085); paket('og',F(1500),F(788),S,w,.55)

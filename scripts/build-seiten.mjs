@@ -47,11 +47,11 @@ const leistung = (name, datei, offers) => ({ '@context': 'https://schema.org', '
 const LD = {
   'index.html': {
     '@context': 'https://schema.org', ...anbieter,
-    description: 'Websites und Google-Profil für kleine Betriebe, KI-Einführung für Unternehmen. Ein-Personen-Firma aus Jena.',
+    description: 'Websites und Google-Profil für kleine Betriebe, KI-Einführung für Unternehmen. Aus Jena, online in Deutschland, Österreich und der Schweiz.',
     email: 'info@jenaisystems.com', telephone: '+49 157 34425980', image: `${BASIS}og.png`,
     address: { '@type': 'PostalAddress', addressLocality: 'Jena', addressRegion: 'Thüringen', addressCountry: 'DE' },
     areaServed: [{ '@type': 'City', name: 'Jena' }, { '@type': 'Country', name: 'Deutschland', identifier: 'DE' }, { '@type': 'Country', name: 'Österreich', identifier: 'AT' }, { '@type': 'Country', name: 'Schweiz', identifier: 'CH' }],
-    founder: { '@type': 'Person', name: 'Julian Köbele' }, knowsLanguage: 'de',
+    knowsLanguage: 'de',
     hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Angebote', itemListElement: [katalog('Website & Sichtbarkeit', WEB), katalog('KI für Unternehmen', KI)] },
   },
   'ki-fuer-unternehmen.html': leistung('KI für Unternehmen', K, KI),

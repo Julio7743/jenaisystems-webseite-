@@ -20,7 +20,7 @@ if q in('heldl','heldlp'): # Ausschnitte: Winken und Katze. Gleiche Kamera wie d
     a=dict(n=0); fi,ka=szene.figur,szene.katze
     ZU=[]
     def fig(*x,**k): 
-        if k.get('pose')=='wink' and k.get('bart'): ZU.append(('f',x,k)); return
+        if k.get('pose')=='wink' and k.get('s',1)>1.4: ZU.append(('f',x,k)); return
         fi(*x,**k)
     def kat(*x,**k): ZU.append(('k',x,k))
     szene.figur,szene.katze=fig,kat; hero(p); szene.figur,szene.katze=fi,ka
@@ -64,9 +64,9 @@ if q in('p1','p2','p3'):
         for k in(-1,1): tube([(1.3+x0+k*.27,-1.5,0),(1.3+x0+k*.23,-.25,3.55)],.04,mat(HO,.5)) # Leiter und neues Schild
         for i in range(9): u=(i+.6)/9.4; tube([(1.3+x0-.26,-1.5+1.25*u,3.55*u),(1.3+x0+.26,-1.5+1.25*u,3.55*u)],.03,mat(HO,.5))
         with grp(-.35+x0,-.2,3.02) as g: g.rotation_euler=(0,-.07,0); lib.schild6(0,0,0,2.75,.56)
-        figur(1.3+x0,-1.25,1.45,-.35,pose='zeigl',s=1.05,hand=(-.05,.05),**JU); laterne(3.6,-1.2,e=85); katze(2.75,-1.75,0,-.5,s=1.4); licht(1,-6,3.4,120,'#ffc48a',r=.7)
+        figur(1.3+x0,-1.25,1.45,-.35,pose='zeigl',s=1.05,hand=(-.05,.05),**PE); figur(2.05,-1.85,0,-.5,pose='halt',s=1.08,**PD); laterne(3.6,-1.2,e=85); katze(-3.9,-1.6,0,.5,s=1.4); licht(1,-6,3.4,120,'#ffc48a',r=.7)
     if q=='p2':
-        laden(-.6,0,.84); lib.schild6(-.6,-.2,2.655,2.9,.56); laterne(3.55,-1.2,e=85); figur(3.0,-1.75,0,-.55,pose='arbeit',s=1.16,**JU); cyl(2.62,-2.02,.95,.13,.24,mat(TE,.4,coat=.5)); tube([(2.5,-2.08,1.0),(2.28,-2.15,1.14)],.03,mat(TE,.4)); pflanze(2.1,-1.95,0,1.7); katze(-3.9,-1.5,0,.5,s=1.5); figur(-2.4,-1.6,0,.6,TE,N2,'#6b3a1e',3,'halt',frisur='lang',s=1.05); licht(.6,-7,3.2,150,'#ffc48a',r=.7)
+        laden(-.6,0,.84); lib.schild6(-.6,-.2,2.655,2.9,.56); laterne(3.55,-1.2,e=85); figur(3.0,-1.75,0,-.55,pose='arbeit',s=1.12,**PB); cyl(2.62,-2.02,.95,.13,.24,mat(TE,.4,coat=.5)); tube([(2.5,-2.08,1.0),(2.28,-2.15,1.14)],.03,mat(TE,.4)); pflanze(2.1,-1.95,0,1.7); katze(-3.9,-1.5,0,.5,s=1.5); figur(-2.4,-1.6,0,.6,TE,N2,'#6b3a1e',3,'halt',frisur='lang',s=1.05); licht(.6,-7,3.2,150,'#ffc48a',r=.7)
         rad(-4.1,-.7,0,.1)
     if q=='p3':
         laden(-1.1,0,.84,1); lib.schild6(-1.1,-.2,2.655,2.9,.56); lichterkette((-4.2,-1.4,5.0),(4.2,-1.2,5.0),14,.7); wimpel((-4.1,-1.55,4.0),(3.0,-1.55,4.2),12)
@@ -74,13 +74,13 @@ if q in('p1','p2','p3'):
         cyl(3.55,-.7,0,.78,.3,mat('#6b7590',.8),bev=.03); cyl(3.55,-.7,.3,.68,2.9,mat('#efe2c6',.8),seg=48); cyl(3.55,-.7,3.2,.86,.16,mat(TD,.5,coat=.4),bev=.03); kappe(3.55,-.7,3.35,.78,mat(TE,.45,coat=.4),0,(1,1,.55)); ball(3.55,-.7,3.85,.1,mat(AM,.3,metal=.9))
         for a,z,h,c in((-.42,.5,1.05,BR),(-.42,1.75,1.2,TE),(.3,.6,1.3,AM),(.3,2.05,.95,'#f0b9a4'),(-1.12,.7,1.5,N3)): # Litfaßsäule
             x,y=3.55+.7*math.sin(a),-.7-.7*math.cos(a); box(x,y,z,.44,.03,h,mat(c,.7,.12),.005,rot=a); box(x+.02*math.sin(a),y-.02*math.cos(a),z+h*.62,.28,.02,.05,mat(WH,.7,.3),0,rot=a); box(x+.02*math.sin(a),y-.02*math.cos(a),z+h*.45,.2,.02,.05,mat(WH,.7,.3),0,rot=a)
-        figur(2.0,-1.85,0,.5,pose='zeig',s=1.16,hand=(.0,.05),**JU); licht(.6,-7,3.2,170,'#ffc48a',r=.7)
+        figur(2.0,-1.85,0,.5,pose='zeig',s=1.12,hand=(.0,.05),**PD); licht(.6,-7,3.2,170,'#ffc48a',r=.7)
         for x,c,h,fr,s_,po in((-1.45,'#3c8a5c','#17100c','locken',2,'halt'),): figur(x,-1.7+.1*abs(x+1.5),0,.9,c,N1,h,s_,po,frisur=fr,s=1.04 if x>-3 else .85)
     kamera((0,-34,2.6),(0,0,2.6),36*31.8/B,(0,(H/2-.17-2.6)/B)); paket(q,F(1144),F(1144*H/B),S,w,.55,was='lit')
-if q=='frage': # Bank am Morgen: jemand fragt, Julian antwortet
+if q=='frage': # Bank am Morgen: jemand fragt, jemand antwortet
     w=klein_=morgen(); cyl(0,0,-.16,2.5,.16,mat('#efe4cc',.8,bump=.1),seg=72,bev=.04); cyl(0,0,-.02,2.42,.05,mat('#7fae66',.95,bump=.8,scale=9),seg=72)
     h=mat(HO,.6); [box(0,.05+i*.17,.5,2.5,.14,.06,h,.02) for i in(-1,0,1)]; [box(0,.36,.78+i*.2,2.5,.05,.14,h,.02) for i in(0,1)]; [box(k*1.05,.08,.03,.09,.5,.48,mat(N1,.5),.02) for k in(-1,1)]; [box(k*1.05,.38,.4,.09,.07,.72,mat(N1,.5),.02) for k in(-1,1)]
-    figur(-.62,.02,.03,.42,pose='sitz',s=1.08,meld=.62,**JU); figur(.72,.02,.03,-.45,TE,N2,'#6b3a1e',3,'sitz',s=1.06,frisur='lang'); katze(.08,-.02,.56,.15,s=1.0); laterne(1.75,.75,e=0,tag=True); baum(-1.65,1.0,s=.95,rnd=9,f='#c9973c')
+    figur(-.62,.02,.03,.42,pose='sitz',s=1.06,meld=.62,**PE); figur(.72,.02,.03,-.45,TE,N2,'#6b3a1e',3,'sitz',s=1.06,frisur='lang'); katze(.08,-.02,.56,.15,s=1.0); laterne(1.75,.75,e=0,tag=True); baum(-1.65,1.0,s=.95,rnd=9,f='#c9973c')
     R=random.Random(3)
     for i in range(46):
         a,b=R.uniform(0,2*pi),R.uniform(1.3,2.3); x,y=b*math.cos(a),b*math.sin(a)-.1
@@ -127,4 +127,4 @@ if q in('demo','demop'): # Zimmer am Abend, Bildschirm frontal: die Schrift dara
     else: kamera((cx,-d,cz),(cx,0,cz),k,(0,0),dof=d+MY,blende=1.6); W_,H_=F(1920),F(1400)
     paket(q,W_,H_,int(S*1.6),w,.42,was='lit'); json.dump(rechteck((MX-1.08,MY-.05,1.12+h_),(MX+1.08,MY-.05,2.50+h_)),open(f'out/{q}.json','w'))
 if q=='jtag':
-    w=morgen(); figur(0,0,0,.35,pose='zeig',s=1,**JU); kamera((0,-9,1.35),(0,0,1.02),128); paket(q,F(640),F(900),S,w,.35,was='lit')
+    w=morgen(); figur(.22,0,0,.3,pose='zeig',s=.9,**PB); figur(-.5,.25,0,.35,pose='halt',s=.93,**PD); kamera((0,-9,1.35),(0,0,1.02),128); paket(q,F(640),F(900),S,w,.35,was='lit')

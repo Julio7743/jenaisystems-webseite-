@@ -28,7 +28,7 @@ def schatten(p):
 def schnee(p):
     a=lade('out/schneep.png' if p else 'out/schnee.png'); h,w=a.shape[:2]; q='h5p' if p else 'h5'; hor=.60 if p else .58; z=np.asarray(Image.open(f'out/{q}s_tiefe.png').convert('L').resize((w,h),Image.BICUBIC),float)/255
     Y=np.linspace(0,1,h)[:,None]; f=(np.clip((.33-z)/.33,0,1)**1.35*.62*(.55+.45*S((Y-hor+.28)/.28)))[...,None]; a[...,:3]=a[...,:3]*(1-f)+H('#c9a08f')*f; a[...,3:]*=1-f*.75; im=bild(a); X.avif(X.gr(im,900 if p else 1600),f'schnee-{"hoch" if p else "quer"}.avif',46)
-    e=Image.open('out/h5p_lit_f.png' if p else 'out/h5_lit_f.png').convert('RGBA'); Image.alpha_composite(e,im.convert('RGBA').resize(e.size)).convert('RGB').save('out/schnee.png')
+    e=Image.open('out/h5p_lit_f.png' if p else 'out/h5_lit_f.png').convert('RGBA'); Image.alpha_composite(e,im.convert('RGBA').resize(e.size)).convert('RGB').save(f'out/_schneeprobe{"p" if p else ""}.png')
 if __name__=='__main__':
     p=sys.argv[2]=='hoch'
     for t in sys.argv[1].split(','): globals()[t](p)

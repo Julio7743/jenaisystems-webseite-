@@ -105,7 +105,7 @@ def r_check():
             if f>.05: haken(-1.62+i*.76,Y-.02,2.06,.12*f,TD if j else BD,j)
         for i,h in enumerate((.2,.34,.5)): box(-.32+i*.2,Y+.01,1.2,.14,.03,.03+(h-.03)*ph(.74+i*.05,.9+i*.05),mat((AM,TE,BR)[i],.7),.01)
         w=ph(.0,.12)*.16-ph(.26,.36)*.09-ph(.48,.58)*.07+.05*math.sin(pi*ph(.7,.9))
-        figur(.5,T-1.25,.05,.2,'#e8952b',N1,'#2b1d14',0,'zeigl',1.14,muetze='#262b36',bart=True,hand=(-w,-w*.2))
+        figur(.5,T-1.25,.05,.2,'#e8952b',N1,'#6b3a1e',3,'zeigl',1.14,frisur='kurz',hand=(-w,-w*.2))
     beweg(b1)
     for i in(0,1): strich(-1.3+i*.76,Y,2.06,.2,N1,.018)
     for i,l in enumerate((1.0,.75,.9)): strich(-1.8,Y,1.62-i*.17,l)
@@ -124,7 +124,7 @@ def r_schulung():
         for x,c,j,a in((-.8,TE,True,.48),(.45,BR,False,.64)):
             f=ph(a,a+.09); f+=.35*math.sin(pi*f)
             if f>.05: haken(x,Y-.01,1.55,.1*f,c,j)
-        w=.1*math.sin(pi*ph(.0,.3))+.1*math.sin(pi*ph(.38,.7)); figur(1.72,T-1.0,.05,-.3,'#e8952b',N1,'#2b1d14',0,'zeigl',1.14,muetze='#262b36',bart=True,hand=(-w,.03-w*.6))
+        w=.1*math.sin(pi*ph(.0,.3))+.1*math.sin(pi*ph(.38,.7)); figur(1.72,T-1.0,.05,-.3,TE,N1,'#3a2519',0,'zeigl',1.14,frisur='dutt',hand=(-w,.03-w*.6))
         m=ph(.66,.84); figur(.65,.98,.05,pi,'#efe4cc',N1,'#17100c',2,'sitz',1.0,frisur='locken',meld=m)
     beweg(b1)
     for i,(x,c,h,f,s) in enumerate(((-1.55,BR,'#241711','kurz',1),(-.45,N3,'#b06a2a','lang',0),(.65,'#efe4cc','#17100c','locken',2))):

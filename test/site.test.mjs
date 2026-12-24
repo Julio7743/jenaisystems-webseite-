@@ -100,7 +100,8 @@ test('Livegang: keine Entwurfs-Leiste, keine offenen Preis-Bestätigungen, Preis
 test('Startseite: zwei Wege mit Einstiegspreis gleich im ersten Abschnitt', () => {
   const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="leistungen"'));
   assert.match(hero, /<h1>Websites und KI, die Ihrem Betrieb/);
-  assert.match(hero, /<h2>Website &amp; Sichtbarkeit<\/h2>/);
+  assert.match(hero, /class="weg w-web" href="#leistungen"><h2>Website/);
+  assert.match(hero, /data-preis="website_start"[\s\S]*data-preis="ki_check"/);
   assert.match(hero, /<h2>KI für Unternehmen<\/h2>/);
   assert.match(hero, /href="ki-fuer-unternehmen\.html"/);
   assert.match(html, /id="check"/);
@@ -171,4 +172,31 @@ test('Formular-Vorauswahl: jedes data-thema gibt es als Auswahl', () => {
 test('KI-Seite: Quellen, keine Rechtsberatung, Förderung nur als Möglichkeit', () => {
   const p = read('site/ki-fuer-unternehmen.html');
   for (const s of ['57 %', '85 %', 'bitkom.org', 'foerderdatenbank.de', 'Digitalbonus Thüringen infrage kommen', 'prüfen Sie bitte bei der Thüringer Aufbaubank', 'Rechtsanspruch besteht nicht', 'keine Rechtsberatung', 'nicht vorgeschrieben', 'Beispiel, erfunden']) assert.ok(p.includes(s), s);
+});
+
+test('Übersicht: alle zehn Angebote mit Preis, Erlebnis-Abschnitte bleiben daneben bestehen', () => {
+  const u = html.slice(html.indexOf('id="angebote"'), html.indexOf('id="leistungen"'));
+  assert.equal((u.match(/<li[ >]/g) || []).length, 10);
+  for (const k of ['website_start', 'rundum_betreut', 'sichtbar_wachsen', 'ki_check', 'ki_schulung', 'ki_website_einrichtung', 'ki_website_monat', 'ki_automatisierung', 'ki_wissen', 'ki_projekt', 'ki_betreuung']) assert.ok(u.includes(`data-preis="${k}"`), k);
+  for (const s of ['class="ladenteil"', 'class="preisteil"', 'class="fahrt"', 'class="sterne"', 'class="demoteil"', 'class="morgen"', 'class="werkstatt"']) assert.ok(html.includes(s), s);
+});
+
+test('Auftritt als JenAiSystems: kein Name, kein Foto, kein „ich“ außerhalb von Beispielen und Rechtstexten', () => {
+  const seiten = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html'];
+  for (const s of seiten) {
+    const t = readFileSync(new URL('../site/' + s, import.meta.url), 'utf8');
+    assert.doesNotMatch(t, /Julian|Köbele|Gründer|founder|Team aus Experten/i, s);
+    // Erlaubt: Einwilligung im Formular, Fragen und Zitate von Kunden, Antwort des Beispiel-Chatbots, Telefon-Simulation
+    const rest = t.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage/g, '').replace(/„[^“]*“|Wie komme ich zu Ihnen\?/g, '').replace(/<summary>.*?<\/summary>/g, '').replace(/<p class="an-t">[^<]*<\/p>/g, '').replace(/<[^>]*>/g, ' ');
+    const treffer = rest.match(/.{0,40}\b(ich|mir|mich|mein|meine|meinen|meiner)\b.{0,40}/gi);
+    assert.equal(treffer, null, s + ': ' + treffer);
+  }
+  assert.ok(!existsSync(new URL('../site/img/julian.jpg', import.meta.url)) && !existsSync(new URL('../site/img/julian.webp', import.meta.url)));
+});
+
+test('Tageszeit: zu jeder Stunde liegt das passende Anfangs- und Endbild bereit', () => {
+  const w = {}, d = { documentElement: { classList: { add() {}, contains: () => false } }, currentScript: null };
+  new Function('document', 'window', 'navigator', 'matchMedia', readFileSync(new URL('../site/start.js', import.meta.url), 'utf8'))(d, w, {}, () => ({ matches: false }));
+  assert.equal(w.Himmel.bild(23 * 60, w.Himmel.sonne(new Date(2026, 5, 21))), 'nacht');
+  for (const n of Object.keys(w.Himmel.wert)) for (const s of ['', '-schnee']) for (const a of ['', '-aus']) for (const f of ['1600', '2560', 'hoch']) assert.ok(existsSync(new URL(`../site/img/welt/held-${n}${a}${s}-${f}.avif`, import.meta.url)), n + a + s + f);
 });

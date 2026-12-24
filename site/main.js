@@ -54,7 +54,7 @@ var KONTAKT = {
   var f=document.getElementById('contact-form'),n=document.getElementById('f-note');
   var aktiv=!!(K.formular.endpoint&&K.formular.accessKey&&K.formular.accessKey!=='WEB3FORMS_ACCESS_KEY');
   f.elements.access_key.value=aktiv?K.formular.accessKey:'';
-  n.textContent=aktiv?'Ihre Nachricht wird direkt an mich gesendet.':'Öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht.';
+  n.textContent=aktiv?'Ihre Nachricht geht direkt an JenAiSystems.':'Öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht.';
   function fehler(text,ids){n.className='f-note err';n.textContent=text;['f-name','f-mail','f-ok'].forEach(function(id){var el=document.getElementById(id);if(ids.indexOf(id)>=0)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')});if(ids[0])document.getElementById(ids[0]).focus()}
   function g(id){return document.getElementById(id).value.trim()}
   function mailto(){
@@ -62,12 +62,12 @@ var KONTAKT = {
     location.href='mailto:'+K.email+'?subject='+encodeURIComponent('Anfrage über JenAiSystems: '+g('f-topic'))+'&body='+encodeURIComponent(body);
     n.className='f-note';n.textContent='Ihr E-Mail-Programm sollte sich jetzt öffnen. Falls nicht, schreiben Sie direkt an '+K.email+'.';
   }
-  // Nach dem Senden: Die kleine Julian-Figur winkt, das Formular macht Platz
+  // Nach dem Senden: Zwei Figuren winken, das Formular macht Platz
   function danke(){
     var d=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p'),i=new Image(),k=document.createElement('button');
-    d.className='danke';d.setAttribute('role','status');h.tabIndex=-1;h.textContent='Danke, ist angekommen.';p.textContent='Ihre Nachricht liegt jetzt in meinem Postfach. Ich melde mich persönlich bei Ihnen.';
+    d.className='danke';d.setAttribute('role','status');h.tabIndex=-1;h.textContent='Danke, ist angekommen.';p.textContent='Ihre Nachricht liegt jetzt in unserem Postfach. Wir melden uns in der Regel innerhalb eines Werktags.';
     i.src='img/welt/jwink-320.webp';i.alt='';i.width=320;i.height=450;k.type='button';k.className='zurueck';k.textContent='Noch eine Nachricht schreiben';
-    k.addEventListener('click',function(){d.remove();f.style.minHeight='';f.classList.remove('gesendet');n.className='f-note';n.textContent='Ihre Nachricht wird direkt an mich gesendet.';document.getElementById('f-name').focus()});
+    k.addEventListener('click',function(){d.remove();f.style.minHeight='';f.classList.remove('gesendet');n.className='f-note';n.textContent='Ihre Nachricht geht direkt an JenAiSystems.';document.getElementById('f-name').focus()});
     if(innerWidth>900)f.style.minHeight=f.offsetHeight+'px';d.append(i,h,p,k);f.appendChild(d);f.classList.add('gesendet');h.focus({preventScroll:true});
     if(d.getBoundingClientRect().top<70)f.scrollIntoView({block:'center'});
   }
@@ -85,7 +85,7 @@ var KONTAKT = {
     fetch(K.formular.endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||j.success===false)throw 0})})
       .then(function(){frei();f.reset();danke()})
-      .catch(function(){frei();n.className='f-note err';n.textContent='Das Senden hat leider nicht geklappt. Ich öffne stattdessen Ihr E-Mail-Programm …';setTimeout(mailto,1200)});
+      .catch(function(){frei();n.className='f-note err';n.textContent='Das Senden hat leider nicht geklappt. Stattdessen öffnet sich Ihr E-Mail-Programm …';setTimeout(mailto,1200)});
   });
 })();
 

@@ -102,7 +102,7 @@ def hero5(portrait=False,br='baeckerei'):
         turm(a); kirche(-3.4,17,s=.62); johannistor(23.2,9,.95)
         for x in(-12.9,-2.9,.0,11.4,19.8): laterne(x,-1.5,e=95)
         baum(-13.9,-.6,s=.95,rnd=2); baum(12.4,-.4,s=1.0,rnd=8); baum(20.4,-.6,s=1.2,rnd=5); baum(-23.9,-.4,s=1.25,rnd=6)
-        figur(-1.1,-5.4,0,.12,pose='wink',s=1.62,**JU); licht(-.2,-9.5,3.6,150,'#ffc48a',r=.6); katze(-2.7,-5.2,0,.5,s=1.6)
+        figur(-1.4,-5.5,0,.1,pose='wink',s=1.5,**PD); figur(-2.6,-5.1,0,.42,pose='halt',s=1.55,**PB); figur(-.2,-5.1,0,-.4,pose='steh',s=1.5,**PC); licht(-.2,-9.5,3.6,150,'#ffc48a',r=.6); katze(-3.75,-5.2,0,.5,s=1.6)
         figur(12.6,-1.7,.1,-.7,TE,N2,'#6b3a1e',3,'halt',frisur='lang',s=1.1); figur(3.4,-2.6,0,-1.35,BR,N2,'#17100c',2,'geh',frisur='locken',s=1.1); figur(-14.2,-2.6,0,.9,N3,N1,'#b06a2a',3,'geh',frisur='dutt',s=1.05); figur(-15.2,-2.4,0,.6,'#d9c49a',N2,'#3a2519',1,'steh',s=.8); figur(-3.9,-2.3,0,-.7,'#c4552f',N2,'#b06a2a',0,'halt',frisur='dutt',s=1.15)
     else:
         for i,(x,y) in enumerate(((-9,34),(-3,33),(2,32),(8,34),(13,33))): haus(x,y,5,5.6+i%3,3.2,FAR[(i+2)%6],DA[(i+1)%4],rnd=50+i)
@@ -111,7 +111,7 @@ def hero5(portrait=False,br='baeckerei'):
         turm(a); hugel(-7.5,16,9.0,8.5)
         with grp(-7.3,14.5,8.3,0,1): planetarium(0,0,.86,park=False)
         betrieb(*LAD[a],br=br); haus(10.4,1,3.6,4.8,2.7,FAR[1],DA[2],rnd=7); laterne(-1.35,-2.4,e=95); laterne(8.7,-1.5,e=95); laterne(-10.1,-2.6,e=80)
-        figur(-1.9,-5.2,0,.2,pose='wink',s=1.62,**JU); licht(-1.4,-9,3.4,130,'#ffc48a',r=.6); katze(-.3,-5.0,0,.4,s=1.6); figur(5.6,-3.4,0,-1.2,BR,N2,'#17100c',2,'geh',frisur='locken',s=1.1)
+        figur(-1.45,-5.3,0,.1,pose='wink',s=1.45,**PD); figur(-2.65,-5.0,0,.42,pose='halt',s=1.5,**PB); licht(-1.4,-9,3.4,130,'#ffc48a',r=.6); katze(-.3,-5.0,0,.4,s=1.6); figur(5.6,-3.4,0,-1.2,BR,N2,'#17100c',2,'geh',frisur='locken',s=1.1)
 def kam5(p):
     if p: gerade(-.9,-52,4.0,46,.172); return 1080,2200
     gerade(0,-62,4.2,47,.115); return 2560,1500
@@ -163,7 +163,7 @@ if __name__=='__main__':
         a=dict(n=0); fi,ka=figur,katze
         ZU=[]
         def fig(*x,**k): 
-            if k.get('pose')=='wink' and k.get('bart'): ZU.append(('f',x,k)); return
+            if k.get('pose')=='wink' and k.get('s',1)>1.4: ZU.append(('f',x,k)); return
             fi(*x,**k)
         def kat(*x,**k): ZU.append(('k',x,k))
         globals().update(figur=fig,katze=kat); hero5(p); globals().update(figur=fi,katze=ka)
@@ -174,7 +174,7 @@ if __name__=='__main__':
         def figb(): _,x,k=[u for u in ZU if u[0]=='f'][0]; fi(*x,**{**k,**z.get('f',{})})
         def katb(): _,x,k=[u for u in ZU if u[0]=='k'][0]; ka(*x,**{**k,**z.get('k',{})})
         lib.beweg(figb); lib.beweg(katb); L={}
-        fx,kx=ZU[[u[0] for u in ZU].index('f')][1],ZU[[u[0] for u in ZU].index('k')][1]; fs,ks=1.62,1.6
+        fx,kx=ZU[[u[0] for u in ZU].index('f')][1],ZU[[u[0] for u in ZU].index('k')][1]; fs,ks=ZU[[u[0] for u in ZU].index('f')][2]['s'],1.6
         kasten={'f':((fx[0]-.62*fs,fx[1],1.0*fs),(fx[0]+.72*fs,fx[1],2.0*fs)),'k':((kx[0]-.36*ks,kx[1],-.1),(kx[0]+.42*ks,kx[1],.74*ks))}
         BI={'f':[dict(th=v) for v in(.125,-.22,-.5,.45,.72)],'k':[{},dict(kopf=(-.75,-.12,0)),dict(kopf=(.75,-.12,0)),dict(kopf=(.15,-.42,.12),schw=.5),dict(kopf=(0,-.12,.18),pfote=1.,schw=1.),dict(kopf=(0,-.05,-.12),pfote=.55,schw=.7),dict(zu=True)]}
         for t in 'fk':

@@ -2,7 +2,9 @@ import sys,os,time; sys.path.insert(0,os.getcwd())
 from stadt import *; from rend import *
 T0=time.time()
 FAR=['#b5563f','#d39a4e','#7f9a8f','#e0cda3','#8797a0','#c47a5f']; DA=['#8a4636','#7a4438','#3c7f78','#8f4f3c']
-JU=dict(hemd='#d08f34',hose=N1,haar='#2b1d14',haut=0,muetze='#262b36',bart=True)
+# Verschiedene Figuren, die zusammen arbeiten. Keine steht für eine echte Person.
+PA=dict(hemd=TE,hose=N2,haar='#6b3a1e',haut=3,frisur='lang'); PB=dict(hemd='#d08f34',hose=N1,haar='#2b1d14',haut=0,frisur='kurz'); PC=dict(hemd=BR,hose=N2,haar='#17100c',haut=2,frisur='locken')
+PD=dict(hemd='#efe4cc',hose=N2,haar='#b06a2a',haut=0,frisur='dutt'); PE=dict(hemd='#5b7fae',hose=N1,haar='#241711',haut=1,frisur='kurz'); PF=dict(hemd='#3c8a5c',hose=N1,haar='#c98a4a',haut=3,frisur='locken')
 def abend(sonn=1.6,feld=9000,w=.62): # kühles Himmelslicht, warmer Rest der Sonne von rechts hinten
     sonne((1.28,0,2.45),sonn*1.6,'#ffa878',.09); sonne((.75,0,-.5),.6,'#c3bfd6',.6); licht(-16,-44,34,feld,'#bdbfdc',typ='AREA',size=46,rot=(.93,0,-.28)); LICHT.pop()
     return ('#7486ae',w)
@@ -56,7 +58,7 @@ def hero(portrait=False):
         kirche(-3.4,17,s=.62); johannistor(23.2,9,.95)
         for x in(-11.6,-4.0,.0,11.4,19.8): laterne(x,-1.5,e=95)
         baum(-12.2,-.6,s=.95,rnd=2); baum(12.4,-.4,s=1.0,rnd=8); baum(20.4,-.6,s=1.2,rnd=5); baum(-23.6,-.4,s=1.25,rnd=6)
-        rad(-1.6,-.7,.1); figur(-1.1,-5.4,0,.12,pose='wink',s=1.62,**JU); licht(-.2,-9.5,3.6,150,'#ffc48a',r=.6); katze(-2.7,-5.2,0,.5,s=1.6); figur(-5.4,-1.5,.1,-.5,'#c4552f',N2,'#b06a2a',0,'halt',frisur='dutt',s=1.1)
+        figur(-1.35,-5.5,0,.1,pose='wink',s=1.5,**PD); licht(-.2,-9.5,3.6,150,'#ffc48a',r=.6); katze(-2.7,-5.2,0,.5,s=1.6); figur(-5.4,-1.5,.1,-.5,'#c4552f',N2,'#b06a2a',0,'halt',frisur='dutt',s=1.1)
         figur(12.6,-1.7,.1,-.7,TE,N2,'#6b3a1e',3,'halt',frisur='lang',s=1.1); figur(3.4,-2.6,0,-1.35,BR,N2,'#17100c',2,'geh',frisur='locken',s=1.1); figur(-13.2,-2.6,0,.9,N3,N1,'#b06a2a',3,'geh',frisur='dutt',s=1.05); figur(-14.2,-2.4,0,.6,'#d9c49a',N2,'#3a2519',1,'steh',s=.8)
         # Die Bahn ist seit Runde 4 ein eigenes Bild und fährt (leben.py bus)
     else:
@@ -64,7 +66,7 @@ def hero(portrait=False):
         strasse(-17,17,-38,0); firmenhaus(2.0,0)
         with grp(-5.6,13,0,0,.72): jentower(0,0,19.5,3.0)
         planetarium(-8.4,3.4,.62); haus(9.6,1,4,4.8,2.7,FAR[1],DA[2],rnd=7); laterne(-4.1,-1.5,e=95); laterne(8,-1.5,e=95)
-        figur(-3.0,-3.6,0,.2,pose='wink',s=1.7,**JU); licht(-2.2,-8,3.4,130,'#ffc48a',r=.6); katze(-1.4,-3.5,0,.4,s=1.6); figur(5.6,-3.4,0,-1.2,BR,N2,'#17100c',2,'geh',frisur='locken',s=1.15)
+        figur(-3.0,-3.6,0,.2,pose='wink',s=1.5,**PD); licht(-2.2,-8,3.4,130,'#ffc48a',r=.6); katze(-1.4,-3.5,0,.4,s=1.6); figur(5.6,-3.4,0,-1.2,BR,N2,'#17100c',2,'geh',frisur='locken',s=1.15)
 def gerade(x,y,z,mm,sy,sx=0): # waagerechter Blick, senkrechte Linien bleiben senkrecht
     return kamera((x,y,z),(x,0,z),mm,(sx,sy))
 if __name__=='__main__':

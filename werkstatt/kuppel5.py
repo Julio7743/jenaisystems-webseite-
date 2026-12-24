@@ -39,8 +39,7 @@ if q=='publikum':
     def person(i,j,**k):
         x=(i-7)*.98+(j%2)*.49; figur(x,j*1.7+.035*x*x*.6+.05,.36+(.34 if j==0 else .2),pi,pose='sitz',s=1.0,**k)
         with grp(x,j*1.7+.035*x*x*.6+.05,.36+(.34 if j==0 else .2),pi): ball(0,.05,1.235,.19,mat(k.get('haar','#3a2519'),.75,bump=.3,scale=30),(1.02,.9,1.0),28)
-    person(9,0,**{**JU}) if False else None
-    ju={k:v for k,v in JU.items() if k not in('pose',)}; person(5,0,**ju); person(6,0,hemd=TE,haar='#6b3a1e',frisur='dutt',haut=0); person(2,0,hemd='#d9c49a',haar='#17100c',frisur='lang',haut=2); person(10,0,hemd=BR,haar='#e0c070',frisur='lang'); person(11,0,hemd=N3,haar='#3a2519'); person(13,0,hemd=TL,haar='#17100c',frisur='kurz',haut=1)
+    person(5,0,**PB); person(6,0,hemd=TE,haar='#6b3a1e',frisur='dutt',haut=0); person(2,0,hemd='#d9c49a',haar='#17100c',frisur='lang',haut=2); person(10,0,hemd=BR,haar='#e0c070',frisur='lang'); person(11,0,hemd=N3,haar='#3a2519'); person(13,0,hemd=TL,haar='#17100c',frisur='kurz',haut=1)
     person(4,1,hemd=AM,haar='#b06a2a',frisur='lang'); person(8,1,hemd=TE,haar='#5a3315',frisur='dutt',haut=1); person(12,1,hemd=WH,haar='#6b3a1e',frisur='dutt')
     licht(0,6,5.5,5200,'#6fb2ff',r=1.6); licht(-9,3,4,2600,'#4f8dff',r=1.5); licht(9,3,3,2200,'#ffa25a',r=1.5); licht(0,-6,6,420,'#8fb4ff',r=2)
     render('out/publikum.png')
