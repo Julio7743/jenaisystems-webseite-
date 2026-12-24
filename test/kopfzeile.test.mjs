@@ -12,7 +12,7 @@ import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'site');
-const SEITEN = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'impressum.html', 'datenschutz.html'];
+const SEITEN = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html', 'impressum.html', 'datenschutz.html'];
 const BREITEN = [[320, 640], [360, 740], [390, 844], [430, 932], [768, 1024], [1440, 900]];
 
 test('Kopfzeile: oben Teil der Seite, danach fest und sofort deckend', () => {

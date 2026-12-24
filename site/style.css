@@ -1087,3 +1087,59 @@ html:not(.js) .uhr{display:none}
 
 @media (max-width:345px){.weg{padding-inline:6px}.w-p{font-size:.74rem;letter-spacing:-.01em}}
 @media (max-width:900px){.brief{width:34px;height:25.5px;margin:-13px 0 0 -17px}.brief::before{inset:-44px -40px}}
+
+/* ---------- Branchenseiten: Metall und Fertigung, Läden, Cafés und Salons ---------- */
+.en-kopf .mehr{grid-column:2;margin:0}
+.laden-t .mehr{display:flex;flex-wrap:wrap;gap:10px 28px}
+.sub .s-bild:has([src*=b-halle]) img{object-position:62% 50%}
+.sub .s-bild:has([src*=b-halle])~.b-text h1{max-width:8.2em}
+.sub .s-bild:has([src*=b-zeile]) img{object-position:84% 50%}
+.sub .s-bild:has([src*=b-zeile])~.b-text h1{max-width:7.4em}
+.sub .s-bild:is(:has([src*=b-zeile]),:has([src*=b-halle]))~.b-text p{max-width:27em}
+.band>picture[data-film=salon] img{object-position:100% 50%}.band>picture[data-film=zeichnung] img{object-position:62% 50%}
+.tueren+.fine,.steps+.fine{margin-top:36px}
+.saetze{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,6vw,110px);margin-top:clamp(28px,3.4vw,52px)}
+.saetze>div{padding:26px 0 30px;border-top:1px solid var(--rand)}
+.saetze dt{font-family:Bricolage,inherit;font-size:clamp(1.36rem,1.9vw,1.8rem);font-weight:600;line-height:1.18;letter-spacing:-.016em;color:var(--saale)}
+.saetze dd{margin-top:12px;max-width:46ch;font-size:1.12rem;color:var(--text)}
+.saetze+.study{max-width:76ch;margin-top:0}
+.muster{display:block;justify-self:center;width:min(100%,430px);color:var(--tinte);text-decoration:none}
+.muster picture{display:block;padding:clamp(28px,3.4vw,52px) 0;border-radius:var(--r);background:var(--sand)}
+.muster img{display:block;width:min(62%,264px);height:auto;margin:auto;border-radius:6px;rotate:-2deg;box-shadow:0 0 0 1px var(--rand),0 24px 40px -20px rgba(14,21,38,.5);transition:rotate .3s var(--aus)}
+.muster b{display:block;margin-top:20px;font-weight:600;font-size:1.16rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.muster small{display:block;margin-top:6px;font-size:1rem;line-height:1.42;color:var(--text)}
+@media (hover:hover) and (pointer:fine){.muster:hover img{rotate:0deg}.muster:hover b{text-decoration-thickness:2px}}
+.dienstag{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,44px);margin-top:clamp(36px,4vw,64px)}
+.dienstag li{position:relative;padding-top:30px;border-top:2px solid var(--rand)}
+.dienstag li::before{content:"";position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--ziegel);box-shadow:0 0 0 6px var(--papier)}
+.dienstag li:last-child::before{background:var(--nacht-2)}
+.dienstag time{font-size:clamp(1.8rem,2.6vw,2.6rem);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dienstag h3{margin-top:14px;font-size:1.25rem}
+.dienstag p{margin-top:8px;font-size:1.08rem;color:var(--text)}
+.zeiten dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--rand);font-size:1.12rem}
+.zeiten dt{font-weight:550}.zeiten dd{color:var(--text);font-variant-numeric:tabular-nums;text-align:right}
+.zeiten>p{margin-top:26px;font-weight:600;color:var(--ziegel)}
+.zeiten .extra div:last-child{border:0;padding-bottom:0}
+.tueren{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,36px);margin-top:clamp(30px,3.4vw,54px)}
+.tueren img{display:block;width:100%;height:auto;aspect-ratio:12/11;object-fit:cover;border-radius:var(--r)}
+.tueren h3{margin-top:20px;font-size:1.5rem}
+.tueren p{margin-top:8px;font-size:1.1rem;color:var(--text);max-width:40ch}
+.einstiege{margin-top:clamp(28px,3vw,48px)}
+.einstiege h3{font-size:1.7rem}
+.einstiege .kachel .bigprice{margin-top:14px}.einstiege .kachel .btns{margin-top:auto;padding-top:28px}.einstiege .kachel.dunkel>p{margin-top:16px;padding-top:0}
+.einstiege .dunkel .bigprice b{color:var(--amber-l)}.einstiege .dunkel .bigprice span{color:inherit}
+.btn-dunkel{background:var(--tinte);color:var(--hell)}
+.pflege{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px clamp(28px,4vw,68px);margin-top:clamp(28px,3vw,44px);padding:26px 0;border-top:1px solid var(--rand)}
+.pflege h3{font-size:1.5rem}.pflege p{font-size:1.1rem;color:var(--text);max-width:62ch}
+@media (max-width:900px){
+  .en-kopf .mehr{grid-column:1}
+  .sub .s-bild:has([src*=b-halle]) img{object-position:50% 50%}.sub .s-bild:has([src*=b-zeile]) img{object-position:64% 50%}
+  .saetze,.tueren,.pflege{grid-template-columns:minmax(0,1fr)}
+  .saetze>div{padding:18px 0 20px}.saetze dd{font-size:1.05rem;margin-top:8px}
+  .muster{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;width:100%}.muster picture{padding:0;background:none}.muster img{width:100%;rotate:none}.muster b{margin-top:0;font-size:1.1rem}
+  .dienstag{grid-template-columns:minmax(0,1fr);gap:0;margin:28px 0 0 7px}
+  .dienstag li{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:0 0 26px 22px;border-top:0;border-left:2px solid var(--rand)}
+  .dienstag li:last-child{padding-bottom:0}.dienstag li::before{left:-8px;top:5px}.dienstag time{font-size:1.5rem;line-height:1.1}.dienstag h3{margin-top:0}.dienstag p{margin-top:4px;font-size:1.05rem}
+  .tueren{gap:32px}.tueren img{aspect-ratio:4/3}
+  .zeiten dl div{font-size:1.05rem;padding:10px 0}
+}
