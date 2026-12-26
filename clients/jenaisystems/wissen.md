@@ -112,5 +112,7 @@
   Antwort: Am besten mit einem kostenlosen Erstgespräch. Danach zeigt die KI-Potenzialanalyse für 559 €, wo es sich lohnt: erst klären, welcher Ablauf sich lohnt, dann einen davon umsetzen und testen. Eine Schulung fürs Team kostet 890 € für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Sie ist auch ohne KI-Potenzialanalyse buchbar.
 - Frage: Muss meine Website für den KI-Assistenten neu gebaut werden?
   Antwort: Nein. Der Assistent wird mit einem kleinen Skript in die vorhandene Website eingebunden. Ob das bei Ihrem System geht, wird vorab geprüft.
+- Frage: Gilt mein altes Angebot oder mein bestehender Vertrag mit dem früheren Preis noch?
+  Antwort: Für Ihr bestehendes Angebot oder Ihre Vereinbarung gilt, was dort schriftlich steht. Die neuen Preise gelten nur für neue Anfragen und ändern daran nichts. Fragen dazu beantworten wir gern unter info@jenaisystems.com oder +49 157 34425980.
 - Frage: Gibt es Förderung für KI-Projekte?
   Antwort: In Thüringen kann der Digitalbonus infrage kommen. Ob Ihr Vorhaben passt, prüfen Sie bitte vor Beginn bei der Thüringer Aufbaubank. Ein Rechtsanspruch besteht nicht.

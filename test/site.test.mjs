@@ -283,6 +283,7 @@ test('Neue Preise ab 27.12.2026: keine alten Beträge und keine alten Leistungsz
     assert.doesNotMatch(t, /(?<![\d.])(490|69|199|690|59)(\s|&nbsp;)?(€|Euro)|"(minPrice|price)":(490|69|199|690|59)\b/, `${f}: alter Betrag`);
     assert.doesNotMatch(t, /1–5 Seiten|bis zu fünf Seiten|Google-(Profil|Eintrag) inklusive|Assistent[^.<]{0,25} inklusive|jederzeit per Nachricht|überwachen den Betrieb/i, `${f}: alte Zusage`);
   }
+  assert.match(chat[1][1], /Für Ihr bestehendes Angebot gilt, was dort schriftlich steht/, 'keine rückwirkenden Preise');
   const start = seiten[0][1];
   for (const s of ['Eine einfache Seite', 'Bis zu drei einfache Seiten', 'zusammen höchstens 20&nbsp;Minuten', 'Nutzungskosten', 'bis zu zehn Testfragen', 'Gespräch bis 60&nbsp;Minuten']) assert.ok(start.includes(s), s);
 });
