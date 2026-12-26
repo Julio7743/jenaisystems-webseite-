@@ -178,12 +178,12 @@ test('Workers AI: Standardmodell Mistral Small 3.1, Ersatzmodell bei Fehler', as
 });
 
 test('Worker über Workers AI: Antwort für jenaisystems.com, fremde Domain abgelehnt, System-Prompt vorn', async () => {
-  const ai = fakeAI([{ response: 'Eine Website gibt es ab 490 € einmalig, ohne Umsatzsteuer (§ 19 UStG).' }]);
+  const ai = fakeAI([{ response: 'Eine Website gibt es ab 1.090 € einmalig, ohne Umsatzsteuer (§ 19 UStG).' }]);
   const mk = (origin) => new Request('https://w.example/api/chat?client=jenaisystems', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: origin, 'CF-Connecting-IP': `ip-wai-${Math.random()}` }, body: JSON.stringify({ client: 'jenaisystems', messages: [{ role: 'user', content: 'Was kostet eine Website mit drei Seiten?' }] }) });
   const r = await worker.fetch(mk('https://jenaisystems.com'), { AI: ai }, null);
   assert.equal(r.status, 200);
   assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://jenaisystems.com');
-  assert.match((await r.json()).reply, /490 €/);
+  assert.match((await r.json()).reply, /1\.090 €/);
   assert.equal(ai.calls[0].input.messages[0].role, 'system');
   assert.match(ai.calls[0].input.messages[0].content, /KI, kein Mensch/);
   const bad = await worker.fetch(mk('https://boese.example'), { AI: ai }, null);
@@ -202,7 +202,7 @@ test('Tagesgrenze GLOBAL_DAILY_CAP schützt das Gratis-Kontingent', async () => 
 
 test('Prompt JenAiSystems: Kontakt, Preise, § 19, keine Datensammlung; Demo als erfunden markiert', () => {
   const p = CLIENTS.jenaisystems.chat.systemPrompt;
-  for (const re of [/info@jenaisystems\.com/, /\+49 157 34425980/, /490 €/, /69 €/, /199 €/, /§ 19 UStG/, /Website-Check/, /keine personenbezogenen Daten/, /Keine Rechts-, Steuer-/, /„Sie“/]) assert.match(p, re);
+  for (const re of [/info@jenaisystems\.com/, /\+49 157 34425980/, /1\.090 €/, /1\.290 €/, /449 €/, /999 €/, /§ 19 UStG/, /Website-Check/, /keine personenbezogenen Daten/, /Keine Rechts-, Steuer-/, /„Sie“/]) assert.match(p, re);
   assert.match(CLIENTS.beispiel.chat.systemPrompt, /ERFUNDEN/);
 });
 

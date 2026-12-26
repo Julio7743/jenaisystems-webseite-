@@ -24,20 +24,21 @@ function angebot(name, beschreibung, key, { ab = true, monat = false, url } = {}
 }
 const K = 'ki-fuer-unternehmen.html';
 const WEB = [
-  angebot('Website Start', 'Website mit 1–5 Seiten, Texte und Bildbearbeitung, Google-Unternehmensprofil, grundlegende Suchmaschinenoptimierung. Einmalig.', 'website_start', { url: '#preise' }),
-  angebot('Rundum betreut', 'Hosting, Updates, kleine Änderungen, Google-Beiträge, Antworten auf Bewertungen und Monatsbericht. Pro Monat.', 'rundum_betreut', { monat: true, url: '#preise' }),
-  angebot('Sichtbar wachsen', 'Alles aus „Rundum betreut“, dazu betreute Werbung, Social-Media-Beiträge und KI-Assistent für die Website. Pro Monat, zuzüglich Werbebudget.', 'sichtbar_wachsen', { monat: true, url: '#preise' }),
+  angebot('Website Start, eine Seite', 'Eine einfache Seite, fürs Handy gemacht: Texte aus bestätigten Angaben, Bearbeitung bereitgestellter Bilder, ein Kontaktweg, grundlegende Suchmaschinenangaben und eine Korrekturrunde bis 45 Minuten. Einmalig.', 'website_start', { url: '#preise' }),
+  angebot('Website Start, bis zu drei Seiten', 'Bis zu drei einfache Seiten, zum Beispiel Start, Leistungen und Kontakt, mit demselben Umfang je Seite und einer gemeinsamen Korrekturrunde bis 45 Minuten. Einmalig.', 'website_drei', { url: '#preise' }),
+  angebot('Rundum betreut', 'Hosting und Updates, bis zu zwei kleine Änderungen (zusammen höchstens 20 Minuten), zwei kurze Google-Beiträge, abgestimmte Antworten auf Bewertungen und Monatsübersicht. Pro Monat, monatlich kündbar.', 'rundum_betreut', { monat: true, url: '#preise' }),
+  angebot('Sichtbar wachsen', 'Alles aus „Rundum betreut“, dazu Werbung auf einer Plattform (Google oder Instagram/Facebook), vier kurze Social-Media-Beiträge und der Betrieb des KI-Assistenten. Einrichtung des Assistenten, Werbebudget und Nutzungskosten für KI-Dienste kommen hinzu. Pro Monat, monatlich kündbar.', 'sichtbar_wachsen', { monat: true, url: '#preise' }),
 ];
 const CHAT = [
-  angebot('KI-Assistent für die bestehende Website – Einrichtung', 'Chat-Assistent für die vorhandene Website, antwortet nur mit freigegebenen Angaben. Einmalige Einrichtung.', 'ki_website_einrichtung', { url: `${K}#website-assistent` }),
-  angebot('KI-Assistent für die bestehende Website – Betrieb', 'Laufender Betrieb und Pflege des Chat-Assistenten. Pro Monat.', 'ki_website_monat', { monat: true, url: `${K}#website-assistent` }),
+  angebot('KI-Assistent für die bestehende Website – Einrichtung', 'Chat-Assistent für die vorhandene Website, antwortet nur mit freigegebenen Angaben. Bis zu zehn Testfragen und eine Korrekturrunde bis 45 Minuten. Einmalige Einrichtung.', 'ki_website_einrichtung', { url: `${K}#website-assistent` }),
+  angebot('KI-Assistent für die bestehende Website – Betrieb', 'Ein Check und eine kleine Aktualisierung bis 30 Minuten im Monat. Nutzungskosten des KI-Dienstes werden getrennt ausgewiesen. Pro Monat.', 'ki_website_monat', { monat: true, url: `${K}#website-assistent` }),
 ];
 const KI = [
-  angebot('KI-Potenzialanalyse', 'Wir finden heraus, wo KI Arbeit abnimmt und wo nicht: bis zu drei Abläufe ansehen, schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Wird 6 Monate lang auf eine anschließende Umsetzung angerechnet, nicht auf Website-Assistent und laufende Betreuung. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.', 'ki_check', { ab: false, url: `${K}#ki-potenzialanalyse` }),
+  angebot('KI-Potenzialanalyse', 'Wir finden heraus, wo KI Arbeit abnimmt und wo nicht: Gespräch bis 60 Minuten zu höchstens drei Abläufen, schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Wird 6 Monate lang auf eine anschließende Umsetzung angerechnet, nicht auf Website-Assistent und laufende Betreuung. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.', 'ki_check', { ab: false, url: `${K}#ki-potenzialanalyse` }),
   angebot('KI-Schulung fürs Team', `Halber Tag, online oder vor Ort. ${preisText('ki_schulung')} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.`, 'ki_schulung', { url: `${K}#schulung` }),
   ...CHAT,
   angebot('KI-Umsetzung', 'Automatisierung eines wiederkehrenden Ablaufs, interner Wissensassistent mit Quellenangabe oder individuelles Projekt über mehrere Programme. Ein Mensch prüft und gibt frei. Individuell angeboten, mit schriftlichem Festpreis vor dem Start.', null, { url: `${K}#umsetzung` }),
-  angebot('KI-Betreuung', 'Überwachung, Anpassungen und fester Ansprechpartner für eingerichtete KI-Lösungen. Monatspreis vorab schriftlich im Angebot.', null, { url: `${K}#betreuung` }),
+  angebot('KI-Betreuung', 'Monatlicher Check, kleine Anpassungen nach Absprache und fester Ansprechpartner für eingerichtete KI-Lösungen. Keine Bereitschaft rund um die Uhr. Monatspreis vorab schriftlich im Angebot.', null, { url: `${K}#betreuung` }),
 ];
 const katalog = (name, offers) => ({ '@type': 'OfferCatalog', name, itemListElement: offers });
 const krumen = (name, datei) => ({ '@type': 'BreadcrumbList', itemListElement: [
@@ -57,9 +58,9 @@ const LD = {
   },
   'ki-fuer-unternehmen.html': leistung('KI für Unternehmen', K, KI),
   'ki-chatbot-jena.html': leistung('KI-Chatbot für die Website', 'ki-chatbot-jena.html', CHAT),
-  'website-handwerker-jena.html': leistung('Website für Handwerker', 'website-handwerker-jena.html', WEB.slice(0, 2)),
+  'website-handwerker-jena.html': leistung('Website für Handwerker', 'website-handwerker-jena.html', WEB.slice(0, 3)),
   'ki-metall-fertigung.html': leistung('KI für Metall- und Fertigungsbetriebe', 'ki-metall-fertigung.html', KI.filter((o) => !CHAT.includes(o) && o.itemOffered.name !== 'KI-Schulung fürs Team')),
-  'website-laden-cafe-salon.html': leistung('Website und KI-Assistent für Läden, Cafés und Salons', 'website-laden-cafe-salon.html', [...WEB.slice(0, 2), ...CHAT]),
+  'website-laden-cafe-salon.html': leistung('Website und KI-Assistent für Läden, Cafés und Salons', 'website-laden-cafe-salon.html', [...WEB.slice(0, 3), ...CHAT]),
 };
 
 export function baue(datei, html) {

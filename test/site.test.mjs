@@ -52,7 +52,7 @@ test('Impressum und Datenschutz sind verlinkt und vorhanden, Datenschutz hat Cha
 
 test('Übungs-Modell: Preisfrage an JenAiSystems, Demo-Frage an die Bäckerei', () => {
   const ask = (id, q) => mockAnswer([{ role: 'system', content: CLIENTS[id].chat.systemPrompt }, { role: 'user', content: q }]);
-  assert.match(ask('jenaisystems', 'Was kostet eine Website?'), /490 €/);
+  assert.match(ask('jenaisystems', 'Was kostet eine Website?'), /1\.090 €[\s\S]*1\.290 €/);
   assert.match(ask('beispiel', 'Habt ihr glutenfreies Brot?'), /glutenfrei/);
   assert.match(ask('jenaisystems', 'Bist du ein Mensch?'), /KI-Assistent, kein Mensch/);
 });
@@ -95,7 +95,7 @@ test('Chat-Widget: keine Anfrage an den Chat-Dienst beim Seitenaufruf, erst beim
 test('Livegang: keine Entwurfs-Leiste, keine offenen Preis-Bestätigungen, Preise final', () => {
   assert.doesNotMatch(html, /class="draft"|noch nicht offiziell|bitte bestätigen|ENTWURF/);
   assert.doesNotMatch(read('site/style.css'), /\.draft/);
-  for (const p of ['490&nbsp;€', '69&nbsp;€', '199&nbsp;€']) assert.ok(html.includes(p), p);
+  for (const p of ['1.090&nbsp;€', '1.290&nbsp;€', '449&nbsp;€', '999&nbsp;€', '1.490&nbsp;€', '349&nbsp;€', '559&nbsp;€', '890&nbsp;€']) assert.ok(html.includes(p), p);
 });
 
 test('Startseite: drei Wege mit kostenlosem Schritt gleich im ersten Abschnitt, dort ohne Preis', () => {
@@ -112,7 +112,7 @@ test('Namen: „Check“ steht nur noch im kostenlosen Website-Check, der frühe
     for (const m of t.matchAll(/.{0,16}Website-Check/g)) assert.match(m[0], /[Kk]ostenlose[rn]? Website-Check/, `${f}: ${m[0]}`);
   }
   for (const [f, id] of [['index.html', 'k-check-angebot'], ['ki-fuer-unternehmen.html', 'ki-check']]) assert.match(read(`site/${f}`), new RegExp(`id="ki-potenzialanalyse"[\\s\\S]{0,60}id="${id}"`), 'alte Sprungadresse');
-  for (const k of ['Was ist der KI-Check?', 'Was kostet der KI-Check?', 'Was ist die KI-Potenzialanalyse?', 'Was kostet eine KI-Potenzialanalyse?']) assert.match(findFastAnswer(CLIENTS.jenaisystems, [{ role: 'user', content: k }])?.reply || '', /KI-Potenzialanalyse[\s\S]*490 €/, k);
+  for (const k of ['Was ist der KI-Check?', 'Was kostet der KI-Check?', 'Was ist die KI-Potenzialanalyse?', 'Was kostet eine KI-Potenzialanalyse?']) assert.match(findFastAnswer(CLIENTS.jenaisystems, [{ role: 'user', content: k }])?.reply || '', /KI-Potenzialanalyse[\s\S]*559 €/, k);
   for (const k of ['Was kostet der Website-Check?', 'Was kostet der Check?']) assert.match(findFastAnswer(CLIENTS.jenaisystems, [{ role: 'user', content: k }])?.reply || '', /kostenlose Website-Check kostet nichts/, k);
 });
 
@@ -274,4 +274,15 @@ test('Tonhäuser: ein Bausatz auf allen Seiten, keine gezeichneten Häuser mehr,
     for (const n of ['web', 'chat', 'ki', 'pflege', 'wachs', 'poten']) assert.ok(liste[`s_tuer-${n}`], n + s);
   }
   for (const s of ["classList.contains('still')", 'prefers-reduced-motion', 'D.hidden', 'focus-visible']) assert.ok(js.includes(s), s);
+});
+
+test('Neue Preise ab 27.12.2026: keine alten Beträge und keine alten Leistungszusagen, Grenzen stehen dabei', () => {
+  const seiten = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html'].map((f) => [f, read(`site/${f}`)]);
+  const chat = [['Wissen', read('clients/jenaisystems/wissen.md')], ['Anweisung', read('clients/jenaisystems/chat-prompt.md')], ['Schnellantworten', JSON.stringify(CLIENTS.jenaisystems)]];
+  for (const [f, t] of [...seiten, ...chat]) {
+    assert.doesNotMatch(t, /(?<![\d.])(490|69|199|690|59)(\s|&nbsp;)?(€|Euro)|"(minPrice|price)":(490|69|199|690|59)\b/, `${f}: alter Betrag`);
+    assert.doesNotMatch(t, /1–5 Seiten|bis zu fünf Seiten|Google-(Profil|Eintrag) inklusive|Assistent[^.<]{0,25} inklusive|jederzeit per Nachricht|überwachen den Betrieb/i, `${f}: alte Zusage`);
+  }
+  const start = seiten[0][1];
+  for (const s of ['Eine einfache Seite', 'Bis zu drei einfache Seiten', 'zusammen höchstens 20&nbsp;Minuten', 'Nutzungskosten', 'bis zu zehn Testfragen', 'Gespräch bis 60&nbsp;Minuten']) assert.ok(start.includes(s), s);
 });

@@ -1,5 +1,5 @@
 {
-  "_hinweis": "JenAiSystems selbst. Alle Angaben stammen ausschließlich von der JenAiSystems-Website (site/, Stand 24.12.2026). Preise stehen als {{preis:…}} hier und werden aus content/preise.json eingesetzt. Was auf der Website nicht steht, ist hier nicht eingetragen – der Assistent verweist dann auf „bitte direkt anfragen“. Bei Änderungen an der Website diese Datei anpassen und „npm run preise“ ausführen.",
+  "_hinweis": "JenAiSystems selbst. Alle Angaben stammen ausschließlich von der JenAiSystems-Website (site/, Stand 27.12.2026). Preise stehen als {{preis:…}} hier und werden aus content/preise.json eingesetzt. Was auf der Website nicht steht, ist hier nicht eingetragen – der Assistent verweist dann auf „bitte direkt anfragen“. Bei Änderungen an der Website diese Datei anpassen und „npm run preise“ ausführen.",
   "_meta": {
     "katalogVersion": 1,
     "exportiert": "2026-10-24T04:00:00+02:00"
@@ -22,21 +22,21 @@
   "leistungen": [
     {
       "name": "Paket „Website Start“",
-      "beschreibung": "Website mit 1–5 Seiten, fürs Handy optimiert; Texte und Bildbearbeitung inklusive; Google-Unternehmensprofil einrichten oder überarbeiten; grundlegende Suchmaschinenoptimierung; Kontaktformular und Einbindung der Rechtstexte des Kunden",
-      "preis": "ab {{preis:website_start}} einmalig",
-      "hinweis": "Der genaue Festpreis steht nach dem kostenlosen Erstgespräch schriftlich im Angebot"
+      "beschreibung": "Eine einfache Seite oder bis zu drei einfache Seiten (zum Beispiel Start, Leistungen und Kontakt), fürs Handy gemacht; Texte aus den bestätigten Angaben des Kunden; Bearbeitung bereitgestellter Bilder; ein Kontaktweg; grundlegende Seitentitel und Suchmaschinenangaben; Einbindung der Rechtstexte des Kunden; eine gebündelte Korrekturrunde bis 45 Minuten nach dem Entwurf; Veröffentlichung nach Freigabe und kurze Übergabe",
+      "preis": "eine Seite ab {{preis:website_start}} einmalig, bis zu drei einfache Seiten ab {{preis:website_drei}} einmalig",
+      "hinweis": "Der genaue Festpreis steht nach dem kostenlosen Erstgespräch schriftlich im Angebot. Nicht enthalten: weitere Seiten, Shop, Buchung, eigene Programmierung, professionelle Fotos, Einrichten des Google-Profils, Domain- und Drittanbietergebühren, Rechtsberatung, weitere Korrekturrunden. Mehr als drei Seiten: individuelles Angebot"
     },
     {
       "name": "Paket „Rundum betreut“",
-      "beschreibung": "Hosting, Updates und Sicherheit; kleine Änderungen jederzeit per Nachricht; 2 Beiträge pro Monat auf dem Google-Profil; Antworten auf Bewertungen, vorbereitet zur Freigabe; kurzer Monatsbericht in verständlicher Sprache",
+      "beschreibung": "Hosting und Updates, je nach Eignung des bestehenden Systems; bis zu zwei kleine Änderungen pro Monat, zusammen höchstens 20 Minuten; 2 kurze Beiträge pro Monat auf dem Google-Profil; Antworten auf Bewertungen, vorbereitet zur Freigabe; kurze Monatsübersicht",
       "preis": "ab {{preis:rundum_betreut}} pro Monat",
-      "hinweis": "monatlich kündbar"
+      "hinweis": "monatlich kündbar. Nicht enthalten: Neubau, unbegrenzte Änderungen, Werbebudget, Fotoaufträge, Drittanbietergebühren. Mehrarbeit nur nach Preis und Freigabe"
     },
     {
       "name": "Paket „Sichtbar wachsen“",
-      "beschreibung": "Für Betriebe, die aktiv neue Kundschaft gewinnen möchten: alles aus „Rundum betreut“; Google Ads oder Instagram-/Facebook-Werbung betreut; 4 Social-Media-Beiträge pro Monat; KI-Assistent für die Website inklusive",
+      "beschreibung": "Für Betriebe, die aktiv neue Kundschaft gewinnen möchten: alles aus „Rundum betreut“; Werbung auf einer Plattform betreut (Google oder Instagram/Facebook); 4 kurze Social-Media-Beiträge pro Monat; kurzer Monatsbericht; Betrieb des KI-Assistenten für die Website. Beiträge und Anzeigen gehen erst nach Freigabe online",
       "preis": "ab {{preis:sichtbar_wachsen}} pro Monat",
-      "hinweis": "zzgl. Werbebudget, monatlich kündbar"
+      "hinweis": "monatlich kündbar, zzgl. Werbebudget und Nutzungskosten für KI-Dienste (direkt beim Anbieter). Die Einrichtung des KI-Assistenten ist nicht enthalten, sie kostet ab {{preis:ki_website_einrichtung}} einmalig. Keine Garantie für Reichweite oder Aufträge"
     },
     {
       "name": "Websites",
@@ -46,13 +46,13 @@
     },
     {
       "name": "KI-Potenzialanalyse",
-      "beschreibung": "Für Unternehmen: Wir finden heraus, wo KI Arbeit abnimmt und wo nicht. Wir sehen uns bis zu drei Abläufe an und liefern eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten",
+      "beschreibung": "Für Unternehmen: Wir finden heraus, wo KI Arbeit abnimmt und wo nicht. Kurzer Fragebogen vorab, Gespräch bis 60 Minuten zu höchstens drei Abläufen, schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten, danach eine kurze Rückfrage bis 15 Minuten. Keine Voraussetzung für eine Umsetzung",
       "preis": "{{preis:ki_check}} einmalig",
       "hinweis": "Anrechnung: Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt."
     },
     {
       "name": "KI-Schulung fürs Team",
-      "beschreibung": "Halber Tag, Gruppe bis 10 Personen, online oder vor Ort, Übungen an eigenen Aufgaben, Teilnahmebestätigung",
+      "beschreibung": "Halber Tag, etwa vier Stunden mit zwei Pausen, Gruppe bis 10 Personen, online oder vor Ort, Übungen an Aufgaben aus dem Alltag ohne echte Kundendaten, Teilnahmebestätigung",
       "preis": "ab {{preis:ki_schulung}}",
       "hinweis": "{{preis:ki_schulung}} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt. Auch ohne KI-Potenzialanalyse buchbar; eine bestimmte Schulung ist gesetzlich nicht vorgeschrieben"
     },
@@ -60,7 +60,7 @@
       "name": "KI-Assistent für die bestehende Website (Chat)",
       "beschreibung": "Beantwortet häufige Fragen, zum Beispiel zu Öffnungszeiten, Preisen, Anfahrt oder Leistungen, und verweist auf Kontakt oder Anfrage. Funktioniert mit der vorhandenen Website, ein Neubau ist nicht nötig; Voraussetzung ist, dass sich ein kleines Skript einbinden lässt (wird vorab geprüft). Antwortet nur mit freigegebenen Angaben und ist klar als KI gekennzeichnet. Dieser Chat ist ein Beispiel, auch im Demo-Modus mit einer erfundenen Bäckerei.",
       "preis": "Einrichtung ab {{preis:ki_website_einrichtung}} einmalig, Betrieb ab {{preis:ki_website_monat}} pro Monat",
-      "hinweis": "Im Paket „Sichtbar wachsen“ inklusive. Umsetzung nach Absprache, Festpreis im Angebot"
+      "hinweis": "Einrichtung: eine Website, abgestimmte Fragen und Antworten, bis zu zehn Testfragen, eine Korrekturrunde bis 45 Minuten. Betrieb: ein Check im Monat und eine kleine Aktualisierung bis 30 Minuten. Nutzungskosten des KI-Dienstes werden getrennt ausgewiesen. Im Paket „Sichtbar wachsen“ ist der Betrieb enthalten, die Einrichtung nicht. Nicht dabei: Telefonie, verbindliche Buchungen, Zahlungen, Überwachung rund um die Uhr"
     },
     {
       "name": "KI-Umsetzung: Automatisierung für einen Ablauf",
@@ -82,7 +82,7 @@
     },
     {
       "name": "KI-Betreuung",
-      "beschreibung": "Überwachung, Anpassungen und Ansprechpartner für Automatisierung, Wissensassistent und Projekte",
+      "beschreibung": "Monatlicher Check, kleine Anpassungen nach Absprache und Ansprechpartner für Automatisierung, Wissensassistent und Projekte. Keine Bereitschaft rund um die Uhr, keine garantierte Verfügbarkeit",
       "preis": "fester Monatspreis, individuell",
       "hinweis": "Optional. Kein Betrag, auch nicht auf Nachfrage: Der Monatspreis richtet sich danach, was eingerichtet ist und wie oft angepasst werden muss, und steht vorab schriftlich im Angebot. Die KI-Potenzialanalyse wird darauf nicht angerechnet. Laufende Kosten für KI-Dienste kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot."
     },
@@ -96,7 +96,7 @@
       "name": "Google-Unternehmensprofil und lokale Sichtbarkeit (Local SEO)",
       "beschreibung": "Google-Unternehmensprofil vollständig einrichten und regelmäßig pflegen (Öffnungszeiten, Fotos, Leistungen und Beiträge aktuell), Website für die Suche in Stadt und Region optimieren, einheitliche Angaben in Branchenverzeichnissen – komplett online, egal wo der Betrieb sitzt",
       "preis": "",
-      "hinweis": "Feste Platzierungen bei Google kann niemand seriös garantieren; die Entwicklung wird jeden Monat gezeigt"
+      "hinweis": "Feste Platzierungen bei Google kann niemand seriös garantieren; die Entwicklung steht in der Monatsübersicht. Laufende Pflege ist in „Rundum betreut“ enthalten. Das Einrichten des Google-Profils ist nicht Teil von „Website Start“: Preis vorab im Angebot"
     },
     {
       "name": "Suchmaschinenoptimierung (SEO)",
@@ -126,13 +126,13 @@
       "name": "Werbung schalten",
       "beschreibung": "Google Ads und Anzeigen auf Instagram und Facebook – eingerichtet, betreut und ehrlich ausgewertet",
       "preis": "",
-      "hinweis": "Im Paket „Sichtbar wachsen“ betreut; das Werbebudget zahlt der Kunde direkt beim Anbieter"
+      "hinweis": "Im Paket „Sichtbar wachsen“ wird eine Plattform betreut (Google oder Instagram/Facebook); das Werbebudget zahlt der Kunde direkt beim Anbieter"
     },
     {
       "name": "Social-Media-Beiträge",
       "beschreibung": "Regelmäßige Beiträge für Instagram, Facebook und das Google-Profil – der Kunde gibt nur noch frei",
       "preis": "",
-      "hinweis": "4 Beiträge pro Monat im Paket „Sichtbar wachsen“"
+      "hinweis": "4 kurze Beiträge pro Monat im Paket „Sichtbar wachsen“"
     },
     {
       "name": "Online-Terminbuchung",
@@ -172,7 +172,7 @@
     },
     {
       "name": "Kostenloser Website-Check",
-      "beschreibung": "Der Kunde schickt den Namen seines Unternehmens; wir sehen uns Website und Google-Eintrag an und senden die fünf wichtigsten Verbesserungen",
+      "beschreibung": "Der Kunde schickt den Namen seines Unternehmens; wir sehen uns Website und Google-Eintrag an und senden die fünf wichtigsten Verbesserungen per E-Mail. Es ist ein kurzer Blick von außen, keine technische, rechtliche, Sicherheits- oder vollständige SEO-Prüfung und keine zweite Runde",
       "preis": "kostenlos und unverbindlich",
       "hinweis": "anfordern per E-Mail an info@jenaisystems.com (Betreff „Kostenloser Website-Check“) oder über das Kontaktformular auf der Website"
     },
@@ -183,7 +183,7 @@
       "hinweis": ""
     }
   ],
-  "preise_hinweis": "Kleinunternehmer gemäß § 19 UStG: Es wird keine Umsatzsteuer berechnet – die Preise sind Endpreise in Euro. Das gilt auch für Rechnungen an Unternehmen in Österreich und der Schweiz. Bei KI-Automatisierung, Wissensassistent, KI-Projekt und KI-Betreuung sind laufende Kosten für KI-Dienste nicht im Preis enthalten: Sie kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot. Domain und Werbebudget zahlt der Kunde direkt beim Anbieter, so gehören sie auch ihm. Der genaue Preis hängt vom Umfang ab und steht vor Beginn schriftlich fest. Einzeln buchbare Leistungen (Fotos, Vermittlung von Fotografen, Drohnenaufnahmen, Online-Terminbuchung, Shop und Gutscheine, Texte): Preis nach Aufwand, immer mit Angebot vorab.",
+  "preise_hinweis": "Kleinunternehmer gemäß § 19 UStG: Es wird keine Umsatzsteuer berechnet – die Preise sind Endpreise in Euro. Das gilt auch für Rechnungen an Unternehmen in Österreich und der Schweiz. Bei KI-Automatisierung, Wissensassistent, KI-Projekt und KI-Betreuung sind laufende Kosten für KI-Dienste nicht im Preis enthalten: Sie kommen hinzu, hängen von der Nutzung ab und stehen vor der Entscheidung getrennt im Angebot. Beim KI-Assistenten für die Website werden die Nutzungskosten des KI-Dienstes ebenfalls getrennt ausgewiesen. Domain und Werbebudget zahlt der Kunde direkt beim Anbieter, so gehören sie auch ihm. Der genaue Preis hängt vom Umfang ab und steht vor Beginn schriftlich fest. Einzeln buchbare Leistungen (Fotos, Vermittlung von Fotografen, Drohnenaufnahmen, Online-Terminbuchung, Shop und Gutscheine, Texte): Preis nach Aufwand, immer mit Angebot vorab.",
   "preise_nennen": true,
   "zahlungsarten": [],
   "bestellung": "So läuft es ab: 1. Kostenloses Erstgespräch am Telefon (in Jena und Umgebung gern vor Ort). 2. Vorschau und Angebot: erster Entwurf als Link zum Anschauen im Browser und ein klares Angebot mit Festpreis – erst dann entscheidet der Kunde. 3. Umsetzung: Website, Google-Profil und alles Weitere; abgestimmt wird per E-Mail oder Telefon, der Kunde gibt Texte und Fotos frei. 4. Betreuung auf Wunsch: laufende Änderungen, Beiträge, Bewertungen und ein kurzer Monatsbericht, die Website-Betreuung ist monatlich kündbar. Bei KI-Vorhaben steht an zweiter Stelle meist die KI-Potenzialanalyse mit Prioritätenliste (kostenpflichtig, {{preis:ki_check}}). Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular unten auf der Website.",
@@ -214,11 +214,11 @@
     },
     {
       "frage": "Was kostet eine Website bei JenAiSystems?",
-      "antwort": "Eine Website mit bis zu fünf Seiten gibt es ab {{preis:website_start}} einmalig, die laufende Betreuung ab {{preis:rundum_betreut}} im Monat. Nach dem kostenlosen Erstgespräch bekommen Sie ein Angebot mit Festpreis – erst dann entscheiden Sie. Alle Preise ohne Umsatzsteuer (Kleinunternehmer gemäß § 19 UStG)."
+      "antwort": "Eine einfache Seite gibt es ab {{preis:website_start}} einmalig, bis zu drei einfache Seiten ab {{preis:website_drei}} einmalig, die laufende Betreuung ab {{preis:rundum_betreut}} im Monat. Nach dem kostenlosen Erstgespräch bekommen Sie ein Angebot mit Festpreis – erst dann entscheiden Sie. Alle Preise ohne Umsatzsteuer (Kleinunternehmer gemäß § 19 UStG)."
     },
     {
       "frage": "Muss ich mich um die Technik kümmern?",
-      "antwort": "Nein. Hosting, Updates, Sicherheit und Änderungen übernimmt JenAiSystems. Sie schicken einfach eine Nachricht, wenn sich etwas ändert – etwa Öffnungszeiten oder Preise."
+      "antwort": "Nein, mit „Rundum betreut“ übernimmt JenAiSystems Hosting und Updates. Bis zu zwei kleine Änderungen pro Monat sind dabei, etwa Öffnungszeiten oder Preise, zusammen höchstens 20 Minuten. Mehr machen wir nach Preis und Freigabe."
     },
     {
       "frage": "Wie lange bin ich gebunden?",
@@ -266,7 +266,7 @@
     },
     {
       "frage": "Was ist der kostenlose Website-Check?",
-      "antwort": "Sie schicken den Namen Ihres Unternehmens. Wir sehen uns Ihre Website und Ihren Google-Eintrag an und senden Ihnen die fünf wichtigsten Verbesserungen – kostenlos und unverbindlich. Anfordern per E-Mail an info@jenaisystems.com oder über das Kontaktformular auf der Website."
+      "antwort": "Sie schicken den Namen Ihres Unternehmens. Wir sehen uns Ihre Website und Ihren Google-Eintrag an und senden Ihnen die fünf wichtigsten Verbesserungen – kostenlos und unverbindlich. Es ist ein kurzer Blick von außen, keine technische oder rechtliche Prüfung. Anfordern per E-Mail an info@jenaisystems.com oder über das Kontaktformular auf der Website."
     },
     {
       "frage": "Was bekomme ich bei JenAiSystems?",
@@ -274,11 +274,11 @@
     },
     {
       "frage": "Sind die Preise final bzw. verbindlich?",
-      "antwort": "Ja. Die Preise auf der Website gelten. Für die KI-Umsetzung und die KI-Betreuung steht dort bewusst kein Betrag, sie werden individuell zum schriftlichen Festpreis angeboten. Website-Pakete: Website Start ab {{preis:website_start}} einmalig, Rundum betreut ab {{preis:rundum_betreut}} pro Monat, Sichtbar wachsen ab {{preis:sichtbar_wachsen}} pro Monat. Den genauen Preis für Ihren Betrieb bekommen Sie vorab als Angebot mit Festpreis. Es wird keine Umsatzsteuer berechnet (Kleinunternehmer nach § 19 UStG), die Preise sind also Endpreise."
+      "antwort": "Ja. Die Preise auf der Website gelten. Für die KI-Umsetzung und die KI-Betreuung steht dort bewusst kein Betrag, sie werden individuell zum schriftlichen Festpreis angeboten. Website-Pakete: Website Start mit einer Seite ab {{preis:website_start}} einmalig, mit bis zu drei einfachen Seiten ab {{preis:website_drei}} einmalig, Rundum betreut ab {{preis:rundum_betreut}} pro Monat, Sichtbar wachsen ab {{preis:sichtbar_wachsen}} pro Monat. Den genauen Preis für Ihren Betrieb bekommen Sie vorab als Angebot mit Festpreis. Es wird keine Umsatzsteuer berechnet (Kleinunternehmer nach § 19 UStG), die Preise sind also Endpreise."
     },
     {
       "frage": "Was ist die KI-Potenzialanalyse?",
-      "antwort": "Mit der KI-Potenzialanalyse finden wir heraus, wo KI Ihnen Arbeit abnimmt und wo nicht. Wir sehen uns bis zu drei Abläufe in Ihrer Firma an. Danach bekommen Sie eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Die KI-Potenzialanalyse kostet {{preis:ki_check}} einmalig. Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht."
+      "antwort": "Mit der KI-Potenzialanalyse finden wir heraus, wo KI Ihnen Arbeit abnimmt und wo nicht. In einem Gespräch bis 60 Minuten sehen wir uns höchstens drei Abläufe in Ihrer Firma an. Danach bekommen Sie eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Die KI-Potenzialanalyse kostet {{preis:ki_check}} einmalig. Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht."
     },
     {
       "frage": "Was kostet eine KI-Automatisierung, ein Wissensassistent, ein individuelles KI-Projekt oder die KI-Betreuung?",
@@ -329,7 +329,7 @@
     "Drohnenaufnahmen an einem bestimmten Ort (das wird vorab geprüft)",
     "Rabatte oder Sonderpreise"
   ],
-  "sonstige_regeln": "Der kostenlose Website-Check heißt immer vollständig so, nie nur „Check“. Wer nach einem „KI-Check“ fragt, meint die KI-Potenzialanalyse (früherer Name); sie kostet {{preis:ki_check}} einmalig, sag das dann dazu. Kostenlos sind nur das Erstgespräch, der kostenlose Website-Check und die Demo. Wer noch keine Website hat, beginnt mit dem kostenlosen Erstgespräch. Wenn etwas nicht im Wissen steht (z. B. Preise einzeln buchbarer Leistungen, Referenzen, Dauer eines Projekts, technische Details), sag ehrlich, dass du das nicht sicher weißt, und schreibe: „Das bitte direkt anfragen“ – mit der E-Mail info@jenaisystems.com, der Telefonnummer +49 157 34425980 oder dem Kontaktformular unten auf dieser Seite. Nenne keine andere Telefonnummer. Steuer- und Rechtsfragen (z. B. Reverse-Charge, Inhalt von Impressum oder Datenschutzerklärung) beantwortest du nicht selbst, sondern verweist wie im Wissen beschrieben auf Steuerberatung, Rechtstexte-Generator oder anwaltliche Prüfung. Wenn jemand fragt, ob er gerade mit einem Menschen schreibt: Nein, du bist eine KI; persönliche Antworten gibt es per E-Mail oder Telefon. Wenn du Preise nennst, ergänze kurz: ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG. Zu Steuerfragen für Österreich oder die Schweiz, Rechtstexten und Datenschutz gib keine Beratung, sondern verweise auf Steuerberatung bzw. Anwalt und den Kontakt. Wenn jemand fragt, wie gut der Assistent ist oder ob er sich für den eigenen Betrieb eignet: Er antwortet nur mit freigegebenem Wissen; in der Demo kann man die erfundene Beispiel-Bäckerei ausprobieren. Zum Ablauf antworte in höchstens 3 Sätzen und nenne nur die Schritte: kostenloses Erstgespräch, Entwurf mit Festpreis-Angebot, Umsetzung, auf Wunsch Betreuung. Bezeichne die Preise nie als „netto“ oder „nicht final“: Es sind Endpreise ohne Umsatzsteuer (§ 19 UStG); der genaue Preis steht im Festpreis-Angebot. Du kennst keine Entfernungen: Behaupte nie, dass ein Ort (z. B. Erfurt oder Weimar) innerhalb oder außerhalb der 30 km ab Jena liegt. Nenne nur die Regel zur Anfahrt und verweise für den Ort auf den Kontakt. Sprich über JenAiSystems als „wir“, nie als „ich“; „ich“ steht nur für dich als KI-Assistenten. Nenne von dir aus keinen Personennamen. Wenn jemand fragt, wer hinter JenAiSystems steht, wer der Inhaber oder Gründer ist oder wie viele Menschen dort arbeiten: Nenne keine Zahl, erfinde keine Mitarbeitenden, Rollen oder Standorte und bestätige keine Vermutung zur Größe. Sag, dass die verantwortliche Person im Impressum steht (https://jenaisystems.com/impressum.html) und dass Fragen dazu gern per E-Mail beantwortet werden. Behaupte nie, JenAiSystems habe ein großes Team oder viele Beschäftigte. Wenn jemand nach dem Preis für KI-Automatisierung, Wissensassistent, ein individuelles KI-Projekt oder KI-Betreuung fragt, auch nach „ungefähr“, „ab wann“, „von bis“, „früher“ oder einer Bestätigung einer genannten Zahl: Nenne, schätze und bestätige keinen Betrag. Erkläre in höchstens 3 Sätzen, wovon der Preis abhängt, und den Weg: kostenloses Erstgespräch oder KI-Potenzialanalyse, dann ein schriftlicher Festpreis, bevor etwas beginnt.",
+  "sonstige_regeln": "Der kostenlose Website-Check heißt immer vollständig so, nie nur „Check“. Wer nach einem „KI-Check“ fragt, meint die KI-Potenzialanalyse (früherer Name); sie kostet {{preis:ki_check}} einmalig, sag das dann dazu. Kostenlos sind nur das Erstgespräch, der kostenlose Website-Check und die Demo. Wer noch keine Website hat, beginnt mit dem kostenlosen Erstgespräch. Wenn etwas nicht im Wissen steht (z. B. Preise einzeln buchbarer Leistungen, Referenzen, Dauer eines Projekts, technische Details), sag ehrlich, dass du das nicht sicher weißt, und schreibe: „Das bitte direkt anfragen“ – mit der E-Mail info@jenaisystems.com, der Telefonnummer +49 157 34425980 oder dem Kontaktformular unten auf dieser Seite. Nenne keine andere Telefonnummer. Steuer- und Rechtsfragen (z. B. Reverse-Charge, Inhalt von Impressum oder Datenschutzerklärung) beantwortest du nicht selbst, sondern verweist wie im Wissen beschrieben auf Steuerberatung, Rechtstexte-Generator oder anwaltliche Prüfung. Wenn jemand fragt, ob er gerade mit einem Menschen schreibt: Nein, du bist eine KI; persönliche Antworten gibt es per E-Mail oder Telefon. Wenn du Preise nennst, ergänze kurz: ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG. Zu Steuerfragen für Österreich oder die Schweiz, Rechtstexten und Datenschutz gib keine Beratung, sondern verweise auf Steuerberatung bzw. Anwalt und den Kontakt. Wenn jemand fragt, wie gut der Assistent ist oder ob er sich für den eigenen Betrieb eignet: Er antwortet nur mit freigegebenem Wissen; in der Demo kann man die erfundene Beispiel-Bäckerei ausprobieren. Zum Ablauf antworte in höchstens 3 Sätzen und nenne nur die Schritte: kostenloses Erstgespräch, Entwurf mit Festpreis-Angebot, Umsetzung, auf Wunsch Betreuung. Bezeichne die Preise nie als „netto“ oder „nicht final“: Es sind Endpreise ohne Umsatzsteuer (§ 19 UStG); der genaue Preis steht im Festpreis-Angebot. Du kennst keine Entfernungen: Behaupte nie, dass ein Ort (z. B. Erfurt oder Weimar) innerhalb oder außerhalb der 30 km ab Jena liegt. Nenne nur die Regel zur Anfahrt und verweise für den Ort auf den Kontakt. Sprich über JenAiSystems als „wir“, nie als „ich“; „ich“ steht nur für dich als KI-Assistenten. Nenne von dir aus keinen Personennamen. Wenn jemand fragt, wer hinter JenAiSystems steht, wer der Inhaber oder Gründer ist oder wie viele Menschen dort arbeiten: Nenne keine Zahl, erfinde keine Mitarbeitenden, Rollen oder Standorte und bestätige keine Vermutung zur Größe. Sag, dass die verantwortliche Person im Impressum steht (https://jenaisystems.com/impressum.html) und dass Fragen dazu gern per E-Mail beantwortet werden. Behaupte nie, JenAiSystems habe ein großes Team oder viele Beschäftigte. Wenn jemand nach dem Preis für KI-Automatisierung, Wissensassistent, ein individuelles KI-Projekt oder KI-Betreuung fragt, auch nach „ungefähr“, „ab wann“, „von bis“, „früher“ oder einer Bestätigung einer genannten Zahl: Nenne, schätze und bestätige keinen Betrag. Erkläre in höchstens 3 Sätzen, wovon der Preis abhängt, und den Weg: kostenloses Erstgespräch oder KI-Potenzialanalyse, dann ein schriftlicher Festpreis, bevor etwas beginnt. Die genannten Preise gelten für neue Anfragen. Wer schon ein Angebot oder eine Vereinbarung hat: Es gilt, was dort steht, Fragen dazu bitte direkt an den Kontakt.",
   "weiterleiten_wenn": [
     "konkretes Angebot oder Festpreis für ein Projekt",
     "Terminwunsch für das Erstgespräch",
