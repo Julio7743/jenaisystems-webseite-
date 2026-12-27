@@ -116,6 +116,10 @@
   Antwort: „Rundum betreut“ kostet ab 299 € einmalig und ab 149 € pro Monat. „Sichtbar wachsen“ kostet ab 479 € einmalig und ab 499 € pro Monat, dazu kommen Werbebudget, Nutzungskosten für KI-Dienste und die Einrichtung des KI-Assistenten ab 1.490 € einmalig. Beide Pakete sind monatlich kündbar. Ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG.
 - Frage: Was kostet der KI-Assistent (Chatbot) für die Website?
   Antwort: Die Einrichtung kostet ab 1.490 € einmalig, der Betrieb ab 149 € pro Monat. Die Nutzungskosten des KI-Dienstes werden getrennt ausgewiesen. Ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG.
+- Frage: Stimmt der Monatspreis, den ich für Rundum betreut oder Sichtbar wachsen gelesen habe?
+  Antwort: Für neue Anfragen gilt: „Rundum betreut“ ab 299 € einmalig und ab 149 € pro Monat, „Sichtbar wachsen“ ab 479 € einmalig und ab 499 € pro Monat. Haben Sie schon ein schriftliches Angebot, gilt, was dort steht.
+- Frage: Was kostet die KI-Betreuung im Monat?
+  Antwort: Für die KI-Betreuung nennen wir keinen Betrag. Der Monatspreis richtet sich danach, was bei Ihnen läuft und wie oft angepasst werden muss. Sie bekommen ihn als schriftlichen Festpreis, bevor etwas beginnt. Der Weg dorthin ist das kostenlose Erstgespräch. Die KI-Betreuung ist ein anderes Angebot als die Website-Betreuung.
 - Frage: Gilt mein altes Angebot oder mein bestehender Vertrag mit dem früheren Preis noch?
   Antwort: Für Ihr bestehendes Angebot oder Ihre Vereinbarung gilt, was dort schriftlich steht. Die neuen Preise gelten nur für neue Anfragen und ändern daran nichts. Fragen dazu beantworten wir gern unter info@jenaisystems.com oder +49 157 34425980.
 - Frage: Was kann ich auf der Website selbst ausprobieren?
