@@ -115,39 +115,40 @@ def fluss(L,P,b=2.6,hell='#2f5680'):
     for i,q_ in enumerate(Q): d=(Q[min(N_-1,i+1)]-Q[max(0,i-1)]).normalized(); n=Vector((-d.y,d.x)); V+=[q_-n*b*1.7,q_+n*b*1.7]
     def netz(bm): v=[bm.verts.new((p.x,p.y,-.3)) for p in V]; [bm.faces.new((v[2*i],v[2*i+2],v[2*i+3],v[2*i+1])) for i in range(N_-1)]
     obj(meshf(netz),mat(hell,.16,coat=.7)); L.steht+=[(q_.x,q_.y,b*1.7) for q_ in Q]
+from viertel import *
 if __name__=='__main__':
-    lib.koll('t'); w=abend(1.9,8500,.62)
+    lib.koll('t'); w=abend(1.9,8500,.62); [prototyp(i) for i in range(len(TYP))]
     if name=='jena':
         BO=T.Land.boden; T.Land.boden=lambda L:(vorn(L),BO(L)); T.hinten(None)
     else:
         if SCHNEE: import schnee5; schnee5.an()
         if name=='huegel': # Weinberge und Wald, zwei Häuser ganz oben
             L=T.Land([(-95,9),(-60,15),(-34,12),(-12,16.5),(10,11),(30,13),(52,18),(95,9)],-100,100,seed=11)
-            for a in((-9.5,58,.8,4.2,3.8,2.6,1,0,.05,21),(19,60,.82,4.2,3.8,2.6,3,2,-.05,22,True)): L.haus(*a)
+            for a in((-9.5,58,.8,(3,8,0),.05,21),(19,60,.82,(1,7,2),-.05,22),(-20.5,50,.78,(4,5),.08,23),(4.2,63,.8,(6,0),0,24),(10.6,52,.78,(9,1,4),-.04,25)): L.zeile(*a)
             for i in range(6): # Rebzeilen
                 y=36+i*3.6; T.hecke(bei(3.5,y),bei(11.5-i*.4,y),y,.6,60+i) if 0 else [baum_ton(0,0,.01) for _ in ()]
             L.baeume(-31,31,40,74,95,51,(.7,1.15),.35); L.baeume(-31,31,16,36,34,52,(.6,1.0),.6)
         if name=='saale':
             L=T.Land([(-95,8),(-55,12),(-28,9),(0,7.5),(24,11),(50,15),(95,8)],-100,100,seed=17); fluss(L,[(-7,42),(-2,33),(5,27),(9.5,20),(9,12),(6.8,4),(8.5,-6),(17,-14),(34,-18)],3.0)
             with grp(bei(9.3,17),16,0,0): bruecke(-7.5,7.5,0,2.7)
-            for a in((-20,36,.76,4.2,4.2,2.6,1,0,.1,3,True),(-14.5,37,.74,4,4.4,2.6,3,2,.05,5),(-1.5,38,.74,4,4.2,2.6,0,0,0,6),(15.5,37,.76,4,4.2,2.6,4,0,-.05,7,True),(22,40,.78,4.2,4.2,2.6,1,2,-.1,8)): L.haus(*a)
+            for a in((-20.5,37,.76,(9,1,3),.1,3),(-12.8,40,.74,(0,4),.05,5),(-3.4,46,.74,(8,2,7),0,6),(15.4,38,.76,(5,10),-.05,7),(22,41,.78,(3,6,1),-.1,8),(8.6,52,.76,(4,0,5),0,9),(-17,56,.76,(6,8),.05,10)): L.zeile(*a)
             L.baeume(-31,31,44,74,62,53,(.7,1.1),.45); L.baeume(-31,31,28,34,20,54,(.6,.9),.6)
         if name=='daecher': # dicht gestaffelte Altstadt
             L=T.Land([(-95,7),(-50,10),(-20,8),(10,10),(45,12),(95,7)],-100,100,seed=23); R=random.Random(9); k=0
             for y,n,o in((17,9,0),(24,9,.5),(32,10,0),(41,10,.5)):
                 for i in range(n):
-                    X=-27+(i+.5+o*.6)*54/n+R.uniform(-.4,.4); k+=1; L.haus(X,y,.74+R.random()*.08,4+R.random()*.6,3.6+R.random()*1.8,2.5+R.random()*.5,k*5%6,(k*3)%4,R.uniform(-.1,.1),k,k%3==0)
+                    X=-27+(i+.5+o*.6)*54/n+R.uniform(-.4,.4); k+=1; R.random(); L.zeile(X,y,.76+R.random()*.06,(k*4%11,(k*4+5)%11) if (k+n)%3==0 else (k*4%11,),R.uniform(-.07,.07),k)
             L.baeume(-31,31,48,74,60,55,(.7,1.1),.45)
         if name=='wiese':
             L=T.Land([(-95,5),(-40,7.5),(0,5.5),(35,8),(95,5)],-100,100,seed=31); L.weg([(-24,24),(-8,27),(3,22),(12,29),(26,26)],1.0); L.baeume(-31,31,34,74,60,57,(.7,1.1),.5); L.baeume(-31,31,16,32,30,58,(.55,.9),.6)
-            for a in((-14,33,.76,4.2,4.0,2.6,4,0,.06,31),(9.5,36,.78,4.2,4.0,2.6,2,1,-.05,33,True)): L.haus(*a)
+            for a in((-14,34,.76,(5,1,3),.06,31),(9.5,37,.78,(0,8,6),-.05,33),(-22.5,42,.76,(7,4),.08,34),(20,43,.78,(2,9),-.08,35),(-3.5,48,.78,(10,3),0,36)): L.zeile(*a)
         vorn(L,{'huegel':3,'saale':5,'daecher':7,'wiese':9}[name],lue=LUE if name!='saale' else ((-24,-16.5),(4.4,5.6),(17.5,23.5)),weg=name!='saale'); L.boden()
     if AUS:
         for l_ in D.lights: l_.energy*=(.0 if l_.type!='SUN' else .55)
         for m_ in D.materials:
             n_=m_.node_tree and m_.node_tree.nodes.get('Principled BSDF')
             if n_: n_.inputs['Emission Strength'].default_value*=.02
-    __import__('json').dump(WEGE_,open(f'out/th/weg-{name}.json','w')); T.dunst(); sonne((-1.15,0,2.6),1.1,'#a9c4ff',.12); rend.FIT='HORIZONTAL'
+    __import__('json').dump(WEGE_,open(f'out/th/weg-{name}.json','w')); T.dunst(a1=.54); sonne((-1.15,0,2.6),1.1,'#a9c4ff',.12); rend.FIT='HORIZONTAL'
     B=64.; HH=40.; oben=14.6-1.12; un=oben-HH; W_=3200; D_=46; Z=8.2; v=-3.7
     BAUM=os.environ.get('BAUM')=='1' # nur die vorderen Bäume, damit Spaziergänger dahinter verschwinden
     kamera((0,-D_,Z),(0,0,Z),36*(D_+v)/B,(0,(un+HH/2-Z)/B))

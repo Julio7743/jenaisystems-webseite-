@@ -108,7 +108,7 @@ def hero5(portrait=False,br='baeckerei'):
     koll('h'); boden(); berge(); a='hoch' if portrait else 'quer'
     if not portrait:
         stadt_hinten(); strasse(-36,36,-34,0,2.2); planetarium(-18.2,2.6,.94); betrieb(*LAD[a],br=br); firmenhaus(5.6,0)
-        haus(-1.95,2.2,2.9,5.2,2.2,FAR[0],DA[0],rnd=3,fach=True); haus(13.2,1.0,4.0,4.8,2.7,FAR[1],DA[2],rnd=7); haus(17.6,.8,4.2,5.6,2.6,FAR[4],DA[1],rnd=9); haus(22.2,1.2,4.6,4.8,2.9,FAR[3],DA[0],rnd=12); haus(27,.8,4.6,5.8,2.9,FAR[5],DA[2],rnd=13)
+        haus(-1.95,2.2,2.9,5.2,2.2,FAR[0],DA[0],rnd=3,fach=True); haus(13.2,1.0,4.0,4.8,2.7,FAR[1],DA[2],rnd=7); haus(17.6,.8,4.2,5.6,2.6,FAR[4],DA[1],rnd=10); haus(22.2,1.2,4.6,4.8,2.9,FAR[3],DA[0],rnd=12); haus(27,.8,4.6,5.8,2.9,FAR[5],DA[2],rnd=13)
         turm(a); kirche(-3.4,17,s=.62); johannistor(23.2,9,.95)
         for x in(-12.9,-2.9,.0,11.4,19.8): laterne(x,-1.5,e=95)
         baum(-13.9,-.6,s=.95,rnd=2); baum(12.4,-.4,s=1.0,rnd=8); baum(20.4,-.6,s=1.2,rnd=5); baum(-23.9,-.4,s=1.25,rnd=6)

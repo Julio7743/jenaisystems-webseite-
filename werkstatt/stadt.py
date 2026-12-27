@@ -1,4 +1,4 @@
-import sys
+import sys,os
 from lib import *
 import lib
 putz=lambda c: mat(c,.9,bump=.35,scale=14)
@@ -349,6 +349,8 @@ def kirche(x,y,rot=0,s=1):
             for i in range(4):
                 X=-3.5+i*2.3; box(X,-3.22,1.4,.95,.1,2.3,mat('#ffab46',.5,1.0),0); cyl(X,-3.22,3.65,.475,.1,mat('#ffab46',.5,1.0),rx=pi/2); box(X,-3.29,1.4,.06,.08,2.75,st2,0); box(X,-3.29,2.6,.95,.08,.06,st2,0); box(X+1.15,-3.5,0,.45,.7,4.3,st,.04)
 def haus(x,y,w=4,h=5,g=2.4,c='#b0573a',dach='#4a2f33',d=4,rnd=1,fach=False,y0=0):
+    if os.environ.get('VIERTEL','1')=='1': # Häuser im Hintergrund: Jenaer Damenviertel (tonhaus/viertel.py)
+        os.environ.setdefault('SCHNEE','1' if sys.argv[-1].startswith('schnee') else '0'); import viertel; return viertel.einzeln(x,y,w,h,g,rnd)
     R=random.Random(rnd)
     with grp(x,y):
         W=putz(c); box(0,d/2,0,w,d,h,W,.03); poly([(-w/2,h),(w/2,h),(0,h+g)],0,d,W); ziegel(0,d/2,h-.02,w+.3,d+.1,g,mat(dach,.7,var=.25))
