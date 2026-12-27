@@ -106,14 +106,18 @@
 
   var J=G.filter(function(g){return g.classList.contains('jena')})[0];
   if(J)(function(){
-    var h=J.H,ziel=h[0].e.querySelector('.th-s');
-    if(eng.matches){warte(2,h[0].e).then(rauchen);h.forEach(function(q){sieh(q.e.querySelector('.th-s'),function(){warte(.25).then(function(){return hausHell(q)}).then(function(){return warte(.9)}).then(function(){q.kurzLicht();return q.fenster()}).then(function(){leise(q)});if(GES[q.n]&&q.n!=='ki'){tor(q);OFFEN.push(q)}},{rootMargin:'20000px 0px -30% 0px'});q.kurzLicht=function(){stumm=true;q.kurz();stumm=false}});return}
-    sieh(ziel,function(){
+    var h=J.H;
+    // Licht geht an, sobald die Obergeschosse zu sehen sind. Die Geschichten warten, bis auch das Schaufenster da ist.
+    function dach(q){return q.e.querySelector('.th-d')||q.e}
+    function blick(e,r){return new Promise(function(ok){sieh(e,ok,{rootMargin:'20000px 0px '+r+' 0px'})})}
+    if(eng.matches){warte(2,h[0].e).then(rauchen);h.forEach(function(q){var da=blick(q.e.querySelector('.th-s'),'-30%');sieh(dach(q),function(){warte(.25).then(function(){return hausHell(q)}).then(function(){return warte(.9)}).then(function(){return da}).then(function(){q.kurzLicht();return q.fenster()}).then(function(){leise(q)});if(GES[q.n]&&q.n!=='ki'){tor(q);OFFEN.push(q)}},{rootMargin:'20000px 0px -52% 0px'});q.kurzLicht=function(){stumm=true;q.kurz();stumm=false}});return}
+    var da=blick(h[0].e.querySelector('.th-s'),'-30%');
+    sieh(dach(h[0]),function(){
       var A=J.A||{};stumm=true;
       warte(.35).then(function(){hell(A.dunst);hell(A.weg);hell(A.luecke);return warte(.6)}).then(function(){hausHell(h[0]);return warte(.5)}).then(function(){hausHell(h[1]);return warte(.42)}).then(function(){hausHell(h[2]);return warte(.95)})
       .then(function(){hell(A.turm);return warte(.45)}).then(function(){hell(A.planeten);return warte(1.1)})
-      .then(function(){leben();return vortrag(h[0])}).then(function(){return warte(1.2,J)}).then(function(){return vortrag(h[1])}).then(function(){return warte(1.2,J)}).then(function(){return vortrag(h[2])}).then(function(){stumm=false;return warte(4,J)}).then(function(){leise(null)})
-    },{rootMargin:'20000px 0px -34% 0px'});
+      .then(function(){leben();return da}).then(function(){return vortrag(h[0])}).then(function(){return warte(1.2,J)}).then(function(){return vortrag(h[1])}).then(function(){return warte(1.2,J)}).then(function(){return vortrag(h[2])}).then(function(){stumm=false;return warte(4,J)}).then(function(){leise(null)})
+    },{rootMargin:'20000px 0px -52% 0px'});
   })();
 
   /* ---- Leises Leben: unregelmäßig, immer nur eines ---- */
