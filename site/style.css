@@ -53,9 +53,10 @@ header.fest{transition:transform .34s var(--aus),visibility 0s}
 header.fort{transform:translateY(calc(-100% - 14px));visibility:hidden;transition:transform .24s var(--aus),visibility 0s .24s}
 .nav{position:relative;display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--hell)}
-.brand svg{width:34px;height:34px;flex:none}
-.brand span{font-weight:600;font-size:1.32rem;letter-spacing:-.03em}
-.brand i{font-style:normal;color:var(--amber-l)}
+.brand .brand-sign{width:36px;height:36px;flex:none;object-fit:cover}
+.brand span{font-weight:600;font-size:1.32rem;letter-spacing:-.036em;line-height:1;white-space:nowrap;font-variation-settings:"opsz" 16}
+.brand .brand-ai{display:inline-block;width:.956em;height:.797em;vertical-align:-.032em;margin-left:.015em;margin-right:-.014em}
+.taghell header:not(.fest):not(:has(#menu.open)) .brand-ai{filter:brightness(.58) saturate(1.75)}
 nav#menu{display:flex;gap:clamp(18px,2.3vw,34px);margin:0 auto 0 clamp(6px,1.6vw,28px);font-size:1rem;font-weight:450;white-space:nowrap}
 #menu a{position:relative;text-decoration:none;color:var(--hell);padding:12px 0}
 #menu a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .22s var(--aus)}
@@ -1059,7 +1060,7 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .demo-b:not(.frei) .schirm{gap:.8cqw}.demo-b:not(.frei) .s-kopf{padding-block:.3cqw}.demo-b:not(.frei) :is(.fr,.an-t){padding:.4em .7em;max-width:99%}
   .buehne:not(.sub) .b-text p{font-size:1rem;margin-top:8px}
   .f-titel .lead{max-width:15.2rem}
-  .nav{gap:8px}.brand{gap:8px}.brand svg{width:30px;height:30px}.brand span{font-size:1.16rem}.nav-r{gap:6px}
+  .nav{gap:8px}.brand{gap:8px}.brand .brand-sign{width:32px;height:32px}.brand span{font-size:1.16rem}.nav-r{gap:6px}
   .nav>.btn{padding-inline:12px!important;white-space:nowrap}
   .steps p{hyphens:auto}
 }
