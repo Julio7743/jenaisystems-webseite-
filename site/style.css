@@ -644,9 +644,12 @@ html:not(.js) :is(.r-leiste,.r-wahl,.r-hilfe){display:none}
 .consent input{width:26px;height:26px;margin:0;flex:none;accent-color:var(--saale)}
 .consent input[aria-invalid=true]{outline:3px solid #a3241a;outline-offset:2px}
 .contact form .btn{width:100%}
-.f-note{margin-top:12px;font-size:1rem;color:var(--text)}
+.f-note{margin-top:12px;font-size:1rem;line-height:1.5;color:var(--text);overflow-wrap:anywhere;scroll-margin:20px}
 .f-note.err{color:#8f1f16;font-weight:600}
-.contact form .btn[disabled]{background:#eadfca;color:var(--text);box-shadow:none;cursor:progress}
+.f-note:focus{outline:3px solid var(--amber);outline-offset:3px}
+.f-mail-alternative{display:inline-block;margin-top:8px;color:#14203a;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.f-mail-alternative:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.contact form .btn[disabled]{background:#eadfca;color:var(--text);box-shadow:none;cursor:not-allowed}
 .gesendet{display:grid;align-content:center}
 .gesendet>:not(.danke,.post){display:none!important}
 .danke{text-align:center;padding:12px 0 8px;animation:auf .3s ease-out}
