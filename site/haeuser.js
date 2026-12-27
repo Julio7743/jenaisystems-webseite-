@@ -10,7 +10,7 @@
   function zw(a,b){return a+Math.random()*(b-a)}
   function weich(u){u=klemm(u,0,1);return u*u*(3-2*u)}
   function neu(t,c,wo,vor){var e=D.createElement(t);e.className=c;e.setAttribute('aria-hidden','true');if(vor!==undefined)wo.insertBefore(e,vor);else wo.appendChild(e);return e}
-  function bild(n){return'url('+PFAD+n+SUF+'.avif)'}
+  function bild(n){return'url('+PFAD+n+SUF+'.avif?v=h1)'}
   // Der große Rand nach oben: Wer per Sprungmarke tiefer einsteigt, findet auch dort beleuchtete Häuser
   function sieh(e,fn,opt){var o=new io(function(x){if(x[x.length-1].isIntersecting){o.disconnect();fn()}},opt);o.observe(e);return o}
 
@@ -35,9 +35,9 @@
 
   /* ---- Filme ---- */
   var LISTE=null,BOGEN={},FOLGE=[];
-  function liste(){return LISTE||(LISTE=fetch(PFAD+'filme'+SUF+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}))}
+  function liste(){return LISTE||(LISTE=fetch(PFAD+'filme'+SUF+'.json?v=h1').then(function(r){if(!r.ok)throw 0;return r.json()}))}
   function bogen(n){
-    if(!BOGEN[n]){BOGEN[n]=fetch(PFAD+n+SUF+'.avif').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(createImageBitmap);FOLGE.push(n);
+    if(!BOGEN[n]){BOGEN[n]=fetch(PFAD+n+SUF+'.avif?v=h1').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(createImageBitmap);FOLGE.push(n);
       if(FOLGE.length>(eng.matches?3:9)){var a=FOLGE.shift(),b=BOGEN[a];delete BOGEN[a];b.then(function(m){setTimeout(function(){m.close()},9000)}).catch(function(){})}}
     return BOGEN[n]}
   // Fenster hängen oben am Haus, die Straße unten. mitte: wo die Hausmitte des Films im Haus liegt
@@ -84,7 +84,7 @@
       g.insertBefore(A.dunst,g.firstChild);g.append(A.weg,A.luecke)}
     g.H.forEach(function(h){var f={web:'rot',chat:'blau',ki:'gruenr'}[h.n],v=h.e.querySelector('.th-s');h.aus=[['th-w','w-'+f],['th-d','d-'+h.n],['th-u','e-'+f]].map(function(q){var i=neu('i',q[0]+' aus',h.e,v);i.style.backgroundImage=bild2(q[1]);return i});h.e.classList.add('dunkel')});
   }
-  function bild2(n){return'url('+PFAD+n+SUF+'-aus.avif)'}
+  function bild2(n){return'url('+PFAD+n+SUF+'-aus.avif?v=h1)'}
   function hell(e){if(e){e.classList.add('an');setTimeout(function(){e.remove()},2200)}}
   function hausHell(h){if(!h.aus)return Promise.resolve();var a=h.aus;h.aus=null;hell(a[2]);return warte(.32).then(function(){hell(a[1]);hell(a[0]);h.e.classList.remove('dunkel')})}
 

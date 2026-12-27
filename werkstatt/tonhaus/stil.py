@@ -8,6 +8,6 @@ eng=dict(assi=('assin','blau'),umset=('umsetn','petrol'),schul=('schuln','honig'
 c+='.t-assi.eng1{--b:8;--d:'+u('d-assin')+';--w:'+u('w-blau')+';--e:'+u('e-blau')+'}\n@media (max-width:900px){'+''.join(f'.t-{n}{{--b:8;--d:{u("d-"+d)};--w:{u("w-"+w)};--e:{u("e-"+w)}}}' for n,(d,w) in eng.items())+'}\n'
 N=sorted(set(re.findall(r'url\(img/th/([\w-]+)\.avif\)',c))); c=re.sub(r'url\(img/th/([\w-]+)\.avif\)',r'var(--i-\1)',c)
 kopf='/* Tonhäuser: ein Bausatz für alle Angebote. Erzeugt aus werkstatt/tonhaus/haeuser_kern.css (stil.py). Bilder: Sommer als Grundfassung, im Winter die verschneite. */\n'
-c=kopf+':root{'+''.join(f'--i-{n}:url(img/haus/{n}-s.avif);' for n in N)+'}\n.winter{'+''.join(f'--i-{n}:url(img/haus/{n}.avif);' for n in N)+'}\n'+c
+c=kopf+':root{'+''.join(f'--i-{n}:url(img/haus/{n}-s.avif?v=h1);' for n in N)+'}\n.winter{'+''.join(f'--i-{n}:url(img/haus/{n}.avif?v=h1);' for n in N)+'}\n'+c
 c=c.replace('/* Tonhaus: ein Bausatz für alle Angebote. 1u = ein Achtel der Hausbreite. */','/* 1u = ein Achtel der Hausbreite */')
 open(R+'haeuser.css','w').write(c); fehlt=[n+s for n in N for s in('','-s') if not os.path.exists(R+'img/haus/'+n+s+'.avif')]; print(len(c),'Bytes, fehlen:',len(fehlt),fehlt[:12])

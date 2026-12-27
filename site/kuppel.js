@@ -146,7 +146,7 @@ window.Kuppel=(function(){
   }
   // Himmel, Projektor und Publikum werden erst geladen, wenn jemand wirklich hineinmöchte
   function bilder(){
-    return bilder.p||(bilder.p=bereit.then(function(){return Promise.all([B&&lade('img/welt/rundum.avif').then(stadt).catch(function(){})].concat([pro,pub].map(function(e){var m=(getComputedStyle(e).backgroundImage.match(/url\("?([^")]+)/)||[])[1],i=new Image();if(!m||!i.decode)return 0;i.src=m;bilder.halt=(bilder.halt||[]).concat(i);return i.decode().catch(function(){})})))}));
+    return bilder.p||(bilder.p=bereit.then(function(){return Promise.all([B&&lade('img/welt/rundum.avif?v=h1').then(stadt).catch(function(){})].concat([pro,pub].map(function(e){var m=(getComputedStyle(e).backgroundImage.match(/url\("?([^")]+)/)||[])[1],i=new Image();if(!m||!i.decode)return 0;i.src=m;bilder.halt=(bilder.halt||[]).concat(i);return i.decode().catch(function(){})})))}));
   }
   // Das Rundumbild kommt in Streifen auf die Grafikkarte, sonst stockt die laufende Kamerafahrt
   function stadt(q){

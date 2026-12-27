@@ -110,7 +110,7 @@
     function start(){
       var p=hoch.matches,s=szene(p),d=s.lage,z=s.zeit,t=zeitZiel,k=Math.floor(Math.round(klemm(t/.74,0,1)*230)/30),nichts=Promise.resolve();
       // Alles, was das erste Bild zur aktuellen Tageszeit braucht, kommt vor dem ersten Strich
-      return Promise.all([quelle(hell).then(lade),quelle(dunkel).then(lade),lade(s.karte),winter?lade(s.schnee):nichts,t!==ABEND?lade(z+'0.avif'):nichts,t<.74?lade(z+'1.avif'):nichts,t<.74?lade(z+'-s'+k+'.avif'):nichts]).then(function(y){return nacheinander(b,y).then(function(q){var x=y.slice(0,3),m=[];if(q[6])m[k]=q[6];return{sn:q[3],g0:q[4],g1:q[5],s:s,t:q.slice(0,3),b0:y[4],b1:y[5],av:x[0].width/x[0].height,v:[-2*d[0],-2*d[1]*(x[0].width>x[0].height?x[0].width/x[0].height:1)],k:d[2],q:[1/d[3]-1/d[4],1/d[4]],pos:[d[5],d[6]],p:p,b:x[0],d:x[1],m:m,tag:null}})});
+      return Promise.all([quelle(hell).then(lade),quelle(dunkel).then(lade),lade(s.karte),winter?lade(s.schnee):nichts,t!==ABEND?lade(z+'0.avif?v=h1'):nichts,t<.74?lade(z+'1.avif?v=h1'):nichts,t<.74?lade(z+'-s'+k+'.avif?v=h1'):nichts]).then(function(y){return nacheinander(b,y).then(function(q){var x=y.slice(0,3),m=[];if(q[6])m[k]=q[6];return{sn:q[3],g0:q[4],g1:q[5],s:s,t:q.slice(0,3),b0:y[4],b1:y[5],av:x[0].width/x[0].height,v:[-2*d[0],-2*d[1]*(x[0].width>x[0].height?x[0].width/x[0].height:1)],k:d[2],q:[1/d[3]-1/d[4],1/d[4]],pos:[d[5],d[6]],p:p,b:x[0],d:x[1],m:m,tag:null}})});
     }
     /* ---- Tageszeit ---- */
     // [Zeitpunkt, Himmel oben, Mitte, Horizont, Sonnenfarbe]
@@ -122,9 +122,9 @@
     var NAME=[[.13,'Morgen'],[.34,'Vormittag'],[.44,'Mittag'],[.62,'Nachmittag'],[.84,'Abend'],[2,'Nacht']],ri=regler&&$('input',regler),wort=regler&&$('.zeitwort',regler);
     function tagLaden(){
       var X=B;if(!X||X.tag)return X&&X.tag;var s=X.s,z=s.zeit;regler.classList.add('laedt');
-      function nur(da,n){return da?0:lade(z+n+'.avif')}
+      function nur(da,n){return da?0:lade(z+n+'.avif?v=h1')}
       return X.tag=Promise.all([nur(X.g0,'0'),nur(X.g1,'1'),nur(X.m[4],'-s4')]).then(function(x){if(X!==B)return;if(x[0]){X.g0=b.textur(x[0]);X.b0=x[0]}if(x[1]){X.g1=b.textur(x[1]);X.b1=x[1]}if(x[2])X.m[4]=b.textur(x[2]);regler.classList.remove('laedt');los();
-        return [6,2,7,1,3,5,0].reduce(function(v,i){return v.then(function(){return X.m[i]?0: lade(z+'-s'+i+'.avif').then(function(q){if(X===B&&b){X.m[i]=b.textur(q);los()}})})},Promise.resolve())}).catch(function(){regler.classList.remove('laedt');X.tag=null});
+        return [6,2,7,1,3,5,0].reduce(function(v,i){return v.then(function(){return X.m[i]?0: lade(z+'-s'+i+'.avif?v=h1').then(function(q){if(X===B&&b){X.m[i]=b.textur(q);los()}})})},Promise.resolve())}).catch(function(){regler.classList.remove('laedt');X.tag=null});
     }
     function stelleZeit(t,sofort){zeitZiel=klemm(t,0,1);if(sofort||ruhig||!sicht)zeit=zeitZiel;if(!sicht&&B)zeigeZeit();los()}
     function zeigeZeit(){
@@ -226,7 +226,7 @@
     function laden(){
       if(geladen||!bau())return;geladen=true;var art=hoch.matches?'p':'';S=[];
       var folge=[0,W.length-1];for(var i=1;i<W.length-1;i++)folge.push(i);
-      folge.reduce(function(v,i){return v.then(function(){return Promise.all([lade(c.dataset.pfad+art+i+'.avif'),lade(c.dataset.pfad+art+i+'-t.avif')]).then(function(x){if((hoch.matches?'p':'')!==art)return;av=x[0].width/x[0].height;S[i]=x.map(b.textur);H.classList.add('fahrt-da');los()})})},Promise.resolve()).catch(function(){})
+      folge.reduce(function(v,i){return v.then(function(){return Promise.all([lade(c.dataset.pfad+art+i+'.avif?v=h1'),lade(c.dataset.pfad+art+i+'-t.avif?v=h1')]).then(function(x){if((hoch.matches?'p':'')!==art)return;av=x[0].width/x[0].height;S[i]=x.map(b.textur);H.classList.add('fahrt-da');los()})})},Promise.resolve()).catch(function(){})
     }
     function lage(){var w=$('.f-weg',fahrt).offsetHeight;return klemm(-fahrt.getBoundingClientRect().top/(w*(innerWidth>900?.72:.78)),0,1)}
     function male(){

@@ -9,7 +9,7 @@
   function weich(a,e,x){x=klemm((x-a)/(e-a),0,1);return x*x*(3-2*x)}
   function zw(a,b){return a+Math.random()*(b-a)}
   function el(t,c,wo){var e=document.createElement(t);if(c)e.className=c;if(wo)wo.appendChild(e);return e}
-  function lade(n){return fetch('img/welt/'+n+'.avif').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(createImageBitmap)}
+  function lade(n){return fetch('img/welt/'+n+'.avif?v=h1').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(createImageBitmap)}
 
   /* ---- Der gemeinsame Takt ---- */
   var M=[],lauf=false,z0=0;

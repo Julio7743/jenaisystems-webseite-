@@ -374,7 +374,7 @@ html:not(.abend) .b-aus{opacity:0}
 @media (hover:hover) and (pointer:fine){.antwort:hover{background:var(--amber-l)}}
 .ku-karte .schritt{display:flex;justify-content:center;align-items:center;gap:20px;min-height:44px;margin-top:10px;color:var(--hell-2);font-size:1rem}.ku-karte .schritt .zurueck{margin:0}
 /* Ohne WebGL: Standbild, dazu alle Leistungen als Liste */
-.kuppel.karg{background:linear-gradient(rgba(6,12,28,.4),rgba(6,12,28,.75)),#060c1c url(img/welt/stern-1200.webp) 50% 100%/cover;touch-action:auto;overflow:auto;cursor:auto}
+.kuppel.karg{background:linear-gradient(rgba(6,12,28,.4),rgba(6,12,28,.75)),#060c1c url(img/welt/stern-1200.webp?v=h1) 50% 100%/cover;touch-action:auto;overflow:auto;cursor:auto}
 .karg .ku-boden,.karg .ku-pfeil{display:none}
 .karg .ku-namen{position:relative;inset:auto;display:flex;flex-wrap:wrap;gap:10px;max-width:760px;padding:150px var(--pad) 130px}.karg.mit-frage .ku-namen{visibility:hidden}
 .karg .ku-name{position:static;opacity:1;pointer-events:auto;background:rgba(6,13,32,.86)}.karg .ku-fuss,.karg .ku-karte{position:fixed}

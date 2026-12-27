@@ -26,7 +26,7 @@
   // Stand der Sonne in der Szene je Tageszeit, 0 früh bis 1 tiefe Nacht. Passend dazu liegt je ein fertiges Anfangs- und Endbild bereit.
   var WERT={morgen:1.4/23*.74,vormittag:6.2/23*.74,mittag:11/23*.74,nachmittag:17/23*.74,gold:21/23*.74,abend:.755,nacht:.88};
   var jetzt=new Date(),winter=[11,0,1].indexOf(jetzt.getMonth())>=0,n=bild(jetzt.getHours()*60+jetzt.getMinutes(),sonne(jetzt));
-  function datei(n,art){return'img/welt/held-'+n+(winter?'-schnee':'')+'-'+art+'.avif'}
+  function datei(n,art){return'img/welt/held-'+n+(winter?'-schnee':'')+'-'+art+'.avif?v=h1'}
   if(winter)h.classList.add('winter');
   w.Himmel={sonne:sonne,bild:bild,wert:WERT,jetzt:n,winter:winter};
 
