@@ -114,7 +114,7 @@
 </section>
 
 <!-- teil:kontakt -->
-<!-- KONTAKT: Formular-Versand über Web3Forms, ersatzweise E-Mail-Programm – Einstellungen (E-Mail, Telefon, Schlüssel) in main.js. -->
+<!-- KONTAKT: Formular-Versand über Web3Forms, bei einem unklaren Ergebnis nur manuell anklickbare E-Mail-Alternative – Einstellungen in main.js. -->
 <section id="kontakt" class="contact" aria-labelledby="kontakt-h">
   <picture class="k-bild"><source media="(max-width:900px)" type="image/avif" srcset="img/welt/morgenp-900.avif"><source media="(max-width:900px)" srcset="img/welt/morgenp-900.webp"><source type="image/avif" srcset="img/welt/morgen-1200.avif 1200w, img/welt/morgen-2400.avif 2400w" sizes="max(100vw,1500px)"><img src="img/welt/morgen-1200.webp" alt="Jena am Morgen als Miniatur: Planetarium, Stadtkirche und JenTower, davor die Saale. Auf der Wiese stehen zwei Figuren mit einer Katze, eine winkt." width="2400" height="1520" loading="lazy" decoding="async"></picture>
   <div class="wrap contact-grid">
@@ -173,7 +173,7 @@
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><!-- Spam-Falle (Honeypot) für Web3Forms -->
       <label class="consent"><input type="checkbox" id="f-ok" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
       <button class="btn btn-amber" type="submit">Anfrage senden</button>
-      <p class="f-note" id="f-note" role="status" aria-live="polite"></p>
+      <p class="f-note" id="f-note" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
     </form>
   </div>
 </section>
