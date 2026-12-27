@@ -84,7 +84,7 @@
       g.insertBefore(A.dunst,g.firstChild);g.append(A.weg,A.luecke)}
     g.H.forEach(function(h){var f={web:'rot',chat:'blau',ki:'gruenr'}[h.n],v=h.e.querySelector('.th-s');h.aus=[['th-w','w-'+f],['th-d','d-'+h.n],['th-u','e-'+f]].map(function(q){var i=neu('i',q[0]+' aus',h.e,v);i.style.backgroundImage=bild2(q[1]);return i});h.e.classList.add('dunkel')});
   }
-  function bild2(n){return'url('+PFAD+n+SUF+'-aus.avif?v=h1)'}
+  function bild2(n){var v=/^(tal-|fleck-)/.test(n)?'m2':'h1';return'url('+PFAD+n+SUF+'-aus.avif?v='+v+')'}
   function hell(e){if(e){e.classList.add('an');setTimeout(function(){e.remove()},2200)}}
   function hausHell(h){if(!h.aus)return Promise.resolve();var a=h.aus;h.aus=null;hell(a[2]);return warte(.32).then(function(){hell(a[1]);hell(a[0]);h.e.classList.remove('dunkel')})}
 

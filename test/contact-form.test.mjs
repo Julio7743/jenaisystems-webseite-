@@ -104,6 +104,8 @@ test('Kontaktformular im Browser auf Handy und Desktop; Versand wird vollständi
           assert.match(page.url(), /^http:\/\/127\.0\.0\.1:/, 'the mail alternative must not open automatically');
         } else if (scenario === 'double-click') {
           const button = page.getByRole('button', { name: 'Anfrage senden' });
+          // Nach dem Setzen des Hakens kann die Seite noch scrollen und das Klickziel verschieben.
+          await button.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
           await button.dblclick({ delay: 50 });
           await page.locator('.danke').waitFor({ timeout: 3000 });
           assert.equal(posts, 1);
