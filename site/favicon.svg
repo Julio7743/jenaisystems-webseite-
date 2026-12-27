@@ -1,1 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#f3a83b"/><circle cx="28" cy="12.5" r="4.5" fill="#fffefa"/><path d="M16.5 34V13a3.5 3.5 0 0 1 7 0v21z" fill="#0f1c2e"/><path d="M20 4.5v5" stroke="#0f1c2e" stroke-width="1.8" stroke-linecap="round"/><path d="M5 34c4-4.6 7.6-6.4 11.5-6.6M23.5 27.4c3.9.2 7.5 2 11.5 6.6" stroke="#0f1c2e" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+  <defs>
+    <clipPath id="jas2ap-taler"><circle cx="60" cy="50" r="48"/></clipPath>
+    <linearGradient id="jas2ap-aprikose" x2="0" y2="1">
+      <stop stop-color="#f17b59"/><stop offset="1" stop-color="#ffce80"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#jas2ap-taler)">
+    <path fill="url(#jas2ap-aprikose)" d="M12 2h96v70H12z"/>
+    <circle cx="53" cy="39" r="25" fill="#fff1bc"/>
+    <path fill="#fcb467" d="M11 45l18-8 9 2 4 3 6 .5 11 7 11 2.5 9-12 5-1 6-5 3-1 4-5 14-1v40H11Z"/>
+    <path fill="#de6953" d="M11 31l9 1 4 3 7 1 5 5 4 1 3 4 12 3 9 5 13-1 5-4 4-.5 8-7 6-2 11-2v38H11Z"/>
+    <path fill="#854761" d="M11 42l9 2 3 3 6 1 10 5 10 1 9 4 13-1 6-3 11-3 6-4 6-1 10-7v30H11Z"/>
+    <path fill="#384567" d="M11 51q8-2 22 4l16 5 13 1 13-2 9-4 5-1 7-5 13-2v54H11Z"/>
+    <g fill="#13243b">
+      <path d="M58.5 67V28c0-3.4 19-3.4 19 0v39z"/>
+      <path d="M61 27v-6c0-2.6 14-2.6 14 0v6z"/>
+      <g fill="none" stroke="#13243b" stroke-linecap="round">
+        <path stroke-width="2" d="M67.5 9v12"/>
+        <path stroke-width="1.25" d="M72 15v6"/>
+      </g>
+    </g>
+    <path fill="#8a9ab1" d="M61 29q2-.6 4-.8v34H61Z"/>
+    <path fill="none" stroke="#ffcb73" stroke-width="1.8" d="M63 23.6q5-1.1 10 0"/>
+    <path fill="none" stroke="#5c708e" stroke-width="2.2" d="M58.7 33q9.3-2.5 18.6 0M58.7 39q9.3-2.1 18.6 0M58.7 45q9.3-1.7 18.6 0M58.7 51q9.3-1.3 18.6 0M58.7 57q9.3-.9 18.6 0"/>
+    <path fill="none" stroke="#ffcf7e" stroke-width="2.2" d="M60 32.65q4-.95 9-.9M70 38q3 .04 5 .5M62 44.5q3-.46 7-.35M66 50.38q4-.12 9 .32M60 56.9q2-.2 6-.3"/>
+    <path fill="#1e3351" d="M10 56q16 0 30 5l15 2c18-1 25-2 36-6l19-4v47H10Z"/>
+    <path fill="#ffc86d" d="M58 62c-14 1-23 4-23 7 0 7 38 6 38 11 0 4-28 4-37 16l15 5c7-10 35-13 35-22 0-8-44-7-44-11 0-2 8-4 16-6Z"/>
+  </g>
+</svg>
