@@ -193,6 +193,7 @@ def efeu(seed=1,hoch=4.6,fuss=2.2): # rankt an der Hausecke, der Text bleibt fre
             if R.random()>1.05-u*.55: continue
             a=p[0]+R.uniform(-.17,.17); z=p[2]+R.uniform(-.09,.09); s_=.085*R.uniform(.75,1.3); ball(a,-.17-R.random()*.09,z,s_,R.choice(G),(1,.42,.86),10,(R.uniform(-.4,.1),R.uniform(-.7,.7),0)); SCHNEE and R.random()<.2 and ball(a,-.23,z+s_*.65,s_*.85,sm_(),(1,.6,.42),10)
 HAUS['efeu']=dict(k=0,b=1.4); HAUS['efeu2']=dict(k=0,b=1.4)
+exec(open('damenviertel.py').read())
 # ---- Das Haus
 def schild(x,b):
     z=Z_SCH-.0; box(x,-.12,z,b,.2,SCH_H,mat('#1a2c33',.6,bump=.1,scale=16),.09); r=mat('#c9a060',.45)
@@ -400,13 +401,13 @@ def bau(n):
     if n[:5]=='brett': return brett(b)
     wm=putz(h['f']); G=GES[h['g']]; breit=b>10
     FW=6.3 if not breit or len(G)==1 else 4.9; FX=[0] if not breit else ([-b/2+4.4] if len(G)==1 else [-6,0,6]); TX=[0]; G=G if breit else G[:1]
-    loch=[(re(x,Z_F,FW,F_H),-.5,1.2) for x in FX]+[(re(x-.0,Z_F-.85,FW+.4,F_H+1.2),.3,3.9) for x in FX]+[(re(0,.2,1.5,2.4),-.5,1.2),(re(0,.15,1.9,2.6),.3,2.2)]
-    tonform([([(-b/2,-.05),(b/2,-.05),(b/2,Z_T-.05),(-b/2,Z_T-.05)],0,TIEF)],loch,wm,.06,5,.02,1)
+    loch=[(re(x,Z_F,FW,F_H),-.5,1.2) for x in FX]+[(re(x-.0,Z_F-.85,FW+.4,F_H+1.2),.3,3.9) for x in FX]+[(re(0,.2,1.5,2.4),-.5,1.2),(re(0,.15,1.9,2.6),.3,2.2)]+eg_loch(n,b)
+    tonform([([(-b/2,-.05),(b/2,-.05),(b/2,Z_G),(-b/2,Z_G)],0,TIEF)],loch,wm,.06,5,.02,1)
     for x,g in zip(FX,G): fensterteil(x,g,wm,RAUMF.get(h['g'],('#d99a55','#8a5a34')),FW)
     if not breit: schild(0,6.3)
     elif len(FX)>1: schild(0,6.3)
     else: schild(FX[0],6.3)
-    quader(b,h['f'],h['k']); rohr(b,h['k']); tuerteil(0); sockelteil(b,wm); boden(b); [topf(s_*(b/2-.62),-.75,.06,1.25,(BR,TE)[s_>0],'#3c8a5c',8+s_,('#f4c8b4',AM)[s_>0]) for s_ in(-1,1)]; breit and [klein_(x) for x in(-7.1,-4.2,4.2,7.1)]; [beet(*q_,-.42,i_) for i_,q_ in enumerate([(s_*(b/2-2.35) -(.9 if b<10 else .9),s_*(b/2-2.35)+(.9 if b<10 else .9)) for s_ in(-1,1)]+([(-4.6,-1.9),(1.9,4.6)] if breit else []))]; STRASSE and dyn(lambda:strasse_(n)); dachteil(h['d'],b,wm,mat(h['m'],.65,var=.16),h['m'])
+    quader(b,h['f'],h['k']); rohr(b,h['k']); tuerteil(0); sockelteil(b,wm); boden(b); [topf(s_*(b/2-.62),-.75,.06,1.25,(BR,TE)[s_>0],'#3c8a5c',8+s_,('#f4c8b4',AM)[s_>0]) for s_ in(-1,1)]; erdgeschoss(n,b,h['f']); h['f'] in('#a23c22','#8b5824') and wandklinker(b,h['f'],FX,FW); [beet(*q_,-.42,i_) for i_,q_ in enumerate([(s_*(b/2-2.35) -(.9 if b<10 else .9),s_*(b/2-2.35)+(.9 if b<10 else .9)) for s_ in(-1,1)]+([(-4.6,-1.9),(1.9,4.6)] if breit else []))]; STRASSE and dyn(lambda:strasse_(n)); oben(n,b,h)
 FILM=os.environ.get('FILM'); AUS=os.environ.get('AUS')=='1'
 if __name__=='__main__':
     lib.koll('t'); n=name; STRASSE=bool(FILM) and FILM[0]=='s'; lib.ZIEL=lib.RAUM='f' if FILM else None; h=HAUS[n]; b=h['b']
@@ -423,7 +424,7 @@ if __name__=='__main__':
     root=D.objects.new('schraeg',None); lib.COL.objects.link(root); SH=Matrix(((1,h['k'],0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1)))
     for o in list(D.objects):
         if o.parent is None and o is not root and o.type in('MESH','CURVE','FONT','EMPTY','LIGHT') and not(o.type=='LIGHT' and o.data.type=='SUN'): o.parent=root; o.matrix_parent_inverse=SH
-    B=b+2*RAND; OB=20.6; UN=-1.25; HH=OB-UN; W_=440 if b<3 else 1060 if b<10 else 2120 if b<20 else 2060
+    B=b+2*RAND; OB=25.6; UN=-1.25; HH=OB-UN; W_=440 if b<3 else 1060 if b<10 else 2120 if b<20 else 2060
     c=D.cameras.new('k'); c.type='ORTHO'; c.sensor_fit='HORIZONTAL'; c.ortho_scale=B; o=D.objects.new('k',c); bpy.context.scene.collection.objects.link(o); bpy.context.scene.camera=o; c.clip_end=300
     M_=(OB+UN)/2; o.rotation_euler=(pi/2-NEIG,0,0); o.location=(0,-80*math.cos(NEIG)+M_*0,80*math.sin(NEIG)); o.location+=Vector((0,math.sin(NEIG)*M_,math.cos(NEIG)*M_)) # Bildhöhe = z*cos + y*sin
     X=int(W_*f); Y=int(X*HH/B); einst(X,Y,S,True,('#7486ae',.62),.5 if SCHNEE else .5); 

@@ -1,7 +1,7 @@
 """Gemeinsame Teile der Tonhäuser. Je Haus nur Dach mit Schild und Fenster; Wand und Erdgeschoss je Farbe, Tafel, Figuren, Laterne und Straße einmal für alle.
 th_teile5.py <ziel> <teil…>   teil: d:<haus> f:<haus>=<farbname> tafel quer luecke weg brett brettn p1… tal-<name>"""
 import sys,math,os; import numpy as np; from PIL import Image
-C=math.cos(math.radians(11)); OB,UN=20.6,-1.25; ziel=sys.argv[1]; os.makedirs(ziel,exist_ok=True); SUF=os.environ.get('SUF',''); AN_=SUF.replace('_','-'); Q=int(os.environ.get('Q','62'))
+C=math.cos(math.radians(11)); OB,UN=float(os.environ.get('OB','25.6')),-1.25; ziel=sys.argv[1]; os.makedirs(ziel,exist_ok=True); SUF=os.environ.get('SUF',''); AN_=SUF.replace('_','-'); Q=int(os.environ.get('Q','62'))
 W2=('assi','umset','schul','quer','startb','potenb'); BB=dict(brett=27,brettm=18.6,weg=27,luecke=2.4)
 def ein(p): a=np.asarray(Image.open(p).convert('RGBA')).astype(np.float32)/255; a[...,:3]*=a[...,3:]; return a
 def aus(a,n,q=Q):
@@ -27,7 +27,7 @@ def teil(t):
         if g!=1: F=[np.asarray(Image.fromarray((np.clip(f,0,1)*255).astype(np.uint8),'RGBA').resize((round(f.shape[1]*g),round(f.shape[0]*g)),3)).astype(np.float32)/255 for f in F]
         return aus(np.concatenate(F,1),'x-'+n)
     b=BB.get(n,18.6 if n in W2 else 1.4 if n[0]=='p' and n[1:].isdigit() or n in('efeu','efeu2','leine') else 8); a=ein(f'out/th/{n}{SUF}.png'); u=a.shape[1]/(b+2.6); y=lambda z:int(round((OB-z*C)*u)); r=lambda v:int(round(v*u))
-    if art=='d': aus(blende(a[y(18.6):y(8.45)],unten=r(.6)),'d-'+n)
+    if art=='d': aus(blende(a[y(23.8):y(8.45)],unten=r(.6)),'d-'+n)
     elif art=='f': aus(kachel(a[y(8.35):y(4.45)],r(.9)),'w-'+fn); aus(blende(rand(a,b,u,y)[y(4.2):],oben=r(.6)),'e-'+fn)
     elif n in('tafel','quer'):
         w=7.1 if n=='tafel' else 17.1; cx=(b/2+1.3)*u; hw=w/2+.3; t=a[:,int(cx-hw*u):int(cx+hw*u)]; aus(t[y(8.85):y(7.7)],n+'-o'); aus(kachel(t[y(7.7):y(5.4)],r(.7)),n+'-m'); aus(t[y(5.4):y(4.55)],n+'-u')

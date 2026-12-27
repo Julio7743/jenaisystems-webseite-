@@ -1,6 +1,7 @@
 #!/bin/bash
 # kacheln.sh [suffix…]  schneidet alle fertigen Einzelbilder für die Website zu (parallel). Suffixe: "" _s _aus _s_aus
-cd ~/.cache/jenaisystems-welt; Z=~/Work/jenaisystems-ki-angebote/site/img/haus; P=.venv/bin/python
+ZIEL_=$(dirname "$(readlink -f "$0")")/../../site/img/haus; PY_=${PY:-$HOME/.cache/jenaisystems-welt/.venv/bin/python}
+cd "${BAU:-$HOME/.cache/jenaisystems-damenviertel}"; Z=$ZIEL_; P=$PY_
 for S in "${@:-}"; do
  T=(); da(){ [ -f out/th/$1$S.png ] && [ out/th/$1$S.png -nt $Z/$2${S//_/-}.avif ]; }
  for n in web chat ki start pflege wachs poten umset umsetn betreu assi assin schul schuln startb potenb; do da $n d-$n && T+=(d:$n); done

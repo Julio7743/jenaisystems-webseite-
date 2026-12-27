@@ -136,14 +136,14 @@
   function spazier(){
     if(geht||!WEG.length)return Promise.resolve();geht=true;var g=GANG[dran++%3],wn=Math.floor(Math.random()*WEG.length),P=WEG[wn],e=neu('i','geher',J,J.querySelector('.th-reihe')),t=0,s=0,i=0,ri=0,dreh=1,k=.42,takte=.95,v,vb=J.querySelector('.th-reihe').offsetWidth/29.2;
     // Tannen, die näher stehen, verdecken ihn. Der Baum liegt pixelgleich über dem Hintergrund und wird nur zugeschaltet, solange der Weg dahinter verläuft.
-    var TANNE=BAUM.filter(function(b){return b[0]===wn}).map(function(b){var i=neu('i','tanne',J,J.querySelector('.th-reihe'));i.style.cssText='left:calc(50% + '+(b[2]*.859+.4).toFixed(3)+'*var(--v));top:calc('+(-4.45+(13.48-b[3])*.859).toFixed(3)+'*var(--v));width:calc('+(b[4]*.859).toFixed(3)+'*var(--v));height:calc('+(b[5]*.859).toFixed(3)+'*var(--v));background-size:'+b[7]+'% '+b[8]+'%;background-position:'+b[6]+'% 0';i.style.backgroundImage=bild('x-baum');return{e:i,z:b[1],o:b[3]}});
+    var TANNE=BAUM.filter(function(b){return b[0]===wn}).map(function(b){var i=neu('i','tanne',J,J.querySelector('.th-reihe'));i.style.cssText='left:calc(50% + '+(b[2]*.859+.4).toFixed(3)+'*var(--v));top:calc(('+(-4.45+(13.48-b[3])*.859).toFixed(3)+' - var(--hoch))*var(--v));width:calc('+(b[4]*.859).toFixed(3)+'*var(--v));height:calc('+(b[5]*.859).toFixed(3)+'*var(--v));background-size:'+b[7]+'% '+b[8]+'%;background-position:'+b[6]+'% 0';i.style.backgroundImage=bild('x-baum');return{e:i,z:b[1],o:b[3]}});
     e.style.backgroundImage=bild('x-'+g[0]);var L=[0];for(var n=1;n<P.length;n++)L[n]=L[n-1]+Math.hypot(P[n][0]-P[n-1][0],P[n][1]-P[n-1][1]);var ende=L[P.length-1];v=1.37*(g[0]==='gang2'?.75:1)*k/.859*takte;
     var hoehe=g[0]==='gang2'?2.6:3.1;e.style.width='calc('+(g[1]*k)+'*var(--v))';e.style.height='calc('+(hoehe*k)+'*var(--v))';
     tue(function(dt){t+=dt;s+=v*dt*(P[i]?P[i][2]:1);while(i<P.length-2&&L[i+1]<s)i++;var q=klemm((s-L[i])/(L[i+1]-L[i]),0,1),a=P[i],b=P[i+1],x=a[0]+(b[0]-a[0])*q,y=a[1]+(b[1]-a[1])*q,m=a[2],r=b[0]>a[0]?1:-1;ri=ri||r;dreh+=klemm(r-dreh,-dt*5,dt*5);
       if(s>=ende){geht=false;e.remove();TANNE.forEach(function(b){b.e.remove()});return false}
       TANNE.forEach(function(b){b.e.hidden=y<b.z||y>b.o+.6});
       e.style.opacity=s>ende-1.5?0:1;e.style.backgroundPosition=(Math.floor(t*takte*12)%12/11*100)+'% 0';
-      var fx=g[3]/g[1];e.style.transformOrigin=(fx*100)+'% 100%';e.style.left='calc(50% + '+(x*.859+.4-g[3]*k).toFixed(3)+'*var(--v))';e.style.top='calc('+(-4.45+(13.48-y)*.859-(hoehe-.3)*k).toFixed(3)+'*var(--v))';e.style.transform='scale('+(m*dreh).toFixed(3)+','+m+')'},sicht(J));return Promise.resolve()}
+      var fx=g[3]/g[1];e.style.transformOrigin=(fx*100)+'% 100%';e.style.left='calc(50% + '+(x*.859+.4-g[3]*k).toFixed(3)+'*var(--v))';e.style.top='calc(('+(-4.45+(13.48-y)*.859-(hoehe-.3)*k).toFixed(3)+' - var(--hoch))*var(--v))';e.style.transform='scale('+(m*dreh).toFixed(3)+','+m+')'},sicht(J));return Promise.resolve()}
 
   function leise(nur){ // nur: am Handy genau ein Haus
     var letzte='',H_=nur?[nur]:J.H,W=[];
@@ -157,7 +157,7 @@
   function tupfer(f,st){var c=D.createElement('canvas'),x=c.getContext('2d'),v;c.width=c.height=64;v=x.createRadialGradient(32,32,0,32,32,32);st.forEach(function(s){v.addColorStop(s[0],'rgba('+f+','+s[1]+')')});x.fillStyle=v;x.fillRect(0,0,64,64);return c}
   function rauchen(){
     var rauch=tupfer('214,208,224',[[0,.3],[.4,.2],[.75,.05],[1,0]]);
-    [[0,2.52,1.15],[1,2.38,1.05]].forEach(function(o,i){
+    [[0,.8,-3.7],[1,2.95,-3.95]].forEach(function(o,i){
       var h=J.H[o[0]],c=neu('canvas','',h.e,h.e.firstChild),x=c.getContext('2d'),L=[],n=0,ruhe=i*3,k=0,wd=0,w,hh;c.style.cssText='left:calc('+(4+o[1]-1.2)+'*var(--u));top:calc('+(o[2]-4.6)+'*var(--u));width:calc(4*var(--u));height:calc(4.7*var(--u));z-index:-2';w=c.width=200;hh=c.height=235;
       tue(function(dt){wd+=dt;var wind=.5+.35*Math.sin(wd*.23+i*2);if(ruhe>0)ruhe-=dt;else if((n-=dt)<0){n=zw(.2,.42);L.push({x:0,t:0,l:zw(4.5,6.5),g:zw(.8,1.25)});if(++k>zw(14,40)){k=0;ruhe=zw(3,8)}}
         x.clearRect(0,0,w,hh);L=L.filter(function(p){p.t+=dt;var u=p.t/p.l;if(u>=1)return false;p.x+=dt*(4+20*wind*u);var g=(15+79*Math.pow(u,.8))*p.g,y=hh-1-u*(1.35-.45*u)*188,a=Math.min(1,u*45)*Math.pow(1-u,1.4);x.globalAlpha=a;x.drawImage(rauch,60+p.x-g/2,y-g/2,g,g);if(u<.3){x.globalAlpha=a*(1-u/.3);x.drawImage(rauch,60+p.x-g/2,y-g/2,g,g)}return true})},sicht(h.e))})}

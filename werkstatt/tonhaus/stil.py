@@ -1,6 +1,6 @@
 """haeuser.css aus haeuser_kern.css: Bilder als Variablen, einmal Sommer, einmal Winter"""
 import re,os
-R=os.path.expanduser('~/Work/jenaisystems-ki-angebote/site/'); c=open(os.path.dirname(os.path.abspath(__file__))+'/haeuser_kern.css').read(); u=lambda n:f'url(img/th/{n}.avif)'
+R=os.path.dirname(os.path.realpath(__file__))+'/../../site/'; c=open(os.path.dirname(os.path.realpath(__file__))+'/haeuser_kern.css').read(); u=lambda n:f'url(img/th/{n}.avif)'
 F=dict(web='rot',start='rot',chat='blau',ki='gruenr',pflege='honig',wachs='pflaume',poten='gruen',betreu='pflaume',assi='blau2',umset='petrol2',schul='honig2',startb='rot2',potenb='gruen2')
 for n,f_ in F.items(): c+=f'.t-{n}{{--b:{18.6 if f_[-1]=="2" else 8};--d:{u("d-"+n)};--w:{u("w-"+f_)};--e:{u("e-"+f_)}}}\n'
 c+=''.join(f'.{k}{{background-image:{u(("x-" if k in("p3","p5") else "")+k)}}}' for k in [f'p{i}' for i in range(1,15)])+'\n'

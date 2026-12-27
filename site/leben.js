@@ -162,7 +162,7 @@
   // Vom Marktplatz zu den drei Häusern
   var haeuser=$('.eins'),strasse=haeuser&&$('.th-c',haeuser);
   if(S&&haeuser)(function(){
-    var H3=$$('.th',haeuser),SCHLOT={web:[2.52,1.15],chat:[2.38,1.05],ki:[2.6,1.2]},text=$('.lead',haeuser),kopf=$('h2',haeuser),stand=$('.b-stand.leben',held),A=Brief($('.b-bild',held),true),B=Brief(strasse),K=[],P0,W=[],o1,o2,ende1,schmal,p=null,vx=0,vy=0,wahl=-1,ziel_=-1,qs=null,qv=0,wartet=0,drin=-1,bx=0,o3=0;B.bahn.style.cssText='overflow:visible;z-index:-2'; // hinter den Häusern: Der Brief sinkt in den Schornstein
+    var H3=$$('.th',haeuser),SCHLOT={web:[.8,-3.7],chat:[2.95,-3.95],ki:[.65,-3.95]},text=$('.lead',haeuser),kopf=$('h2',haeuser),stand=$('.b-stand.leben',held),A=Brief($('.b-bild',held),true),B=Brief(strasse),K=[],P0,W=[],o1,o2,ende1,schmal,p=null,vx=0,vy=0,wahl=-1,ziel_=-1,qs=null,qv=0,wartet=0,drin=-1,bx=0,o3=0;B.bahn.style.cssText='overflow:visible;z-index:-2'; // hinter den Häusern: Der Brief sinkt in den Schornstein
     function mess(){
       var sy=scrollY,r=stand.getBoundingClientRect(),a=held.getBoundingClientRect(),b=haeuser.getBoundingClientRect(),t=text.getBoundingClientRect(),h=S.szene().p,vw=document.documentElement.clientWidth,g=document.createRange();
       g.selectNodeContents(text);var rechts=g.getBoundingClientRect().right;o1=$('.b-bild',held).getBoundingClientRect().top+sy;o3=b.top+sy;var tc=strasse.getBoundingClientRect();o2=tc.top+sy;bx=tc.left;ende1=a.bottom+sy;
