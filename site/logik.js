@@ -100,7 +100,7 @@
     ziel:['Wobei brauchen Sie am ehesten Hilfe?',[['web','Online gefunden werden'],['chat','Fragen von Kundschaft beantworten'],['buero','Weniger Routine im Büro'],['team','Das Team soll KI sicher nutzen'],['offen','Das weiß ich noch nicht']]],
     website:['Wie steht es um Ihre Website?',[['gut','Die passt, wie sie ist'],['alt','Sie ist in die Jahre gekommen'],['keine','Es gibt noch keine']]],
     umfang:['Wie viel soll auf die Website?',[['eins','Das Wichtigste auf einer Seite'],['drei','Zwei oder drei einfache Seiten'],['mehr','Mehr Seiten, Shop oder Buchung']]],
-    danach:['Was soll nach dem Start passieren?',[['nichts','Nichts, wir kümmern uns selbst'],['aktuell','Jemand soll sie aktuell halten'],['wachsen','Wir möchten neue Kundschaft gewinnen']]],
+    danach:['Was soll nach dem Start passieren?',[['nichts','Nichts, wir kümmern uns selbst'],['basis','Nur Technik und eine kleine Änderung im Monat'],['aktuell','Auch Google-Profil, Beiträge und Bewertungen'],['wachsen','Werbung für neue Kundschaft']]],
     oft:['Wie oft kommt das vor?',[['tag','Jeden Tag'],['woche','Ein paar Mal pro Woche'],['selten','Eher selten']]],
     infos:['Stehen die Antworten schon irgendwo?',[['ja','Ja, auf der Website oder in Unterlagen'],['kopf','Nein, die haben wir im Kopf']]],
     systeme:['Wie viele Programme sind beteiligt?',[['eins','Eines, zum Beispiel das Postfach'],['paar','Zwei oder drei'],['viele','Mehrere, auch über Abteilungen hinweg']]],
@@ -118,14 +118,15 @@
     function s(x){g.push(x)}
     if(a.ziel==='web'){
       if(a.website==='gut'){
-        if(a.danach==='wachsen'){r='wachsen';s('Ihre Website steht schon. Jetzt geht es darum, dass mehr Menschen davon erfahren.');s('Beiträge und Werbung laufen regelmäßig, Sie geben alles vorher frei.');d='check'}
-        else if(a.danach==='aktuell'){r='betreut';s('Ihre Website passt, es fehlt nur jemand, der sie aktuell hält.');s('Kleine Änderungen und das Google-Profil sind damit versorgt.');d='check'}
+        if(a.danach==='wachsen'){r='wachsen';s('Ihre Website steht schon. Wir vereinbaren ein Anzeigenziel und machen die Reaktionen auf Werbung und Beiträge nachvollziehbar.');s('Budget und Inhalte stimmen Sie vorab frei. Aufträge sind nicht garantiert.');d='check'}
+        else if(a.danach==='basis'){r='basis';s('Ihre bestehende Seite braucht vor allem Hosting, Updates und eine kleine Änderung im Monat.');s('Basis passt nur nach kurzer Prüfung einfacher, technisch geeigneter Seiten. Google-Pflege ist nicht enthalten; Domain separat, Extras nur nach vorherigem Okay.');d='betreut'}
+        else if(a.danach==='aktuell'){r='betreut';s('Ihre Website passt, es fehlt jemand für Profil und Inhalte.');s('Das Café kann neue Öffnungszeiten melden; dazu kommen Beiträge, abgestimmte Bewertungsantworten und Monatsübersicht.');d='check'}
         else{r='check';s('Ihre Website passt für Sie. Ob andere sie gut finden, zeigt ein kurzer Blick von außen.');s('Sie möchten sich selbst kümmern. Dann reichen oft ein paar gezielte Hinweise.')}
       }else{
         n=a.umfang;r=n==='mehr'?'webplan':n==='drei'?'start3':'start';
         s(a.website==='alt'?'Ihre Seite ist in die Jahre gekommen. Ein klarer Neuanfang ist oft einfacher als viele kleine Reparaturen.':'Sie haben noch keine Website. Damit fangen Sie an der richtigen Stelle an.');
         s(n==='mehr'?'Für mehr Seiten, Shop oder Buchung klären wir zuerst den Umfang. Dafür gibt es einen eigenen Festpreis.':n==='drei'?'Bis zu drei einfache Seiten geben Ihren Leistungen etwas mehr Platz.':'Eine Seite reicht, wenn klar wird, was Sie machen, wo Sie sind und wie man Sie erreicht.');
-        if(a.danach==='wachsen'){s('Werbung lohnt sich erst, wenn die Seite steht. „Sichtbar wachsen“ kann danach kommen.');d='wachsen'}else if(a.danach==='aktuell'){s('Die Betreuung können Sie nach dem Start dazunehmen.');d='betreut'}else if(a.website==='alt')d='check'}
+        if(a.danach==='wachsen'){s('Werbung lohnt sich erst, wenn die Seite steht. „Sichtbar wachsen“ kann danach kommen.');d='wachsen'}else if(a.danach==='aktuell'){s('Rundum betreut kann nach dem Start dazukommen.');d='betreut'}else if(a.danach==='basis'){s('Basis setzt eine bestehende, technisch passende Seite voraus. Das prüfen wir nach dem Start.');d='basis'}else if(a.website==='alt')d='check'}
     }else if(a.ziel==='chat'){
       if(a.website==='keine'){r='start';s('Ein KI-Assistent braucht eine Website, auf der er antworten kann.');s('Mit einer einfachen Seite sind viele Fragen schon beantwortet, zum Beispiel zu Zeiten und Anfahrt.');d='assistent'}
       else if(a.oft==='selten'){r='check';s('Die Fragen kommen eher selten. Ein KI-Assistent wäre dafür zu viel.');s('Oft genügt es, die Antworten auf der Website gut sichtbar zu machen.')}
