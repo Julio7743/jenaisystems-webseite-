@@ -15,23 +15,24 @@ export const SEITEN = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jen
 
 const anbieter = { '@type': 'ProfessionalService', '@id': `${BASIS}#anbieter`, name: 'JenAiSystems', url: BASIS };
 // key = null: individuell angeboten, ohne Zahl
-function angebot(name, beschreibung, key, { ab = true, monat = false, url } = {}) {
+function angebot(name, beschreibung, key, { ab = true, monat = false, start = null, url } = {}) {
   const o = { '@type': 'Offer', ...(url && { url: BASIS + url }), itemOffered: { '@type': 'Service', name, description: beschreibung } };
   if (!key) return o;
   const p = { '@type': monat ? 'UnitPriceSpecification' : 'PriceSpecification', priceCurrency: 'EUR', [ab ? 'minPrice' : 'price']: betrag(key) };
   if (monat) p.unitCode = 'MON';
-  return { ...o, priceSpecification: p };
+  if (!start) return { ...o, priceSpecification: p };
+  // zwei Preisteile gehören zusammen in ein Angebot: einmalig und pro Monat
+  return { ...o, priceSpecification: [{ '@type': 'PriceSpecification', name: 'Einmalig zum Start', priceCurrency: 'EUR', minPrice: betrag(start) }, { ...p, name: 'Pro Monat' }] };
 }
 const K = 'ki-fuer-unternehmen.html';
 const WEB = [
   angebot('Website Start, eine Seite', 'Eine einfache Seite, fürs Handy gemacht: Texte aus bestätigten Angaben, Bearbeitung bereitgestellter Bilder, ein Kontaktweg, grundlegende Suchmaschinenangaben und eine Korrekturrunde bis 45 Minuten. Einmalig.', 'website_start', { url: '#preise' }),
   angebot('Website Start, bis zu drei Seiten', 'Bis zu drei einfache Seiten, zum Beispiel Start, Leistungen und Kontakt, mit demselben Umfang je Seite und einer gemeinsamen Korrekturrunde bis 45 Minuten. Einmalig.', 'website_drei', { url: '#preise' }),
-  angebot('Rundum betreut', 'Hosting und Updates, bis zu zwei kleine Änderungen (zusammen höchstens 20 Minuten), zwei kurze Google-Beiträge, abgestimmte Antworten auf Bewertungen und Monatsübersicht. Pro Monat, monatlich kündbar.', 'rundum_betreut', { monat: true, url: '#preise' }),
-  angebot('Sichtbar wachsen', 'Alles aus „Rundum betreut“, dazu Werbung auf einer Plattform (Google oder Instagram/Facebook), vier kurze Social-Media-Beiträge und der Betrieb des KI-Assistenten. Einrichtung des Assistenten, Werbebudget und Nutzungskosten für KI-Dienste kommen hinzu. Pro Monat, monatlich kündbar.', 'sichtbar_wachsen', { monat: true, url: '#preise' }),
+  angebot('Rundum betreut', 'Hosting und Updates, bis zu zwei kleine Änderungen (zusammen höchstens 20 Minuten), zwei kurze Google-Beiträge, abgestimmte Antworten auf Bewertungen und Monatsübersicht. Einmaliger Betrag zum Start und Monatspreis, monatlich kündbar.', 'rundum_betreut', { monat: true, start: 'rundum_betreut_start', url: '#preise' }),
+  angebot('Sichtbar wachsen', 'Alles aus „Rundum betreut“, dazu Werbung auf einer Plattform (Google oder Instagram/Facebook), vier kurze Social-Media-Beiträge und der Betrieb des KI-Assistenten. Einrichtung des Assistenten, Werbebudget und Nutzungskosten für KI-Dienste kommen hinzu. Einmaliger Betrag zum Start und Monatspreis, monatlich kündbar.', 'sichtbar_wachsen', { monat: true, start: 'sichtbar_wachsen_start', url: '#preise' }),
 ];
 const CHAT = [
-  angebot('KI-Assistent für die bestehende Website – Einrichtung', 'Chat-Assistent für die vorhandene Website, antwortet nur mit freigegebenen Angaben. Bis zu zehn Testfragen und eine Korrekturrunde bis 45 Minuten. Einmalige Einrichtung.', 'ki_website_einrichtung', { url: `${K}#website-assistent` }),
-  angebot('KI-Assistent für die bestehende Website – Betrieb', 'Ein Check und eine kleine Aktualisierung bis 30 Minuten im Monat. Nutzungskosten des KI-Dienstes werden getrennt ausgewiesen. Pro Monat.', 'ki_website_monat', { monat: true, url: `${K}#website-assistent` }),
+  angebot('KI-Assistent für die bestehende Website', 'Chat-Assistent für die vorhandene Website, antwortet nur mit freigegebenen Angaben. Einmalige Einrichtung mit bis zu zehn Testfragen und einer Korrekturrunde bis 45 Minuten. Betrieb pro Monat mit einem Check und einer kleinen Aktualisierung bis 30 Minuten. Nutzungskosten des KI-Dienstes werden getrennt ausgewiesen.', 'ki_website_monat', { monat: true, start: 'ki_website_einrichtung', url: `${K}#website-assistent` }),
 ];
 const KI = [
   angebot('KI-Potenzialanalyse', 'Wir finden heraus, wo KI Arbeit abnimmt und wo nicht: Gespräch bis 60 Minuten zu höchstens drei Abläufen, schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Wird 6 Monate lang auf eine anschließende Umsetzung angerechnet, nicht auf Website-Assistent und laufende Betreuung. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.', 'ki_check', { ab: false, url: `${K}#ki-potenzialanalyse` }),

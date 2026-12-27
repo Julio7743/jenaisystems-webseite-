@@ -95,7 +95,7 @@ test('Chat-Widget: keine Anfrage an den Chat-Dienst beim Seitenaufruf, erst beim
 test('Livegang: keine Entwurfs-Leiste, keine offenen Preis-Bestätigungen, Preise final', () => {
   assert.doesNotMatch(html, /class="draft"|noch nicht offiziell|bitte bestätigen|ENTWURF/);
   assert.doesNotMatch(read('site/style.css'), /\.draft/);
-  for (const p of ['1.090&nbsp;€', '1.290&nbsp;€', '449&nbsp;€', '999&nbsp;€', '1.490&nbsp;€', '349&nbsp;€', '559&nbsp;€', '890&nbsp;€']) assert.ok(html.includes(p), p);
+  for (const p of ['1.090&nbsp;€', '1.290&nbsp;€', '299&nbsp;€', '149&nbsp;€', '479&nbsp;€', '499&nbsp;€', '1.490&nbsp;€', '559&nbsp;€', '890&nbsp;€']) assert.ok(html.includes(p), p);
 });
 
 test('Startseite: drei Wege mit kostenlosem Schritt gleich im ersten Abschnitt, dort ohne Preis', () => {
@@ -192,12 +192,36 @@ test('Angebote: drei Häuser mit je genau einer Hauptaktion, jedes Angebot nur e
   for (const s of ['class="ladenteil"', 'class="fahrt"', 'class="sterne"', 'class="demoteil"', 'class="morgen"', 'class="werkstatt"']) assert.ok(html.includes(s), s);
 });
 
+test('Preispaare: einmaliger Betrag und Monatspreis stehen immer zusammen, alte Beträge nirgends', () => {
+  const PAARE = [['rundum_betreut_start', 'rundum_betreut', 299, 149], ['sichtbar_wachsen_start', 'sichtbar_wachsen', 479, 499], ['ki_website_einrichtung', 'ki_website_monat', 1490, 149]];
+  const alt = /\b(449|999|349)(\s|&nbsp;|\u00a0)*(€|Euro|EUR)|"(minPrice|price)":(449|999|349)\b/;
+  for (const [e, m, a, b] of PAARE) assert.deepEqual([PREISE[e], PREISE[m]], [a, b]);
+  for (const f of SEITEN) {
+    const t = read(`site/${f}`);
+    assert.doesNotMatch(t, alt, f);
+    for (const [e, m] of PAARE) for (const x of t.matchAll(new RegExp(`data-preis="${m}"`, 'g'))) assert.ok(t.slice(Math.max(0, x.index - 200), x.index).includes(`data-preis="${e}"`), `${f}: ${m} ohne ${e}`);
+    for (const l of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) (function geh(o) {
+      if (!o || typeof o !== 'object') return;
+      if (o['@type'] === 'Offer' && /^(Rundum betreut|Sichtbar wachsen|KI-Assistent)/.test(o.itemOffered.name)) assert.deepEqual(o.priceSpecification.map((p) => [p.minPrice, p.unitCode]), { R: [[299, undefined], [149, 'MON']], S: [[479, undefined], [499, 'MON']], K: [[1490, undefined], [149, 'MON']] }[o.itemOffered.name[0]], f);
+      Object.values(o).forEach(geh);
+    })(JSON.parse(l[1]));
+  }
+  for (const f of ['antworten.json', 'schnellantworten.json', 'wissen.md', 'chat-prompt.md', 'client.json']) {
+    const t = read(`clients/jenaisystems/${f}`);
+    assert.doesNotMatch(t, alt, f);
+    // vor jedem Monatspreis steht im selben Satz der einmalige Betrag
+    for (const x of t.matchAll(/(149|499) € (pro|im) Monat|\{\{preis:(rundum_betreut|sichtbar_wachsen|ki_website_monat)\}\}/g)) assert.match(t.slice(Math.max(0, x.index - 90), x.index), /einmalig/, `${f}: ${t.slice(x.index - 90, x.index + 20)}`);
+  }
+  assert.doesNotMatch(JSON.stringify(CLIENTS.jenaisystems), alt);
+});
+
 test('KI-Umsetzung und KI-Betreuung: nirgends ein Betrag, dafür der Weg zum schriftlichen Festpreis', () => {
-  const weg = /2[.\s\u00a0]?490\b|4[.\s\u00a0]?900\b|10[.\s\u00a0]?000\s*(€|Euro|EUR|&)|\b149\s*(€|Euro|EUR|&)/;
+  const weg = /2[.\s\u00a0]?490\b|4[.\s\u00a0]?900\b|10[.\s\u00a0]?000\s*(€|Euro|EUR|&)/;
   const chat = JSON.stringify(CLIENTS.jenaisystems);
   for (const f of [...SEITEN, 'impressum.html', 'datenschutz.html', 'main.js', 'kuppel.js', 'welt.js', 'start.js']) assert.doesNotMatch(read(`site/${f}`), weg, f);
   for (const f of ['antworten.json', 'schnellantworten.json', 'wissen.md', 'chat-prompt.md', 'client.json']) assert.doesNotMatch(read(`clients/jenaisystems/${f}`), weg, f);
   assert.doesNotMatch(chat, weg);
+  assert.doesNotMatch(chat, /KI-(Betreuung|Umsetzung)[^.“\\]{0,60}(kostet|ab|für) (ab )?\d/);
   for (const k of ['ki_automatisierung', 'ki_wissen', 'ki_projekt', 'ki_betreuung']) assert.ok(!(k in PREISE), k);
   for (const f of ['index.html', 'ki-fuer-unternehmen.html']) assert.match(read(`site/${f}`), /So kommen Sie zu Ihrem Festpreis/, f);
   for (const m of [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]) for (const o of JSON.stringify(JSON.parse(m[1])).split('"@type":"Offer"').slice(1)) if (/"name":"KI-(Umsetzung|Betreuung)"/.test(o)) assert.doesNotMatch(o.split('"@type":"OfferCatalog"')[0], /priceSpecification|"price"/);

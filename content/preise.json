@@ -1,11 +1,13 @@
 {
-  "_hinweis": "EINZIGE Stelle für alle Preise (Website, strukturierte Daten, Chat-Wissen). Betrag in Euro ohne Punkt ändern, dann: npm run preise. KI-Umsetzung und KI-Betreuung stehen absichtlich nicht hier: Sie werden individuell zum schriftlichen Festpreis angeboten. Endpreise ohne Umsatzsteuer (§ 19 UStG).",
+  "_hinweis": "EINZIGE Stelle für alle Preise (Website, strukturierte Daten, Chat-Wissen). Betrag in Euro ohne Punkt ändern, dann: npm run preise. Website-Betreuung und Website-Assistent bestehen immer aus zwei Teilen (…_start bzw. …_einrichtung einmalig, dazu der Monatspreis): beide immer zusammen nennen. KI-Umsetzung und KI-Betreuung stehen absichtlich nicht hier: Sie werden individuell zum schriftlichen Festpreis angeboten. Endpreise ohne Umsatzsteuer (§ 19 UStG).",
   "website_start": 1090,
   "website_drei": 1290,
-  "rundum_betreut": 449,
-  "sichtbar_wachsen": 999,
+  "rundum_betreut_start": 299,
+  "rundum_betreut": 149,
+  "sichtbar_wachsen_start": 479,
+  "sichtbar_wachsen": 499,
   "ki_check": 559,
   "ki_schulung": 890,
   "ki_website_einrichtung": 1490,
-  "ki_website_monat": 349
+  "ki_website_monat": 149
 }

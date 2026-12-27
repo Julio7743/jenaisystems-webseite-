@@ -46,7 +46,7 @@ test('Schnellantworten: Rückfragen im Gespräch („und das?“) gehen an die K
 
 test('Schnellantworten: Texte stimmen mit dem Wissen überein (Preise, Kontakt, § 19, Demo erfunden)', () => {
   const j = Object.fromEntries(CLIENTS.jenaisystems.fastAnswers.map((f) => [f.id, f.answer]));
-  for (const re of [/1\.090 €/, /1\.290 €/, /449 €/, /999 €/, /§ 19 UStG/]) assert.match(j.preise, re);
+  for (const re of [/1\.090 €/, /1\.290 €/, /ab 299 € einmalig und ab 149 € pro Monat/, /ab 479 € einmalig und ab 499 € pro Monat/, /§ 19 UStG/]) assert.match(j.preise, re);
   assert.match(j.kontakt, /\+49 157 34425980/);
   assert.match(j.kontakt, /info@jenaisystems\.com/);
   assert.match(j['mensch-oder-ki'], /KI-Assistent, kein Mensch/);
