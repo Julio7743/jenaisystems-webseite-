@@ -9,7 +9,7 @@ import {
   corsHeaders, originAllowed, cleanHistory, buildMessages, redact, monthKey,
   MinuteLimiter, MonthlyCounter, checkCaps, countRequest, callAI, llmConfigured, publicConfig, fallbackText, planChat,
 } from './core.js';
-import { findFastAnswer, ensureDemoNotice } from './sparen.js';
+import { findFastAnswer, ensureDemoNotice, completePrices } from './sparen.js';
 
 const limiter = new MinuteLimiter();
 const memoryCounts = new Map();
@@ -91,7 +91,8 @@ export default {
       try {
         const plan = planChat(client, history, env);
         if (env.CHAT_DEBUG_LOG === 'true') console.log('plan', client.id, plan.knowledge, plan.simple ? 'einfach' : 'normal', 'prompt_chars', plan.messages[0].content.length);
-        const reply = ensureDemoNotice(client, history[history.length - 1].content, await callAI(env, plan.messages, fetch, plan.models));
+        const frage = history[history.length - 1].content;
+        const reply = completePrices(client, frage, ensureDemoNotice(client, frage, await callAI(env, plan.messages, fetch, plan.models)));
         const done = countRequest(counter, client).catch(() => {}); // KV-Schreibfehler dürfen den Chat nicht stören
         const question = history[history.length - 1].content;
         const log = client.logQuestions && env.LOG_QUESTIONS === 'true' && env.USAGE

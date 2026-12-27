@@ -207,3 +207,17 @@ test('Branchenseiten: der Chat kennt beide Seiten und beginnt mit dem kostenlose
     assert.ok(selectKnowledge(CLIENTS.jenaisystems, ask(q)).prompt.includes(url), `${q}: ${url} fehlt im Auszug`);
   }
 });
+
+test('Preispaare: nennt die KI nur den Monatspreis, wird der einmalige Betrag ergänzt', async () => {
+  const { completePrices } = await import('../assistant/worker/src/sparen.js');
+  const f = (frage, text) => completePrices(CLIENTS.jenaisystems, frage, text).slice(text.length);
+  assert.match(f('Was zahle ich monatlich für Sichtbar wachsen?', 'Sie zahlen ab 499 € pro Monat. Die Einrichtung des KI-Assistenten kostet ab 1.490 € einmalig.'), /ab 479 € einmalig und ab 499 € pro Monat/);
+  assert.match(f('Was kostet Rundum betreut?', '„Rundum betreut“ kostet ab 149 € pro Monat.'), /ab 299 € einmalig und ab 149 € pro Monat/);
+  const chat = f('Was kostet der Chatbot?', 'Der Betrieb kostet ab 149 Euro pro Monat.');
+  assert.match(chat, /ab 1\.490 € einmalig/); assert.doesNotMatch(chat, /299/);
+  // beide Angebote in einer Antwort: nur das unvollständige wird ergänzt
+  const beide = f('Preise?', '„Rundum betreut“ kostet ab 149 € pro Monat. Der KI-Assistent kostet ab 1.490 € einmalig und ab 149 € pro Monat.');
+  assert.match(beide, /299/); assert.doesNotMatch(beide, /KI-Assistent/);
+  for (const t of ['„Rundum betreut“ kostet ab 299 € einmalig und ab 149 € pro Monat.', 'Eine Seite kostet ab 1.090 € einmalig.', 'Das wären 1.499 €.', 'Für die KI-Betreuung nennen wir keinen Betrag.']) assert.equal(f('Was kostet das?', t), '', t);
+  assert.equal(completePrices(CLIENTS.beispiel, 'x', '149 € pro Monat'), '149 € pro Monat');
+});

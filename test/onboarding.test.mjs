@@ -107,9 +107,10 @@ test('Erzeugte Dateien sind aktuell (generate + build:worker)', async () => {
     const datei = JSON.parse(readFileSync(new URL(`../clients/${id}/client.json`, import.meta.url)));
     const neu = baueKundenConfig(a, baueChatPrompt(a, baueWissen(a)), '');
     assert.deepEqual(datei, JSON.parse(JSON.stringify(neu)), `Bitte npm run generate -- clients/${id}/antworten.json ausführen`);
-    const { fastAnswers, ...ohneSchnell } = CLIENTS[id];
+    const { fastAnswers, pricePairs, ...ohneSchnell } = CLIENTS[id];
     assert.deepEqual(ohneSchnell, datei, 'Bitte npm run build:worker ausführen');
-    const schnell = JSON.parse(setzePreise(readFileSync(new URL(`../clients/${id}/schnellantworten.json`, import.meta.url), 'utf8'))).antworten;
+    const { antworten: schnell, preispaare } = JSON.parse(setzePreise(readFileSync(new URL(`../clients/${id}/schnellantworten.json`, import.meta.url), 'utf8')));
+    assert.deepEqual(pricePairs, preispaare, 'Preispaare: bitte npm run build:worker ausführen');
     assert.deepEqual(fastAnswers.map((f) => f.id), schnell.map((f) => f.id), 'Schnellantworten: bitte npm run build:worker ausführen');
     assert.deepEqual(fastAnswers.map((f) => f.answer), schnell.map((f) => f.answer));
   }

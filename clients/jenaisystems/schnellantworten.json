@@ -1,5 +1,10 @@
 {
   "_hinweis": "Feste Antworten für eindeutige Standardfragen – ohne KI, zählen nicht gegen das Tageslimit. Wörter klein und mit ae/oe/ue/ss schreiben; * am Ende = Wortanfang. Jede Antwort muss zum Wissen (wissen.md) und zur Website passen. Bei Preis- oder Textänderungen hier mitpflegen!",
+  "preispaare": [
+    {"name": "Rundum betreut|(?<!KI-)Betreuung", "einmalig": "{{preis:rundum_betreut_start}}", "monat": "{{preis:rundum_betreut}}", "satz": "„Rundum betreut“ hat immer zwei Preisteile: ab {{preis:rundum_betreut_start}} einmalig und ab {{preis:rundum_betreut}} pro Monat."},
+    {"name": "Sichtbar wachsen", "einmalig": "{{preis:sichtbar_wachsen_start}}", "monat": "{{preis:sichtbar_wachsen}}", "satz": "„Sichtbar wachsen“ hat immer zwei Preisteile: ab {{preis:sichtbar_wachsen_start}} einmalig und ab {{preis:sichtbar_wachsen}} pro Monat."},
+    {"name": "Assistent|Chatbot", "einmalig": "{{preis:ki_website_einrichtung}}", "monat": "{{preis:ki_website_monat}}", "satz": "Der KI-Assistent für die Website hat immer zwei Preisteile: Einrichtung ab {{preis:ki_website_einrichtung}} einmalig und Betrieb ab {{preis:ki_website_monat}} pro Monat."}
+  ],
   "antworten": [
     {
       "id": "preise",

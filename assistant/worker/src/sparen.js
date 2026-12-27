@@ -248,3 +248,17 @@ export function ensureDemoNotice(client, question, reply) {
   if (/erfunden|Beispielbetrieb|Demo/i.test(reply)) return reply;
   return `${reply} Hinweis: Das ist ein erfundener Beispielbetrieb für eine Demo – hier kann man nicht wirklich bestellen.`;
 }
+
+/** Angebote aus einmaligem Betrag und Monatspreis: Nennt die KI nur den Monatspreis, wird der fehlende Teil ergänzt. */
+export function completePrices(client, question, reply) {
+  const pairs = client.pricePairs || [];
+  const has = (text, price) => new RegExp(`(^|[^\\d.])${price.replace(/\D*$/, '').replace('.', '\\.?')}(,00)?\\s*(€|Euro)`).test(text);
+  const missing = new Set();
+  for (const sentence of reply.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ„])/)) {
+    const hit = pairs.filter((p) => has(sentence, p.monat));
+    // Gleicher Monatspreis bei zwei Angeboten: erst der Satz, dann Antwort und Frage entscheiden
+    const named = [sentence, `${question || ''} ${reply}`].map((t) => hit.filter((p) => new RegExp(p.name, 'i').test(t))).find((l) => l.length) || hit;
+    for (const p of named) if (!has(reply, p.einmalig)) missing.add(p.satz);
+  }
+  return missing.size ? `${reply} ${[...missing].join(' ')}` : reply;
+}

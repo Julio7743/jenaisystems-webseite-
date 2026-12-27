@@ -14,7 +14,8 @@ for (const name of readdirSync(dir)) {
   // Optionale Schnellantworten (feste Texte ohne KI), siehe clients/<id>/schnellantworten.json
   const fast = join(dir, name, 'schnellantworten.json');
   if (existsSync(fast)) {
-    const list = JSON.parse(setzePreise(readFileSync(fast, 'utf8'))).antworten || [];
+    const { antworten: list = [], preispaare } = JSON.parse(setzePreise(readFileSync(fast, 'utf8')));
+    if (preispaare) c.pricePairs = preispaare; // siehe completePrices in sparen.js
     for (const a of list) {
       if (!a.id || !Array.isArray(a.keys) || !a.keys.length || typeof a.answer !== 'string' || !a.answer.trim()) {
         throw new Error(`${fast}: Eintrag ${a.id || '?'} braucht id, keys und answer`);
