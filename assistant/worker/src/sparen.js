@@ -144,6 +144,8 @@ export function selectKnowledge(client, history, opts = {}) {
   const maxChars = opts.maxChars || RETRIEVAL_MAX_CHARS;
   const top = scored[0].s;
   const chosen = new Set(kb.items.filter(alwaysInclude));
+  const istAngebot = (it) => it.text.startsWith('- Paket ') || it.text.startsWith('- KI-Assistent für die bestehende Website');
+  const hatPaketTreffer = scored.some(({ it, s }) => istAngebot(it) && s > 0);
   let chars = 0;
   let added = 0;
   for (const { it, s } of scored) {
@@ -154,8 +156,8 @@ export function selectKnowledge(client, history, opts = {}) {
     added += 1;
   }
   // Zusammengehöriges nie halb schicken: alle Öffnungszeiten (sonst fehlen Wochentage) und alle Pakete (Preisvergleich).
-  for (const group of [(it) => it.section === 'Öffnungszeiten', (it) => it.text.startsWith('- Paket ')]) {
-    if ([...chosen].some(group)) kb.items.filter(group).forEach((it) => chosen.add(it));
+  for (const [i, group] of [(it) => it.section === 'Öffnungszeiten', istAngebot].entries()) {
+    if ([...chosen].some(group) || (i === 1 && hatPaketTreffer)) kb.items.filter(group).forEach((it) => chosen.add(it));
   }
   // In der ursprünglichen Reihenfolge und mit Abschnitts-Überschriften ausgeben.
   let body = `${kb.title}\n(Auszug: nur die zur Frage passenden Einträge. Steht etwas nicht hier, sag ehrlich, dass du es nicht sicher weißt, und verweise auf den Kontakt.)\n`;

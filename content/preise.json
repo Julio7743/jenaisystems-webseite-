@@ -9,5 +9,7 @@
   "ki_check": 559,
   "ki_schulung": 890,
   "ki_website_einrichtung": 1490,
-  "ki_website_monat": 149
+  "ki_website_monat": 149,
+  "betreuung_basis_start": 149,
+  "betreuung_basis_monat": 69
 }

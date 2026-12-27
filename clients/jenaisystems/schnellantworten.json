@@ -1,11 +1,93 @@
 {
   "_hinweis": "Feste Antworten für eindeutige Standardfragen – ohne KI, zählen nicht gegen das Tageslimit. Wörter klein und mit ae/oe/ue/ss schreiben; * am Ende = Wortanfang. Jede Antwort muss zum Wissen (wissen.md) und zur Website passen. Bei Preis- oder Textänderungen hier mitpflegen!",
   "preispaare": [
-    {"name": "Rundum betreut|(?<!KI-)Betreuung", "einmalig": "{{preis:rundum_betreut_start}}", "monat": "{{preis:rundum_betreut}}", "satz": "„Rundum betreut“ hat immer zwei Preisteile: ab {{preis:rundum_betreut_start}} einmalig und ab {{preis:rundum_betreut}} pro Monat."},
-    {"name": "Sichtbar wachsen", "einmalig": "{{preis:sichtbar_wachsen_start}}", "monat": "{{preis:sichtbar_wachsen}}", "satz": "„Sichtbar wachsen“ hat immer zwei Preisteile: ab {{preis:sichtbar_wachsen_start}} einmalig und ab {{preis:sichtbar_wachsen}} pro Monat."},
-    {"name": "Assistent|Chatbot", "einmalig": "{{preis:ki_website_einrichtung}}", "monat": "{{preis:ki_website_monat}}", "satz": "Der KI-Assistent für die Website hat immer zwei Preisteile: Einrichtung ab {{preis:ki_website_einrichtung}} einmalig und Betrieb ab {{preis:ki_website_monat}} pro Monat."}
+    {
+      "name": "Website-Betreuung Basis|Basis-Betreuung",
+      "einmalig": "{{preis:betreuung_basis_start}}",
+      "monat": "{{preis:betreuung_basis_monat}}",
+      "satz": "„Website-Betreuung Basis“ hat zwei Preisteile: ab {{preis:betreuung_basis_start}} einmalig und ab {{preis:betreuung_basis_monat}} pro Monat. Der erste Monat kostet ab 218 €, danach ab 69 € pro Monat."
+    },
+    {
+      "name": "Rundum betreut|(?<!KI-)Betreuung",
+      "einmalig": "{{preis:rundum_betreut_start}}",
+      "monat": "{{preis:rundum_betreut}}",
+      "satz": "„Rundum betreut“ hat immer zwei Preisteile: ab {{preis:rundum_betreut_start}} einmalig und ab {{preis:rundum_betreut}} pro Monat."
+    },
+    {
+      "name": "Sichtbar wachsen",
+      "einmalig": "{{preis:sichtbar_wachsen_start}}",
+      "monat": "{{preis:sichtbar_wachsen}}",
+      "satz": "„Sichtbar wachsen“ hat immer zwei Preisteile: ab {{preis:sichtbar_wachsen_start}} einmalig und ab {{preis:sichtbar_wachsen}} pro Monat."
+    },
+    {
+      "name": "Assistent|Chatbot",
+      "einmalig": "{{preis:ki_website_einrichtung}}",
+      "monat": "{{preis:ki_website_monat}}",
+      "satz": "Der KI-Assistent für die Website hat immer zwei Preisteile: Einrichtung ab {{preis:ki_website_einrichtung}} einmalig und Betrieb ab {{preis:ki_website_monat}} pro Monat."
+    }
   ],
   "antworten": [
+    {
+      "id": "website-betreuung-basis-preis",
+      "keys": [
+        "basis"
+      ],
+      "fill": [
+        "website",
+        "webseite",
+        "betreuung",
+        "kostet",
+        "kosten",
+        "preis",
+        "preise",
+        "monat",
+        "monatlich",
+        "einmalig",
+        "was",
+        "wie",
+        "viel"
+      ],
+      "block": [
+        "growth",
+        "werbung",
+        "google",
+        "assistent",
+        "ki",
+        "telefon",
+        "shop",
+        "rabatt"
+      ],
+      "answer": "Website-Betreuung Basis kostet ab {{preis:betreuung_basis_start}} € einmalig und ab {{preis:betreuung_basis_monat}} € pro Monat. Der erste Monat kostet ab 218 €, danach ab 69 € pro Monat; monatlich kündbar. Sie passt nach kurzer Vorprüfung zu einfachen, technisch passenden Bestandsseiten und enthält Hosting, technische Routinepflege sowie eine kleine Text- oder Bildänderung bis 10 Minuten monatlich. Keine Google-Pflege, Beiträge, Werbung oder Website-Erstellung; Domain separat, Extras nur nach vorheriger Zustimmung."
+    },
+    {
+      "id": "website-assistent-preis",
+      "keys": [
+        "assistent*",
+        "chatbot*",
+        "bot*"
+      ],
+      "fill": [
+        "ki",
+        "website",
+        "webseite",
+        "homepage",
+        "kostet",
+        "kosten",
+        "preis",
+        "preise",
+        "einrichtung",
+        "betrieb",
+        "wie",
+        "viel",
+        "was"
+      ],
+      "block": [
+        "telefon*",
+        "termin*",
+        "telefonie"
+      ],
+      "answer": "Der Website-Assistent kostet ab {{preis:ki_website_einrichtung}} € einmalig für die Einrichtung und ab {{preis:ki_website_monat}} € pro Monat für den Betrieb. Der erste Monat kostet ab 1.639 €, danach ab 149 € pro Monat; Nutzungskosten des KI-Dienstes werden getrennt ausgewiesen. Er beantwortet häufige Fragen mit von Ihnen freigegebenen Angaben und verweist bei Unklarem an Sie."
+    },
     {
       "id": "preise",
       "keys": [
@@ -71,7 +153,7 @@
         "seo",
         "app*"
       ],
-      "answer": "Unsere Website-Pakete: „Website Start“ mit einer einfachen Seite ab {{preis:website_start}} einmalig, mit bis zu drei einfachen Seiten ab {{preis:website_drei}} einmalig. „Rundum betreut“ ab {{preis:rundum_betreut_start}} einmalig und ab {{preis:rundum_betreut}} pro Monat (Hosting, Updates, bis zu zwei kleine Änderungen, zwei Google-Beiträge, Monatsübersicht). „Sichtbar wachsen“ ab {{preis:sichtbar_wachsen_start}} einmalig und ab {{preis:sichtbar_wachsen}} pro Monat (dazu vier Social-Media-Beiträge, Werbung auf einer Plattform und der Betrieb des KI-Assistenten; Werbebudget und Einrichtung des Assistenten kommen hinzu). Den genauen Festpreis bekommen Sie nach dem kostenlosen Erstgespräch schriftlich im Angebot – die Betreuung ist monatlich kündbar. Für KI in der Firma gibt es die KI-Potenzialanalyse für {{preis:ki_check}} einmalig. Alle Preise ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG."
+      "answer": "Unsere Website-Angebote: Website Start ab {{preis:website_start}} einmalig, bis zu drei einfache Seiten ab {{preis:website_drei}} einmalig. Website-Betreuung Basis kostet ab {{preis:betreuung_basis_start}} einmalig plus {{preis:betreuung_basis_monat}} pro Monat (erster Monat ab 218 €, danach ab 69 €); sie passt nach kurzer Vorprüfung zu einfachen Bestandsseiten und enthält keine Google-Pflege, Beiträge, Werbung oder Erstellung. Rundum betreut kostet ab {{preis:rundum_betreut_start}} einmalig plus {{preis:rundum_betreut}} pro Monat (erster Monat ab 448 €; danach 149 €). Sichtbar wachsen kostet ab {{preis:sichtbar_wachsen_start}} plus {{preis:sichtbar_wachsen}} pro Monat (erster Monat ab 978 €, danach 499 € zuzüglich Werbebudget); eine optionale Assistenteneinrichtung kostet zusätzlich ab {{preis:ki_website_einrichtung}} einmalig, ohne zweite Monatsgebühr, der Betrieb ist enthalten. Betreuung ist monatlich kündbar; genauen Festpreis bekommen Sie vorab schriftlich. Alle Preise sind Endpreise ohne Umsatzsteuer nach § 19 UStG."
     },
     {
       "id": "ablauf",
@@ -504,7 +586,7 @@
         "check*",
         "rabatt*"
       ],
-      "answer": "Drei Wege, und jeder beginnt ohne Kosten: mit dem kostenlosen Website-Check, der Demo des KI-Assistenten oder dem Erstgespräch. Das sind die bezahlten Angebote danach. „Gefunden werden“: Website mit einer Seite ab {{preis:website_start}} einmalig, bis zu drei Seiten ab {{preis:website_drei}}, Website-Betreuung ab {{preis:rundum_betreut_start}} einmalig und ab {{preis:rundum_betreut}} pro Monat, dazu Google-Profil, Fotos und Werbung. „Erreichbar bleiben“: ein KI-Assistent für Ihre Website, Einrichtung ab {{preis:ki_website_einrichtung}} einmalig, Betrieb ab {{preis:ki_website_monat}} pro Monat. „Entlastet werden“: die KI-Potenzialanalyse für {{preis:ki_check}} einmalig, danach auf Wunsch die Umsetzung zum schriftlichen Festpreis, dazu eine Schulung ab {{preis:ki_schulung}} für eine Gruppe bis 10 Personen. Alle Preise ohne Umsatzsteuer, da Kleinunternehmer nach § 19 UStG. Anfragen gern an info@jenaisystems.com."
+      "answer": "Drei erste Schritte sind kostenlos: Website-Check, Demo oder Erstgespräch. Website Start baut eine einfache Seite; Basis übernimmt nach kurzer Vorprüfung Hosting, technische Pflege und eine kleine Änderung bis 10 Minuten im Monat für eine technisch passende Bestandsseite. Rundum betreut hält Website und Google-Profil mit zwei kurzen Beiträgen, abgestimmten Bewertungsantworten und Monatsübersicht aktuell. Sichtbar wachsen ergänzt Werbung, vier kurze Beiträge und den Betrieb des Website-Assistenten; Werbebudget und eine optionale Assistenteneinrichtung ab {{preis:ki_website_einrichtung}} einmalig kommen hinzu. Der Assistent beantwortet häufige Fragen mit freigegebenen Angaben und verweist bei Unklarem an Sie."
     },
     {
       "id": "mensch-oder-ki",

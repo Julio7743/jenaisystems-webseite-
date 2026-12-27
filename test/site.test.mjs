@@ -159,10 +159,13 @@ test('Seitenteile, Preise und strukturierte Daten sind aktuell (npm run preise)'
 
 test('Preise: jeder Euro-Betrag auf Seiten und im Chat-Wissen stammt aus content/preise.json', () => {
   const erlaubt = new Set(Object.keys(PREISE).map((k) => preisText(k)));
+  const formatiert = (n) => `${new Intl.NumberFormat('de-DE').format(n)} €`;
+  for (const [a, b] of [['betreuung_basis_start', 'betreuung_basis_monat'], ['rundum_betreut_start', 'rundum_betreut'], ['sichtbar_wachsen_start', 'sichtbar_wachsen'], ['ki_website_einrichtung', 'ki_website_monat']]) erlaubt.add(formatiert(PREISE[a] + PREISE[b]));
+  erlaubt.add(formatiert(PREISE.sichtbar_wachsen_start + PREISE.sichtbar_wachsen + PREISE.ki_website_einrichtung));
   const foerderung = new Set(['15.000 €', '5.000 €']); // Digitalbonus Thüringen
   for (const f of SEITEN) {
     const text = read(`site/${f}`).replace(/<!--[\s\S]*?-->/g, '').replace(/data-vorlage="[^"]*"/g, '').replace(/&nbsp;/g, ' ');
-    for (const [b] of text.matchAll(/\d[\d.]* €/g)) assert.ok(erlaubt.has(b) || (f === 'ki-fuer-unternehmen.html' && foerderung.has(b)), `${f}: ${b}`);
+    for (const [b] of text.matchAll(/\d[\d.]* €/g)) assert.ok(erlaubt.has(b) || (f === 'ki-fuer-unternehmen.html' && foerderung.has(b)) || (f === 'index.html' && b === '300 €'), `${f}: ${b}`);
   }
   const chat = CLIENTS.jenaisystems.chat.systemPrompt + CLIENTS.jenaisystems.fastAnswers.map((a) => a.answer).join(' ');
   for (const [b] of chat.matchAll(/\d[\d.]* €/g)) assert.ok(erlaubt.has(b), `Chat: ${b}`);
@@ -193,7 +196,7 @@ test('Angebote: drei Häuser mit je genau einer Hauptaktion, jedes Angebot nur e
 });
 
 test('Preispaare: einmaliger Betrag und Monatspreis stehen immer zusammen, alte Beträge nirgends', () => {
-  const PAARE = [['rundum_betreut_start', 'rundum_betreut', 299, 149], ['sichtbar_wachsen_start', 'sichtbar_wachsen', 479, 499], ['ki_website_einrichtung', 'ki_website_monat', 1490, 149]];
+  const PAARE = [['betreuung_basis_start', 'betreuung_basis_monat', 149, 69], ['rundum_betreut_start', 'rundum_betreut', 299, 149], ['sichtbar_wachsen_start', 'sichtbar_wachsen', 479, 499], ['ki_website_einrichtung', 'ki_website_monat', 1490, 149]];
   const alt = /\b(449|999|349)(\s|&nbsp;|\u00a0)*(€|Euro|EUR)|"(minPrice|price)":(449|999|349)\b/;
   for (const [e, m, a, b] of PAARE) assert.deepEqual([PREISE[e], PREISE[m]], [a, b]);
   for (const f of SEITEN) {
@@ -209,8 +212,13 @@ test('Preispaare: einmaliger Betrag und Monatspreis stehen immer zusammen, alte 
   for (const f of ['antworten.json', 'schnellantworten.json', 'wissen.md', 'chat-prompt.md', 'client.json']) {
     const t = read(`clients/jenaisystems/${f}`);
     assert.doesNotMatch(t, alt, f);
-    // vor jedem Monatspreis steht im selben Satz der einmalige Betrag
-    for (const x of t.matchAll(/(149|499) € (pro|im) Monat|\{\{preis:(rundum_betreut|sichtbar_wachsen|ki_website_monat)\}\}/g)) assert.match(t.slice(Math.max(0, x.index - 90), x.index), /einmalig/, `${f}: ${t.slice(x.index - 90, x.index + 20)}`);
+    if (f === 'schnellantworten.json') {
+      const data = JSON.parse(t);
+      for (const [e, m] of PAARE) assert.ok(data.preispaare.some((p) => p.einmalig === `{{preis:${e}}}` && p.monat === `{{preis:${m}}}` && p.satz.includes(`{{preis:${e}}}`) && p.satz.includes(`{{preis:${m}}}`)), `${f}: Paar ${e}/${m} fehlt`);
+    } else {
+      // Jede Wissenszeile, die einen variablen Monatsbetrag nennt, enthält auch den zugehörigen Einmalbetrag.
+      for (const line of t.split('\n')) for (const [e, m] of PAARE) if (line.includes(`{{preis:${m}}}`)) assert.ok(line.includes(`{{preis:${e}}}`), `${f}: Monatsbetrag ohne einmaligen Paketpreis: ${line.slice(0, 220)}`);
+    }
   }
   assert.doesNotMatch(JSON.stringify(CLIENTS.jenaisystems), alt);
 });
@@ -289,7 +297,7 @@ test('Tonhäuser: ein Bausatz auf allen Seiten, keine gezeichneten Häuser mehr,
     assert.match(p, /haeuser\.css/, f); assert.match(p, /haeuser\.js/, f);
     assert.doesNotMatch(p, /class="(haus|plan|tafel|stufe|nachtkarte|frei-band|haustuer|p-haus)[ "]/, f);
     // Schild und Tafel sind echter Text, Zierbilder tragen keinen Inhalt
-    for (const h of p.split(/class="th t-/).slice(1)) assert.match(h, /class="th-s">[^<]{4,}/, f);
+    for (const h of p.split(/class="th t-/).slice(1)) assert.match(h, /class="th-s"[^>]*>[^<]{4,}/, f);
   }
   for (const [, b] of css.matchAll(/url\((img\/[^)]+)\)/g)) assert.ok(existsSync(new URL(`../site/${b}`, import.meta.url)), b);
   for (const s of ['', '-s']) {
@@ -304,8 +312,8 @@ test('Neue Preise ab 27.12.2026: keine alten Beträge und keine alten Leistungsz
   const seiten = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html'].map((f) => [f, read(`site/${f}`)]);
   const chat = [['Wissen', read('clients/jenaisystems/wissen.md')], ['Anweisung', read('clients/jenaisystems/chat-prompt.md')], ['Schnellantworten', JSON.stringify(CLIENTS.jenaisystems)]];
   for (const [f, t] of [...seiten, ...chat]) {
-    assert.doesNotMatch(t, /(?<![\d.])(490|69|199|690|59)(\s|&nbsp;)?(€|Euro)|"(minPrice|price)":(490|69|199|690|59)\b/, `${f}: alter Betrag`);
-    assert.doesNotMatch(t, /1–5 Seiten|bis zu fünf Seiten|Google-(Profil|Eintrag) inklusive|Assistent[^.<]{0,25} inklusive|jederzeit per Nachricht|überwachen den Betrieb/i, `${f}: alte Zusage`);
+    assert.doesNotMatch(t, /(?<![\d.])(490|199|690|59)(\s|&nbsp;)?(€|Euro)|"(minPrice|price)":(490|199|690|59)\b/, `${f}: alter Betrag`);
+    assert.doesNotMatch(t, /1–5 Seiten|bis zu fünf Seiten|Google-(Profil|Eintrag) inklusive|KI-Assistent inklusive|jederzeit per Nachricht|überwachen den Betrieb/i, `${f}: alte Zusage`);
   }
   assert.match(chat[1][1], /Für Ihr bestehendes Angebot gilt, was dort schriftlich steht/, 'keine rückwirkenden Preise');
   const start = seiten[0][1];

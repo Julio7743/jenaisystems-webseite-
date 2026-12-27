@@ -28,6 +28,7 @@ const K = 'ki-fuer-unternehmen.html';
 const WEB = [
   angebot('Website Start, eine Seite', 'Eine einfache Seite, fürs Handy gemacht: Texte aus bestätigten Angaben, Bearbeitung bereitgestellter Bilder, ein Kontaktweg, grundlegende Suchmaschinenangaben und eine Korrekturrunde bis 45 Minuten. Einmalig.', 'website_start', { url: '#preise' }),
   angebot('Website Start, bis zu drei Seiten', 'Bis zu drei einfache Seiten, zum Beispiel Start, Leistungen und Kontakt, mit demselben Umfang je Seite und einer gemeinsamen Korrekturrunde bis 45 Minuten. Einmalig.', 'website_drei', { url: '#preise' }),
+  angebot('Website-Betreuung Basis', 'Für einfache, technisch passende Bestandsseiten nach kurzer Vorprüfung, besonders standardisierte Seiten. Hosting, technische Routinepflege und eine kleine Text- oder Bildänderung pro Monat bis 10 Minuten. Keine Google-Profilpflege, Beiträge, Werbung oder Website-Erstellung; Domain separat, Extras nur mit vorheriger Zustimmung.', 'betreuung_basis_monat', { monat: true, start: 'betreuung_basis_start', url: '#preise' }),
   angebot('Rundum betreut', 'Hosting und Updates, bis zu zwei kleine Änderungen (zusammen höchstens 20 Minuten), zwei kurze Google-Beiträge, abgestimmte Antworten auf Bewertungen und Monatsübersicht. Einmaliger Betrag zum Start und Monatspreis, monatlich kündbar.', 'rundum_betreut', { monat: true, start: 'rundum_betreut_start', url: '#preise' }),
   angebot('Sichtbar wachsen', 'Alles aus „Rundum betreut“, dazu Werbung auf einer Plattform (Google oder Instagram/Facebook), vier kurze Social-Media-Beiträge und der Betrieb des KI-Assistenten. Einrichtung des Assistenten, Werbebudget und Nutzungskosten für KI-Dienste kommen hinzu. Einmaliger Betrag zum Start und Monatspreis, monatlich kündbar.', 'sichtbar_wachsen', { monat: true, start: 'sichtbar_wachsen_start', url: '#preise' }),
 ];
@@ -59,11 +60,11 @@ const LD = {
   },
   'ki-fuer-unternehmen.html': leistung('KI für Unternehmen', K, KI),
   'ki-chatbot-jena.html': leistung('KI-Chatbot für die Website', 'ki-chatbot-jena.html', CHAT),
-  'website-handwerker-jena.html': leistung('Website für Handwerker', 'website-handwerker-jena.html', WEB.slice(0, 3)),
+  'website-handwerker-jena.html': leistung('Website für Handwerker', 'website-handwerker-jena.html', WEB.slice(0, 4)),
   'ki-metall-fertigung.html': leistung('KI für Metall- und Fertigungsbetriebe', 'ki-metall-fertigung.html', KI.filter((o) => !CHAT.includes(o) && o.itemOffered.name !== 'KI-Schulung fürs Team')),
   'ausprobieren.html': { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', name: 'Ausprobieren: Angebotsberater, KI-Demos und Einsparungsrechner', url: `${BASIS}ausprobieren.html`, inLanguage: 'de', publisher: anbieter }, krumen('Ausprobieren', 'ausprobieren.html')] },
   'ki-mittelstand.html': leistung('KI-Projekte für den Mittelstand', 'ki-mittelstand.html', KI.filter((o) => ['KI-Potenzialanalyse', 'KI-Umsetzung', 'KI-Betreuung'].includes(o.itemOffered.name))),
-  'website-laden-cafe-salon.html': leistung('Website und KI-Assistent für Läden, Cafés und Salons', 'website-laden-cafe-salon.html', [...WEB.slice(0, 3), ...CHAT]),
+  'website-laden-cafe-salon.html': leistung('Website und KI-Assistent für Läden, Cafés und Salons', 'website-laden-cafe-salon.html', [...WEB.slice(0, 4), ...CHAT]),
 };
 
 export function baue(datei, html) {
