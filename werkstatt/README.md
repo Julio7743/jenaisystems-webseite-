@@ -76,6 +76,7 @@ Alle Angebote stehen in Häusern aus einem Bausatz: Dach mit Schild und Fenster,
 
     tonhaus.py c_web c_chat …            # Bausatz rendern; SCHNEE=0/1, AUS=1 = Lichter aus, FILM=<name> = Bewegung
     # damenviertel.py: Obergeschosse, Giebel, Türme und Dächer (Vorbild Jenaer Damenviertel), je Haus in oben(n,b,h). Baut im Ordner BAU (Vorgabe ~/.cache/jenaisystems-damenviertel)
+    # viertel.py: dieselbe Bauart in Klein für alle Häuser im Hintergrund (elf Typen, Häuserzeilen). Wird von tal.py, tonstrasse.py und ../stadt.py benutzt
     tal.py                               # Tal mit Wegen und Laternen (jena, huegel, saale, daecher, wiese)
     ./stapel.sh <karte> liste.txt        # Warteschlange, eine Zeile je Auftrag
     ./kacheln.sh "" _s _aus _s_aus       # Standbilder zuschneiden, nach site/img/haus/

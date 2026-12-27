@@ -9,9 +9,12 @@ from tonstrasse import *
 TYP=[('web','#c08c4c'),('chat','#8f93b4'),('ki','#7f9a8c'),('start','#a5543f'),('wachs','#b98388'),('poten','#d2b98c'),('betreu','#8797a6'),('pflege','#c9a160'),('chat','#d8c3a0'),('ki','#b98a62'),('umsetn','#8a9a86')]
 PROT={}; __all__=['TYP','prototyp','stell','einzeln','zeile','TH']
 SCHNEE=TH.SCHNEE; WEG_=500. # Baukasten steht abseits der Szene
+FEIN=TH.tonform
+def grob(k,sch,m,voxel=.045,glatt=5,*a,**kw): return FEIN(k,sch,m,max(.062,voxel*1.7),max(2,glatt-2),*a,**kw) # fern genügt gröberer Ton, spart Speicher
 def prototyp(i,g=2): # g: Geschosse unter dem Obergeschoss (6.9 bei zwei)
     if (i,g) in PROT: return PROT[i,g]
     n,f=TYP[i]; UG=3.65+3.25*(g-1); alt,ap=lib.COL,lib.P; c=D.collections.new(f'viertel{i}_{g}'); bpy.context.scene.collection.children.link(c); lib.COL=c; lib.P=None; h={**TH.HAUS[n],'f':f,'k':0}; R=random.Random(i*13+5+g); zu=TH.Z_G-UG; cr=mat(TH.STUCK,.6)
+    TH.tonform=grob
     with grp(0,WEG_,0):
         TH.oben(n,8,h)
         stein=n in('web','start','pflege'); u=f if not stein else {'web':'#b5734a','start':'#8f4a3a','pflege':'#b8894e'}[n]
@@ -22,6 +25,7 @@ def prototyp(i,g=2): # g: Geschosse unter dem Obergeschoss (6.9 bei zwei)
         if g>1: box(0,-.08,zu+3.25,8.3,.34,.24,cr,.06); SCHNEE and TH.haube(TH.teile_([(-4.1,zu+3.48),(4.1,zu+3.48)],12),-.26,-.02,.09,i)
         box(0,4.6,zu-.3,7.9,4.6,UG+TH.Z_E-TH.Z_G+.4,putz(u),.05); box(0,4.6,TH.Z_E,7.6,4.8,1.5,mat(TH.SCHIEFER,.7),.3) # Tiefe des Hauses
         if SCHNEE: ball(0,4.4,TH.Z_E+1.5,1,sm_(),(3.9,2.4,.5),24)
+    TH.tonform=FEIN
     for o in list(c.objects):
         if o.type=='LIGHT': D.objects.remove(o)
     lib.LICHT[:]=[l for l in lib.LICHT if l[0].users]
@@ -29,7 +33,7 @@ def prototyp(i,g=2): # g: Geschosse unter dem Obergeschoss (6.9 bei zwei)
 def stell(i,x,y,z,s=.5,g=2,rot=0):
     c,zu=prototyp(i,g); e=D.objects.new('g',None); lib.COL.objects.link(e); e.instance_type='COLLECTION'; e.instance_collection=c; e.location=(x,y,z-zu*s); e.rotation_euler=(0,0,rot); e.scale=(s,)*3; e.parent=lib.P
 def einzeln(x,y,w,h,g,rnd): # Ersatz für stadt.haus: gleiche Breite, ähnliche Höhe
-    s=w/8; stell(rnd*3%len(TYP),x,y,0,s,max(1,min(4,round(((h+g)/s-8-3.65)/3.25+1))))
+    s=w/8; stell(rnd*3%len(TYP),x,y,0,s,max(2,min(3,round(((h+g)/s-8-3.65)/3.25+1))))
 def zeile(L,X,y,s,T_,rot=0,rnd=1): # Häuserzeile auf gemeinsamer Terrasse, leicht versetzte Höhen und Tiefen
     n=len(T_); W=4.0*n; d=5*s; x,z=L.platz(X,y,W*s+1.4,d+1.7,rot); hang=y>L.fuss+3; R=random.Random(rnd)
     if n>1: L.steht.extend((x+(i-(n-1)/2)*4*s,y,3.1*s) for i in range(n)); L.steht.remove(next(q_ for q_ in L.steht if q_[:2]==(x,y)))

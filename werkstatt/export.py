@@ -1,7 +1,7 @@
 import os,sys,subprocess
 from post import *
 from post_mehr import eins
-O='../site/img/welt/'; os.makedirs(O,exist_ok=True)
+O=os.environ.get('ZIEL','../site/img/welt/'); os.makedirs(O,exist_ok=True)
 def da(p): return os.path.exists('out/'+p+'.png')
 def neu(z,q): # nur, wenn die Quelle neuer ist
     return not os.path.exists(O+z) or os.path.getmtime(O+z)<os.path.getmtime('out/'+q+'.png')

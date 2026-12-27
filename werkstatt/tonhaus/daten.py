@@ -3,6 +3,7 @@ import json,glob,os,re,sys; import numpy as np; from PIL import Image
 R=os.path.dirname(os.path.realpath(__file__))+'/../../site/'; Z=R+'img/haus/'
 for jz,s in(('w',''),('s','-s')):
     A={os.path.basename(os.path.dirname(p)):json.load(open(p)) for p in sorted(glob.glob(f'out/tfilm/{jz}/*/bogen.json'))}; A={k:v for k,v in A.items() if os.path.exists(Z+k+s+'.avif')}
+    alt=f'{Z}filme{s}.json'; A={**(json.load(open(alt)) if os.path.exists(alt) else {}),**A} # nur neu gerechnete Filme ersetzen
     if A: json.dump(A,open(f'{Z}filme{s}.json','w'),separators=(',',':')); print(jz,len(A),os.path.getsize(f'{Z}filme{s}.json')//1024,'KB')
     p=f'out/th/tal-jena{"_s" if s else ""}_aus.png'
     if os.path.exists(p):
