@@ -84,3 +84,8 @@ Alle Angebote stehen in Häusern aus einem Bausatz: Dach mit Schild und Fenster,
     node bild.mjs | film.mjs | schuss.mjs  # Ansehen: Abschnitt, Ablauf, Bildschirm (Vorschau auf Port 8792)
 
 `seiten.py` hat die Seiten einmal vom alten Aufbau in die Häuser umgebaut (Grundlage 598f35c). Danach werden die Seiten von Hand gepflegt.
+
+## Innenräume der drei Tonhäuser und Leitstand
+
+    ./kette_innen.sh 1 laden:1 buero:1 betrieb:1 leitstand:1           # Karte, dann Szene:Schnee (0 = Sommer), Film und Standbild
+    python innen_export.py laden laden-s buero buero-s betrieb betrieb-s leitstand   # AVIF/WebP nach site/img/welt/

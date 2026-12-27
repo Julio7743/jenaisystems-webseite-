@@ -294,7 +294,7 @@
     hole(n).then(function(b){
       if(nr!==p.spielt)return;var u=URL.createObjectURL(b),i=new Image(),w=document.createElement('span'),alt=$('.film',p);w.className='film';i.alt='';w.appendChild(i);
       // Hülle um das Bild: Direkt in <picture> würde der Browser wieder das Standbild laden
-      i.onload=function(){i.onload=null;if(nr!==p.spielt)return URL.revokeObjectURL(u);p.appendChild(w);if(alt)alt.remove();setTimeout(function(){w.classList.add('aus');setTimeout(function(){w.remove();URL.revokeObjectURL(u)},400)},2900)};
+      i.onload=function(){i.onload=null;if(nr!==p.spielt)return URL.revokeObjectURL(u);p.appendChild(w);if(alt)alt.remove();setTimeout(function(){w.classList.add('aus');setTimeout(function(){w.remove();URL.revokeObjectURL(u)},400)},+p.getAttribute('data-dauer')||2900)};
       i.onerror=function(){URL.revokeObjectURL(u)};i.src=u}).catch(function(){});
   }
   if(haus)(function(){
@@ -306,7 +306,7 @@
     if('IntersectionObserver'in window){var io=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;hole('check').catch(function(){});if(schmal.matches||!haus.classList.contains('faehrt')){if(!erst)los();io.disconnect()}},{threshold:.7});if(bewegt)io.observe($('#k-check picture',haus))}
     new MutationObserver(function(){if(ui.classList.contains('auf')&&!erst&&!schmal.matches)los()}).observe(ui,{attributes:true,attributeFilter:['class']});
   })();
-  if(bewegt&&'IntersectionObserver'in window){var bio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){bio.unobserve(e.target);film(e.target)}})},{threshold:.65});$$('.band>picture[data-film],.raeume picture[data-film]').forEach(function(p){bio.observe(p)});
+  if(bewegt&&'IntersectionObserver'in window){var bio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){bio.unobserve(e.target);film(e.target)}})},{threshold:.65});$$('.band>picture[data-film],.raeume picture[data-film],.sub .s-bild[data-film]').forEach(function(p){bio.observe(p)});
     if(matchMedia('(hover: hover) and (pointer: fine)').matches)$$('.raeume li').forEach(function(l){var p=$('picture[data-film]',l);l.addEventListener('pointerenter',function(){if(p.spielt&&!$('.film',p))film(p)})});
     // Rauch und Dampf nur, solange der Abschnitt zu sehen ist
     var rio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('lebt',e.isIntersecting)})});$$('.ladenteil').forEach(function(p){rio.observe(p)})}
@@ -364,7 +364,7 @@ an.push(vor.animate(V,{duration:DAUER,fill:'forwards'}));fahrt=an[0].finished.ca
 
 
   // Zeitrechner (KI-Seite): nur eigene Eingaben, keine Einsparversprechen
-  var re=$('#rechner');
+  var re=$('details#rechner');
   if(re){re.hidden=false;if(innerWidth>900)re.open=true;var mi=$('[name=minuten]',re),wi=$('[name=mal]',re),out=$('output',re);
     var rechne=function(){var m=Math.max(0,Math.min(480,+mi.value||0)),x=Math.max(0,Math.min(500,+wi.value||0)),h=m*x*46/60;
       out.textContent=h<10?h.toLocaleString('de-DE',{maximumFractionDigits:1}):Math.round(h).toLocaleString('de-DE')};

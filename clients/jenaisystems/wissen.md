@@ -114,5 +114,17 @@
   Antwort: Nein. Der Assistent wird mit einem kleinen Skript in die vorhandene Website eingebunden. Ob das bei Ihrem System geht, wird vorab geprüft.
 - Frage: Gilt mein altes Angebot oder mein bestehender Vertrag mit dem früheren Preis noch?
   Antwort: Für Ihr bestehendes Angebot oder Ihre Vereinbarung gilt, was dort schriftlich steht. Die neuen Preise gelten nur für neue Anfragen und ändern daran nichts. Fragen dazu beantworten wir gern unter info@jenaisystems.com oder +49 157 34425980.
+- Frage: Was kann ich auf der Website selbst ausprobieren?
+  Antwort: Auf der Seite „Ausprobieren“ gibt es drei Werkzeuge ohne Anmeldung: den Angebotsberater mit fünf Fragen, vier Büro-Demos und den Einsparungsrechner. Alles läuft in Ihrem Browser, dabei wird nichts gesendet oder gespeichert: https://jenaisystems.com/ausprobieren.html
+- Frage: Welches Angebot passt zu mir (Angebotsberater)?
+  Antwort: Der Angebotsberater stellt fünf kurze Fragen und gibt eine begründete Empfehlung mit Preis oder individuellem Festpreis. Manchmal lautet sie: Das brauchen Sie nicht. Hier geht es los: https://jenaisystems.com/ausprobieren.html#berater. Persönlich klären wir das gern im kostenlosen Erstgespräch.
+- Frage: Gibt es Demos für Rechnungen auslesen, Anfragen oder E-Mails sortieren, Dokumente durchsuchen und Angebote schreiben?
+  Antwort: Ja, vier kleine Demos zum Anklicken: Rechnung auslesen, Anfragen sortieren, Unterlagen durchsuchen mit Quellenangabe und Angebot vorbereiten. Es sind Simulationen mit erfundenen Daten, dabei rechnet keine echte KI mit und nichts wird gesendet. In einem echten Projekt testen wir vorher mit Ihnen, ob es mit Ihren Unterlagen gut genug klappt. Zu den Demos: https://jenaisystems.com/ausprobieren.html#demos
+- Frage: Lohnt sich KI für mich, wie viel Zeit oder Geld kann ich sparen (Einsparungsrechner)?
+  Antwort: Das hängt von Ihrem Ablauf ab, eine Ersparnis versprechen wir nicht. Mit dem Einsparungsrechner schätzen Sie es mit eigenen Zahlen: Stunden pro Woche, Stundensatz, Anteil, den KI vorbereiten könnte, und Kosten. Das Ergebnis ist unverbindlich, und der Rechner sagt auch, wenn es sich nicht lohnt: https://jenaisystems.com/ausprobieren.html#rechner
+- Frage: Machen Sie auch größere KI-Projekte für den Mittelstand oder mehrere Abteilungen?
+  Antwort: Ja, Stufe für Stufe: Erstgespräch, Ablauf verstehen, Probelauf, Einsatz im Alltag, dann Ausbauen oder Lassen. Jede Stufe hat ein Ziel, einen schriftlichen Festpreis und eine eigene Abnahme, danach können Sie aufhören. Große Referenzen aus dem Mittelstand können wir noch nicht zeigen, die Beispiele auf der Seite sind erfunden. Mehr dazu: https://jenaisystems.com/ki-mittelstand.html
+- Frage: Was sehe ich in den drei Tonhäusern auf der Startseite?
+  Antwort: Klicken Sie auf ein Haus oder auf „Hineinschauen“. Drinnen zeigt ein kurzer Film, wie eine Website entsteht, wie Fragen von Kundschaft beantwortet werden oder wie Büroarbeit vorsortiert wird: https://jenaisystems.com/#angebote
 - Frage: Gibt es Förderung für KI-Projekte?
   Antwort: In Thüringen kann der Digitalbonus infrage kommen. Ob Ihr Vorhaben passt, prüfen Sie bitte vor Beginn bei der Thüringer Aufbaubank. Ein Rechtsanspruch besteht nicht.

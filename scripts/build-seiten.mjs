@@ -11,7 +11,7 @@ const root = new URL('../', import.meta.url);
 const lies = (p) => readFileSync(new URL(p, root), 'utf8');
 const check = process.argv.includes('--check');
 const BASIS = 'https://jenaisystems.com/';
-export const SEITEN = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html'];
+export const SEITEN = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html', 'ausprobieren.html', 'ki-mittelstand.html'];
 
 const anbieter = { '@type': 'ProfessionalService', '@id': `${BASIS}#anbieter`, name: 'JenAiSystems', url: BASIS };
 // key = null: individuell angeboten, ohne Zahl
@@ -60,6 +60,8 @@ const LD = {
   'ki-chatbot-jena.html': leistung('KI-Chatbot für die Website', 'ki-chatbot-jena.html', CHAT),
   'website-handwerker-jena.html': leistung('Website für Handwerker', 'website-handwerker-jena.html', WEB.slice(0, 3)),
   'ki-metall-fertigung.html': leistung('KI für Metall- und Fertigungsbetriebe', 'ki-metall-fertigung.html', KI.filter((o) => !CHAT.includes(o) && o.itemOffered.name !== 'KI-Schulung fürs Team')),
+  'ausprobieren.html': { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', name: 'Ausprobieren: Angebotsberater, KI-Demos und Einsparungsrechner', url: `${BASIS}ausprobieren.html`, inLanguage: 'de', publisher: anbieter }, krumen('Ausprobieren', 'ausprobieren.html')] },
+  'ki-mittelstand.html': leistung('KI-Projekte für den Mittelstand', 'ki-mittelstand.html', KI.filter((o) => ['KI-Potenzialanalyse', 'KI-Umsetzung', 'KI-Betreuung'].includes(o.itemOffered.name))),
   'website-laden-cafe-salon.html': leistung('Website und KI-Assistent für Läden, Cafés und Salons', 'website-laden-cafe-salon.html', [...WEB.slice(0, 3), ...CHAT]),
 };
 

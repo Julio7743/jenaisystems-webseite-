@@ -151,7 +151,7 @@ test('HTTPS-Weiterleitung und Cache-Versionen für JS/CSS', () => {
   assert.match(html, /href="style\.css\?v=\w+"/);
 });
 
-const SEITEN = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html'];
+const SEITEN = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html', 'ausprobieren.html', 'ki-mittelstand.html'];
 
 test('Seitenteile, Preise und strukturierte Daten sind aktuell (npm run preise)', () => {
   execFileSync(process.execPath, [new URL('../scripts/build-seiten.mjs', import.meta.url).pathname, '--check'], { stdio: 'pipe' });
