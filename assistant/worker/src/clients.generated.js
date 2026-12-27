@@ -374,7 +374,7 @@ export const CLIENTS = {
           "shop",
           "rabatt"
         ],
-        "answer": "Website-Betreuung Basis kostet ab 149 € € einmalig und ab 69 € € pro Monat. Der erste Monat kostet ab 218 €, danach ab 69 € pro Monat; monatlich kündbar. Sie passt nach kurzer Vorprüfung zu einfachen, technisch passenden Bestandsseiten und enthält Hosting, technische Routinepflege sowie eine kleine Text- oder Bildänderung bis 10 Minuten monatlich. Keine Google-Pflege, Beiträge, Werbung oder Website-Erstellung; Domain separat, Extras nur nach vorheriger Zustimmung."
+        "answer": "Website-Betreuung Basis kostet ab 149 € einmalig und ab 69 € pro Monat. Der erste Monat kostet ab 218 €, danach ab 69 € pro Monat; monatlich kündbar. Sie passt nach kurzer Vorprüfung zu einfachen, technisch passenden Bestandsseiten und enthält Hosting, technische Routinepflege sowie eine kleine Text- oder Bildänderung bis 10 Minuten monatlich. Keine Google-Pflege, Beiträge, Werbung oder Website-Erstellung; Domain separat, Extras nur nach vorheriger Zustimmung."
       },
       {
         "id": "website-assistent-preis",
@@ -403,7 +403,7 @@ export const CLIENTS = {
           "termin*",
           "telefonie"
         ],
-        "answer": "Der Website-Assistent kostet ab 1.490 € € einmalig für die Einrichtung und ab 149 € € pro Monat für den Betrieb. Der erste Monat kostet ab 1.639 €, danach ab 149 € pro Monat; Nutzungskosten des KI-Dienstes werden getrennt ausgewiesen. Er beantwortet häufige Fragen mit von Ihnen freigegebenen Angaben und verweist bei Unklarem an Sie."
+        "answer": "Der Website-Assistent kostet ab 1.490 € einmalig für die Einrichtung und ab 149 € pro Monat für den Betrieb. Der erste Monat kostet ab 1.639 €, danach ab 149 € pro Monat; Nutzungskosten des KI-Dienstes werden getrennt ausgewiesen. Er beantwortet häufige Fragen mit von Ihnen freigegebenen Angaben und verweist bei Unklarem an Sie."
       },
       {
         "id": "preise",

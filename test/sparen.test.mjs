@@ -48,6 +48,9 @@ test('Schnellantworten: Rückfragen im Gespräch („und das?“) gehen an die K
 test('Schnellantworten: Texte stimmen mit dem Wissen überein (Preise, Kontakt, § 19, Demo erfunden)', () => {
   const j = Object.fromEntries(CLIENTS.jenaisystems.fastAnswers.map((f) => [f.id, f.answer]));
   for (const re of [/1\.090 €/, /1\.290 €/, /Website-Betreuung Basis kostet ab 149 € einmalig plus 69 € pro Monat/, /Rundum betreut kostet ab 299 € einmalig plus 149 € pro Monat/, /Sichtbar wachsen kostet ab 479 € plus 499 € pro Monat/, /§ 19 UStG/]) assert.match(j.preise, re);
+  assert.match(j['website-betreuung-basis-preis'], /ab 149 € einmalig und ab 69 € pro Monat/);
+  assert.match(j['website-assistent-preis'], /ab 1\.490 € einmalig.*ab 149 € pro Monat/);
+  assert.doesNotMatch(Object.values(j).join(' '), /\d[\d.]* € €/);
   assert.match(j.kontakt, /\+49 157 34425980/);
   assert.match(j.kontakt, /info@jenaisystems\.com/);
   assert.match(j['mensch-oder-ki'], /KI-Assistent, kein Mensch/);
