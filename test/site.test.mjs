@@ -294,7 +294,7 @@ test('Tonhäuser: ein Bausatz auf allen Seiten, keine gezeichneten Häuser mehr,
   assert.ok(seiten.length >= 6, seiten.join());
   for (const f of seiten) {
     const p = read(`site/${f}`);
-    assert.match(p, /haeuser\.css/, f); assert.match(p, /haeuser\.js/, f);
+    assert.match(p, /haeuser\.css/, f); assert.match(p, /haeuser(-v4)?\.js/, f);
     assert.doesNotMatch(p, /class="(haus|plan|tafel|stufe|nachtkarte|frei-band|haustuer|p-haus)[ "]/, f);
     // Schild und Tafel sind echter Text, Zierbilder tragen keinen Inhalt
     for (const h of p.split(/class="th t-/).slice(1)) assert.match(h, /class="th-s"[^>]*>[^<]{4,}/, f);
@@ -306,6 +306,26 @@ test('Tonhäuser: ein Bausatz auf allen Seiten, keine gezeichneten Häuser mehr,
     for (const n of ['web', 'chat', 'ki', 'pflege', 'wachs', 'poten']) assert.ok(liste[`s_tuer-${n}`], n + s);
   }
   for (const s of ["classList.contains('still')", 'prefers-reduced-motion', 'D.hidden', 'focus-visible']) assert.ok(js.includes(s), s);
+});
+
+test('Stadt V4 auf der Startseite: jede Stimmung hat Standbild, Film, Haus- und Wiesenbild für Sommer und Winter', () => {
+  const p = read('site/index.html'), da = (f) => assert.ok(existsSync(new URL(`../site/img/stadt-v4/${f}`, import.meta.url)), f);
+  for (const f of ['start-v4.js', 'jena-v4.js', 'jena-v4.css', 'haeuser-v4.js', 'innen-v4.js']) { assert.ok(p.includes(f), f); read(`site/${f}`); }
+  for (const z of ['morgen', 'tag', 'abend', 'nacht']) {
+    for (const w of ['', '-winter']) {
+      for (const k of ['2560', '1600', '390']) da(`stadt-${k}-${z}${w}.avif`);
+      for (const k of ['1440', '390']) da(`film-${k}-${z}${w}.webm`);
+      for (const h of ['web', 'chat', 'ki']) for (const k of ['1440', '390', '320']) da(`haus-${h}-${k}-${z}${w}.avif`);
+      for (const k of ['', 'm1-', 'm2-', 'm3-']) da(`wiese-${k}${z}${w}.avif`);
+    }
+    for (const h of ['web', 'chat', 'ki']) da(`fenster-${h}-${z}.avif`);
+    for (const k of ['', '-klein']) da(`wolken-${z}${k}.avif`);
+  }
+  for (const h of ['web', 'chat', 'ki']) da(`rauch-${h}.avif`);
+  for (const k of ['1440', '390']) da(`schneefall-${k}.webm`);
+  for (const r of ['laden', 'buero', 'betrieb']) for (const f of [`i4-${r}-720.avif`, `i4-${r}-1440.avif`, `i4-${r}-720.webp`, `film-i4-${r}.avif`]) da(`../welt/${f}`);
+  const js = read('site/jena-v4.js');
+  for (const s of ["classList.contains('still')", 'prefers-reduced-motion', 'D.hidden', 'saveData']) assert.ok(js.includes(s), s);
 });
 
 test('Neue Preise ab 27.12.2026: keine alten Beträge und keine alten Leistungszusagen, Grenzen stehen dabei', () => {

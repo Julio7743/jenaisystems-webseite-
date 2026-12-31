@@ -1,0 +1,198 @@
+/* V4: gerenderte, freigestellte Stadt vor einem Himmel, der dem Sonnenstand in Jena folgt. Farben kommen als --hf1 (oben) bis --hf4 (Horizont) aus start-v4.js. */
+html { --hf1:#6b9ccb; --hf2:#9bbfda; --hf3:#cfdcd9; --hf4:#f3dcb8; --schleier:255 247 234; --schleier-a:.04; --platte:url(img/stadt-v4/stadt-1600-tag.avif?v=1); }
+@media (max-width:700px) { html { --platte:url(img/stadt-v4/stadt-390-tag.avif?v=1); } }
+/* Himmel über die ganze Bühne; der Horizont sitzt auf der Höhe des Bergrückens */
+.v4-himmel { position:absolute; inset:0; z-index:-3; container-type:size; overflow:hidden; pointer-events:none; }
+.v4-himmel::before { content:""; position:absolute; inset:0; --s:max(100cqw/1.70667,100cqh); background:linear-gradient(to top,var(--hf4) calc(var(--s)*.50),var(--hf3) calc(var(--s)*.66),var(--hf2) calc(var(--s)*.86),var(--hf1) calc(var(--s)*1.06)); }
+.v4-sterne { position:absolute; inset:0; width:100%; height:100%; opacity:0; }
+.buehne:not(.sub).buehne { background:none; }
+.buehne:not(.sub).buehne::after { display:none; }
+.buehne:not(.sub).buehne::before { display:none; }
+.buehne:not(.sub) > .b-bild { z-index:-2; }
+/* Schleier hinter Menü und Text: nur so stark, wie der Himmel es verlangt */
+.v4-schleier { position:absolute; inset:0; z-index:-3; pointer-events:none; opacity:var(--schleier-a);
+  background:linear-gradient(rgb(var(--schleier)) 0 64px,rgb(var(--schleier)/.55) 92px,rgb(var(--schleier)/0) 150px),radial-gradient(ellipse 72% 66% at max(10%,50% - 560px) 26%,rgb(var(--schleier)) 64%,rgb(var(--schleier)/0) 100%); }
+/* Bühne der Stadt */
+.b-stand.b-stadt-v3 { z-index:2; }
+.b-stand.b-stadt-v3 .v4-platten { position:absolute; inset:0; }
+.b-stadt-v3 .b-v4 { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; background:none 0 0/100% 100% no-repeat; pointer-events:none; }
+.b-stadt-v3 .v4-erst { background-image:var(--platte); z-index:1; }
+.b-stadt-v3 video.b-v4 { transition:opacity .4s linear; }
+.b-stadt-v3 .v4-schnee { position:absolute; inset:0; width:100%; height:100%; z-index:6; opacity:0; transition:opacity .8s; pointer-events:none; }
+/* Sonne, Mond, Wolken stehen hinter der Stadt; die Berge verdecken sie von selbst */
+.v4-bahn { position:absolute; inset:0; }
+.v4-sonne, .v4-mond, .v4-glut { position:absolute; translate:-50% -50%; border-radius:50%; pointer-events:none; }
+.v4-sonne { --rot:0; width:46%; aspect-ratio:1; background:
+    radial-gradient(closest-side,color-mix(in srgb,#ffe9c4 calc(var(--rot)*100%),#fffdf2) 0 9.4%,color-mix(in srgb,rgb(255 190 140/.62) calc(var(--rot)*100%),rgb(255 246 216/.55)) 10.6%,color-mix(in srgb,rgb(255 150 120/.30) calc(var(--rot)*100%),rgb(255 246 216/.20)) 28%,color-mix(in srgb,rgb(255 140 130/.10) calc(var(--rot)*100%),rgb(255 246 216/.06)) 58%,transparent 100%); }
+.v4-sonne.abends { background:
+    radial-gradient(closest-side,color-mix(in srgb,#ffd489 calc(var(--rot)*100%),#fffdf2) 0 9.8%,color-mix(in srgb,rgb(255 160 70/.75) calc(var(--rot)*100%),rgb(255 246 216/.55)) 11%,color-mix(in srgb,rgb(255 110 50/.38) calc(var(--rot)*100%),rgb(255 246 216/.20)) 30%,color-mix(in srgb,rgb(240 70 70/.14) calc(var(--rot)*100%),rgb(255 246 216/.06)) 62%,transparent 100%); }
+.v4-mond { left:92.5%; top:14%; width:3.3%; aspect-ratio:1; opacity:0; background:radial-gradient(circle at 34% 40%,rgb(196 204 224/.55) 0 9%,transparent 14%),radial-gradient(circle at 62% 62%,rgb(196 204 224/.5) 0 13%,transparent 19%),radial-gradient(circle at 60% 28%,rgb(196 204 224/.4) 0 7%,transparent 11%),#f6f1e2; box-shadow:0 0 26px 8px rgb(220 228 255/.32),0 0 110px 46px rgb(150 175 235/.18); }
+.v4-glut { width:62%; aspect-ratio:1.5; z-index:5; opacity:0; background:radial-gradient(closest-side,rgb(255 176 150/.34),rgb(255 160 150/.12) 45%,transparent); }
+.v4-glut.abends { background:radial-gradient(closest-side,rgb(255 150 70/.40),rgb(255 120 70/.14) 45%,transparent); }
+.v4-wolken { position:absolute; inset:3% 0 auto; height:46%; overflow:hidden; -webkit-mask:linear-gradient(to right,rgb(0 0 0/.05) 50%,#000 70%); mask:linear-gradient(to right,rgb(0 0 0/.05) 50%,#000 70%); }
+.v4-wolken > i { position:absolute; top:0; left:0; height:100%; width:225%; background:0 0/50% auto repeat-x; animation:v4-wolken 260s linear infinite; }
+@keyframes v4-wolken { to { transform:translate3d(-50%,0,0); } }
+.v4-steht .v4-wolken > i { animation-play-state:paused; }
+@media (prefers-reduced-motion:reduce) { .v4-wolken > i { animation:none; } }
+@media (max-width:700px) {
+  .v4-himmel::before { background:linear-gradient(to top,var(--hf4) calc(36px + 56cqw),var(--hf3) calc(36px + 88cqw),var(--hf2) calc(36px + 128cqw),var(--hf1) calc(36px + 178cqw)); }
+  .buehne:not(.sub) > .b-bild::after { display:none; }
+  .v4-schleier { background:linear-gradient(rgb(var(--schleier)) 0 max(330px,calc(100% - 150vw)),rgb(var(--schleier)/0) max(450px,calc(100% - 118vw))); }
+  .v4-sonne { width:96%; } .v4-mond { left:82%; top:35.5%; width:8.5%; }
+  .v4-wolken { inset:20% 0 auto; height:24%; -webkit-mask:none; mask:none; } .v4-wolken > i { width:460%; }
+  .v4-glut { width:130%; }
+}
+/* Schrift im Kopfbild: Farbe wählt start-v4.js (html.taghell = dunkle Schrift) */
+.buehne:not(.sub).buehne :is(.b-text h1,.b-text p) { color:#fbf5e9; transition:color .6s; }
+.buehne:not(.sub).buehne .b-text h1 em, .abend:not(.faengt-an) .buehne:not(.sub).buehne .b-text h1 em { color:#ffd28b; animation:none; transition:color .6s; }
+.taghell .buehne:not(.sub).buehne :is(.b-text h1,.b-text p) { color:#1c2437; }
+.taghell .buehne:not(.sub).buehne .b-text h1 em, .abend.taghell:not(.faengt-an) .buehne:not(.sub).buehne .b-text h1 em { color:#481a0b; }
+.buehne:not(.sub).buehne .b-text .b-zwei.b-zwei { display:inline-flex; align-items:center; min-height:46px; padding:0 14px; border:1px solid rgba(255,255,255,.82); border-radius:8px; color:#fff; background:#17304e; text-shadow:none; box-shadow:0 2px 8px rgba(8,20,38,.22); font-weight:650; }
+.buehne:not(.sub).buehne .b-text .b-zwei.b-zwei:focus-visible { outline:3px solid #ffc96e; outline-offset:3px; }
+.b-leiste .k-auf { padding:0 9px; margin-left:-9px; border-radius:8px; background:rgba(20,42,72,.92); color:#fff; }
+.b-leiste .halt { background:rgba(20,42,72,.92); color:#fff; opacity:1; margin-left:8px; }
+/* Grundaufbau der drei Karten: Dachteil, Textfeld, Laden */
+/* V3 offer cards use the tall, undistorted artwork as their first flow block.
+   Copy, prices, CTA and the HTML room-entry control follow below it. */
+html:has(.b-stadt-v3) #angebote .th-reihe > .th[data-h="web"],
+html:has(.b-stadt-v3) #angebote .th-reihe > .th[data-h="chat"],
+html:has(.b-stadt-v3) #angebote .th-reihe > .th[data-h="ki"] {
+  display:block!important; padding:0 0 calc(1.05*var(--u)); align-content:initial;
+}
+html:has(.b-stadt-v3) #angebote .th .th-house-art {
+  position:relative; display:block; width:100%; aspect-ratio:780 / 1626; margin:0; overflow:visible;
+}
+html:has(.b-stadt-v3) #angebote .th .th-house-art > .th-s {
+  position:absolute; z-index:3; top:46.6%; left:4%; right:4%; height:auto; min-height:calc(.92*var(--u));
+  margin:0; transform:translateY(-50%); display:grid; place-items:center; text-align:center;
+  color:#fff1d2; font-size:calc(.54*var(--u)); line-height:1; white-space:nowrap;
+  text-shadow:0 1px 2px #16120d,0 0 3px #16120d;
+}
+html:has(.b-stadt-v3) #angebote .th .th-house-art > .fig {
+  position:absolute; z-index:2; right:auto; left:calc(50% + (var(--x) - 2)*var(--u)); bottom:calc(.68*var(--u));
+  width:calc(4*var(--u)); height:calc(4.074*var(--u)); pointer-events:none;
+}
+html:has(.b-stadt-v3) #angebote .th .th-house-art > .fig.p5 {
+  left:calc(50% + (var(--x) - .75)*var(--u)); bottom:calc(.78*var(--u)); width:calc(1.5*var(--u)); height:calc(1.669*var(--u)); background-size:900% 100%;
+}
+html:has(.b-stadt-v3) #angebote .th .th-house-art > .fig.p3 {
+  left:calc(50% + (var(--x) - 1.3)*var(--u)); bottom:calc(.7*var(--u)); width:calc(2.75*var(--u)); height:calc(3.534*var(--u)); background-size:700% 100%;
+}
+html:has(.b-stadt-v3) #angebote .th .th-house-art > .ef { display:none!important; }
+html:has(.b-stadt-v3) #angebote .th > .h-pr,
+html:has(.b-stadt-v3) #angebote .th > .h-ein,
+html:has(.b-stadt-v3) #angebote .th > .btn,
+html:has(.b-stadt-v3) #angebote .th > .tf {
+  position:relative; z-index:4; display:block; width:calc(7.7*var(--u)); box-sizing:border-box; margin-left:auto; margin-right:auto;
+}
+html:has(.b-stadt-v3) #angebote .th > .h-pr { margin-top:calc(.62*var(--u)); }
+html:has(.b-stadt-v3) #angebote .th > .h-ein { margin-top:calc(.22*var(--u)); }
+html:has(.b-stadt-v3) #angebote .th > .btn { margin-top:calc(.28*var(--u)); }
+html:has(.b-stadt-v3) #angebote .th > .tf { margin-top:calc(.62*var(--u)); }
+html:has(.b-stadt-v3) #angebote .th > .hinein { z-index:5; }
+html:has(.b-stadt-v3) #angebote .th > canvas.auf { z-index:2; }
+
+/* Keep the room-entry control in the card flow after its pricing panel. */
+html:has(.b-stadt-v3) #angebote .th > .hinein { position:relative; left:auto; bottom:auto; translate:none; display:block; width:max-content; margin:calc(.12*var(--u)) auto 0; z-index:5; }
+
+/* Three-part V3 clay house: roof and shop window, a repeatable wall for the
+   complete offer copy, then one grounded entrance and pavement. */
+html:has(.b-stadt-v3) #angebote .th-reihe > .th[data-h="web"],
+html:has(.b-stadt-v3) #angebote .th-reihe > .th[data-h="chat"],
+html:has(.b-stadt-v3) #angebote .th-reihe > .th[data-h="ki"] {
+  display:block!important; width:calc(8*var(--u)); padding:0; margin:0; color:#fdf7ea; overflow:visible;
+}
+html:has(.b-stadt-v3) #angebote .th .th-house-upper { position:relative; width:100%; overflow:hidden; }
+html:has(.b-stadt-v3) #angebote .th .th-house-art { position:relative; display:block; width:100%; aspect-ratio:780 / 1020; margin:0; overflow:hidden; }
+html:has(.b-stadt-v3) #angebote .th .th-house-art > .th-s { position:absolute; z-index:3; top:74.6%; left:4%; right:4%; height:auto; min-height:calc(.92*var(--u)); margin:0; transform:translateY(-50%); display:grid; place-items:center; text-align:center; color:#fff1d2; font-size:calc(.54*var(--u)); line-height:1; white-space:nowrap; text-shadow:0 1px 2px #16120d,0 0 3px #16120d; }
+html:has(.b-stadt-v3) #angebote .th .th-house-middle { position:relative; isolation:isolate; display:flow-root; width:100%; min-height:calc(3.6*var(--u)); box-sizing:border-box; padding:calc(.52*var(--u)) calc(.56*var(--u)) calc(.55*var(--u)); overflow:hidden; }
+html:has(.b-stadt-v3) #angebote .th .th-house-copy { position:relative; width:100%; max-width:none; margin:0 auto; }
+html:has(.b-stadt-v3) #angebote .th .th-house-copy { z-index:1; }
+html:has(.b-stadt-v3) #angebote .th .th-house-copy > .h-pr,
+html:has(.b-stadt-v3) #angebote .th .th-house-copy > .h-ein,
+html:has(.b-stadt-v3) #angebote .th .th-house-copy > .btn,
+html:has(.b-stadt-v3) #angebote .th .th-house-copy > .tf { position:relative; z-index:1; display:block; width:100%; box-sizing:border-box; margin-left:auto; margin-right:auto; }
+html:has(.b-stadt-v3) #angebote .th .th-house-copy > .h-pr { margin-top:0; }
+html:has(.b-stadt-v3) #angebote .th .th-house-copy > .h-ein { margin-top:calc(.3*var(--u)); }
+html:has(.b-stadt-v3) #angebote .th .th-house-copy > .btn { margin-top:calc(.28*var(--u)); }
+html:has(.b-stadt-v3) #angebote .th .th-house-copy > .tf { width:100%; margin:calc(.4*var(--u)) 0 0; }
+html:has(.b-stadt-v3) #angebote .th .th-house-copy > .tf { padding:calc(.34*var(--u)); color:#1c2437; background:#efe0c6; border:2px solid #73553d; border-radius:calc(.2*var(--u)); box-shadow:0 3px 8px rgba(13,17,27,.28); }
+html:has(.b-stadt-v3) #angebote .th .th-house-copy > .tf::before { display:none; }
+html:has(.b-stadt-v3) #angebote .th .th-house-ground { position:relative; width:100%; aspect-ratio:780 / 261; overflow:hidden; }
+html:has(.b-stadt-v3) #angebote .th .th-ground-art { display:block; width:100%; height:100%; object-fit:fill; pointer-events:none; }
+html:has(.b-stadt-v3) #angebote .th .th-house-ground > .hinein { position:absolute; z-index:5; left:50%; bottom:10%; transform:translateX(-50%); margin:0; padding:.22em .72em; color:#1d2739; background:#f2dfbd; border:2px solid #70553c; border-radius:999px; box-shadow:0 2px 6px rgba(13,17,27,.35); font-weight:700; white-space:nowrap; }
+html:has(.b-stadt-v3) #angebote .th .th-house-ground > .fig { position:absolute; z-index:4; left:12%; right:auto; bottom:11%; width:calc(1.7*var(--u)); height:calc(1.74*var(--u)); }
+html:has(.b-stadt-v3) #angebote .th :is(.th-w,.th-d,.th-u,.aus,.glut,.ef) { display:none!important; }
+html:has(.b-stadt-v3) #angebote .th-reihe > .th::before,
+html:has(.b-stadt-v3) #angebote .th-reihe > .th::after { display:none!important; }
+html:has(.b-stadt-v3) #angebote .th > canvas.auf { z-index:4; }
+/* Keep the copy inside the plaster face; the wall-repeat art omits its sill. */
+html:has(.b-stadt-v3) #angebote .th .th-house-middle { padding-left:max(36px, 14%); padding-right:max(36px, 14%); }
+html:has(.b-stadt-v3) #angebote .th .th-house-ground > .hinein {
+  left:50%; right:auto; width:max-content; min-width:0; min-height:44px; box-sizing:border-box;
+  display:grid; place-items:center; translate:none; transform:translateX(-50%);
+  padding:6px 15px; color:#1d2739; background:#f2dfbd; border:2px solid #70553c;
+  border-radius:999px; box-shadow:0 2px 6px rgba(13,17,27,.35); font-weight:700; white-space:nowrap;
+}
+html:has(.b-stadt-v3) #angebote .th .th-house-ground > .hinein > span {
+  display:inline; margin:0; padding:0; color:inherit; background:none; border:0;
+  border-radius:0; box-shadow:none; line-height:1.15;
+}
+/* Angebotshäuser im Stil des Damenviertels. Das Bild ist dreigeteilt: Dachteil und Laden behalten ihr Maß, nur das Putzfeld dazwischen gibt nach. */
+html:has(.b-stadt-v3) #angebote .th[data-v4] { position:relative; z-index:1; }
+html:has(.b-stadt-v3) #angebote .v4-haus { position:absolute; z-index:0; left:-15%; width:130%; top:calc(-2.4*var(--u)); bottom:calc(-.45*var(--u)); pointer-events:none; border-style:solid; border-width:0; border-image-slice:1195 0 570 0 fill; border-image-width:calc(11.95*var(--u)) 0 calc(5.70*var(--u)) 0; border-image-repeat:stretch; transition:opacity 2.6s linear;
+  background:linear-gradient(#ddc8a8,#ddc8a8) 50% calc(9.5*var(--u))/60% calc(100% - 15.6*var(--u)) no-repeat;
+  -webkit-mask-image:linear-gradient(to top,transparent calc(.40*var(--u)),#000 calc(1.15*var(--u))),linear-gradient(to right,transparent 0,#000 calc(.62*var(--u)),#000 calc(100% - .62*var(--u)),transparent 100%); mask-image:linear-gradient(to top,transparent calc(.40*var(--u)),#000 calc(1.15*var(--u))),linear-gradient(to right,transparent 0,#000 calc(.62*var(--u)),#000 calc(100% - .62*var(--u)),transparent 100%); -webkit-mask-composite:source-in; mask-composite:intersect; }
+html:has(.b-stadt-v3) #angebote .th[data-v4] :is(.th-diorama,.th-wall-tile,.th-ground-art,.th-house-motion) { display:none; }
+html:has(.b-stadt-v3) #angebote .th-reihe > .th[data-h].th > :is(.th-w,.th-d,.th-u) { display:none; }
+html:has(.b-stadt-v3) #angebote .th[data-v4] :is(.th-house-upper,.th-house-art,.th-house-middle,.th-house-ground) { overflow:visible; background:none; }
+html:has(.b-stadt-v3) #angebote .th-reihe.th-reihe > .th[data-v4] { align-self:end; height:auto; }
+html:has(.b-stadt-v3) #angebote .th[data-v4].th .th-house-art { aspect-ratio:auto; height:calc(8.2*var(--u)); }
+html:has(.b-stadt-v3) #angebote .th[data-v4].th .th-house-ground { aspect-ratio:auto; height:calc(4.9*var(--u)); }
+html:has(.b-stadt-v3) #angebote .th[data-v4].th .th-house-ground > .hinein { bottom:calc(-.02*var(--u)); }
+html:has(.b-stadt-v3) #angebote .th[data-v4].th .th-house-middle { z-index:1; }
+html:has(.b-stadt-v3) #angebote .th[data-v4].th .th-house-art > .th-s { top:calc(7.55*var(--u)); color:#33241a; text-shadow:none; }
+html:has(.b-stadt-v3) #angebote .th[data-v4].th .th-house-copy > :is(.h-pr,.h-ein), html:has(.b-stadt-v3) #angebote .th[data-v4].th .th-house-copy > .h-ein :is(b,a) { color:#1b2333; text-shadow:none; }
+html:has(.b-stadt-v3) #angebote .th[data-v4].th .th-house-copy > .h-ein > b { color:#662212; }
+@media (max-width:900px) { html:has(.b-stadt-v3) #angebote .th-reihe.th-reihe > .th[data-v4] { margin-top:calc(2.75*var(--u)); } }
+/* Wiese hinter den Häusern: derselbe Himmel, dieselbe Stimmung */
+html:has(.b-stadt-v3) #angebote.eins { --boden:#131c31; background:linear-gradient(var(--hf1),var(--hf2) 170px,var(--hf3) 330px,var(--hf4) 520px,var(--hf4) 900px,var(--boden) calc(100% - 260px)); }
+html:has(.b-stadt-v3) #angebote .th-c.jena.jena::before, html:has(.b-stadt-v3) #angebote .jena.jena .th.th::before { content:none; }
+html:has(.b-stadt-v3) #angebote::before { content:""; position:absolute; z-index:-1; inset:0 0 auto; height:min(420px,34%); pointer-events:none; opacity:var(--schleier-a); background:linear-gradient(rgb(var(--schleier)) 62%,rgb(var(--schleier)/0)); }
+html:has(.b-stadt-v3) #angebote.eins { position:relative; }
+#angebote > .wrap > :is(h2,.lead) { color:#fbf5e9; transition:color .6s; }
+.taghell #angebote > .wrap > :is(h2,.lead) { color:#1c2437; }
+.v4-tal { position:absolute; z-index:-3; pointer-events:none; transition:opacity 2.6s linear; background-repeat:no-repeat; }
+.jena > .v4-tal { left:50%; width:100vw; margin-left:-50vw; top:calc((-4.45 - var(--hoch))*var(--v)); bottom:0; background-position:calc(50% + .4*var(--v)) 0; background-size:calc(55*var(--v)) auto; }
+@media (max-width:900px) {
+  html:has(.b-stadt-v3) #angebote.eins { --boden:#131c31; background:linear-gradient(var(--hf1),var(--hf2) 130px,var(--hf3) 260px,var(--hf4) 420px,var(--boden) 900px); }
+  html:has(.b-stadt-v3) #angebote .th-reihe.th-reihe > .th[data-v4]:first-child { margin-top:calc(5.6*var(--u)); }
+  .jena .th > .v4-tal { top:calc(-2.75*var(--u)); bottom:0; left:50%; width:100vw; margin-left:-50vw; background-position:50% 100%; background-size:auto 128%; }
+  .jena .th:first-child > .v4-tal { top:calc(-6.4*var(--u)); background-position:50% 0; background-size:cover; }
+}
+/* Zwischen Handy und großem Bildschirm rückt die Stadt etwas zurück, damit über der Bäckerei Luft zum Knopf bleibt. Die Unterkante bleibt stehen. */
+@media (min-width:701px) and (max-width:1200px) and (max-aspect-ratio:14/10) { .b-stadt-v3 :is(.v4-platten,.v4-bahn,.v4-schnee,.v4-glut) { transform:scale(.86); transform-origin:55% 100%; } }
+/* Mittlere Breiten: „Kostenloser Website-Check“ passt in die Karte, und die Karten lassen Luft zu „Ins Planetarium“. */
+@media (min-width:701px) and (max-width:1360px) { .weg.weg { padding-inline:13px; } .weg.weg .w-p { font-size:.94rem; } }
+@media (min-width:701px) and (max-width:1240px),(min-width:701px) and (min-aspect-ratio:2/1) { .buehne .wege.wege { bottom:78px; } }
+@media (min-width:1441px) { .b-leiste.b-leiste { max-width:1680px; padding-right:max(var(--pad),190px - max(0px,(100vw - 1680px)/2)); } } /* breite Schirme: „Ins Planetarium“ hält Abstand zu den Karten */
+@media (min-width:1500px) { .v4-bahn { --m:radial-gradient(ellipse 520px 175px at calc(50% - 360px) 350px,rgb(0 0 0/.06) 66%,#000 100%); -webkit-mask:var(--m); mask:var(--m); } .v4-glut:not(.abends) { filter:opacity(.45); } } /* der Sonnenschein am Morgen blendet hinter dem Text aus */
+/* Schaufenster und Rauch: kleine Schleifen genau über dem Hausbild (Maße aus quelle/haus4.py) */
+.th > .v4-klein { position:absolute; z-index:0; max-width:none; pointer-events:none; transition:opacity 2.6s linear; }
+.th > .v4-fenster { left:calc(1.04*var(--u)); bottom:calc(1.42*var(--u)); width:calc(4.04*var(--u)); height:calc(2.5*var(--u)); -webkit-mask:linear-gradient(to right,transparent,#000 3% 97%,transparent),linear-gradient(transparent,#000 4% 96%,transparent); mask:linear-gradient(to right,transparent,#000 3% 97%,transparent),linear-gradient(transparent,#000 4% 96%,transparent); -webkit-mask-composite:source-in; mask-composite:intersect; }
+.th > .v4-rauch { top:calc(-2.4*var(--u)); width:calc(2.4*var(--u)); height:auto; filter:opacity(.96); }
+.th[data-h="web"] > .v4-rauch { left:calc(6.55*var(--u)); }
+.th[data-h="chat"] > .v4-rauch { left:calc(.5*var(--u)); }
+.th[data-h="ki"] > .v4-rauch { left:calc(2.2*var(--u)); }
+.zeit-morgen .th > .v4-rauch { filter:brightness(.93) sepia(.35) hue-rotate(290deg) opacity(.90); }
+.zeit-abend .th > .v4-rauch { filter:brightness(.92) sepia(.55) hue-rotate(335deg) saturate(1.5) opacity(.90); }
+.zeit-nacht .th > .v4-rauch { filter:brightness(.50) sepia(.3) hue-rotate(185deg) saturate(1.4) opacity(.85); }
+#angebote .jena .th > i.glut { display:none; }
+/* Tablet hochkant: Die Bühne endet 44 px über dem Rand. Das Pflaster läuft gespiegelt weiter, statt dass der Himmel durchscheint. */
+@media (min-width:701px) and (max-width:1100px) and (max-aspect-ratio:1/1) { .v4-himmel::after { content:""; --b:max(100cqw,(100cqh - 44px)*1.70667); position:absolute; bottom:0; left:calc(50cqw - .423*var(--b)); width:calc(.86*var(--b)); height:45px; background:var(--platte-u,var(--platte)) 0 100%/100% auto no-repeat; filter:var(--ton,none); transform:scaleY(-1); } }
+/* Ganz schmale Handys: „Planetarium“ und „Die drei Wege“ passen nebeneinander */
+@media (max-width:350px) { .b-leiste .k-auf { font-size:.86rem; padding:0 7px; gap:6px; margin-left:-12px; } .buehne:not(.sub).buehne .b-text .b-zwei.b-zwei { font-size:.86rem; padding:0 9px; } }
+/* Der Schleier endet mit dem Fließtext (--text-u setzt jena-v4.js): Am Horizont bleibt der Himmel heller als die Berge. */
+@media (min-width:701px) { .v4-schleier { --u:var(--text-u,max(40%,360px)); -webkit-mask:linear-gradient(#000 var(--u),rgb(0 0 0/.45) calc(var(--u) + 42px),transparent calc(var(--u) + 100px)); mask:linear-gradient(#000 var(--u),rgb(0 0 0/.45) calc(var(--u) + 42px),transparent calc(var(--u) + 100px)); } }
+/* die alte Wiese liegt ganz unter der neuen: nicht mehr laden */
+.th-c.land.jena::before { --tal:none; }
