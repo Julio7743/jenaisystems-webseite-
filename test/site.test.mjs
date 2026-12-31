@@ -324,6 +324,10 @@ test('Stadt V4 auf der Startseite: jede Stimmung hat Standbild, Film, Haus- und 
   for (const h of ['web', 'chat', 'ki']) da(`rauch-${h}.avif`);
   for (const k of ['1440', '390']) da(`schneefall-${k}.webm`);
   for (const r of ['laden', 'buero', 'betrieb']) for (const f of [`i4-${r}-720.avif`, `i4-${r}-1440.avif`, `i4-${r}-720.webp`, `film-i4-${r}.avif`]) da(`../welt/${f}`);
+  // ohne JavaScript: Häuser und Wiese aus <noscript>, dunkle Schrift; der Alternativtext passt zu jeder Tages- und Jahreszeit
+  assert.equal((p.match(/<noscript><i class="v4-tal"><\/i><i class="v4-haus"><\/i><\/noscript>/g) || []).length, 3);
+  assert.ok(read('site/jena-v4.css').includes('html:not(.js) .buehne:not(.sub).buehne'));
+  assert.doesNotMatch(p, /aria-label="Miniaturstadt[^"]*(dämmerung|Figuren)/);
   const js = read('site/jena-v4.js');
   for (const s of ["classList.contains('still')", 'prefers-reduced-motion', 'D.hidden', 'saveData']) assert.ok(js.includes(s), s);
 });

@@ -6,7 +6,7 @@
   var D = document, H = D.documentElement, S = window.Himmel, held = D.querySelector('.buehne:not(.sub)'), buehne = held && held.querySelector('.b-stadt-v3');
   if (!S || !buehne) return;
   var schmal = matchMedia('(max-width: 700px)'), reduziert = matchMedia('(prefers-reduced-motion: reduce)'), eng = matchMedia('(max-width: 900px)'), netz = navigator.connection || {};
-  var ORDNER = 'img/stadt-v4/', V = '?v=1', W = S.winter ? '-winter' : '', FILM = true, FOLGE = ['nacht', 'morgen', 'tag', 'abend'];
+  var ORDNER = 'img/stadt-v4/', V = '?v=1', VW = S.winter ? '?v=2' : V, W = S.winter ? '-winter' : '', FILM = true, FOLGE = ['nacht', 'morgen', 'tag', 'abend'];
   var x = S.x, vorn = S.vorn(x), vonHand = !!S.fest, zieht = 0, daSicht = true;
   function el(t, k, wo) { var e = D.createElement(t); e.className = k; e.setAttribute('aria-hidden', 'true'); if (wo) wo.appendChild(e); return e; }
   function klemm(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -102,8 +102,8 @@
   function hausform(karte) { var u = karte.getBoundingClientRect().width / 8, m = karte.querySelector('.th-house-middle'), h = m ? m.getBoundingClientRect().height / u : 11; return h > 13.8 ? '320' : schmal.matches ? '390' : '1440'; }
   function gegend(k) {
     if (!nah) return;
-    karten.forEach(function (c, i) { schicht(c, 'v4-haus', ORDNER + 'haus-' + c.dataset.h + '-' + hausform(c) + '-' + k + W + '.avif' + V, 'borderImageSource'); if (eng.matches) schicht(c, 'v4-tal', ORDNER + 'wiese-m' + (i + 1) + '-' + k + W + '.avif' + V, 'backgroundImage'); });
-    if (J && !eng.matches) schicht(J, 'v4-tal', ORDNER + 'wiese-' + k + W + '.avif' + V, 'backgroundImage');
+    karten.forEach(function (c, i) { schicht(c, 'v4-haus', ORDNER + 'haus-' + c.dataset.h + '-' + hausform(c) + '-' + k + W + '.avif' + V, 'borderImageSource'); if (eng.matches) schicht(c, 'v4-tal', ORDNER + 'wiese-m' + (i + 1) + '-' + k + W + '.avif' + VW, 'backgroundImage'); });
+    if (J && !eng.matches) schicht(J, 'v4-tal', ORDNER + 'wiese-' + k + W + '.avif' + VW, 'backgroundImage');
     fenster(k);
   }
   karten.forEach(function (c) { c.dataset.v4 = '1'; if (window.ResizeObserver) new ResizeObserver(function () { gegend(vorn); }).observe(c); });

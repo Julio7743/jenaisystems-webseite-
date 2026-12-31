@@ -196,3 +196,29 @@ html:has(.b-stadt-v3) #angebote.eins { position:relative; }
 @media (min-width:701px) { .v4-schleier { --u:var(--text-u,max(40%,360px)); -webkit-mask:linear-gradient(#000 var(--u),rgb(0 0 0/.45) calc(var(--u) + 42px),transparent calc(var(--u) + 100px)); mask:linear-gradient(#000 var(--u),rgb(0 0 0/.45) calc(var(--u) + 42px),transparent calc(var(--u) + 100px)); } }
 /* die alte Wiese liegt ganz unter der neuen: nicht mehr laden */
 .th-c.land.jena::before { --tal:none; }
+/* Angebotsknöpfe: Schrift senkrecht in der Mitte, auch zweizeilig */
+html:has(.b-stadt-v3) #angebote .th .th-house-copy > .btn { display:flex; align-items:center; justify-content:center; }
+/* Ohne JavaScript steht immer der Tageshimmel: dunkle Schrift wie am Tag */
+html:not(.js) .buehne:not(.sub).buehne :is(.b-text h1,.b-text p), html:not(.js) #angebote > .wrap > :is(h2,.lead) { color:#1c2437; }
+html:not(.js) .buehne:not(.sub).buehne .b-text h1 em { color:#481a0b; }
+/* Ohne JavaScript kommen Häuser und Wiese aus <noscript>, immer als Sommertag */
+html:not(.js) #angebote .th[data-h="web"] .v4-haus { border-image-source:url(img/stadt-v4/haus-web-1440-tag.avif?v=1); }
+html:not(.js) #angebote .th[data-h="chat"] .v4-haus { border-image-source:url(img/stadt-v4/haus-chat-1440-tag.avif?v=1); }
+html:not(.js) #angebote .th[data-h="ki"] .v4-haus { border-image-source:url(img/stadt-v4/haus-ki-1440-tag.avif?v=1); }
+html:not(.js) .jena > noscript > .v4-tal { background-image:url(img/stadt-v4/wiese-tag.avif?v=1); }
+html:not(.js) .jena .th .v4-tal { display:none; }
+html:not(.js) .jena > noscript, html:not(.js) .jena .th > noscript { display:contents; }
+html:not(.js) .jena > noscript > .v4-tal { left:50%; width:100vw; margin-left:-50vw; top:calc((-4.45 - var(--hoch))*var(--v)); bottom:0; background-position:calc(50% + .4*var(--v)) 0; background-size:calc(55*var(--v)) auto; }
+@media (max-width:900px) {
+  html:not(.js) .jena > noscript > .v4-tal { display:none; }
+  html:not(.js) .jena .th .v4-tal { display:block; top:calc(-2.75*var(--u)); bottom:0; left:50%; width:100vw; margin-left:-50vw; background-position:50% 100%; background-size:auto 128%; }
+  html:not(.js) .jena .th:first-child .v4-tal { top:calc(-6.4*var(--u)); background-position:50% 0; background-size:cover; }
+  html:not(.js) .jena .th[data-h="web"] .v4-tal { background-image:url(img/stadt-v4/wiese-m1-tag.avif?v=1); }
+  html:not(.js) .jena .th[data-h="chat"] .v4-tal { background-image:url(img/stadt-v4/wiese-m2-tag.avif?v=1); }
+  html:not(.js) .jena .th[data-h="ki"] .v4-tal { background-image:url(img/stadt-v4/wiese-m3-tag.avif?v=1); }
+}
+@media (max-width:700px) {
+  html:not(.js) #angebote .th[data-h="web"] .v4-haus { border-image-source:url(img/stadt-v4/haus-web-390-tag.avif?v=1); }
+  html:not(.js) #angebote .th[data-h="chat"] .v4-haus { border-image-source:url(img/stadt-v4/haus-chat-390-tag.avif?v=1); }
+  html:not(.js) #angebote .th[data-h="ki"] .v4-haus { border-image-source:url(img/stadt-v4/haus-ki-390-tag.avif?v=1); }
+}
