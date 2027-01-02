@@ -52,7 +52,7 @@ test('Impressum und Datenschutz sind verlinkt und vorhanden, Datenschutz hat Cha
 
 test('Übungs-Modell: Preisfrage an JenAiSystems, Demo-Frage an die Bäckerei', () => {
   const ask = (id, q) => mockAnswer([{ role: 'system', content: CLIENTS[id].chat.systemPrompt }, { role: 'user', content: q }]);
-  assert.match(ask('jenaisystems', 'Was kostet eine Website?'), /1\.090 €[\s\S]*1\.290 €/);
+  assert.match(ask('jenaisystems', 'Was kostet eine Website?'), /1\.290 €[\s\S]*1\.090 €/);
   assert.match(ask('beispiel', 'Habt ihr glutenfreies Brot?'), /glutenfrei/);
   assert.match(ask('jenaisystems', 'Bist du ein Mensch?'), /KI-Assistent, kein Mensch/);
 });
@@ -95,13 +95,15 @@ test('Chat-Widget: keine Anfrage an den Chat-Dienst beim Seitenaufruf, erst beim
 test('Livegang: keine Entwurfs-Leiste, keine offenen Preis-Bestätigungen, Preise final', () => {
   assert.doesNotMatch(html, /class="draft"|noch nicht offiziell|bitte bestätigen|ENTWURF/);
   assert.doesNotMatch(read('site/style.css'), /\.draft/);
-  for (const p of ['1.090&nbsp;€', '1.290&nbsp;€', '299&nbsp;€', '149&nbsp;€', '479&nbsp;€', '499&nbsp;€', '1.490&nbsp;€', '559&nbsp;€', '890&nbsp;€']) assert.ok(html.includes(p), p);
+  // Die Liste steht hier absichtlich als Zahl und nicht aus preise.json, damit ein Tippfehler dort auffällt.
+  for (const p of ['1.290', '1.090', '149', '69', '299', '249', '590', '49', '390', '2.490', '2.990', '559', '890']) assert.match(html, new RegExp(`(?<![\\d.])${p.replace('.', '\\.')}&nbsp;€`), p);
+  assert.deepEqual(PREISE, { website_drei: 1290, website_start: 1090, betreuung_basis_start: 149, betreuung_basis_monat: 69, rundum_betreut_start: 299, rundum_betreut: 149, google_profil: 249, ki_website_einrichtung: 590, ki_website_monat: 49, e_rechnung: 390, ki_eingangsrechnungen: 2490, ki_anfragen_angebote: 2990, ki_check: 559, ki_schulung: 890 });
 });
 
-test('Startseite: drei Wege mit kostenlosem Schritt gleich im ersten Abschnitt, dort ohne Preis', () => {
+test('Startseite: drei Bereiche mit kostenlosem Schritt gleich im ersten Abschnitt, dort ohne Preis', () => {
   const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="angebote"'));
-  for (const [k, ziel] of [['w-web', '#leistungen'], ['w-chat', '#demo'], ['w-ki', '#entlastung']]) assert.match(hero, new RegExp(`class="weg ${k}"[^>]*href="${ziel}"`), k);
-  assert.match(hero, /Kostenloser<\/b> Website-Check[\s\S]*Kostenlose<\/b> Demo[\s\S]*Kostenloses<\/b> Erstgespräch/);
+  for (const [k, ziel] of [['w-web', '#leistungen'], ['w-ki', '#entlastung'], ['w-chat', '#schulung']]) assert.match(hero, new RegExp(`class="weg ${k}"[^>]*href="${ziel}"`), k);
+  assert.match(hero, />Website<[\s\S]*Kostenloser<\/b> Website-Check[\s\S]*>Büroarbeit mit KI<[\s\S]*Kostenloses<\/b> Erstgespräch[\s\S]*>Schulung<[\s\S]*Kostenloses<\/b> Erstgespräch/);
   assert.doesNotMatch(hero, /data-preis|€/);
 });
 
@@ -160,14 +162,15 @@ test('Seitenteile, Preise und strukturierte Daten sind aktuell (npm run preise)'
 test('Preise: jeder Euro-Betrag auf Seiten und im Chat-Wissen stammt aus content/preise.json', () => {
   const erlaubt = new Set(Object.keys(PREISE).map((k) => preisText(k)));
   const formatiert = (n) => `${new Intl.NumberFormat('de-DE').format(n)} €`;
-  for (const [a, b] of [['betreuung_basis_start', 'betreuung_basis_monat'], ['rundum_betreut_start', 'rundum_betreut'], ['sichtbar_wachsen_start', 'sichtbar_wachsen'], ['ki_website_einrichtung', 'ki_website_monat']]) erlaubt.add(formatiert(PREISE[a] + PREISE[b]));
-  erlaubt.add(formatiert(PREISE.sichtbar_wachsen_start + PREISE.sichtbar_wachsen + PREISE.ki_website_einrichtung));
+  for (const [a, b] of [['betreuung_basis_start', 'betreuung_basis_monat'], ['rundum_betreut_start', 'rundum_betreut'], ['ki_website_einrichtung', 'ki_website_monat']]) erlaubt.add(formatiert(PREISE[a] + PREISE[b]));
+  // Die zwei Grenzen der E-Rechnungspflicht sind keine Preise. Sie sind nur in genau diesem Satz erlaubt.
+  const ohnePflicht = (x) => x.replace(/Lag Ihr Umsatz 2026 über 800\.000 €[\s\S]{0,420}?Rechnungen bis 250 €\. Ob Sie betroffen sind, klärt Ihre Steuerberatung/g, '');
   for (const f of SEITEN) {
     const text = read(`site/${f}`).replace(/<!--[\s\S]*?-->/g, '').replace(/data-vorlage="[^"]*"/g, '').replace(/&nbsp;/g, ' ');
-    for (const [b] of text.matchAll(/\d[\d.]* €/g)) assert.ok(erlaubt.has(b) || (f === 'index.html' && b === '300 €'), `${f}: ${b}`);
+    for (const [b] of ohnePflicht(text).matchAll(/\d[\d.]* €/g)) assert.ok(erlaubt.has(b) || (f === 'index.html' && b === '300 €'), `${f}: ${b}`);
   }
   const chat = CLIENTS.jenaisystems.chat.systemPrompt + CLIENTS.jenaisystems.fastAnswers.map((a) => a.answer).join(' ');
-  for (const [b] of chat.matchAll(/\d[\d.]* €/g)) assert.ok(erlaubt.has(b), `Chat: ${b}`);
+  for (const [b] of ohnePflicht(chat).matchAll(/\d[\d.]* €/g)) assert.ok(erlaubt.has(b), `Chat: ${b}`);
   for (const k of Object.keys(PREISE)) assert.ok(chat.includes(preisText(k)), `Chat kennt ${k} nicht`);
   assert.doesNotMatch(chat, /\{\{preis/);
 });
@@ -191,29 +194,62 @@ test('Angebote: drei Häuser mit je genau einer Hauptaktion, jedes Angebot nur e
   const haeuser = u.split(/<li class="th t-/).slice(1);
   assert.equal(haeuser.length, 3);
   for (const h of haeuser) assert.equal((h.match(/class="btn/g) || []).length, 1);
-  for (const id of ['leistungen', 'preise', 'assistent', 'entlastung', 'k-check-angebot', 'umsetzung', 'schulung']) assert.equal(html.split(`id="${id}"`).length, 2, id);
+  for (const id of ['leistungen', 'preise', 'assistent', 'entlastung', 'k-check-angebot', 'umsetzung', 'schulung', 'google-profil', 'e-rechnung', 'eingangsrechnungen', 'anfragen-angebote', 'projekte', 'ki-betreuung']) assert.equal(html.split(`id="${id}"`).length, 2, id);
+  assert.deepEqual([...u.matchAll(/<h3 class="th-s">([^<]+)<\/h3>/g)].map((m) => m[1]), ['Website', 'Büroarbeit mit KI', 'Schulung']);
   for (const s of ['class="ladenteil"', 'class="fahrt"', 'class="sterne"', 'class="demoteil"', 'class="morgen"', 'class="werkstatt"']) assert.ok(html.includes(s), s);
 });
 
+test('Jedes Angebot steht in einem Tonhaus, mit Schild, Preis oder Festpreis und einer Anfrage', () => {
+  const haus = (p, id) => { const i = p.search(new RegExp(`<(article|div)[^>]*class="th t-[^>]*id="${id}"`)); assert.ok(i > 0, id); return p.slice(i, p.indexOf('</article>', i)); };
+  const ki = read('site/ki-fuer-unternehmen.html');
+  for (const [p, id, schild, inhalt] of [
+    [html, 'google-profil', /Google-Profil einrichten/, /data-preis="google_profil"/],
+    [html, 'e-rechnung', /E-Rechnung einrichten/, /data-preis="e_rechnung"/], [ki, 'e-rechnung', /E-Rechnung einrichten/, /data-preis="e_rechnung"/],
+    [html, 'eingangsrechnungen', /Eingangsrechnungen/, /data-preis="ki_eingangsrechnungen"[\s\S]*Laufende Kosten für KI-Dienste kommen hinzu/], [ki, 'eingangsrechnungen', /Eingangsrechnungen/, /data-preis="ki_eingangsrechnungen"[\s\S]*Laufende Kosten für KI-Dienste kommen hinzu/],
+    [html, 'anfragen-angebote', /Anfragen und Angebote/, /data-preis="ki_anfragen_angebote"[\s\S]*Laufende Kosten für KI-Dienste kommen hinzu/], [ki, 'anfragen-angebote', /Anfragen und Angebote/, /data-preis="ki_anfragen_angebote"[\s\S]*Laufende Kosten für KI-Dienste kommen hinzu/],
+    [html, 'projekte', /Größere Projekte/, /Festpreis je Stufe/], [html, 'ki-potenzialanalyse', /KI&#8209;Potenzial/, /Auf Wunsch[\s\S]*data-preis="ki_check"/],
+    [html, 'ki-betreuung', /KI-Betreuung/, /Auf Wunsch[\s\S]*Monatspreis im Angebot/], [ki, 'betreuung', /KI-Betreuung/, /Auf Wunsch[\s\S]*Monatspreis/],
+  ]) {
+    const h = haus(p, id); assert.match(h.match(/class="th-s[^>]*>([\s\S]*?)<\/h/)[1], schild, id); assert.match(h, inhalt, id); assert.equal((h.match(/class="btn/g) || []).length, 1, id);
+    if (['projekte', 'ki-betreuung', 'betreuung'].includes(id)) assert.doesNotMatch(h, /€|data-preis/, id);
+  }
+  // Beim KI-Assistenten ist die Nutzung enthalten, getrennte Nutzungskosten stehen dort nirgends mehr.
+  for (const f of ['index.html', 'ki-chatbot-jena.html', 'website-laden-cafe-salon.html', 'ki-fuer-unternehmen.html']) { assert.match(read(`site/${f}`), /Die Nutzung ist enthalten/, f); assert.doesNotMatch(read(`site/${f}`), /Nutzungskosten/, f); }
+  // E-Rechnung: Pflicht in Kurzform mit Quelle auf beiden Seiten
+  for (const p of [html, ki]) { assert.match(p, /href="https:\/\/www\.ihk\.de\/gera\/[\w/-]+naechste-stufe-der-e-rechnung-7216566"/); assert.match(p, /Umsatz 2026 über 800\.000&nbsp;€/); assert.match(p, /klärt Ihre Steuerberatung/); }
+});
+
+test('Alte Namen: kein „Sichtbar wachsen“, kein „Website-Assistent“, keine alten Bereichsnamen', () => {
+  const alt = /Sichtbar wachsen|sichtbar_wachsen|Website-Assistent|KI für Unternehmen|KI-Umsetzung|Gefunden werden|Erreichbar bleiben|Entlastet werden/;
+  for (const f of [...SEITEN, 'impressum.html', 'datenschutz.html', 'main.js', 'kuppel.js', 'welt.js', 'logik.js', 'ausprobieren.js', 'angebotsrechner.js', 'innen.js', 'innen-v4.js']) assert.doesNotMatch(read(`site/${f}`), alt, f);
+  for (const f of ['antworten.json', 'schnellantworten.json', 'wissen.md', 'chat-prompt.md', 'client.json']) { assert.doesNotMatch(read(`clients/jenaisystems/${f}`), alt, f); assert.doesNotMatch(read(`clients/jenaisystems/${f}`), /Digitalbonus/, f); }
+  assert.doesNotMatch(JSON.stringify(CLIENTS.jenaisystems), alt); assert.doesNotMatch(JSON.stringify(CLIENTS.jenaisystems), /Digitalbonus/);
+  const satz = html.replace(/<[^>]+>/g, '').match(/Anzeigen bei Google, Instagram und Facebook betreuen wir auf Anfrage\.[^.]{0,80}/); assert.ok(satz); assert.doesNotMatch(satz[0], /€/);
+  for (const f of ['impressum.html', 'datenschutz.html']) assert.match(read(`site/${f}`), /© 2027 JenAiSystems/, f);
+  for (const f of SEITEN) { const p = read(`site/${f}`); assert.match(p, /© <span id="y">2027<\/span> JenAiSystems/, f); for (const b of ['Website', 'Büroarbeit mit KI', 'Schulung']) assert.match(p.slice(0, p.indexOf('</header>')), new RegExp(`>${b}</a>`), `${f}: ${b}`); }
+});
+
 test('Preispaare: einmaliger Betrag und Monatspreis stehen immer zusammen, alte Beträge nirgends', () => {
-  const PAARE = [['betreuung_basis_start', 'betreuung_basis_monat', 149, 69], ['rundum_betreut_start', 'rundum_betreut', 299, 149], ['sichtbar_wachsen_start', 'sichtbar_wachsen', 479, 499], ['ki_website_einrichtung', 'ki_website_monat', 1490, 149]];
-  const alt = /\b(449|999|349)(\s|&nbsp;|\u00a0)*(€|Euro|EUR)|"(minPrice|price)":(449|999|349)\b/;
+  const PAARE = [['betreuung_basis_start', 'betreuung_basis_monat', 149, 69], ['rundum_betreut_start', 'rundum_betreut', 299, 149], ['ki_website_einrichtung', 'ki_website_monat', 590, 49]];
+  const alt = /\b(449|999|349|479|499|978|1\.?490|1\.?639|2\.?468)(\s|&nbsp;|\u00a0)*(€|Euro|EUR)|"(minPrice|price)":(449|999|349|479|499|978|1490|1639|2468)\b/;
+  const assistentAlt = /(KI-Assistent|Chatbot)[^.?!]{0,90}(?<![\d.])149 €/, text = (x) => x.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+  let ldAssistent = 0;
   for (const [e, m, a, b] of PAARE) assert.deepEqual([PREISE[e], PREISE[m]], [a, b]);
   for (const f of SEITEN) {
     const t = read(`site/${f}`);
     assert.doesNotMatch(t, alt, f);
+    assert.doesNotMatch(text(t), assistentAlt, `${f}: KI-Assistent mit altem Monatspreis`);
     // Der Monatspreis steht zuerst, der einmalige Betrag direkt daneben. Keiner von beiden darf allein stehen.
-    // Ausnahme: In „Sichtbar wachsen“ ist der Betrieb des KI-Assistenten enthalten, dort kostet nur die Einrichtung extra.
-    for (const [e, m] of PAARE) for (const [x, y] of [[m, e], [e, m]]) for (const z of t.matchAll(new RegExp(`data-preis="${x}"`, 'g'))) assert.ok(t.slice(Math.max(0, z.index - 200), z.index + 200).includes(`data-preis="${y}"`) || (x === 'ki_website_einrichtung' && /Betrieb bereits enthalten|für den Betrieb zahlen Sie dann nichts extra/.test(t.slice(z.index, z.index + 120))), `${f}: ${x} ohne ${y}`);
+    for (const [e, m] of PAARE) for (const [x, y] of [[m, e], [e, m]]) for (const z of t.matchAll(new RegExp(`data-preis="${x}"`, 'g'))) assert.ok(t.slice(Math.max(0, z.index - 200), z.index + 200).includes(`data-preis="${y}"`), `${f}: ${x} ohne ${y}`);
     for (const l of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) (function geh(o) {
       if (!o || typeof o !== 'object') return;
-      if (o['@type'] === 'Offer' && /^(Rundum betreut|Sichtbar wachsen|KI-Assistent)/.test(o.itemOffered.name)) assert.deepEqual(o.priceSpecification.map((p) => [p.minPrice, p.unitCode]), { R: [[299, undefined], [149, 'MON']], S: [[479, undefined], [499, 'MON']], K: [[1490, undefined], [149, 'MON']] }[o.itemOffered.name[0]], f);
+      if (o['@type'] === 'Offer' && /^(Rundum betreut|Website-Betreuung Basis|KI-Assistent)/.test(o.itemOffered.name)) { assert.deepEqual(o.priceSpecification.map((p) => [p.minPrice, p.unitCode]), { R: [[299, undefined], [149, 'MON']], W: [[149, undefined], [69, 'MON']], K: [[590, undefined], [49, 'MON']] }[o.itemOffered.name[0]], f); if (o.itemOffered.name[0] === 'K') ldAssistent++; }
       Object.values(o).forEach(geh);
     })(JSON.parse(l[1]));
   }
   for (const f of ['antworten.json', 'schnellantworten.json', 'wissen.md', 'chat-prompt.md', 'client.json']) {
     const t = read(`clients/jenaisystems/${f}`);
-    assert.doesNotMatch(t, alt, f);
+    assert.doesNotMatch(t, alt, f); assert.doesNotMatch(t, assistentAlt, f);
     if (f === 'schnellantworten.json') {
       const data = JSON.parse(t);
       for (const [e, m] of PAARE) assert.ok(data.preispaare.some((p) => p.einmalig === `{{preis:${e}}}` && p.monat === `{{preis:${m}}}` && p.satz.includes(`{{preis:${e}}}`) && p.satz.includes(`{{preis:${m}}}`)), `${f}: Paar ${e}/${m} fehlt`);
@@ -223,18 +259,28 @@ test('Preispaare: einmaliger Betrag und Monatspreis stehen immer zusammen, alte 
     }
   }
   assert.doesNotMatch(JSON.stringify(CLIENTS.jenaisystems), alt);
+  assert.ok(ldAssistent >= 2, 'KI-Assistent steht in den strukturierten Daten');
 });
 
-test('KI-Umsetzung und KI-Betreuung: nirgends ein Betrag, dafür der Weg zum schriftlichen Festpreis', () => {
-  const weg = /2[.\s\u00a0]?490\b|4[.\s\u00a0]?900\b|10[.\s\u00a0]?000\s*(€|Euro|EUR|&)/;
+test('Größere Projekte und KI-Betreuung: nirgends ein Betrag, dafür der Weg zum schriftlichen Festpreis', () => {
+  const weg = /4[.\s\u00a0]?900\b|10[.\s\u00a0]?000\s*(€|Euro|EUR|&)/;
   const chat = JSON.stringify(CLIENTS.jenaisystems);
   for (const f of [...SEITEN, 'impressum.html', 'datenschutz.html', 'main.js', 'kuppel.js', 'welt.js', 'start.js']) assert.doesNotMatch(read(`site/${f}`), weg, f);
   for (const f of ['antworten.json', 'schnellantworten.json', 'wissen.md', 'chat-prompt.md', 'client.json']) assert.doesNotMatch(read(`clients/jenaisystems/${f}`), weg, f);
   assert.doesNotMatch(chat, weg);
-  assert.doesNotMatch(chat, /KI-(Betreuung|Umsetzung)[^.“\\]{0,60}(kostet|ab|für) (ab )?\d/);
-  for (const k of ['ki_automatisierung', 'ki_wissen', 'ki_projekt', 'ki_betreuung']) assert.ok(!(k in PREISE), k);
-  for (const f of ['index.html', 'ki-fuer-unternehmen.html']) assert.match(read(`site/${f}`), /So kommen Sie zu Ihrem Festpreis/, f);
-  for (const m of [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]) for (const o of JSON.stringify(JSON.parse(m[1])).split('"@type":"Offer"').slice(1)) if (/"name":"KI-(Umsetzung|Betreuung)"/.test(o)) assert.doesNotMatch(o.split('"@type":"OfferCatalog"')[0], /priceSpecification|"price"/);
+  assert.doesNotMatch(chat, /(KI-Betreuung|[Gg]rößeren? Projekte?n?|Wissensassistent(en)?|individuelles KI-Projekt)[^.“\\]{0,60}(kostet|ab|für) (ab )?\d/);
+  // 2.490 € und 2.990 € gehören nur zu den zwei Aufgaben mit festem Umfang.
+  for (const [f, t] of [...SEITEN.map((f) => [f, read(`site/${f}`).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ')]), ['Chat', CLIENTS.jenaisystems.chat.systemPrompt]])
+    for (const [b, name] of [['2.490 €', /[Ee]ingangsrechnung|Rechnung/], ['2.990 €', /Anfragen und Angebote|Angebot/]]) for (let i = t.indexOf(b); i >= 0; i = t.indexOf(b, i + 1)) assert.match(t.slice(Math.max(0, i - 700), i), name, `${f}: ${b}`);
+  for (const k of ['ki_automatisierung', 'ki_wissen', 'ki_projekt', 'ki_projekte', 'ki_betreuung']) assert.ok(!(k in PREISE), k);
+  assert.match(read('site/ki-fuer-unternehmen.html'), /So kommen Sie zu Ihrem Festpreis/);
+  let ohnePreis = 0;
+  for (const f of SEITEN) for (const m of read(`site/${f}`).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) (function geh(o) {
+    if (!o || typeof o !== 'object') return;
+    if (o['@type'] === 'Offer' && /^(Größere Projekte in Stufen|KI-Betreuung)$/.test(o.itemOffered.name)) { ohnePreis++; assert.ok(!('priceSpecification' in o) && !('price' in o), o.itemOffered.name); }
+    Object.values(o).forEach(geh);
+  })(JSON.parse(m[1]));
+  assert.ok(ohnePreis >= 2);
 });
 
 test('Auftritt als JenAiSystems: kein Name, kein Foto, kein „ich“ außerhalb von Beispielen und Rechtstexten', () => {
@@ -273,14 +319,14 @@ test('Briefkasten klappt nur nach echtem Erfolg zu', () => {
   assert.equal((m.match(/danke\(\)/g) || []).length, 2, 'danke() wird nur nach erfolgreichem Versand aufgerufen');
 });
 
-test('Branchenseiten: Musterbericht, Beispiele gekennzeichnet, Quellen, keine Zahl zur KI-Umsetzung, Bilder und Filme vorhanden', () => {
+test('Branchenseiten: Musterbericht, Beispiele gekennzeichnet, Quellen, Preise nur für Analyse und Anfragen, Bilder und Filme vorhanden', () => {
   const metall = read('site/ki-metall-fertigung.html'), laden = read('site/website-laden-cafe-salon.html');
   assert.match(metall, /href="musterbericht-ki-potenzialanalyse\.pdf"/); assert.match(metall, /erfundenen Betrieb aus der Haustechnik/);
-  assert.deepEqual([...new Set([...metall.matchAll(/data-preis="(\w+)"/g)].map((m) => m[1]))], ['ki_check'], 'nur die KI-Potenzialanalyse trägt einen Betrag');
-  for (const k of ['website_start', 'ki_website_einrichtung', 'ki_website_monat']) assert.ok(laden.includes(`data-preis="${k}"`), k);
+  assert.deepEqual([...new Set([...metall.matchAll(/data-preis="(\w+)"/g)].map((m) => m[1]))], ['ki_check', 'ki_anfragen_angebote'], 'nur KI-Potenzialanalyse sowie Anfragen und Angebote tragen einen Betrag');
+  for (const k of ['website_drei', 'website_start', 'google_profil', 'ki_website_einrichtung', 'ki_website_monat']) assert.ok(laden.includes(`data-preis="${k}"`), k);
   assert.match(laden, /in Entwicklung und nicht buchbar/);
   // Der erste Knopf und das grüne Feld führen zum kostenlosen Schritt, das Feld steht vor dem bezahlten Angebot
-  for (const [p, frei, bezahlt] of [[metall, 'Kostenloses Erstgespräch', 'data-preis="ki_check"'], [laden, 'Kostenloser Website-Check', 'data-preis="website_start"']]) {
+  for (const [p, frei, bezahlt] of [[metall, 'Kostenloses Erstgespräch', 'data-preis="ki_check"'], [laden, 'Kostenloser Website-Check', 'data-preis="website_drei"']]) {
     assert.equal(p.match(/class="btn btn-amber"[^>]*data-thema="([^"]+)"/)[1], frei);
     assert.ok(p.indexOf('class="tb"') > 0 && p.indexOf('class="tb"') < p.indexOf(bezahlt, p.indexOf('<main')), frei);
   }
@@ -299,7 +345,7 @@ test('Tonhäuser: ein Bausatz auf allen Seiten, keine gezeichneten Häuser mehr,
     assert.match(p, /haeuser\.css/, f); assert.match(p, /haeuser(-v4)?\.js/, f);
     assert.doesNotMatch(p, /class="(haus|plan|tafel|stufe|nachtkarte|frei-band|haustuer|p-haus)[ "]/, f);
     // Schild und Tafel sind echter Text, Zierbilder tragen keinen Inhalt
-    for (const h of p.split(/class="th t-/).slice(1)) assert.match(h, /class="th-s"[^>]*>[^<]{4,}/, f);
+    for (const h of p.split(/class="th t-/).slice(1)) assert.match(h, /class="th-s( lang)?"[^>]*>[^<]{4,}/, f);
   }
   for (const [, b] of css.matchAll(/url\((img\/[^)]+)\)/g)) assert.ok(existsSync(new URL(`../site/${b}`, import.meta.url)), b);
   for (const s of ['', '-s']) {
@@ -334,7 +380,7 @@ test('Stadt V4 auf der Startseite: jede Stimmung hat Standbild, Film, Haus- und 
   for (const s of ["classList.contains('still')", 'prefers-reduced-motion', 'D.hidden', 'saveData']) assert.ok(js.includes(s), s);
 });
 
-test('Neue Preise ab 27.12.2026: keine alten Beträge und keine alten Leistungszusagen, Grenzen stehen dabei', () => {
+test('Neue Preise ab 02.01.2027: keine alten Beträge und keine alten Leistungszusagen, Grenzen stehen dabei', () => {
   const seiten = ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html'].map((f) => [f, read(`site/${f}`)]);
   const chat = [['Wissen', read('clients/jenaisystems/wissen.md')], ['Anweisung', read('clients/jenaisystems/chat-prompt.md')], ['Schnellantworten', JSON.stringify(CLIENTS.jenaisystems)]];
   for (const [f, t] of [...seiten, ...chat]) {
@@ -343,5 +389,5 @@ test('Neue Preise ab 27.12.2026: keine alten Beträge und keine alten Leistungsz
   }
   assert.match(chat[1][1], /Für Ihr bestehendes Angebot gilt, was dort schriftlich steht/, 'keine rückwirkenden Preise');
   const start = seiten[0][1];
-  for (const s of ['Eine einfache Seite', 'Bis zu drei einfache Seiten', 'zusammen höchstens 20&nbsp;Minuten', 'Nutzungskosten', 'bis zu zehn Testfragen', 'Gespräch bis 60&nbsp;Minuten']) assert.ok(start.includes(s), s);
+  for (const s of ['bis zu drei einfachen Seiten', 'Mit einer Seite ab', 'zusammen höchstens 20&nbsp;Minuten', 'bis zu 20 abgestimmte Fragen', 'bis zu zehn Testfragen', 'bis zu 1.000 Antworten im Monat', 'Gespräch bis 60&nbsp;Minuten', 'Bis zu zehn Fotos von Ihnen', 'Lizenzkosten']) assert.ok(start.includes(s), s);
 });

@@ -8,7 +8,7 @@
   /* Eine Hauswand, zwei wählbare Betreuungsstufen. */
   (function(){
     var house=$('article.t-pflege');if(!house)return;
-    var titles={basis:'Basis-Betreuung',rundum:'Rundum betreut'};
+    var titles={basis:'Basis',rundum:'Rundum betreut'};
     var copy={
       basis:{summary:'Wir kümmern uns um Hosting und Technik Ihrer vorhandenen Website. Das geht bei einfachen, vor allem bei standardisierten Seiten. Ob Ihre passt, prüfen wir vorher kurz.',items:['Hosting und technische Pflege','1 kleine Text- oder Bildänderung im Monat, bis 10 Minuten'],once:'betreuung_basis_start',month:'betreuung_basis_monat',topic:'Website-Betreuung Basis',hint:'Nicht dabei: neue Website, aufwendige Übernahme, Google-Profil, Beiträge und Werbung. Die Domain kostet extra, weitere Arbeiten nur nach Ihrer Zustimmung.'},
       rundum:{summary:'Wir halten Ihre Website und Ihr Google-Profil aktuell. Sie schicken uns zum Beispiel neue Öffnungszeiten, wir tragen sie ein.',items:['Hosting und Updates','Bis zu 2 kleine Änderungen im Monat','2 kurze Beiträge im Google-Profil','Antworten auf Bewertungen, mit Ihnen abgestimmt','Übersicht am Monatsende'],once:'rundum_betreut_start',month:'rundum_betreut',topic:'Laufende Website-Betreuung',hint:''}
@@ -31,30 +31,27 @@
     window.addEventListener('hashchange',chooseFromHash);choose('rundum');chooseFromHash();
   })();
 
-  /* Optional calculator; one-off costs are counted once and the included assistant operation is not doubled. */
+  /* Optional calculator; one-off costs are counted once. */
   (function(){
     var form=$('#auftragsrechner-form');if(!form)return;
-    var plan=$('#ar-plan'),contrib=$('#ar-beitrag'),ads=$('#ar-werbung'),extraOnce=$('#ar-extra-start'),extraMonth=$('#ar-extra-monat'),months=$('#ar-zeitraum'),assistant=$('#ar-assistent'),error=$('#ar-fehler');
+    var plan=$('#ar-plan'),contrib=$('#ar-beitrag'),extraOnce=$('#ar-extra-start'),extraMonth=$('#ar-extra-monat'),months=$('#ar-zeitraum'),error=$('#ar-fehler');
     function read(input){var raw=input.value.trim().replace(/\s/g,'');if(!raw)return 0;var n;if(/^\d+(?:[,.]\d{1,2})?$/.test(raw))n=Number(raw.replace(',','.'));else if(/^\d{1,3}(?:\.\d{3})+,\d{1,2}$/.test(raw))n=Number(raw.replace(/\./g,'').replace(',','.'));else if(/^\d{1,3}(?:,\d{3})+\.\d{1,2}$/.test(raw))n=Number(raw.replace(/,/g,''));else if(/^\d{1,3}(?:[.,]\d{3})+$/.test(raw))n=Number(raw.replace(/[.,]/g,''));else return null;return Number.isFinite(n)&&n>=0&&n<=1000000?n:null}
     function count(cost,amount){return cost<=0?0:Math.ceil(cost/amount-1e-10)}
     function set(id,t){$(id).textContent=t}
     function orderText(n,tail){return n+' '+(n===1?'zusätzlicher Auftrag':'zusätzliche Aufträge')+tail}
     function update(){
-      var o=plan.selectedOptions[0],isGrowth=o.value==='wachstum';
-      assistant.disabled=!isGrowth;ads.disabled=!isGrowth;assistant.closest('.ar-check').hidden=!isGrowth;if(!isGrowth)assistant.checked=false;
-      var c=read(contrib),ad=isGrowth?read(ads):0,onceExtra=read(extraOnce),monthExtra=read(extraMonth);
-      contrib.setAttribute('aria-invalid',c===null||c<=0);ads.setAttribute('aria-invalid',isGrowth&&ad===null);extraOnce.setAttribute('aria-invalid',onceExtra===null);extraMonth.setAttribute('aria-invalid',monthExtra===null);
-      if(c===null||c<=0||(isGrowth&&ad===null)||onceExtra===null||monthExtra===null){error.textContent=c!==null&&c<=0?'Der Beitrag je Auftrag muss größer als 0 € sein.':'Bitte tragen Sie gültige Beträge zwischen 0 und 1.000.000 € ein.';['#ar-erster-kosten','#ar-erster-auftraege','#ar-weitere-kosten','#ar-weitere-auftraege','#ar-gesamt-kosten','#ar-gesamt-auftraege'].forEach(function(id){set(id,'')});return}
+      var o=plan.selectedOptions[0],c=read(contrib),onceExtra=read(extraOnce),monthExtra=read(extraMonth);
+      contrib.setAttribute('aria-invalid',c===null||c<=0);extraOnce.setAttribute('aria-invalid',onceExtra===null);extraMonth.setAttribute('aria-invalid',monthExtra===null);
+      if(c===null||c<=0||onceExtra===null||monthExtra===null){error.textContent=c!==null&&c<=0?'Der Beitrag je Auftrag muss größer als 0 € sein.':'Bitte tragen Sie gültige Beträge zwischen 0 und 1.000.000 € ein.';['#ar-erster-kosten','#ar-erster-auftraege','#ar-weitere-kosten','#ar-weitere-auftraege','#ar-gesamt-kosten','#ar-gesamt-auftraege'].forEach(function(id){set(id,'')});return}
       var one=price(o.dataset.once),month=o.dataset.month?price(o.dataset.month):0;
-      if(isGrowth&&assistant.checked)one+=price('ki_website_einrichtung');
-      var first=one+month+ad+onceExtra+monthExtra,repeat=month+ad+monthExtra,n=Number(months.value),all=first+repeat*(n-1);
-      set('#ar-erster-kosten','Ab '+eur(first)+' einschließlich Start und Monat 1.');set('#ar-erster-auftraege',orderText(count(first,c),' im ersten Monat.'));
-      set('#ar-weitere-kosten','Ab '+eur(repeat)+' je weiterem Monat.');set('#ar-weitere-auftraege',orderText(count(repeat,c),' je weiterem Monat.'));
+      var first=one+month+onceExtra+monthExtra,repeat=month+monthExtra,n=Number(months.value),all=first+repeat*(n-1);
+      set('#ar-erster-kosten','Ab '+eur(first)+(repeat?' einschließlich Start und Monat 1.':' einmalig.'));set('#ar-erster-auftraege',orderText(count(first,c),repeat?' im ersten Monat.':'.'));
+      set('#ar-weitere-kosten',repeat?'Ab '+eur(repeat)+' je weiterem Monat.':'Keine weiteren Kosten.');set('#ar-weitere-auftraege',repeat?orderText(count(repeat,c),' je weiterem Monat.'):'');
       set('#ar-gesamt-kosten','Ab '+eur(all)+' über '+n+' '+(n===1?'Monat':'Monate')+'.');set('#ar-gesamt-auftraege',orderText(count(all,c),' insgesamt.'));
-      error.textContent=isGrowth&&assistant.checked?'Die Einrichtung des KI-Assistenten ist einmalig eingerechnet. Sein Betrieb ist in „Sichtbar wachsen“ enthalten und kostet nichts extra.':'';
+      error.textContent='';
     }
     plan.value='rundum';
-    [plan,contrib,ads,extraOnce,extraMonth,months,assistant].forEach(function(e){e.addEventListener('input',update);e.addEventListener('change',update)});
+    [plan,contrib,extraOnce,extraMonth,months].forEach(function(e){e.addEventListener('input',update);e.addEventListener('change',update)});
     update();
   })();
 })();

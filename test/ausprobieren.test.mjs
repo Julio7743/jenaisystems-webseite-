@@ -40,7 +40,10 @@ test('Angebotsberater: jeder Weg hat fünf Fragen und eine begründete Empfehlun
     if (e.danach) { assert.ok(vorlagen.has(e.danach)); assert.notEqual(e.danach, e.angebot); }
   })({});
   assert.ok(n > 400); assert.deepEqual([...vorlagen.keys()].filter((k) => !gesehen.has(k)), [], 'jedes Angebot ist erreichbar');
-  for (const k of ['umsetzung', 'projekt', 'webplan']) { assert.match(vorlagen.get(k), /Individueller Festpreis/); assert.doesNotMatch(vorlagen.get(k), /€|data-preis/); }
+  // Die Angebote im Berater: alte Karten sind weg, jede Karte mit Preis zeigt den richtigen Schlüssel
+  assert.deepEqual([...vorlagen.keys()].sort(), ['analyse', 'anfragen', 'assistent', 'basis', 'betreut', 'check', 'eingang', 'erechnung', 'gespraech', 'profil', 'projekt', 'schulung', 'schulungplan', 'start', 'start3', 'webplan']);
+  for (const [k, p] of [['start', 'website_start'], ['start3', 'website_drei'], ['basis', 'betreuung_basis_monat'], ['betreut', 'rundum_betreut'], ['profil', 'google_profil'], ['assistent', 'ki_website_monat'], ['erechnung', 'e_rechnung'], ['eingang', 'ki_eingangsrechnungen'], ['anfragen', 'ki_anfragen_angebote'], ['analyse', 'ki_check'], ['schulung', 'ki_schulung']]) assert.ok(vorlagen.get(k).includes(`data-preis="${p}"`), k);
+  for (const k of ['projekt', 'webplan']) { assert.match(vorlagen.get(k), /Individueller Festpreis/); assert.doesNotMatch(vorlagen.get(k), /€|data-preis/); }
   assert.equal(L.empfehle({ ziel: 'chat', website: 'gut', oft: 'selten', infos: 'ja', groesse: 'solo' }).angebot, 'check', 'seltene Fragen brauchen keinen Assistenten');
   assert.equal(L.empfehle({ ziel: 'chat', website: 'keine', oft: 'tag', infos: 'ja', groesse: 'solo' }).angebot, 'start');
 });

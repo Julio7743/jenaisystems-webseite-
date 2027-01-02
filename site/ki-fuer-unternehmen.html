@@ -6,8 +6,8 @@
 <!-- Sicherheit: GitHub Pages kann keine HTTP-Header setzen, daher als meta. connect-src enthält Web3Forms (Formular) und den KI-Chat-Worker (Adresse wie CHAT_ENDPOINT in main.js). -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://jenaisystems-assistant.jenaisystems.workers.dev; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>KI für Unternehmen: Analyse, Umsetzung, Schulung | JenAiSystems</title>
-<meta name="description" content="KI für wiederkehrende Büroarbeit wie Rechnungen, Anfragen und Angebote. KI-Potenzialanalyse für 559 € einmalig, Umsetzung zum Festpreis." data-vorlage="KI für wiederkehrende Büroarbeit wie Rechnungen, Anfragen und Angebote. KI-Potenzialanalyse für {{preis:ki_check}} einmalig, Umsetzung zum Festpreis.">
+<title>Büroarbeit mit KI: Angebote und Preise | JenAiSystems</title>
+<meta name="description" content="E-Rechnung einrichten ab 390 €. Eingangsrechnungen, Anfragen und Angebote mit KI vorbereiten ab 2.490 €. Das Erstgespräch ist kostenlos." data-vorlage="E-Rechnung einrichten ab {{preis:e_rechnung}}. Eingangsrechnungen, Anfragen und Angebote mit KI vorbereiten ab {{preis:ki_eingangsrechnungen}}. Das Erstgespräch ist kostenlos.">
 <!-- Kopf, Kontakt und Fuß: site-teile/ · Preise: content/preise.json · danach „npm run preise“ (siehe README). -->
 <link rel="canonical" href="https://jenaisystems.com/ki-fuer-unternehmen.html">
 <meta name="robots" content="index,follow">
@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="JenAiSystems">
-<meta property="og:title" content="KI für Unternehmen: Analyse, Umsetzung, Schulung | JenAiSystems">
-<meta property="og:description" content="KI für wiederkehrende Büroarbeit wie Rechnungen, Anfragen und Angebote. KI-Potenzialanalyse für 559 € einmalig, Umsetzung zum Festpreis." data-vorlage="KI für wiederkehrende Büroarbeit wie Rechnungen, Anfragen und Angebote. KI-Potenzialanalyse für {{preis:ki_check}} einmalig, Umsetzung zum Festpreis.">
+<meta property="og:title" content="Büroarbeit mit KI: Angebote und Preise | JenAiSystems">
+<meta property="og:description" content="E-Rechnung einrichten ab 390 €. Eingangsrechnungen, Anfragen und Angebote mit KI vorbereiten ab 2.490 €. Das Erstgespräch ist kostenlos." data-vorlage="E-Rechnung einrichten ab {{preis:e_rechnung}}. Eingangsrechnungen, Anfragen und Angebote mit KI vorbereiten ab {{preis:ki_eingangsrechnungen}}. Das Erstgespräch ist kostenlos.">
 <meta property="og:url" content="https://jenaisystems.com/ki-fuer-unternehmen.html">
 <meta property="og:image" content="https://jenaisystems.com/og.png?v=20261227l1">
 <meta property="og:image:width" content="1200">
@@ -26,11 +26,11 @@
 <link rel="icon" href="favicon.svg?v=20261227l1" type="image/svg+xml">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"KI für Unternehmen","url":"https://jenaisystems.com/ki-fuer-unternehmen.html","provider":{"@type":"ProfessionalService","@id":"https://jenaisystems.com/#anbieter","name":"JenAiSystems","url":"https://jenaisystems.com/"},"areaServed":["DE","AT","CH"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"KI für Unternehmen","itemListElement":[{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#ki-potenzialanalyse","itemOffered":{"@type":"Service","name":"KI-Potenzialanalyse","description":"Gespräch bis 60 Minuten zu höchstens drei Arbeitsabläufen, danach ein schriftlicher Bericht mit Aufwand, Nutzen und offenen Punkten zum Datenschutz. Der Betrag wird 6 Monate lang auf eine anschließende Umsetzung angerechnet, nicht auf Website-Assistent und laufende Betreuung. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","price":559}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#schulung","itemOffered":{"@type":"Service","name":"KI-Schulung fürs Team","description":"Vier Stunden, online oder vor Ort, mit Aufgaben aus dem eigenen Alltag. 890 € für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":890}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#website-assistent","itemOffered":{"@type":"Service","name":"KI-Assistent für die bestehende Website","description":"Der Chat beantwortet auf Ihrer Website häufige Fragen und nutzt nur Angaben, die Sie freigeben. Einmalige Einrichtung mit bis zu zehn Testfragen und einer Korrekturrunde bis 45 Minuten. Betrieb mit einer Prüfung und einer kleinen Aktualisierung bis 30 Minuten im Monat. Die Nutzungskosten des KI-Dienstes kommen hinzu und werden getrennt ausgewiesen."},"priceSpecification":[{"@type":"PriceSpecification","name":"Einmalig zum Start","priceCurrency":"EUR","minPrice":1490},{"@type":"UnitPriceSpecification","priceCurrency":"EUR","minPrice":149,"unitCode":"MON","name":"Pro Monat"}]},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#umsetzung","itemOffered":{"@type":"Service","name":"KI-Umsetzung","description":"Rechnungen und E-Mails vorbereiten, in eigenen Unterlagen suchen oder mehrere Programme verbinden. Ein Mensch prüft und gibt frei. Den Preis nennen wir im Angebot."}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#betreuung","itemOffered":{"@type":"Service","name":"KI-Betreuung","description":"Wir prüfen einmal im Monat, ob alles läuft, passen nach Absprache Kleinigkeiten an und beantworten Fragen aus Ihrem Team. Keine Bereitschaft rund um die Uhr. Der Monatspreis steht im Angebot."}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jenaisystems.com/"},{"@type":"ListItem","position":2,"name":"KI für Unternehmen","item":"https://jenaisystems.com/ki-fuer-unternehmen.html"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"Büroarbeit mit KI","url":"https://jenaisystems.com/ki-fuer-unternehmen.html","provider":{"@type":"ProfessionalService","@id":"https://jenaisystems.com/#anbieter","name":"JenAiSystems","url":"https://jenaisystems.com/"},"areaServed":["DE","AT","CH"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Büroarbeit mit KI","itemListElement":[{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#e-rechnung","itemOffered":{"@type":"Service","name":"E-Rechnung einrichten","description":"Wir richten ein vorhandenes Rechnungsprogramm so ein, dass es E-Rechnungen ausstellt, und prüfen das an einer Testrechnung. Außerdem legen wir fest, wo eingehende E-Rechnungen ankommen und gespeichert werden. Einweisung bis 30 Minuten. Nicht dabei sind Lizenzkosten, der Wechsel auf ein anderes Programm und Steuerberatung. Einmaliger Preis."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":390}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#eingangsrechnungen","itemOffered":{"@type":"Service","name":"Eingangsrechnungen vorbereiten","description":"Die KI liest Lieferfirma, Nummer, Datum und Betrag aus und markiert, was unsicher ist. Ihre Leute prüfen und geben frei. Dabei sind ein Rechnungspostfach, eine Übergabe an ein vorhandenes Programm oder als Datei, ein Test mit eigenen Rechnungen und eine Einweisung. Einmaliger Preis, laufende Kosten für KI-Dienste kommen hinzu und stehen vorab getrennt im Angebot."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":2490}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#anfragen-angebote","itemOffered":{"@type":"Service","name":"Anfragen und Angebote vorbereiten","description":"Die KI liest Anfragen aus E-Mail oder Formular, zeigt, was fehlt, und bereitet einen Entwurf nach Ihrer Angebotsvorlage vor. Preise legen Sie fest, verschickt wird erst nach Ihrer Freigabe. Dabei sind ein Postfach oder Formular, eine Angebotsvorlage, ein Test mit echten Beispielen und eine Einweisung. Einmaliger Preis, laufende Kosten für KI-Dienste kommen hinzu und stehen vorab getrennt im Angebot."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":2990}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#projekte","itemOffered":{"@type":"Service","name":"Größere Projekte in Stufen","description":"Mehrere Programme verbinden oder in eigenen Unterlagen suchen. Jede Stufe hat einen eigenen Festpreis, danach entscheiden Sie, ob es weitergeht."}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#ki-potenzialanalyse","itemOffered":{"@type":"Service","name":"KI-Potenzialanalyse","description":"Auf Wunsch, wenn Sie noch nicht wissen, womit Sie anfangen sollen. Gespräch bis 60 Minuten zu höchstens drei Arbeitsabläufen, danach ein schriftlicher Bericht mit Aufwand, Nutzen und offenen Punkten zum Datenschutz. Der Betrag wird 6 Monate lang auf eine anschließende Umsetzung angerechnet, nicht auf KI-Assistent und laufende Betreuung. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","price":559}},{"@type":"Offer","url":"https://jenaisystems.com/ki-fuer-unternehmen.html#betreuung","itemOffered":{"@type":"Service","name":"KI-Betreuung","description":"Auf Wunsch nach einer Umsetzung. Wir prüfen einmal im Monat, ob alles läuft, passen nach Absprache Kleinigkeiten an und beantworten Fragen aus Ihrem Team. Keine Bereitschaft rund um die Uhr. Der Monatspreis steht im Angebot."}},{"@type":"Offer","url":"https://jenaisystems.com/#schulung","itemOffered":{"@type":"Service","name":"KI-Schulung fürs Team","description":"Vier Stunden, online oder vor Ort, mit Aufgaben aus dem eigenen Alltag. 890 € für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt."},"priceSpecification":{"@type":"PriceSpecification","priceCurrency":"EUR","minPrice":890}},{"@type":"Offer","url":"https://jenaisystems.com/#assistent","itemOffered":{"@type":"Service","name":"KI-Assistent für die Website","description":"Zusatz zur Website: Der Chat beantwortet häufige Fragen und nutzt nur Angaben, die Sie freigeben. Einmalige Einrichtung mit bis zu 20 abgestimmten Fragen und Antworten, bis zu zehn Testfragen und einer Korrekturrunde bis 30 Minuten. Im Monatspreis enthalten sind die Nutzung mit bis zu 1.000 Antworten im Monat, eine kurze Prüfung im Monat und eine kleine Aktualisierung bis 15 Minuten im Vierteljahr."},"priceSpecification":[{"@type":"PriceSpecification","name":"Einmalig zum Start","priceCurrency":"EUR","minPrice":590},{"@type":"UnitPriceSpecification","priceCurrency":"EUR","minPrice":49,"unitCode":"MON","name":"Pro Monat"}]}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://jenaisystems.com/"},{"@type":"ListItem","position":2,"name":"Büroarbeit mit KI","item":"https://jenaisystems.com/ki-fuer-unternehmen.html"}]}]}
 </script>
 <script src="start.js?v=20261227p3"></script>
-<link rel="stylesheet" href="style.css?v=20261227l1">
-<link rel="stylesheet" href="haeuser.css?v=20261227p3">
+<link rel="stylesheet" href="style.css?v=20270102a5">
+<link rel="stylesheet" href="haeuser.css?v=20270102a5">
 </head>
 <body data-thema-start="Kostenloses Erstgespräch">
 <!-- teil:kopf -->
@@ -47,8 +47,8 @@
     <a class="brand" href="index.html#top" aria-label="JenAiSystems, zur Startseite"><img class="brand-sign" src="favicon.svg?v=20261227l1" alt="" width="36" height="36"><span>Jen<img class="brand-ai" src="tal-ai.svg?v=20261227l1" alt="Ai">Systems</span></a>
     <nav id="menu" aria-label="Hauptnavigation">
       <a href="index.html#leistungen">Website</a>
-      <a href="index.html#demo">KI-Assistent</a>
-      <a href="ki-fuer-unternehmen.html" aria-current="page">KI für Unternehmen</a>
+      <a href="ki-fuer-unternehmen.html" aria-current="page">Büroarbeit mit KI</a>
+      <a href="index.html#schulung">Schulung</a>
       <a href="ausprobieren.html">Ausprobieren</a>
       <a href="index.html#so-arbeiten-wir">So arbeiten wir</a>
       <a class="nav-k" href="#kontakt">Kontakt</a>
@@ -65,9 +65,9 @@
 <section class="buehne sub" id="oben">
   <picture class="s-bild"><source type="image/avif" srcset="img/welt/z-auto-720.avif 720w, img/welt/z-auto-1440.avif 1440w" sizes="(max-width:900px) 100vw, 72vw"><img src="img/welt/z-auto-720.webp" alt="Zimmer mit roter Wand: Briefe laufen auf einem Förderband durch eine kleine grüne Maschine, eine Person prüft" width="1680" height="1080" fetchpriority="high" decoding="async"></picture>
   <div class="wrap b-text">
-    <h1>KI für <em>wiederkehrende Büroarbeit</em></h1>
-    <p>Für Unternehmen mit etwa 5 bis 100 Beschäftigten. Die KI liest, sortiert und bereitet vor. Ihre Leute prüfen und entscheiden.</p>
-    <div class="btns"><a class="btn btn-amber" href="#kontakt" data-thema="Kostenloses Erstgespräch">Kostenloses Erstgespräch</a><a class="btn btn-line" href="#ki-potenzialanalyse">KI&#8209;Potenzial&shy;analyse ansehen</a></div>
+    <h1>Büroarbeit <em>mit KI</em></h1>
+    <p>Wir richten E-Rechnungen ein. Eingangsrechnungen, Anfragen und Angebote bereitet die KI vor, Ihre Leute prüfen und entscheiden.</p>
+    <div class="btns"><a class="btn btn-amber" href="#kontakt" data-thema="Kostenloses Erstgespräch">Kostenloses Erstgespräch</a><a class="btn btn-line" href="#umsetzung">Angebote und Preise</a></div>
   </div>
 </section>
 
@@ -81,10 +81,60 @@
   </div>
 </section>
 
+<section class="thx sub-th teil" id="umsetzung" aria-labelledby="um-h">
+  <span class="alt-ziel" id="angebote"></span>
+  <div class="wrap">
+    <h2 id="um-h">Angebote und Preise</h2>
+    <p class="lead">Bei drei Aufgaben sehen Sie gleich, was enthalten ist und ab welchem Preis wir sie umsetzen. Größere Projekte planen wir in Stufen.</p>
+    <div class="th-c land daecher"><div class="th-reihe"><article class="th t-ki drei" id="e-rechnung" data-h="ki"><i class="th-w"></i><i class="th-d"></i><i class="th-u"></i><h3 class="th-s lang">E-Rechnung einrichten</h3><i class="ef" style="--x:-3.72"></i><i class="fig p2" style="--x:2.2"></i><p class="p-nutz">Wir richten Ihr Rechnungsprogramm so ein, dass es E-Rechnungen ausstellt, und testen das mit Ihnen an einer Beispielrechnung. Außerdem legen wir fest, wo eingehende E-Rechnungen ankommen und gespeichert werden.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Für ein vorhandenes Rechnungsprogramm, das XRechnung oder ZUGFeRD kann</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Eine Testrechnung mit technischer Prüfung</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Einweisung bis 30&nbsp;Minuten</span></li></ul><div class="tf"><p class="price">ab <b><span data-preis="e_rechnung">390&nbsp;€</span></b> einmalig</p><p class="p-dann">Ob Ihr Programm E-Rechnungen kann, klären wir vorher im kostenlosen Erstgespräch.</p><a class="btn btn-amber" href="#kontakt" data-thema="E-Rechnung einrichten">E-Rechnung anfragen</a><details class="bed"><summary>Wer muss E-Rechnungen ausstellen?</summary><p class="kond">Lag Ihr Umsatz 2026 über 800.000&nbsp;€, müssen Sie Rechnungen an andere Unternehmen in Deutschland seit dem 1.&nbsp;Januar 2027 grundsätzlich als E-Rechnung ausstellen. Für die übrigen Betriebe läuft die Übergangszeit Ende 2027 aus. Ausnahmen gibt es zum Beispiel für Kleinunternehmer und Rechnungen bis 250&nbsp;€. Ob Sie betroffen sind, klärt Ihre Steuerberatung.</p><p class="kond">Quelle: <a href="https://www.ihk.de/gera/recht-und-steuern/aktuelles-rechtundsteuern/naechste-stufe-der-e-rechnung-7216566" target="_blank" rel="noopener">IHK Ostthüringen, 28.10.2026</a></p></details><details class="bed"><summary>Nicht dabei</summary><p class="kond">Lizenzkosten, der Wechsel auf ein anderes Programm und Steuerberatung.</p></details></div></article><article class="th t-umsetn drei" id="eingangsrechnungen" data-h="umsetn"><span class="alt-ziel" id="automatisierung"></span><i class="th-w"></i><i class="th-d"></i><i class="th-u"></i><h3 class="th-s lang">Eingangsrechnungen</h3><i class="fig p13" style="--x:2.4"></i><p class="p-nutz">Rechnungen kommen per E-Mail oder als PDF. Die KI liest Lieferfirma, Nummer, Datum und Betrag aus, schlägt zum Beispiel die passende Baustelle vor und markiert, was unsicher ist. Ihre Leute prüfen und geben frei. Danach gehen die Daten an Ihre Buchhaltung.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Ein Rechnungspostfach</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Eine Übergabe an ein vorhandenes Programm oder als Datei</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Test mit Ihren eigenen Rechnungen</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Einweisung für Ihr Team</span></li></ul><div class="tf"><p class="price">ab <b><span data-preis="ki_eingangsrechnungen">2.490&nbsp;€</span></b> einmalig</p><p class="p-dann">Laufende Kosten für KI-Dienste kommen hinzu und stehen vorab getrennt im Angebot.</p><p class="p-dann">Bei einfachen Rechnungen reicht oft fertige Software. Dann sagen wir Ihnen das.</p><a class="btn btn-amber" href="#kontakt" data-thema="Eingangsrechnungen">Eingangsrechnungen anfragen</a></div></article><article class="th t-chat drei" id="anfragen-angebote" data-h="chat"><i class="th-w"></i><i class="th-d"></i><i class="th-u"></i><h3 class="th-s lang">Anfragen und Angebote</h3><i class="ef e2" style="--x:3.72"></i><i class="fig p9" style="--x:-2.2"></i><p class="p-nutz">Die KI liest Anfragen aus E-Mail oder Formular, stellt die Angaben zusammen und zeigt, was fehlt. Danach bereitet sie einen Entwurf nach Ihrer Angebotsvorlage vor. Preise legen Sie fest, verschickt wird erst nach Ihrer Freigabe.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Ein Postfach oder Formular</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Eine Angebotsvorlage</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Test mit echten Beispielen</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Einweisung für Ihr Team</span></li></ul><div class="tf"><p class="price">ab <b><span data-preis="ki_anfragen_angebote">2.990&nbsp;€</span></b> einmalig</p><p class="p-dann">Laufende Kosten für KI-Dienste kommen hinzu und stehen vorab getrennt im Angebot.</p><a class="btn btn-amber" href="#kontakt" data-thema="Anfragen und Angebote">Aufgabe besprechen</a></div></article></div></div>
+    <details class="rechner" id="rechner" hidden><summary>Wie viel Zeit kostet das im Jahr?</summary><form aria-label="Zeitrechner">
+        
+        <div><label><input name="minuten" type="number" inputmode="numeric" min="0" max="480" value="10"> Minuten</label><label><input name="mal" type="number" inputmode="numeric" min="0" max="500" value="20"> mal pro Woche</label></div>
+        <div>sind <output>153</output> Stunden im Jahr.</div>
+        <p>Gerechnet mit 46 Arbeitswochen. Wie viel davon die KI übernehmen kann, zeigt erst ein Test. <a href="ausprobieren.html#rechner">Mit Kosten genauer rechnen</a></p>
+      </form></details>
+    <p class="fine">Endpreise in Euro. Gemäß §&nbsp;19 UStG berechnen wir keine Umsatzsteuer. Wie KI bei solchen Aufgaben hilft, zeigen <a href="ausprobieren.html#demos">vier Demos zum Ausprobieren</a>.</p>
+  </div>
+</section>
+
+<section class="thx sub-th teil dicht" id="projekte" aria-labelledby="gp-h">
+  <div class="wrap">
+    <h2 id="gp-h">Größere Projekte in Stufen</h2>
+    <p class="lead">Darunter stehen zwei Beispiele. Mehr dazu steht auf der Seite <a href="ki-mittelstand.html">KI-Projekte im Mittelstand</a>.</p>
+    <div class="th-c land wiese"><div class="th-zwei"><article class="th t-start halb" data-h="start"><i class="th-w"></i><i class="th-d"></i><i class="th-u"></i><h3 class="th-s">Größere Projekte</h3><i class="ef" style="--x:-3.72"></i><i class="fig p14" style="--x:2.3"></i><div class="th-m"><p class="p-nutz">Zum Beispiel, wenn mehrere Programme verbunden werden sollen oder Ihr Team in eigenen Unterlagen suchen möchte. Jede Stufe hat einen eigenen Festpreis. Danach entscheiden Sie, ob es weitergeht.</p></div><div class="tf"><p class="p-gr"><b>Festpreis je Stufe</b></p><p class="p-dann">Laufende Kosten für KI-Dienste kommen hinzu und stehen vorab getrennt im Angebot.</p><a class="btn btn-amber" href="#kontakt" data-thema="Größeres Projekt in Stufen">Projekt besprechen</a></div></article><div class="tb mittel" id="festpreis"><i class="th-u"></i><div class="tb-i"><h2 class="wie-h3">So kommen Sie zu Ihrem Festpreis</h2><p>Der Preis hängt davon ab, wie viele Schritte und Programme beteiligt sind, wie Ihre Unterlagen vorliegen und wie viel geprüft werden muss.</p><ol><li><b>Aufgabe ansehen</b>Im kostenlosen Erstgespräch oder in der KI&#8209;Potenzial&shy;analyse.</li><li><b>Angebot bekommen</b>Darin stehen Umfang und Preis.</li><li><b>Entscheiden</b>Erst nach Ihrem Auftrag fangen wir an.</li></ol><a class="mehr-l" href="#kontakt" data-thema="Größeres Projekt in Stufen">Vorhaben besprechen</a></div></div></div></div>
+  </div>
+</section>
+
+<section class="baender" aria-label="Zwei Beispiele für größere Projekte">
+  <div class="reihe schiene" tabindex="0" role="group" aria-label="Beispiele">
+  <article class="band" id="wissensassistent">
+    <picture data-film="wissen"><source type="image/avif" srcset="img/welt/z-wissen-720.avif 720w, img/welt/z-wissen-1440.avif 1440w" sizes="(max-width:900px) 100vw, 56vw"><img src="img/welt/z-wissen-720.webp" alt="Bibliothek mit hohem Bücherregal und Leiter, eine Person liest am Schreibtisch" width="1680" height="1080" loading="lazy" decoding="async"></picture>
+    <div class="band-t">
+      <h3>In eigenen Unterlagen suchen</h3>
+      <p>Ihr Team stellt eine Frage und bekommt die Antwort aus Ihren Handbüchern und Vorlagen, mit Angabe der Fundstelle.</p>
+      <ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Nutzt nur Dokumente, die Sie freigeben</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Sagt, wenn nichts Passendes vorliegt</span></li></ul>
+      <figure class="zitat"><p class="fr">Wie oft muss der Filter gewechselt werden?</p><p class="an-t">Alle sechs Monate, bei viel Staub früher. <b>Wartungshandbuch, Seite 12</b></p><figcaption><span class="stamp">Beispiel, erfunden</span></figcaption></figure>
+      <p class="kond"><b>Preis:</b> Festpreis je Stufe. <a href="#festpreis">So kommt er zustande</a></p>
+      <div class="btns"><a class="btn btn-line" href="#kontakt" data-thema="Größeres Projekt in Stufen">Projekt besprechen</a></div>
+    </div>
+  </article>
+  <article class="band" id="projekt">
+    <picture data-film="projekt"><source type="image/avif" srcset="img/welt/z-projekt-720.avif 720w, img/welt/z-projekt-1440.avif 1440w" sizes="(max-width:900px) 100vw, 56vw"><img src="img/welt/z-projekt-720.webp" alt="Dachboden: Zwei Leute bauen mit einem kleinen Kran Bausteine zusammen" width="1680" height="1080" loading="lazy" decoding="async"></picture>
+    <div class="band-t">
+      <h3>Mehrere Programme verbinden</h3>
+      <p>Angaben aus Anfrage, Angebot und Kalender müssen nicht mehr von Hand übertragen werden.</p>
+      <ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Wir vereinbaren vorher ein messbares Ziel</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Sie nehmen jede Stufe einzeln ab</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Ihr Team gibt die Ergebnisse frei</span></li></ul>
+      <p class="kond"><b>Preis:</b> Festpreis je Stufe. <a href="#festpreis">So kommt er zustande</a></p>
+      <div class="btns"><a class="btn btn-line" href="#kontakt" data-thema="Größeres Projekt in Stufen">Projekt besprechen</a></div>
+    </div>
+  </article>
+  </div>
+</section>
+
 <section class="thx sub-th teil" id="ki-potenzialanalyse">
   <span class="alt-ziel" id="ki-check"></span>
   <div class="wrap">
-    <div class="th-c land saale"><div class="th-allein"><div class="th t-potenb breit" data-h="potenb"><i class="th-w"></i><i class="th-d"></i><i class="th-u"></i><h2 class="th-s">KI&#8209;Potenzial&shy;analyse</h2><i class="fig p10" style="--x:-2.6"></i><i class="fig p2" style="--x:3.2"></i><div class="tf"><p class="price"><b><span data-preis="ki_check">559&nbsp;€</span></b> <span>einmalig</span></p><p class="p-dann">Beauftragen Sie uns innerhalb von 6&nbsp;Monaten mit einer Umsetzung, rechnen wir den Betrag an.</p><a class="btn btn-amber" href="#kontakt" data-thema="KI-Potenzialanalyse">KI&#8209;Potenzial&shy;analyse anfragen</a><details class="bed"><summary>Bedingungen</summary><div class="konds"><p class="kond"><b>Umfang:</b> Kurzer Fragebogen, Gespräch bis 60&nbsp;Minuten zu höchstens drei Abläufen, Bericht und danach eine kurze Rückfrage bis 15&nbsp;Minuten.</p><p class="kond"><b>Anrechnung:</b> Sie gilt nur für eine Umsetzung, nicht für Website-Assistent und laufende Betreuung.</p><p class="kond"><b>Anfahrt:</b> Bis 30&nbsp;km ab Jena enthalten. Darüber nennen wir den Betrag vorab.</p></div></details></div><div class="th-t"><p>Wir gehen mit Ihnen und Ihren Leuten bis zu drei Arbeitsabläufe durch, zum Beispiel Rechnungen, Anfragen oder Angebote. Danach bekommen Sie einen schriftlichen Bericht: womit Sie anfangen sollten, was warten kann und wovon wir abraten, jeweils mit Aufwand und Nutzen.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Im Bericht steht auch, was beim Datenschutz vorher zu klären ist</span></li></ul></div></div></div></div>
+    <div class="th-c land saale"><div class="th-zwei schmalrechts"><div class="th t-potenb breit" data-h="potenb"><i class="th-w"></i><i class="th-d"></i><i class="th-u"></i><h2 class="th-s">KI&#8209;Potenzial&shy;analyse</h2><i class="fig p10" style="--x:-2.6"></i><i class="fig p2" style="--x:3.2"></i><div class="tf"><p class="price"><b><span data-preis="ki_check">559&nbsp;€</span></b> <span>einmalig</span></p><p class="p-dann">Beauftragen Sie uns innerhalb von 6&nbsp;Monaten mit einer Umsetzung, rechnen wir den Betrag an.</p><a class="btn btn-amber" href="#kontakt" data-thema="KI-Potenzialanalyse">KI&#8209;Potenzial&shy;analyse anfragen</a><details class="bed"><summary>Bedingungen</summary><div class="konds"><p class="kond"><b>Umfang:</b> Kurzer Fragebogen, Gespräch bis 60&nbsp;Minuten zu höchstens drei Abläufen, Bericht und danach eine kurze Rückfrage bis 15&nbsp;Minuten.</p><p class="kond"><b>Anrechnung:</b> Umsetzung heißt hier Eingangsrechnungen, Anfragen und Angebote oder ein größeres Projekt. Auf KI-Assistent und laufende Betreuung rechnen wir nichts an.</p><p class="kond"><b>Anfahrt:</b> Bis 30&nbsp;km ab Jena enthalten. Darüber nennen wir den Betrag vorab.</p></div></details></div><div class="th-t"><p class="p-nutz"><span class="tag">Auf Wunsch</span>Sinnvoll, wenn Sie noch nicht wissen, womit Sie anfangen sollen. Wir gehen mit Ihnen und Ihren Leuten bis zu drei Arbeitsabläufe durch. Danach bekommen Sie einen schriftlichen Bericht: womit Sie anfangen sollten, was warten kann und wovon wir abraten, jeweils mit Aufwand und Nutzen.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Im Bericht steht auch, was beim Datenschutz vorher zu klären ist</span></li></ul></div></div><article class="th t-betreu eng" id="betreuung" data-h="betreu"><i class="th-w"></i><i class="th-d"></i><i class="th-u"></i><h3 class="th-s">KI-Betreuung</h3><i class="ef e2" style="--x:-3.72"></i><i class="fig p11" style="--x:-2.2"></i><div class="th-m"><p class="p-nutz"><span class="tag">Auf Wunsch</span>Nach einer Umsetzung prüfen wir einmal im Monat, ob alles läuft, passen nach Absprache Kleinigkeiten an und beantworten Fragen aus Ihrem Team. Eine Bereitschaft rund um die Uhr gehört nicht dazu.</p></div><div class="tf"><p class="p-gr">Der Monatspreis richtet sich danach, was bei Ihnen läuft und wie oft angepasst werden muss. Er steht vorab im Angebot.</p><a class="btn btn-amber" href="#kontakt" data-thema="KI-Betreuung">Betreuung anfragen</a></div></article></div></div>
     <div class="nach-blatt">
       <figure class="blatt" aria-labelledby="blatt-t">
         <figcaption><b id="blatt-t">Auszug aus einem Bericht</b><span class="stamp">Beispiel, erfunden</span></figcaption>
@@ -101,66 +151,15 @@
   </div>
 </section>
 
-<section class="baender" id="umsetzung" aria-labelledby="um-h">
-  <div class="bandkopf" id="angebote"><div class="wrap"><h2 id="um-h">Umsetzung</h2><p class="lead">Wir beginnen klein und testen mit Ihrem Team, bevor etwas in den Alltag geht. Je nach Aufgabe gibt es drei Formen. <a href="ausprobieren.html#demos">Vier Demos zum Ausprobieren</a></p></div></div>
-  <div class="reihe schiene" tabindex="0" role="group" aria-label="Drei Formen der Umsetzung">
-  <article class="band" id="automatisierung">
-    <picture data-film="auto"><source type="image/avif" srcset="img/welt/z-auto-720.avif 720w, img/welt/z-auto-1440.avif 1440w" sizes="(max-width:900px) 100vw, 56vw"><img src="img/welt/z-auto-720.webp" alt="Zimmer mit roter Wand: Briefe laufen auf einem Förderband durch eine kleine grüne Maschine, eine Person prüft" width="1680" height="1080" loading="lazy" decoding="async"></picture>
-    <div class="band-t">
-      <h3>Automatisierung: Rechnungen und <span class="nb">E-Mails</span> vorbereiten</h3>
-      <p>Die KI liest eingehende Rechnungen, E-Mails oder PDFs, sortiert sie und bereitet Daten oder Antworten vor. Ihre Leute prüfen und geben frei.</p>
-      <ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Anfragen sortieren und Antworten entwerfen</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Entwürfe für Angebote vorbereiten</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Daten aus Rechnungen und PDFs übernehmen</span></li></ul>
-      <details class="rechner" id="rechner" hidden><summary>Wie viel Zeit kostet das im Jahr?</summary><form aria-label="Zeitrechner">
-        
-        <div><label><input name="minuten" type="number" inputmode="numeric" min="0" max="480" value="10"> Minuten</label><label><input name="mal" type="number" inputmode="numeric" min="0" max="500" value="20"> mal pro Woche</label></div>
-        <div>sind <output>153</output> Stunden im Jahr.</div>
-        <p>Gerechnet mit 46 Arbeitswochen. Wie viel davon die KI übernehmen kann, zeigt erst ein Test. <a href="ausprobieren.html#rechner">Mit Kosten genauer rechnen</a></p>
-      </form></details>
-      <p class="kond"><b>Preis:</b> individueller Festpreis. <a href="#festpreis">So kommt er zustande</a></p>
-      <div class="btns"><a class="btn btn-line" href="#kontakt" data-thema="KI-Umsetzung">Ablauf besprechen</a></div>
-    </div>
-  </article>
-  <article class="band" id="wissensassistent">
-    <picture data-film="wissen"><source type="image/avif" srcset="img/welt/z-wissen-720.avif 720w, img/welt/z-wissen-1440.avif 1440w" sizes="(max-width:900px) 100vw, 56vw"><img src="img/welt/z-wissen-720.webp" alt="Bibliothek mit hohem Bücherregal und Leiter, eine Person liest am Schreibtisch" width="1680" height="1080" loading="lazy" decoding="async"></picture>
-    <div class="band-t">
-      <h3>Wissensassistent: In eigenen Unterlagen suchen</h3>
-      <p>Ihr Team stellt eine Frage und bekommt die Antwort aus Ihren Handbüchern und Vorlagen, mit Angabe der Fundstelle.</p>
-      <ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Nutzt nur Dokumente, die Sie freigeben</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Sagt, wenn nichts Passendes vorliegt</span></li></ul>
-      <figure class="zitat"><p class="fr">Wie oft muss der Filter gewechselt werden?</p><p class="an-t">Alle sechs Monate, bei viel Staub früher. <b>Wartungshandbuch, Seite 12</b></p><figcaption><span class="stamp">Beispiel, erfunden</span></figcaption></figure>
-      <p class="kond"><b>Preis:</b> individueller Festpreis. <a href="#festpreis">So kommt er zustande</a></p>
-      <div class="btns"><a class="btn btn-line" href="#kontakt" data-thema="KI-Umsetzung">Wissensassistenten besprechen</a></div>
-    </div>
-  </article>
-  <article class="band" id="projekt">
-    <picture data-film="projekt"><source type="image/avif" srcset="img/welt/z-projekt-720.avif 720w, img/welt/z-projekt-1440.avif 1440w" sizes="(max-width:900px) 100vw, 56vw"><img src="img/welt/z-projekt-720.webp" alt="Dachboden: Zwei Leute bauen mit einem kleinen Kran Bausteine zusammen" width="1680" height="1080" loading="lazy" decoding="async"></picture>
-    <div class="band-t">
-      <h3>Individuelles Projekt: Mehrere Programme verbinden</h3>
-      <p>Angaben aus Anfrage, Angebot und Kalender müssen nicht mehr von Hand übertragen werden. Größere Vorhaben planen wir in Stufen, jede mit eigenem Festpreis.</p>
-      <ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Wir vereinbaren vorher ein messbares Ziel</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Sie nehmen jede Stufe einzeln ab</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Ihr Team gibt die Ergebnisse frei</span></li></ul>
-      <p class="kond"><b>Preis:</b> individueller Festpreis. <a href="#festpreis">So kommt er zustande</a></p>
-      <div class="btns"><a class="btn btn-line" href="#kontakt" data-thema="KI-Umsetzung">Projekt besprechen</a></div>
-    </div>
-  </article>
-  </div>
-</section>
-
-<section class="thx sub-th teil dicht">
-  <div class="wrap">
-    <div class="th-c land wiese"><div class="th-zwei"><article class="th t-betreu halb" id="betreuung" data-h="betreu"><i class="th-w"></i><i class="th-d"></i><i class="th-u"></i><h3 class="th-s">KI-Betreuung</h3><i class="ef e2" style="--x:-3.72"></i><i class="fig p11" style="--x:-2.2"></i><div class="th-m"><p>Wir prüfen einmal im Monat, ob alles läuft, passen nach Absprache Kleinigkeiten an und beantworten Fragen aus Ihrem Team. Eine Bereitschaft rund um die Uhr gehört nicht dazu.</p></div><div class="tf"><p class="p-gr">Der Monatspreis richtet sich danach, was bei Ihnen läuft und wie oft angepasst werden muss. Er steht vorab im Angebot.</p><a class="btn btn-amber" href="#kontakt" data-thema="KI-Betreuung">Betreuung anfragen</a></div></article><div class="tb mittel" id="festpreis"><i class="th-u"></i><div class="tb-i"><h2 class="wie-h3">So kommen Sie zu Ihrem Festpreis</h2><p>Der Preis hängt davon ab, wie viele Schritte und Programme beteiligt sind, wie Ihre Unterlagen vorliegen und wie viel geprüft werden muss.</p><ol><li><b>Aufgabe ansehen</b>Im kostenlosen Erstgespräch oder in der KI&#8209;Potenzial&shy;analyse.</li><li><b>Angebot bekommen</b>Darin stehen Umfang und Preis.</li><li><b>Entscheiden</b>Erst nach Ihrem Auftrag fangen wir an.</li></ol><a class="mehr-l" href="#kontakt" data-thema="KI-Umsetzung">Vorhaben besprechen</a></div></div></div></div>
-    
-    <p class="fine">Endpreise in Euro. Gemäß §&nbsp;19 UStG berechnen wir keine Umsatzsteuer. <b>Laufende Kosten für KI-Dienste</b> hängen von der Nutzung ab und kommen hinzu. Wir weisen sie im Angebot getrennt aus, bevor Sie entscheiden.</p>
-  </div>
-</section>
-
 <section class="thx sub-th baender-th" id="ergaenzung" aria-labelledby="an-h">
   <div class="wrap zwischen"><h2 id="an-h">Schulung und KI-Assistent</h2></div>
-  <div class="th-c land huegel"><div class="th-zwei schmalrechts"><article class="th t-schul breit schul" id="schulung" data-h="schul"><i class="th-w"></i><i class="th-d"></i><i class="th-u"></i><h3 class="th-s">KI-Schulung</h3><i class="ef" style="--x:8.95"></i><i class="fig p12" style="--x:3.1"></i><i class="fig p13" style="--x:-2.7"></i><div class="th-t"><p>Vier Stunden für bis zu zehn Personen, online oder bei Ihnen. Ihr Team übt an Aufgaben aus dem eigenen Alltag, lernt Fehler der KI zu erkennen und klärt, welche Daten nicht hineingehören.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Teilnahmebestätigung für alle</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Auch ohne KI-Potenzialanalyse buchbar</span></li></ul></div><div class="tf"><p class="price">ab <b><span data-preis="ki_schulung">890&nbsp;€</span></b> für die Gruppe</p><a class="btn btn-amber" href="#kontakt" data-thema="KI-Schulung fürs Team">Schulung anfragen</a><details class="bed"><summary>Bedingungen</summary><p class="kond"><b>Dauer:</b> Etwa vier Stunden mit zwei Pausen. Geübt wird ohne echte Kundendaten.</p><p class="kond"><b>Preis und Anfahrt:</b> Mehr als <span data-preis="ki_schulung">890&nbsp;€</span> kostet es nur, wenn Sie vorher Zusatzwünsche vereinbaren. Die Anfahrt ist bis 30&nbsp;km ab Jena enthalten, darüber nennen wir den Betrag vorab.</p></details></div></article><article class="th t-assi eng1 eng" id="website-assistent" data-h="assi"><i class="th-w"></i><i class="th-d"></i><i class="th-u"></i><h3 class="th-s">KI-Assistent</h3><i class="ef e2" style="--x:-3.72"></i><i class="fig p5" style="--x:-2.6"></i><i class="fig p9" style="--x:3"></i><div class="th-m"><p>Der Chat beantwortet auf Ihrer Website Fragen zu Öffnungszeiten, Anfahrt, Leistungen und Preisen. Er nutzt nur Angaben, die Sie freigeben. Weiß er etwas nicht, sagt er das und nennt Ihre Telefonnummer oder das Kontaktformular.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Läuft auf Ihrer Website, wenn sich dort ein kleines Skript einfügen lässt. Das prüfen wir vorher</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Vor dem Start mit typischen Fragen Ihrer Kundschaft getestet</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Deutlich als KI gekennzeichnet</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Im Paket „Sichtbar wachsen“ ist der Betrieb enthalten, die Einrichtung kostet extra</span></li></ul></div><div class="tf"><p class="price">ab <b><span data-preis="ki_website_monat">149&nbsp;€</span></b> im Monat, dazu einmalig ab&nbsp;<span data-preis="ki_website_einrichtung">1.490&nbsp;€</span> für die Einrichtung</p><p class="p-dann">Die Nutzungskosten des KI-Dienstes kommen hinzu, wir weisen sie getrennt aus.</p><a class="btn btn-amber" href="#kontakt" data-thema="KI-Assistent für die Website">Assistent anfragen</a><details class="bed"><summary>Umfang und Grenzen</summary><p class="kond"><b>Einrichtung:</b> eine Website, abgestimmte Fragen und Antworten, bis zu zehn Testfragen, eine Korrekturrunde bis 45&nbsp;Minuten.</p><p class="kond"><b>Betrieb:</b> eine Prüfung im Monat und eine kleine Aktualisierung bis 30&nbsp;Minuten.</p><p class="kond"><b>Nicht dabei:</b> Telefonie, verbindliche Buchungen, Zahlungen und Überwachung rund um die Uhr.</p></details><a class="mehr-l" href="ki-chatbot-jena.html">Mehr zum KI-Assistenten</a></div></article></div></div>
+  <div class="th-c land huegel"><div class="th-zwei schmalrechts"><article class="th t-schul breit schul" id="schulung" data-h="schul"><i class="th-w"></i><i class="th-d"></i><i class="th-u"></i><h3 class="th-s">KI-Schulung</h3><i class="ef" style="--x:8.95"></i><i class="fig p12" style="--x:3.1"></i><i class="fig p13" style="--x:-2.7"></i><div class="th-t"><p>Vier Stunden für bis zu zehn Personen, online oder bei Ihnen. Ihr Team übt an Aufgaben aus dem eigenen Alltag, lernt Fehler der KI zu erkennen und klärt, welche Daten nicht hineingehören.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Teilnahmebestätigung für alle</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Auch ohne KI-Potenzialanalyse buchbar</span></li></ul></div><div class="tf"><p class="price">ab <b><span data-preis="ki_schulung">890&nbsp;€</span></b> für die Gruppe</p><a class="btn btn-amber" href="#kontakt" data-thema="KI-Schulung fürs Team">Schulung anfragen</a><details class="bed"><summary>Bedingungen</summary><p class="kond"><b>Dauer:</b> Etwa vier Stunden mit zwei Pausen. Geübt wird ohne echte Kundendaten.</p><p class="kond"><b>Preis und Anfahrt:</b> Mehr als <span data-preis="ki_schulung">890&nbsp;€</span> kostet es nur, wenn Sie vorher Zusatzwünsche vereinbaren. Die Anfahrt ist bis 30&nbsp;km ab Jena enthalten, darüber nennen wir den Betrag vorab.</p></details></div></article><article class="th t-assi eng1 eng" id="website-assistent" data-h="assi"><i class="th-w"></i><i class="th-d"></i><i class="th-u"></i><h3 class="th-s">KI-Assistent</h3><i class="ef e2" style="--x:-3.72"></i><i class="fig p5" style="--x:-2.6"></i><i class="fig p9" style="--x:3"></i><div class="th-m"><p>Ein Zusatz zu Ihrer Website. Der Chat beantwortet dort Fragen zu Öffnungszeiten, Anfahrt, Leistungen und Preisen. Er nutzt nur Angaben, die Sie freigeben. Weiß er etwas nicht, sagt er das und nennt Ihre Telefonnummer oder das Kontaktformular.</p><ul class="ticks"><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Läuft auf Ihrer Website, wenn sich dort ein kleines Skript einfügen lässt. Das prüfen wir vorher</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Vor dem Start mit typischen Fragen Ihrer Kundschaft getestet</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Deutlich als KI gekennzeichnet</span></li></ul></div><div class="tf"><p class="price">ab <b><span data-preis="ki_website_monat">49&nbsp;€</span></b> im Monat, dazu einmalig ab&nbsp;<span data-preis="ki_website_einrichtung">590&nbsp;€</span> für die Einrichtung</p><p class="p-dann">Die Nutzung ist enthalten.</p><a class="btn btn-amber" href="#kontakt" data-thema="KI-Assistent für die Website">Assistent anfragen</a><details class="bed"><summary>Umfang und Grenzen</summary><p class="kond"><b>Einrichtung:</b> eine Website, bis zu 20 abgestimmte Fragen und Antworten, bis zu zehn Testfragen, eine Korrekturrunde bis 30&nbsp;Minuten.</p><p class="kond"><b>Betrieb:</b> eine kurze Prüfung im Monat, eine kleine Aktualisierung bis 15&nbsp;Minuten im Vierteljahr, bis zu 1.000 Antworten im Monat. Werden es regelmäßig mehr, sprechen wir vorher mit Ihnen über den Preis.</p><p class="kond"><b>Nicht dabei:</b> Telefonie, verbindliche Buchungen, Zahlungen und Überwachung rund um die Uhr.</p></details><a class="mehr-l" href="ki-chatbot-jena.html">Mehr zum KI-Assistenten</a></div></article></div></div>
 </section>
 
 <section class="papier teil" id="ablauf">
   <div class="wrap">
     <h2>So läuft ein Auftrag ab</h2>
-    <ol class="steps flach schiene" tabindex="0" aria-label="Ablauf in vier Schritten"><li><picture><source type="image/avif" srcset="img/welt/s1-480.avif 480w, img/welt/s1-960.avif 960w" sizes="(max-width:900px) 130px, 300px"><img src="img/welt/s1-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Kennenlernen</h3><p>Kostenloses Erstgespräch, rund 30 Minuten.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s2-480.avif 480w, img/welt/s2-960.avif 960w" sizes="(max-width:900px) 130px, 300px"><img src="img/welt/s2-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>KI&#8209;Potenzial&shy;analyse</h3><p>Für <span data-preis="ki_check">559&nbsp;€</span> gehen wir bis zu drei Abläufe durch. Sie bekommen den Bericht.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s3-480.avif 480w, img/welt/s3-960.avif 960w" sizes="(max-width:900px) 130px, 300px"><img src="img/welt/s3-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Umsetzung</h3><p>Nach Ihrem Auftrag beginnen wir klein und testen mit Ihrem Team.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s4-480.avif 480w, img/welt/s4-960.avif 960w" sizes="(max-width:900px) 130px, 300px"><img src="img/welt/s4-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Betrieb</h3><p>Auf Wunsch betreuen wir die Lösung monatlich.</p></div></li></ol>
+    <ol class="steps flach schiene" tabindex="0" aria-label="Ablauf in vier Schritten"><li><picture><source type="image/avif" srcset="img/welt/s1-480.avif 480w, img/welt/s1-960.avif 960w" sizes="(max-width:900px) 130px, 300px"><img src="img/welt/s1-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Kennenlernen</h3><p>Kostenloses Erstgespräch, rund 30 Minuten.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s2-480.avif 480w, img/welt/s2-960.avif 960w" sizes="(max-width:900px) 130px, 300px"><img src="img/welt/s2-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Angebot</h3><p>Darin stehen Umfang und Festpreis. Ist noch offen, womit Sie anfangen, hilft vorher die <a href="#ki-potenzialanalyse">KI&#8209;Potenzial&shy;analyse</a>.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s3-480.avif 480w, img/welt/s3-960.avif 960w" sizes="(max-width:900px) 130px, 300px"><img src="img/welt/s3-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Umsetzung</h3><p>Nach Ihrem Auftrag beginnen wir klein und testen mit Ihrem Team.</p></div></li><li><picture><source type="image/avif" srcset="img/welt/s4-480.avif 480w, img/welt/s4-960.avif 960w" sizes="(max-width:900px) 130px, 300px"><img src="img/welt/s4-480.webp" alt="" width="1100" height="900" loading="lazy" decoding="async"></picture><div><h3>Betrieb</h3><p>Auf Wunsch betreuen wir die Lösung monatlich.</p></div></li></ol>
   </div>
 </section>
 
@@ -186,11 +185,10 @@
     </div>
     <div class="faq">
       <details><summary>Wir haben noch gar keine Erfahrung mit KI. Ist das ein Problem?</summary><p>Nein. Für die KI&#8209;Potenzial&shy;analyse brauchen Sie kein Vorwissen. Sie zeigen uns, wie Sie heute arbeiten.</p></details>
-      <details><summary>Warum steht bei der Umsetzung kein Preis?</summary><p>Eine einzelne Aufgabe kostet etwas anderes als ein Ablauf über mehrere Programme. Deshalb sehen wir uns Ihr Vorhaben zuerst an und nennen Ihnen dann den Preis.</p></details>
       <details><summary>Ersetzt die KI Mitarbeitende?</summary><p>Darum geht es bei diesen Angeboten nicht. Die KI bereitet vor, Ihr Team prüft und entscheidet.</p></details>
-      <details><summary>Was kostet der laufende Betrieb?</summary><p>Sie zahlen die Gebühren der KI-Dienste, sie hängen von der Nutzung ab. Auf Wunsch kommt die KI-Betreuung zum festen Monatspreis dazu. Beides steht vorab getrennt im Angebot.</p></details>
+      <details><summary>Was kostet der laufende Betrieb?</summary><p>Für Eingangsrechnungen, Anfragen und Angebote und größere Projekte zahlen Sie die Gebühren der KI-Dienste, sie hängen von der Nutzung ab. Auf Wunsch kommt die KI-Betreuung zum festen Monatspreis dazu. Beides steht vorab getrennt im Angebot.</p></details>
       <details><summary>Was passiert, wenn die KI&#8209;Potenzial&shy;analyse ergibt, dass sich nichts lohnt?</summary><p>Dann steht das mit Begründung im Bericht. Sie zahlen die <span data-preis="ki_check">559&nbsp;€</span> für die Analyse und beginnen kein größeres Projekt, das sich nicht lohnt.</p></details>
-      <details><summary>Gibt es Referenzen?</summary><p>Noch nicht. Die ersten Projekte sind in Arbeit. Den Chat-Assistenten können Sie in der <a href="index.html#demo">Demo</a> selbst testen.</p></details>
+      <details><summary>Gibt es Referenzen?</summary><p>Noch nicht. Die ersten Projekte sind in Arbeit. Den KI-Assistenten können Sie in der <a href="index.html#demo">Demo</a> selbst testen.</p></details>
     </div>
   </div>
 </section>
@@ -223,22 +221,25 @@
             <option>Kostenloses Erstgespräch</option>
             <option>Kostenloser Website-Check</option>
           </optgroup>
-          <optgroup label="Gefunden werden">
+          <optgroup label="Website">
             <option>Neue Website</option>
             <option>Laufende Website-Betreuung</option>
             <option>Website-Betreuung Basis</option>
-            <option>Google-Profil &amp; lokale Sichtbarkeit</option>
-            <option>Werbung &amp; Social Media</option>
+            <option>Google-Profil einrichten</option>
+            <option>KI-Assistent für die Website</option>
+            <option>Anzeigen bei Google, Instagram und Facebook</option>
             <option>Fotos / Drohnenaufnahmen</option>
           </optgroup>
-          <optgroup label="Erreichbar bleiben">
-            <option>KI-Assistent für die Website</option>
-          </optgroup>
-          <optgroup label="Entlastet werden">
-            <option value="KI-Potenzialanalyse">KI-Potenzialanalyse, 559 €</option>
-            <option>KI-Umsetzung</option>
+          <optgroup label="Büroarbeit mit KI">
+            <option>E-Rechnung einrichten</option>
+            <option>Eingangsrechnungen</option>
+            <option>Anfragen und Angebote</option>
+            <option>Größeres Projekt in Stufen</option>
             <option>KI-Projekt im Mittelstand</option>
+            <option value="KI-Potenzialanalyse">KI-Potenzialanalyse, 559 €</option>
             <option>KI-Betreuung</option>
+          </optgroup>
+          <optgroup label="Schulung">
             <option>KI-Schulung fürs Team</option>
           </optgroup>
           <option>Etwas anderes</option>
@@ -269,17 +270,18 @@
     <div class="f-grid">
       <div>
         <a class="brand" href="index.html#top" aria-label="JenAiSystems, zur Startseite"><img class="brand-sign" src="favicon.svg?v=20261227l1" alt="" width="36" height="36"><span>Jen<img class="brand-ai" src="tal-ai.svg?v=20261227l1" alt="Ai">Systems</span></a>
-        <p>Websites und KI für Betriebe in Deutschland, Österreich und der Schweiz. Aus Jena.</p>
+        <p>Websites, Büroarbeit mit KI und Schulungen für Betriebe in Deutschland, Österreich und der Schweiz. Aus Jena.</p>
         <p class="f-contact"><a data-k="email" href="mailto:info@jenaisystems.com">info@jenaisystems.com</a><br><span data-k-wrap="telefon"><a data-k="telefon" href="tel:+4915734425980">+49 157 34425980</a></span></p>
       </div>
       <nav class="f-links" aria-label="Fußzeile">
-        <div><b>Website</b><a href="index.html#leistungen">Leistungen</a><a href="index.html#preise">Preise</a><a href="index.html#check">Kostenloser Website-Check</a><a href="website-handwerker-jena.html">Website für Handwerker</a><a href="website-laden-cafe-salon.html">Für Läden, Cafés und Salons</a></div>
-        <div><b>KI</b><a href="index.html#demo">KI-Assistent ausprobieren</a><a href="ki-chatbot-jena.html">Mehr zum KI-Assistenten</a><a href="ki-fuer-unternehmen.html#ki-potenzialanalyse">KI&#8209;Potenzial&shy;analyse</a><a href="ki-fuer-unternehmen.html">KI für Unternehmen</a><a href="ki-metall-fertigung.html">Für Metall und Fertigung</a><a href="ki-mittelstand.html">KI-Projekte im Mittelstand</a></div>
+        <div><b>Website</b><a href="index.html#leistungen">Leistungen</a><a href="index.html#preise">Preise</a><a href="index.html#assistent">KI-Assistent</a><a href="index.html#demo">KI-Assistent ausprobieren</a><a href="index.html#check">Kostenloser Website-Check</a><a href="website-handwerker-jena.html">Website für Handwerker</a><a href="website-laden-cafe-salon.html">Für Läden, Cafés und Salons</a></div>
+        <div><b>Büroarbeit mit KI</b><a href="ki-fuer-unternehmen.html">Angebote und Preise</a><a href="ki-fuer-unternehmen.html#e-rechnung">E-Rechnung einrichten</a><a href="ki-fuer-unternehmen.html#ki-potenzialanalyse">KI&#8209;Potenzial&shy;analyse</a><a href="ki-metall-fertigung.html">Für Metall und Fertigung</a><a href="ki-mittelstand.html">KI-Projekte im Mittelstand</a></div>
+        <div><b>Schulung</b><a href="index.html#schulung">KI-Schulung fürs Team</a></div>
         <div><b>Ausprobieren</b><a href="ausprobieren.html#berater">Angebotsberater</a><a href="ausprobieren.html#demos">Vier KI-Demos</a><a href="ausprobieren.html#rechner">Einsparungsrechner</a></div>
         <div><b>JenAiSystems</b><a href="index.html#so-arbeiten-wir">So arbeiten wir</a><a href="index.html#faq">Fragen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
       </nav>
     </div>
-    <div class="f-bottom"><span>© <span id="y">2026</span> JenAiSystems, Jena</span><span>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</span></div>
+    <div class="f-bottom"><span>© <span id="y">2027</span> JenAiSystems, Jena</span><span>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</span></div>
   </div>
 </footer>
 <div class="leiste" aria-label="Schneller Kontakt" role="group">
@@ -287,8 +289,8 @@
   <a class="l-anf" href="#kontakt">Anfragen</a>
 </div>
 <!-- /teil:fuss -->
-<script src="welt.js?v=20270102t1" defer></script>
-<script src="haeuser.js?v=20261227p3" defer></script>
+<script src="welt.js?v=20270102a5" defer></script>
+<script src="haeuser.js?v=20270102a5" defer></script>
 <script src="main.js?v=20261224d1" defer></script>
 </body>
 </html>

@@ -59,7 +59,7 @@
 
   /* ---- Häuser ---- */
   var FENSTER={web:'f_laden-web',chat:'f_buero-chat',ki:'f_betrieb-ki',start:'f_start-start',pflege:'f_pflege-pflege',wachs:'f_wachs-wachs',poten:'f_poten-poten',umset:'f_umset-umset',assi:'f_nacht-assi',betreu:'f_betreu-betreu',schul:'f_schul-schul'},
-    TUER={web:'web',start:'web',startb:'web',chat:'chat',assi:'chat',ki:'ki',pflege:'pflege',schul:'pflege',wachs:'wachs',betreu:'wachs',umset:'umset'},HS=[];
+    TUER={web:'web',start:'web',startb:'web',chat:'chat',assi:'chat',ki:'ki',pflege:'pflege',schul:'pflege',wachs:'wachs',betreu:'wachs',umset:'umset',umsetn:'umset'},HS=[];
   function Haus(e){
     var n=e.dataset.h,h={e:e,n:n,F:{},text:e.querySelector('.th-house-upper')||e.querySelector('.th-s').nextSibling,laeuft:false,offen:false,b:n==='assi'&&e.classList.contains('eng1')?8:0,u:function(){var foot=e.querySelector('.th-u'),height=foot&&getComputedStyle(foot).display!=='none'?parseFloat(getComputedStyle(foot).height)/5.373:0;return height||parseFloat(getComputedStyle(e).getPropertyValue('--u'))||40}};
     h.fenster=function(){var f=FENSTER[n];if(!f||h.laeuft||(n==='umset'&&eng.matches))return Promise.resolve();h.laeuft=true;return film(h,f).spiel().catch(function(){}).then(function(){h.laeuft=false})};

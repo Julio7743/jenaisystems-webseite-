@@ -32,7 +32,7 @@
       var b=el('a','btn btn-amber',e.angebot==='check'?'Kostenlos anfordern':e.angebot==='gespraech'?'Erstgespräch vereinbaren':'Unverbindlich anfragen');b.href='#kontakt';b.dataset.thema=k.dataset.t;
       b.addEventListener('click',function(){notiz('Empfehlung aus dem Angebotsberater: '+name.replace(/\u2011/g,'-')+'\n'+L.weg(a).map(function(q){var f=L.FRAGEN[q];return f[0]+' '+f[1].filter(function(o){return o[0]===a[q]})[0][1]}).join('\n'))});
       var link=$('a',k),bt=el('div','btns');link.className='mehr-l';bt.append(b,link);k.append(bt);box.append(k,w);
-      if(e.danach){var d=karte(e.danach),z=el('p','be-d');z.append(el('b','',e.danach==='projekt'||e.danach==='check'||e.danach==='gespraech'||e.danach==='analyse'?'Auch möglich: ':'Später möglich: '));var l=$('a',d);l.className='';l.textContent=$('h3',d).textContent;z.append(l,' (',$('.pr',d).textContent.replace(/^Kostenlos$/,'kostenlos').replace(/^Individuell/,'individuell').replace(/^Einrichtung/,'Einrichtung'),')');w.append(z)}
+      if(e.danach){var d=karte(e.danach),z=el('p','be-d');z.append(el('b','',/^(betreut|basis|assistent|schulung)$/.test(e.danach)?'Später möglich: ':'Auch möglich: '));var l=$('a',d);l.className='';l.textContent=$('h3',d).textContent;z.append(l,' (',$('.pr',d).textContent.replace(/^Kostenlos$/,'kostenlos').replace(/^Individuell/,'individuell').replace(/^Einrichtung/,'Einrichtung'),')');w.append(z)}
       if(e.angebot!=='gespraech'&&e.angebot!=='check')w.append(el('p','be-d','Wenn Sie unsicher sind, hilft das kostenlose Erstgespräch.'));
       leg(inh,box);kopf(5,'Unsere Empfehlung');$('#be-sag').textContent='Empfehlung: '+name;h.focus({preventScroll:true});auf(inh);sicht()}
     $('#be-z').addEventListener('click',function(){if(i>0){i--;frage(true)}});

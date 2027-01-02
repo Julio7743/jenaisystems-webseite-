@@ -8,13 +8,13 @@
     web:{b:'laden',n:'Website',h:'So entsteht eine Website',alt:'Laden mit Kakteen und einer großen Wandtafel. Auf der Tafel ist eine fertige Website zu sehen, davor steht die Gestalterin, daneben winkt eine Kundin.',
       s:[[.02,'Zuerst der Name','Wer Sie sind und was Sie machen, steht ganz oben.'],[.14,'Dann Fotos und Text','Am besten Bilder aus Ihrem Betrieb.'],[.46,'Ein Knopf zum Anrufen','Er ist auch auf dem Handy leicht zu treffen.'],[.72,'Jemand tippt darauf','Der Anruf kommt direkt bei Ihnen an.']],
       a:[['Website Start ansehen','#preise'],['Welches Angebot passt?','ausprobieren.html#berater']]},
-    chat:{b:'buero',n:'KI-Assistent',h:'Der Chat antwortet auch nach Feierabend',alt:'Wohnliches Büro am Abend. Auf dem Bildschirm stehen drei Fragen mit drei Antworten, im Sessel liest jemand ein Buch, auf dem Teppich liegt eine Katze.',
-      s:[[.04,'„Haben Sie Samstag offen?“','Ja, von 8 bis 12 Uhr.'],[.33,'„Kann ich mit Karte zahlen?“','Ja, ab dem ersten Cent.'],[.62,'„Machen Sie auch Hochzeitstorten?“','Ja. Am besten sprechen Sie das persönlich ab, hier ist die Nummer.']],
-      f:'Beispiel, erfunden. Der Assistent antwortet nur mit Angaben, die Sie freigegeben haben.',a:[['Selbst eine Frage stellen','#demo'],['Anfragen sortieren lassen','ausprobieren.html#demo-post']]},
-    ki:{b:'betrieb',n:'KI für Unternehmen',h:'Die KI sortiert die Eingangspost vor',alt:'Büro mit einer kleinen Sortiermaschine auf einem Förderband. Papiere liegen nach Farben geordnet im Regal, eine Person hakt auf einem Tablet ab, ein Roboter winkt.',
+    chat:{b:'buero',n:'Schulung',h:'So übt Ihr Team in der Schulung',alt:'Schulungsraum mit Tafel. Darauf stehen drei Aufgaben mit drei geprüften Antworten, im Sessel liest jemand ein Buch, auf dem Teppich liegt eine Katze.',
+      s:[[.04,'Eine Aufgabe stellen','Zum Beispiel: eine Reklamation freundlich beantworten.'],[.33,'Die Antwort prüfen','Stimmen Namen, Zahlen und Ton?'],[.62,'Wissen, was nicht hineingehört','Echte Kundendaten bleiben draußen.']],
+      a:[['Schulung ansehen','#schulung'],['Welches Angebot passt?','ausprobieren.html#berater']]},
+    ki:{b:'betrieb',n:'Büroarbeit mit KI',h:'Die KI sortiert die Eingangspost vor',alt:'Büro mit einer kleinen Sortiermaschine auf einem Förderband. Papiere liegen nach Farben geordnet im Regal, eine Person hakt auf einem Tablet ab, ein Roboter winkt.',
       s:[[.02,'Die Post kommt an','Rechnungen, Anfragen und Lieferscheine durcheinander.'],[.24,'Lesen und vorsortieren','Die KI schlägt vor, wohin etwas gehört.'],[.48,'Ein Mensch schaut darüber','Erst nach der Freigabe geht es weiter.'],[.78,'Alles liegt am richtigen Platz','Rechnungen, Anfragen und Lieferscheine sind getrennt.']],
       a:[['Rechnung auslesen lassen','ausprobieren.html#demo-rechnung'],['Ersparnis ausrechnen','ausprobieren.html#rechner']]}
-  },FOLGE=['web','chat','ki'],spule={},d,akt,her,lauf=0,uhr;
+  },FOLGE=['web','ki','chat'],spule={},d,akt,her,lauf=0,uhr;
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function pfad(r){return'img/welt/i-'+r.b+winter+'-'}
   function hole(r){var n=r.b+winter;return spule[n]||(spule[n]=fetch('img/welt/film-i-'+n+'.avif').then(function(a){if(!a.ok)throw 0;return a.blob()}).catch(function(e){delete spule[n];throw e}))}
