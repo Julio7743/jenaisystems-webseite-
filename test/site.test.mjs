@@ -109,7 +109,7 @@ test('Namen: „Check“ steht nur noch im kostenlosen Website-Check, der frühe
   for (const f of ['index.html', 'ki-fuer-unternehmen.html', 'ki-chatbot-jena.html', 'website-handwerker-jena.html', 'ki-metall-fertigung.html', 'website-laden-cafe-salon.html', 'kuppel.js']) {
     const t = read(`site/${f}`).replace(/<!--[\s\S]*?-->/g, '').replace(/<\/?b>/g, '');
     assert.doesNotMatch(t, /KI(-|&#8209;)Check/, f);
-    for (const m of t.matchAll(/.{0,16}Website-Check/g)) assert.match(m[0], /[Kk]ostenlose[rn]? Website-Check/, `${f}: ${m[0]}`);
+    for (const m of t.replace('Erstgespräch, Website-Check und Demo sind kostenlos.', '').matchAll(/.{0,16}Website-Check/g)) assert.match(m[0], /[Kk]ostenlose[rn]? Website-Check/, `${f}: ${m[0]}`);
   }
   for (const [f, id] of [['index.html', 'k-check-angebot'], ['ki-fuer-unternehmen.html', 'ki-check']]) assert.match(read(`site/${f}`), new RegExp(`id="ki-potenzialanalyse"[\\s\\S]{0,60}id="${id}"`), 'alte Sprungadresse');
   for (const k of ['Was ist der KI-Check?', 'Was kostet der KI-Check?', 'Was ist die KI-Potenzialanalyse?', 'Was kostet eine KI-Potenzialanalyse?']) assert.match(findFastAnswer(CLIENTS.jenaisystems, [{ role: 'user', content: k }])?.reply || '', /KI-Potenzialanalyse[\s\S]*559 €/, k);
@@ -162,10 +162,9 @@ test('Preise: jeder Euro-Betrag auf Seiten und im Chat-Wissen stammt aus content
   const formatiert = (n) => `${new Intl.NumberFormat('de-DE').format(n)} €`;
   for (const [a, b] of [['betreuung_basis_start', 'betreuung_basis_monat'], ['rundum_betreut_start', 'rundum_betreut'], ['sichtbar_wachsen_start', 'sichtbar_wachsen'], ['ki_website_einrichtung', 'ki_website_monat']]) erlaubt.add(formatiert(PREISE[a] + PREISE[b]));
   erlaubt.add(formatiert(PREISE.sichtbar_wachsen_start + PREISE.sichtbar_wachsen + PREISE.ki_website_einrichtung));
-  const foerderung = new Set(['15.000 €', '5.000 €']); // Digitalbonus Thüringen
   for (const f of SEITEN) {
     const text = read(`site/${f}`).replace(/<!--[\s\S]*?-->/g, '').replace(/data-vorlage="[^"]*"/g, '').replace(/&nbsp;/g, ' ');
-    for (const [b] of text.matchAll(/\d[\d.]* €/g)) assert.ok(erlaubt.has(b) || (f === 'ki-fuer-unternehmen.html' && foerderung.has(b)) || (f === 'index.html' && b === '300 €'), `${f}: ${b}`);
+    for (const [b] of text.matchAll(/\d[\d.]* €/g)) assert.ok(erlaubt.has(b) || (f === 'index.html' && b === '300 €'), `${f}: ${b}`);
   }
   const chat = CLIENTS.jenaisystems.chat.systemPrompt + CLIENTS.jenaisystems.fastAnswers.map((a) => a.answer).join(' ');
   for (const [b] of chat.matchAll(/\d[\d.]* €/g)) assert.ok(erlaubt.has(b), `Chat: ${b}`);
@@ -183,7 +182,8 @@ test('Formular-Vorauswahl: jedes data-thema gibt es als Auswahl', () => {
 
 test('KI-Seite: Quellen, keine Rechtsberatung, Förderung nur als Möglichkeit', () => {
   const p = read('site/ki-fuer-unternehmen.html');
-  for (const s of ['57 %', '85 %', 'bitkom.org', 'foerderdatenbank.de', 'Digitalbonus Thüringen infrage kommen', 'prüfen Sie bitte bei der Thüringer Aufbaubank', 'Rechtsanspruch besteht nicht', 'keine Rechtsberatung', 'nicht vorgeschrieben', 'Beispiel, erfunden']) assert.ok(p.includes(s), s);
+  for (const s of ['57 %', '85 %', 'bitkom.org', 'foerderdatenbank.de', 'Der Digitalbonus Thüringen nimmt keine Anträge mehr an', 'InnoInvest', 'https://www.aufbaubank.de/foerderprogramme/digitalbonus-thueringen', 'klären Sie bitte direkt dort, bevor Sie etwas beauftragen', 'keine Rechtsberatung', 'nicht vorgeschrieben', 'Beispiel, erfunden']) assert.ok(p.includes(s), s);
+  for (const f of SEITEN) assert.doesNotMatch(read(`site/${f}`), /Digitalbonus[^.]{0,40}infrage/, `${f}: Digitalbonus nicht mehr als Möglichkeit nennen`);
 });
 
 test('Angebote: drei Häuser mit je genau einer Hauptaktion, jedes Angebot nur einmal ausführlich', () => {
@@ -202,7 +202,9 @@ test('Preispaare: einmaliger Betrag und Monatspreis stehen immer zusammen, alte 
   for (const f of SEITEN) {
     const t = read(`site/${f}`);
     assert.doesNotMatch(t, alt, f);
-    for (const [e, m] of PAARE) for (const x of t.matchAll(new RegExp(`data-preis="${m}"`, 'g'))) assert.ok(t.slice(Math.max(0, x.index - 200), x.index).includes(`data-preis="${e}"`), `${f}: ${m} ohne ${e}`);
+    // Der Monatspreis steht zuerst, der einmalige Betrag direkt daneben. Keiner von beiden darf allein stehen.
+    // Ausnahme: In „Sichtbar wachsen“ ist der Betrieb des KI-Assistenten enthalten, dort kostet nur die Einrichtung extra.
+    for (const [e, m] of PAARE) for (const [x, y] of [[m, e], [e, m]]) for (const z of t.matchAll(new RegExp(`data-preis="${x}"`, 'g'))) assert.ok(t.slice(Math.max(0, z.index - 200), z.index + 200).includes(`data-preis="${y}"`) || (x === 'ki_website_einrichtung' && /Betrieb bereits enthalten|für den Betrieb zahlen Sie dann nichts extra/.test(t.slice(z.index, z.index + 120))), `${f}: ${x} ohne ${y}`);
     for (const l of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) (function geh(o) {
       if (!o || typeof o !== 'object') return;
       if (o['@type'] === 'Offer' && /^(Rundum betreut|Sichtbar wachsen|KI-Assistent)/.test(o.itemOffered.name)) assert.deepEqual(o.priceSpecification.map((p) => [p.minPrice, p.unitCode]), { R: [[299, undefined], [149, 'MON']], S: [[479, undefined], [499, 'MON']], K: [[1490, undefined], [149, 'MON']] }[o.itemOffered.name[0]], f);

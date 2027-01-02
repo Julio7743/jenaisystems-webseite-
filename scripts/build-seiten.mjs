@@ -26,21 +26,21 @@ function angebot(name, beschreibung, key, { ab = true, monat = false, start = nu
 }
 const K = 'ki-fuer-unternehmen.html';
 const WEB = [
-  angebot('Website Start, eine Seite', 'Eine einfache Seite, fürs Handy gemacht: Texte aus bestätigten Angaben, Bearbeitung bereitgestellter Bilder, ein Kontaktweg, grundlegende Suchmaschinenangaben und eine Korrekturrunde bis 45 Minuten. Einmalig.', 'website_start', { url: '#preise' }),
-  angebot('Website Start, bis zu drei Seiten', 'Bis zu drei einfache Seiten, zum Beispiel Start, Leistungen und Kontakt, mit demselben Umfang je Seite und einer gemeinsamen Korrekturrunde bis 45 Minuten. Einmalig.', 'website_drei', { url: '#preise' }),
-  angebot('Website-Betreuung Basis', 'Für einfache, technisch passende Bestandsseiten nach kurzer Vorprüfung, besonders standardisierte Seiten. Hosting, technische Routinepflege und eine kleine Text- oder Bildänderung pro Monat bis 10 Minuten. Keine Google-Profilpflege, Beiträge, Werbung oder Website-Erstellung; Domain separat, Extras nur mit vorheriger Zustimmung.', 'betreuung_basis_monat', { monat: true, start: 'betreuung_basis_start', url: '#preise' }),
-  angebot('Rundum betreut', 'Hosting und Updates, bis zu zwei kleine Änderungen (zusammen höchstens 20 Minuten), zwei kurze Google-Beiträge, abgestimmte Antworten auf Bewertungen und Monatsübersicht. Einmaliger Betrag zum Start und Monatspreis, monatlich kündbar.', 'rundum_betreut', { monat: true, start: 'rundum_betreut_start', url: '#preise' }),
-  angebot('Sichtbar wachsen', 'Alles aus „Rundum betreut“, dazu Werbung auf einer Plattform (Google oder Instagram/Facebook), vier kurze Social-Media-Beiträge und der Betrieb des KI-Assistenten. Einrichtung des Assistenten, Werbebudget und Nutzungskosten für KI-Dienste kommen hinzu. Einmaliger Betrag zum Start und Monatspreis, monatlich kündbar.', 'sichtbar_wachsen', { monat: true, start: 'sichtbar_wachsen_start', url: '#preise' }),
+  angebot('Website Start, eine Seite', 'Eine einfache Seite, auf Handy und Rechner gut lesbar. Enthalten sind Texte nach Ihren Angaben, Bearbeitung Ihrer Fotos, Telefonnummer zum Antippen oder Kontaktformular, grundlegende Angaben für die Google-Suche und eine Korrekturrunde bis 45 Minuten. Einmaliger Preis.', 'website_start', { url: '#preise' }),
+  angebot('Website Start, bis zu drei Seiten', 'Bis zu drei einfache Seiten, zum Beispiel Start, Leistungen und Kontakt, mit demselben Umfang je Seite und einer gemeinsamen Korrekturrunde bis 45 Minuten. Einmaliger Preis.', 'website_drei', { url: '#preise' }),
+  angebot('Website-Betreuung Basis', 'Hosting und technische Pflege einer vorhandenen, einfachen Website, vor allem bei standardisierten Seiten und nach kurzer Prüfung. Dazu eine kleine Text- oder Bildänderung im Monat bis 10 Minuten. Nicht dabei sind neue Website, Google-Profil, Beiträge und Werbung. Die Domain kostet extra, weitere Arbeiten nur nach Ihrer Zustimmung.', 'betreuung_basis_monat', { monat: true, start: 'betreuung_basis_start', url: '#preise' }),
+  angebot('Rundum betreut', 'Wir halten Ihre Website und Ihr Google-Profil aktuell. Hosting und Updates, bis zu zwei kleine Änderungen im Monat (zusammen höchstens 20 Minuten), zwei kurze Beiträge im Google-Profil, abgestimmte Antworten auf Bewertungen und Übersicht am Monatsende. Monatspreis und einmaliger Betrag zum Start, monatlich kündbar.', 'rundum_betreut', { monat: true, start: 'rundum_betreut_start', url: '#preise' }),
+  angebot('Sichtbar wachsen', 'Alles aus „Rundum betreut“, dazu betreute Anzeigen auf einer Plattform (Google oder Instagram/Facebook), vier kurze Social-Media-Beiträge im Monat und der Betrieb des KI-Assistenten. Einrichtung des Assistenten, Werbebudget und Nutzungskosten für KI-Dienste kommen hinzu. Monatspreis und einmaliger Betrag zum Start, monatlich kündbar.', 'sichtbar_wachsen', { monat: true, start: 'sichtbar_wachsen_start', url: '#preise' }),
 ];
 const CHAT = [
-  angebot('KI-Assistent für die bestehende Website', 'Chat-Assistent für die vorhandene Website, antwortet nur mit freigegebenen Angaben. Einmalige Einrichtung mit bis zu zehn Testfragen und einer Korrekturrunde bis 45 Minuten. Betrieb pro Monat mit einem Check und einer kleinen Aktualisierung bis 30 Minuten. Nutzungskosten des KI-Dienstes werden getrennt ausgewiesen.', 'ki_website_monat', { monat: true, start: 'ki_website_einrichtung', url: `${K}#website-assistent` }),
+  angebot('KI-Assistent für die bestehende Website', 'Der Chat beantwortet auf Ihrer Website häufige Fragen und nutzt nur Angaben, die Sie freigeben. Einmalige Einrichtung mit bis zu zehn Testfragen und einer Korrekturrunde bis 45 Minuten. Betrieb mit einer Prüfung und einer kleinen Aktualisierung bis 30 Minuten im Monat. Die Nutzungskosten des KI-Dienstes kommen hinzu und werden getrennt ausgewiesen.', 'ki_website_monat', { monat: true, start: 'ki_website_einrichtung', url: `${K}#website-assistent` }),
 ];
 const KI = [
-  angebot('KI-Potenzialanalyse', 'Wir finden heraus, wo KI Arbeit abnimmt und wo nicht: Gespräch bis 60 Minuten zu höchstens drei Abläufen, schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Wird 6 Monate lang auf eine anschließende Umsetzung angerechnet, nicht auf Website-Assistent und laufende Betreuung. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.', 'ki_check', { ab: false, url: `${K}#ki-potenzialanalyse` }),
-  angebot('KI-Schulung fürs Team', `Halber Tag, online oder vor Ort. ${preisText('ki_schulung')} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.`, 'ki_schulung', { url: `${K}#schulung` }),
+  angebot('KI-Potenzialanalyse', 'Gespräch bis 60 Minuten zu höchstens drei Arbeitsabläufen, danach ein schriftlicher Bericht mit Aufwand, Nutzen und offenen Punkten zum Datenschutz. Der Betrag wird 6 Monate lang auf eine anschließende Umsetzung angerechnet, nicht auf Website-Assistent und laufende Betreuung. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.', 'ki_check', { ab: false, url: `${K}#ki-potenzialanalyse` }),
+  angebot('KI-Schulung fürs Team', `Vier Stunden, online oder vor Ort, mit Aufgaben aus dem eigenen Alltag. ${preisText('ki_schulung')} für eine Gruppe bis 10 Personen, mehr nur bei vorher vereinbarten Zusatzwünschen. Anfahrt bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt.`, 'ki_schulung', { url: `${K}#schulung` }),
   ...CHAT,
-  angebot('KI-Umsetzung', 'Automatisierung eines wiederkehrenden Ablaufs, interner Wissensassistent mit Quellenangabe oder individuelles Projekt über mehrere Programme. Ein Mensch prüft und gibt frei. Individuell angeboten, mit schriftlichem Festpreis vor dem Start.', null, { url: `${K}#umsetzung` }),
-  angebot('KI-Betreuung', 'Monatlicher Check, kleine Anpassungen nach Absprache und fester Ansprechpartner für eingerichtete KI-Lösungen. Keine Bereitschaft rund um die Uhr. Monatspreis vorab schriftlich im Angebot.', null, { url: `${K}#betreuung` }),
+  angebot('KI-Umsetzung', 'Rechnungen und E-Mails vorbereiten, in eigenen Unterlagen suchen oder mehrere Programme verbinden. Ein Mensch prüft und gibt frei. Den Preis nennen wir im Angebot.', null, { url: `${K}#umsetzung` }),
+  angebot('KI-Betreuung', 'Wir prüfen einmal im Monat, ob alles läuft, passen nach Absprache Kleinigkeiten an und beantworten Fragen aus Ihrem Team. Keine Bereitschaft rund um die Uhr. Der Monatspreis steht im Angebot.', null, { url: `${K}#betreuung` }),
 ];
 const katalog = (name, offers) => ({ '@type': 'OfferCatalog', name, itemListElement: offers });
 const krumen = (name, datei) => ({ '@type': 'BreadcrumbList', itemListElement: [
@@ -51,12 +51,12 @@ const leistung = (name, datei, offers) => ({ '@context': 'https://schema.org', '
 const LD = {
   'index.html': {
     '@context': 'https://schema.org', ...anbieter,
-    description: 'Websites und Google-Profil für kleine Betriebe, KI-Einführung für Unternehmen. Aus Jena, online in Deutschland, Österreich und der Schweiz.',
+    description: 'Wir bauen Websites und automatisieren Büroarbeit für Handwerk, Läden und Mittelstand. Aus Jena, online in Deutschland, Österreich und der Schweiz.',
     email: 'info@jenaisystems.com', telephone: '+49 157 34425980', image: `${BASIS}og.png`,
     address: { '@type': 'PostalAddress', addressLocality: 'Jena', addressRegion: 'Thüringen', addressCountry: 'DE' },
     areaServed: [{ '@type': 'City', name: 'Jena' }, { '@type': 'Country', name: 'Deutschland', identifier: 'DE' }, { '@type': 'Country', name: 'Österreich', identifier: 'AT' }, { '@type': 'Country', name: 'Schweiz', identifier: 'CH' }],
     knowsLanguage: 'de',
-    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Angebote', itemListElement: [katalog('Gefunden werden', WEB), katalog('Erreichbar bleiben', CHAT), katalog('Entlastet werden', KI.filter((o) => !CHAT.includes(o)))] },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Angebote', itemListElement: [katalog('Website', WEB), katalog('KI-Assistent', CHAT), katalog('KI für Unternehmen', KI.filter((o) => !CHAT.includes(o)))] },
   },
   'ki-fuer-unternehmen.html': leistung('KI für Unternehmen', K, KI),
   'ki-chatbot-jena.html': leistung('KI-Chatbot für die Website', 'ki-chatbot-jena.html', CHAT),

@@ -27,7 +27,7 @@
   /* ---- 2a. Rechnungen auslesen ---- */
   var RECHNUNGEN=[
     {id:'klar',titel:'Rechnung vom Großhandel',von:'Holzhandel Beispiel GmbH',ort:'Musterweg 4, 00000 Beispielstadt',an:'Tischlerei Muster',nr:'RE-20417',datum:'12.01.2027',ziel:'26.01.2027',pos:[['Eichenplatte, 27 mm',6,84.5],['Leim, 5 kg',2,31.9],['Lieferung',1,45]],satz:19,summe:null},
-    {id:'schief',titel:'Rechnung mit Haken',von:'Werkzeug Erfunden KG',ort:'Beispielallee 9, 00000 Musterort',an:'Tischlerei Muster',nr:'4471/B',datum:'08.01.2027',ziel:'',pos:[['Schleifscheiben, 50 Stück',3,24.9],['Sägeblatt 250 mm',2,68]],satz:19,summe:260.89}
+    {id:'schief',titel:'Rechnung mit Fehlern',von:'Werkzeug Erfunden KG',ort:'Beispielallee 9, 00000 Musterort',an:'Tischlerei Muster',nr:'4471/B',datum:'08.01.2027',ziel:'',pos:[['Schleifscheiben, 50 Stück',3,24.9],['Sägeblatt 250 mm',2,68]],satz:19,summe:260.89}
   ];
   function rechnung(r){ // rechnet nach und meldet, was ein Mensch ansehen muss
     var netto=cent(r.pos.reduce(function(s,p){return s+p[1]*p[2]},0)),steuer=cent(netto*r.satz/100),brutto=cent(netto+steuer),steht=r.summe==null?brutto:r.summe,h=[];
@@ -98,11 +98,11 @@
   /* ---- 3. Angebotsberater: immer genau fünf Fragen ---- */
   var FRAGEN={
     ziel:['Wobei brauchen Sie am ehesten Hilfe?',[['web','Online gefunden werden'],['chat','Fragen von Kundschaft beantworten'],['buero','Weniger Routine im Büro'],['team','Das Team soll KI sicher nutzen'],['offen','Das weiß ich noch nicht']]],
-    website:['Wie steht es um Ihre Website?',[['gut','Die passt, wie sie ist'],['alt','Sie ist in die Jahre gekommen'],['keine','Es gibt noch keine']]],
+    website:['Wie steht es um Ihre Website?',[['gut','Die passt, wie sie ist'],['alt','Sie ist veraltet'],['keine','Es gibt noch keine']]],
     umfang:['Wie viel soll auf die Website?',[['eins','Das Wichtigste auf einer Seite'],['drei','Zwei oder drei einfache Seiten'],['mehr','Mehr Seiten, Shop oder Buchung']]],
     danach:['Was soll nach dem Start passieren?',[['nichts','Nichts, wir kümmern uns selbst'],['basis','Nur Technik und eine kleine Änderung im Monat'],['aktuell','Auch Google-Profil, Beiträge und Bewertungen'],['wachsen','Werbung für neue Kundschaft']]],
     oft:['Wie oft kommt das vor?',[['tag','Jeden Tag'],['woche','Ein paar Mal pro Woche'],['selten','Eher selten']]],
-    infos:['Stehen die Antworten schon irgendwo?',[['ja','Ja, auf der Website oder in Unterlagen'],['kopf','Nein, die haben wir im Kopf']]],
+    infos:['Stehen die Antworten schon irgendwo?',[['ja','Ja, auf der Website oder in Unterlagen'],['kopf','Nein, die Antworten geben wir mündlich']]],
     systeme:['Wie viele Programme sind beteiligt?',[['eins','Eines, zum Beispiel das Postfach'],['paar','Zwei oder drei'],['viele','Mehrere, auch über Abteilungen hinweg']]],
     klar:['Wissen Sie schon, welche Aufgabe die KI übernehmen soll?',[['ja','Ja, das können wir genau beschreiben'],['etwa','Ungefähr'],['nein','Nein, das ist noch offen']]],
     stand:['Arbeitet Ihr Team schon mit KI?',[['nein','Noch gar nicht'],['einzeln','Einzelne probieren es aus'],['ja','Ja, regelmäßig']]],
@@ -118,34 +118,34 @@
     function s(x){g.push(x)}
     if(a.ziel==='web'){
       if(a.website==='gut'){
-        if(a.danach==='wachsen'){r='wachsen';s('Ihre Website steht schon. Wir vereinbaren ein Anzeigenziel und machen die Reaktionen auf Werbung und Beiträge nachvollziehbar.');s('Budget und Inhalte stimmen Sie vorab frei. Aufträge sind nicht garantiert.');d='check'}
-        else if(a.danach==='basis'){r='basis';s('Ihre bestehende Seite braucht vor allem Hosting, Updates und eine kleine Änderung im Monat.');s('Basis passt nur nach kurzer Prüfung einfacher, technisch geeigneter Seiten. Google-Pflege ist nicht enthalten; Domain separat, Extras nur nach vorherigem Okay.');d='betreut'}
-        else if(a.danach==='aktuell'){r='betreut';s('Ihre Website passt, es fehlt jemand für Profil und Inhalte.');s('Das Café kann neue Öffnungszeiten melden; dazu kommen Beiträge, abgestimmte Bewertungsantworten und Monatsübersicht.');d='check'}
-        else{r='check';s('Ihre Website passt für Sie. Ob andere sie gut finden, zeigt ein kurzer Blick von außen.');s('Sie möchten sich selbst kümmern. Dann reichen oft ein paar gezielte Hinweise.')}
+        if(a.danach==='wachsen'){r='wachsen';s('Ihre Website steht schon. Darauf können Anzeigen und Beiträge verweisen.');s('Budget, Anzeigen und Beiträge geben Sie vorher frei. Wie viele Aufträge daraus werden, können wir nicht zusagen.');d='check'}
+        else if(a.danach==='basis'){r='basis';s('Sie brauchen nur Hosting, Technik und eine kleine Änderung im Monat.');s('Basis geht bei einfachen Seiten, deren Technik passt. Das prüfen wir vorher kurz. Das Google-Profil ist nicht dabei.');d='betreut'}
+        else if(a.danach==='aktuell'){r='betreut';s('Ihre Website passt. Sie suchen jemanden, der sie und Ihr Google-Profil aktuell hält.');s('Sie schicken uns zum Beispiel neue Öffnungszeiten, wir tragen sie ein.');d='check'}
+        else{r='check';s('Ihre Website passt für Sie, und Sie möchten sich selbst darum kümmern.');s('Dafür reichen oft fünf konkrete Hinweise von uns.')}
       }else{
         n=a.umfang;r=n==='mehr'?'webplan':n==='drei'?'start3':'start';
-        s(a.website==='alt'?'Ihre Seite ist in die Jahre gekommen. Ein klarer Neuanfang ist oft einfacher als viele kleine Reparaturen.':'Sie haben noch keine Website. Damit fangen Sie an der richtigen Stelle an.');
-        s(n==='mehr'?'Für mehr Seiten, Shop oder Buchung klären wir zuerst den Umfang. Dafür gibt es einen eigenen Festpreis.':n==='drei'?'Bis zu drei einfache Seiten geben Ihren Leistungen etwas mehr Platz.':'Eine Seite reicht, wenn klar wird, was Sie machen, wo Sie sind und wie man Sie erreicht.');
-        if(a.danach==='wachsen'){s('Werbung lohnt sich erst, wenn die Seite steht. „Sichtbar wachsen“ kann danach kommen.');d='wachsen'}else if(a.danach==='aktuell'){s('Rundum betreut kann nach dem Start dazukommen.');d='betreut'}else if(a.danach==='basis'){s('Basis setzt eine bestehende, technisch passende Seite voraus. Das prüfen wir nach dem Start.');d='basis'}else if(a.website==='alt')d='check'}
+        s(a.website==='alt'?'Ihre Seite ist veraltet. Eine neue ist oft einfacher als viele kleine Reparaturen.':'Sie haben noch keine Website.');
+        s(n==='mehr'?'Für mehr Seiten, Shop oder Buchung klären wir zuerst den Umfang. Dann nennen wir Ihnen einen Festpreis.':n==='drei'?'Auf bis zu drei einfachen Seiten ist Platz für Leistungen, Kontakt und Angaben zu Ihrem Betrieb.':'Eine Seite reicht, um zu zeigen, was Sie machen, wo Sie arbeiten und wie man Sie erreicht.');
+        if(a.danach==='wachsen'){s('Werbung lohnt sich erst, wenn die Seite fertig ist. „Sichtbar wachsen“ können Sie danach dazunehmen.');d='wachsen'}else if(a.danach==='aktuell'){s('„Rundum betreut“ können Sie nach dem Start dazunehmen.');d='betreut'}else if(a.danach==='basis'){s('„Basis“ können Sie nach dem Start dazunehmen, wenn die Technik der Seite passt.');d='basis'}else if(a.website==='alt')d='check'}
     }else if(a.ziel==='chat'){
-      if(a.website==='keine'){r='start';s('Ein KI-Assistent braucht eine Website, auf der er antworten kann.');s('Mit einer einfachen Seite sind viele Fragen schon beantwortet, zum Beispiel zu Zeiten und Anfahrt.');d='assistent'}
+      if(a.website==='keine'){r='start';s('Ein KI-Assistent braucht eine Website, auf der er antworten kann.');s('Viele Fragen beantwortet schon eine einfache Seite, zum Beispiel zu Öffnungszeiten und Anfahrt.');d='assistent'}
       else if(a.oft==='selten'){r='check';s('Die Fragen kommen eher selten. Ein KI-Assistent wäre dafür zu viel.');s('Oft genügt es, die Antworten auf der Website gut sichtbar zu machen.')}
-      else{r='assistent';s(a.oft==='tag'?'Dieselben Fragen kommen jeden Tag. Da lohnt es sich, dass jemand sofort antwortet.':'Die Fragen kommen regelmäßig, auch dann, wenn gerade niemand Zeit hat.');s(a.infos==='ja'?'Die Antworten stehen schon bereit. Das macht die Einrichtung einfacher.':'Die Antworten haben Sie im Kopf. Wir stimmen sie mit Ihnen ab, bevor der Assistent startet.');if(a.website==='alt'){s('Ihre Seite ist schon etwas älter. Wir prüfen vorab, ob der Assistent dort hineinpasst.');d='check'}}
+      else{r='assistent';s(a.oft==='tag'?'Dieselben Fragen kommen jeden Tag. Einen Teil davon kann der Chat beantworten.':'Die Fragen kommen regelmäßig. Einen Teil davon kann der Chat beantworten.');s(a.infos==='ja'?'Die Antworten stehen schon bereit. Das macht die Einrichtung einfacher.':'Die Antworten sind noch nicht aufgeschrieben. Wir stimmen sie mit Ihnen ab, bevor der Assistent startet.');if(a.website==='alt'){s('Ihre Seite ist schon etwas älter. Wir prüfen vorab, ob der Assistent dort hineinpasst.');d='check'}}
     }else if(a.ziel==='buero'){
-      if(a.oft==='selten'){r='gespraech';s('Was selten vorkommt, braucht meistens keine eigene Lösung.');s('Eine gute Vorlage bringt oft mehr. Das klären wir in einem kurzen Gespräch.')}
-      else if(a.systeme==='viele'){r='projekt';s('Mehrere Programme und Abteilungen sind beteiligt. Das gehen wir in Stufen an, jede mit eigener Abnahme.');s(a.klar==='nein'?'Welche Aufgabe zuerst drankommt, zeigt die KI-Potenzialanalyse.':'Umfang und Festpreis der ersten Stufe stehen schriftlich fest, bevor etwas beginnt.');if(a.klar!=='ja')d='analyse'}
-      else if(a.klar==='ja'){r='umsetzung';s('Sie wissen schon, welche Aufgabe Ihnen Arbeit macht. Dann braucht es keine Analyse vorweg.');s(a.oft==='tag'?'Die Aufgabe kommt jeden Tag vor. Da ist der Nutzen am ehesten spürbar.':'Die Aufgabe kommt regelmäßig vor. Im Rechner sehen Sie grob, ob sich das lohnt.')}
-      else{r='analyse';s('Welche Aufgabe sich am besten eignet, ist noch offen. Genau das klärt die Analyse.');s('Sie bekommen schriftlich, was zuerst kommt, was warten kann und was Sie besser lassen.');d='umsetzung'}
+      if(a.oft==='selten'){r='gespraech';s('Die Aufgabe kommt selten vor. Dafür lohnt sich eine eigene KI-Lösung meistens nicht.');s('Oft reicht eine gute Vorlage. Das klären wir im Gespräch.')}
+      else if(a.systeme==='viele'){r='projekt';s('Mehrere Programme und Abteilungen sind beteiligt. Das gehen wir in Stufen an, jede mit eigener Abnahme.');s(a.klar==='nein'?'Welche Aufgabe zuerst drankommt, zeigt die KI-Potenzialanalyse.':'Für jede Stufe bekommen Sie vorher einen Festpreis.');if(a.klar!=='ja')d='analyse'}
+      else if(a.klar==='ja'){r='umsetzung';s('Sie wissen schon, welche Aufgabe die KI übernehmen soll. Eine Analyse vorher ist dann nicht nötig.');s(a.oft==='tag'?'Die Aufgabe kommt jeden Tag vor. Dann lohnt sich der Aufwand am ehesten.':'Die Aufgabe kommt regelmäßig vor. Im Rechner sehen Sie grob, ob sich das lohnt.')}
+      else{r='analyse';s('Es ist noch offen, welche Aufgabe sich am besten eignet.');s('Danach wissen Sie schriftlich, womit Sie anfangen sollten, was warten kann und wovon wir abraten.');d='umsetzung'}
     }else if(a.ziel==='team'){
-      if(a.fokus==='aufgabe'){r='analyse';s('Sie haben eine bestimmte Aufgabe im Blick. Dann lohnt sich zuerst ein genauer Blick auf den Ablauf.');s('Ob dafür eine Schulung reicht oder eine Lösung sinnvoll ist, steht danach fest.');d='schulung'}
-      else if(a.runde==='gross'){r='schulungplan';s('Für mehr als 10 Personen teilen wir auf. Umfang und Preis stimmen wir vorher ab.');s(a.stand==='nein'?'Ihr Team fängt neu an. Kleine Gruppen lassen Zeit zum Üben.':'Einige haben schon Erfahrung. Danach stellen wir die Gruppen zusammen.')}
-      else{r='schulung';s(a.stand==='nein'?'Ihr Team hat noch nicht mit KI gearbeitet. An einem halben Tag probieren alle es selbst aus.':a.stand==='ja'?'Ihr Team nutzt KI schon. Dann geht es vor allem um Grenzen, Datenschutz und das Prüfen der Ergebnisse.':'Einige probieren KI schon aus. Eine gemeinsame Schulung bringt alle auf denselben Stand.');s('Geübt wird an Aufgaben aus Ihrem Alltag, ohne echte Kundendaten.')}
+      if(a.fokus==='aufgabe'){r='analyse';s('Es geht um eine bestimmte Aufgabe. Deshalb sehen wir uns zuerst den Ablauf an.');s('Danach wissen Sie, ob eine Schulung reicht oder ob sich eine eigene Lösung lohnt.');d='schulung'}
+      else if(a.runde==='gross'){r='schulungplan';s('Mehr als 10 Personen teilen wir in Gruppen auf. Umfang und Preis stimmen wir vorher ab.');s(a.stand==='nein'?'Ihr Team hat noch nicht mit KI gearbeitet. In kleinen Gruppen können alle selbst üben.':'Einige haben schon Erfahrung. Das berücksichtigen wir bei den Gruppen.')}
+      else{r='schulung';s(a.stand==='nein'?'Ihr Team hat noch nicht mit KI gearbeitet. In vier Stunden probieren alle es selbst aus.':a.stand==='ja'?'Ihr Team nutzt KI schon. Dann geht es vor allem um Datenschutz und das Prüfen der Ergebnisse.':'Einige probieren KI schon aus. In der Schulung lernen alle dieselben Grundlagen.');s('Geübt wird an Aufgaben aus Ihrem Alltag, ohne echte Kundendaten.')}
     }else{
-      if(a.groesse!=='solo'&&a.oft==='tag'&&a.klar!=='ja'){r='analyse';s('Jeden Tag wiederholt sich etwas, aber der beste Ansatz ist noch offen.');s('Die Analyse sieht sich höchstens drei Abläufe an und sagt auch, was sich nicht lohnt.');d='gespraech'}
-      else if(a.website==='keine'){r='gespraech';s('Eine Website fehlt noch. Vielleicht ist das der erste Schritt, vielleicht drückt es woanders mehr.');s('Im Gespräch finden wir heraus, was Ihnen am schnellsten hilft.');d='start'}
-      else{r='gespraech';s('Noch ist vieles offen. Dann ist ein Gespräch besser als jedes Paket.');s('Rund 30 Minuten reichen, um zu klären, ob wir helfen können.');d=a.website==='alt'?'check':null}}
+      if(a.groesse!=='solo'&&a.oft==='tag'&&a.klar!=='ja'){r='analyse';s('Bei Ihnen wiederholt sich täglich Arbeit. Welche davon KI vorbereiten kann, ist noch offen.');s('Wir gehen höchstens drei Abläufe mit Ihnen durch und sagen auch, was sich nicht lohnt.');d='gespraech'}
+      else if(a.website==='keine'){r='gespraech';s('Sie haben noch keine Website. Vielleicht ist das der erste Schritt, vielleicht ist etwas anderes wichtiger.');s('Das klären wir im Gespräch.');d='start'}
+      else{r='gespraech';s('Es ist noch vieles offen. Deshalb empfehlen wir zuerst ein Gespräch.');s('Rund 30 Minuten reichen, um zu klären, ob wir helfen können.');d=a.website==='alt'?'check':null}}
     // Große Betriebe mit einem Vorhaben im Büro sehen auch den Weg in Stufen
-    if(a.groesse==='gross'&&(r==='umsetzung'||r==='analyse')){s('Bei Ihrer Größe planen wir gleich mit, wie die Lösung später weitere Bereiche erreichen kann.');d='projekt'}
+    if(a.groesse==='gross'&&(r==='umsetzung'||r==='analyse')){s('Bei mehr als 100 Beschäftigten kommen oft weitere Bereiche dazu. Das planen wir von Anfang an mit.');d='projekt'}
     return{angebot:r,gruende:g,danach:d}}
 
   w.JenaiLogik={WOCHEN:WOCHEN,GRENZEN:GRENZEN,zahl:zahl,pruefe:pruefe,rechne:rechne,RECHNUNGEN:RECHNUNGEN,rechnung:rechnung,FAECHER:FAECHER,POST:POST,ANTWORT:ANTWORT,sortiere:sortiere,UNTERLAGEN:UNTERLAGEN,suche:suche,LISTE:LISTE,angebot:angebot,FRAGEN:FRAGEN,WEGE:WEGE,weg:weg,empfehle:empfehle};

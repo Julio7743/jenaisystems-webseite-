@@ -10,16 +10,16 @@
     var house=$('article.t-pflege');if(!house)return;
     var titles={basis:'Basis-Betreuung',rundum:'Rundum betreut'};
     var copy={
-      basis:{summary:'Website-Betreuung Basis für einfache, technisch passende Bestandsseiten nach kurzer Vorprüfung, besonders standardisierte Seiten.',items:['Hosting und technische Routinepflege','Eine Text- oder Bildänderung pro Monat bis 10 Min.','Kein Neubau, keine aufwendige Übernahme'],once:'betreuung_basis_start',month:'betreuung_basis_monat',topic:'Website-Betreuung Basis',hint:'Keine Google-Pflege, Beiträge oder Werbung. Domain separat; Extras nur nach vorheriger Zustimmung.'},
-      rundum:{summary:'Ein Café meldet neue Öffnungszeiten. Wir halten Website und Google-Profil aktuell und zeigen im Monatsbericht, was erledigt ist.',items:['Hosting und Updates, passend zu Ihrem System','Bis zu 2 kleine Änderungen pro Monat','2 kurze Beiträge pro Monat im Google-Profil','Abgestimmte Bewertungsantworten und Monatsübersicht'],once:'rundum_betreut_start',month:'rundum_betreut',topic:'Laufende Website-Betreuung',hint:''}
+      basis:{summary:'Wir kümmern uns um Hosting und Technik Ihrer vorhandenen Website. Das geht bei einfachen, vor allem bei standardisierten Seiten. Ob Ihre passt, prüfen wir vorher kurz.',items:['Hosting und technische Pflege','1 kleine Text- oder Bildänderung im Monat, bis 10 Minuten'],once:'betreuung_basis_start',month:'betreuung_basis_monat',topic:'Website-Betreuung Basis',hint:'Nicht dabei: neue Website, aufwendige Übernahme, Google-Profil, Beiträge und Werbung. Die Domain kostet extra, weitere Arbeiten nur nach Ihrer Zustimmung.'},
+      rundum:{summary:'Wir halten Ihre Website und Ihr Google-Profil aktuell. Sie schicken uns zum Beispiel neue Öffnungszeiten, wir tragen sie ein.',items:['Hosting und Updates','Bis zu 2 kleine Änderungen im Monat','2 kurze Beiträge im Google-Profil','Antworten auf Bewertungen, mit Ihnen abgestimmt','Übersicht am Monatsende'],once:'rundum_betreut_start',month:'rundum_betreut',topic:'Laufende Website-Betreuung',hint:''}
     };
     function choose(k){var d=copy[k];if(!d)return;
       $('#betreuung-titel').textContent=titles[k];$('#betreuung-kurz').textContent=d.summary;
       $('#betreuung-leistungen').replaceChildren.apply($('#betreuung-leistungen'),d.items.map(function(t){var li=document.createElement('li'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),use=document.createElementNS('http://www.w3.org/2000/svg','use'),span=document.createElement('span');svg.setAttribute('aria-hidden','true');use.setAttribute('href','#ok');svg.append(use);span.textContent=t;li.append(svg,span);return li}));
       var a=price(d.once),m=price(d.month),first=a+m;
       var once=$('#betreuung-start'),monthly=$('#betreuung-monat');once.dataset.preis=d.once;once.textContent=eur(a);monthly.dataset.preis=d.month;monthly.textContent=eur(m);
-      $('#betreuung-preistext').textContent='Erster Monat ab '+eur(first)+' ('+eur(a)+' einmalig + '+eur(m)+' im Monat). Danach ab '+eur(m)+'/Monat.'+(k==='basis'?'':' Zusatzkosten nur nach Ihrem Okay.');
-      $('#betreuung-bedingung').innerHTML='<b>Monatlich kündbar.</b> Kein Jahresvertrag.';
+      $('#betreuung-preistext').textContent='Erster Monat ab '+eur(first)+' ('+eur(a)+' + '+eur(m)+').';
+      $('#betreuung-bedingung').textContent='Monatlich kündbar.';
       $('#betreuung-hinweis').textContent=d.hint;$('#betreuung-hinweis').hidden=!d.hint;
       $('#betreuung-anfrage').dataset.thema=d.topic;$('#betreuung-anfrage').textContent=k==='basis'?'Basis anfragen':'Betreuung anfragen';
       $$('[data-betreuung]',house).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.betreuung===k))});
@@ -51,7 +51,7 @@
       set('#ar-erster-kosten','Ab '+eur(first)+' einschließlich Start und Monat 1.');set('#ar-erster-auftraege',orderText(count(first,c),' im ersten Monat.'));
       set('#ar-weitere-kosten','Ab '+eur(repeat)+' je weiterem Monat.');set('#ar-weitere-auftraege',orderText(count(repeat,c),' je weiterem Monat.'));
       set('#ar-gesamt-kosten','Ab '+eur(all)+' über '+n+' '+(n===1?'Monat':'Monate')+'.');set('#ar-gesamt-auftraege',orderText(count(all,c),' insgesamt.'));
-      error.textContent=isGrowth&&assistant.checked?'Die Assistenteneinrichtung wird einmalig addiert; sein Betrieb ist bereits in Sichtbar wachsen enthalten. Es kommt keine zweite Monatsgebühr dazu.':'';
+      error.textContent=isGrowth&&assistant.checked?'Die Einrichtung des KI-Assistenten ist einmalig eingerechnet. Sein Betrieb ist in „Sichtbar wachsen“ enthalten und kostet nichts extra.':'';
     }
     plan.value='rundum';
     [plan,contrib,ads,extraOnce,extraMonth,months,assistant].forEach(function(e){e.addEventListener('input',update);e.addEventListener('change',update)});
