@@ -198,7 +198,7 @@ html:not(.abend) .b-aus{opacity:0}
 .abend:not(.faengt-an) .weg:is(*,#x)::before,.abend:not(.faengt-an) .weg::after{opacity:0}
 .abend.faengt-an .weg :is(h2){animation:schild .55s var(--an) both ease-out}
 .abend.faengt-an .weg::before,.abend.faengt-an .weg::after{animation:schein .6s var(--an) both ease-out}
-.w-web{--an:1.4s}.w-chat{--an:1.62s}.w-ki{--an:1.84s}
+.w-web{--an:1.4s}.w-ki{--an:1.62s}.w-chat{--an:1.84s}
 @keyframes schild{from{color:var(--hell);text-shadow:none}45%{color:#fff0cf;text-shadow:0 0 22px rgba(255,206,122,.85)}}
 @keyframes schein{from{opacity:0}45%{opacity:1.0}70%{opacity:.8}}
 .weg:active{transform:scale(.98)}
@@ -977,8 +977,8 @@ footer a:hover{color:var(--hell);text-decoration:underline}
   .f-bottom{padding-right:0;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));margin-top:20px}
   .f-grid{grid-template-columns:1fr;gap:20px}
   .f-grid>div:first-child p:not(:last-child){display:none}
-  .f-links{grid-template-columns:1fr 1fr;gap:10px 24px}.f-links a{padding:9px 0}.f-links>div:not(:last-child){display:none}
-  .f-links>div:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.f-links>div:last-child b{grid-column:1/-1}
+  .f-links{grid-template-columns:1fr 1fr;gap:10px 24px}.f-links a{padding:9px 0}.f-links>div:not(:first-child):not(:last-child){display:none}
+  .f-links>div:is(:first-child,:last-child){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.f-links>div:is(:first-child,:last-child) b{grid-column:1/-1}
   .contact{padding-top:40px;padding-bottom:0;background:linear-gradient(var(--papier),#dbe3e1 9%,#b9d0dc 18%,#e6e3d6 40%,#eee3cd)}
   .k-bild{position:absolute;top:var(--kb,290px);bottom:auto;width:100%;-webkit-mask:linear-gradient(transparent,#000 30% 74%,transparent);mask:linear-gradient(transparent,#000 30% 74%,transparent)}
   .contact-grid{gap:0}

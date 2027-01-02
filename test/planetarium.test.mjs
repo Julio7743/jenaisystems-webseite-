@@ -13,7 +13,7 @@ const { FORM, platz, richtung } = new Function(
 )();
 
 test('Genau ein Sternbild je Leistung und gültige Linienzüge, auch ab Punkt zehn', () => {
-  assert.equal(listen.length, 12);
+  assert.equal(listen.length, 13);
   assert.deepEqual(Object.keys(FORM).sort(), listen.slice().sort());
   for (const [motiv, punkte, zuege] of Object.values(FORM)) {
     assert(punkte.some(p => p[2] === 1) && punkte.some(p => p[2] === -1), motiv);

@@ -14,12 +14,6 @@
       "satz": "„Rundum betreut“ hat immer zwei Preisteile: ab {{preis:rundum_betreut_start}} einmalig und ab {{preis:rundum_betreut}} pro Monat."
     },
     {
-      "name": "Sichtbar wachsen",
-      "einmalig": "{{preis:sichtbar_wachsen_start}}",
-      "monat": "{{preis:sichtbar_wachsen}}",
-      "satz": "„Sichtbar wachsen“ hat immer zwei Preisteile: ab {{preis:sichtbar_wachsen_start}} einmalig und ab {{preis:sichtbar_wachsen}} pro Monat."
-    },
-    {
       "name": "Assistent|Chatbot",
       "einmalig": "{{preis:ki_website_einrichtung}}",
       "monat": "{{preis:ki_website_monat}}",
@@ -60,7 +54,7 @@
       "answer": "Website-Betreuung Basis kostet ab {{preis:betreuung_basis_start}} einmalig und ab {{preis:betreuung_basis_monat}} pro Monat. Der erste Monat kostet ab 218 €, danach ab 69 € pro Monat; monatlich kündbar. Sie passt nach kurzer Vorprüfung zu einfachen, technisch passenden Bestandsseiten und enthält Hosting, technische Routinepflege sowie eine kleine Text- oder Bildänderung bis 10 Minuten monatlich. Keine Google-Pflege, Beiträge, Werbung oder Website-Erstellung; Domain separat, Extras nur nach vorheriger Zustimmung."
     },
     {
-      "id": "website-assistent-preis",
+      "id": "ki-assistent-preis",
       "keys": [
         "assistent*",
         "chatbot*",
@@ -86,7 +80,7 @@
         "termin*",
         "telefonie"
       ],
-      "answer": "Der Website-Assistent kostet ab {{preis:ki_website_einrichtung}} einmalig für die Einrichtung und ab {{preis:ki_website_monat}} pro Monat für den Betrieb. Der erste Monat kostet ab 1.639 €, danach ab 149 € pro Monat; Nutzungskosten des KI-Dienstes werden getrennt ausgewiesen. Er beantwortet häufige Fragen mit von Ihnen freigegebenen Angaben und verweist bei Unklarem an Sie."
+      "answer": "Der KI-Assistent für Ihre Website kostet ab {{preis:ki_website_einrichtung}} einmalig für die Einrichtung und ab {{preis:ki_website_monat}} pro Monat für den Betrieb. Die Nutzung ist enthalten. Der erste Monat kostet ab 639 €, danach ab 49 € pro Monat. Er beantwortet häufige Fragen mit von Ihnen freigegebenen Angaben und verweist bei Unklarem an Sie."
     },
     {
       "id": "preise",
@@ -153,7 +147,7 @@
         "seo",
         "app*"
       ],
-      "answer": "Unsere Website-Angebote: Website Start ab {{preis:website_start}} einmalig, bis zu drei einfache Seiten ab {{preis:website_drei}} einmalig. Website-Betreuung Basis kostet ab {{preis:betreuung_basis_start}} einmalig plus {{preis:betreuung_basis_monat}} pro Monat (erster Monat ab 218 €, danach ab 69 €); sie passt nach kurzer Vorprüfung zu einfachen Bestandsseiten und enthält keine Google-Pflege, Beiträge, Werbung oder Erstellung. Rundum betreut kostet ab {{preis:rundum_betreut_start}} einmalig plus {{preis:rundum_betreut}} pro Monat (erster Monat ab 448 €; danach 149 €). Sichtbar wachsen kostet ab {{preis:sichtbar_wachsen_start}} plus {{preis:sichtbar_wachsen}} pro Monat (erster Monat ab 978 €, danach 499 € zuzüglich Werbebudget); eine optionale Assistenteneinrichtung kostet zusätzlich ab {{preis:ki_website_einrichtung}} einmalig, ohne zweite Monatsgebühr, der Betrieb ist enthalten. Betreuung ist monatlich kündbar; genauen Festpreis bekommen Sie vorab schriftlich. Alle Preise sind Endpreise ohne Umsatzsteuer nach § 19 UStG."
+      "answer": "Website Start kostet mit bis zu drei einfachen Seiten ab {{preis:website_drei}} einmalig, mit einer Seite ab {{preis:website_start}} einmalig. Website-Betreuung Basis kostet ab {{preis:betreuung_basis_start}} einmalig plus {{preis:betreuung_basis_monat}} pro Monat (erster Monat ab 218 €, danach ab 69 €). Sie passt nach kurzer Vorprüfung zu einfachen Bestandsseiten und enthält keine Google-Pflege, Beiträge, Werbung oder Erstellung. Rundum betreut kostet ab {{preis:rundum_betreut_start}} einmalig plus {{preis:rundum_betreut}} pro Monat (erster Monat ab 448 €, danach ab 149 €). Beide sind monatlich kündbar. Google-Profil einrichten kostet ab {{preis:google_profil}} einmalig. Büroarbeit mit KI gibt es ab {{preis:e_rechnung}} einmalig, die KI-Schulung ab {{preis:ki_schulung}}. Den genauen Festpreis bekommen Sie vorab schriftlich. Alle Preise sind Endpreise ohne Umsatzsteuer nach § 19 UStG."
     },
     {
       "id": "ablauf",
@@ -369,7 +363,7 @@
         "beispiel*",
         "funktioniert"
       ],
-      "answer": "Dafür nennen wir bewusst keinen Betrag: Eine einzelne Aufgabe kostet etwas anderes als ein Ablauf über mehrere Programme. Es kommt darauf an, wie viele Schritte und Programme beteiligt sind, wie Ihre Unterlagen vorliegen und wie viel geprüft werden muss. Der Weg zu Ihrem Festpreis: kostenloses Erstgespräch oder KI-Potenzialanalyse für {{preis:ki_check}}, dann haben Sie Umfang und Preis schriftlich, bevor etwas beginnt. Die KI-Potenzialanalyse wird 6 Monate lang auf die Umsetzung angerechnet, nicht auf die laufende Betreuung. Anfragen gern an info@jenaisystems.com oder über das Kontaktformular."
+      "answer": "Zwei Aufgaben haben einen Ab-Preis: Eingangsrechnungen vorbereiten ab {{preis:ki_eingangsrechnungen}} einmalig, Anfragen und Angebote vorbereiten ab {{preis:ki_anfragen_angebote}} einmalig. Laufende Kosten für KI-Dienste kommen hinzu und stehen vorab getrennt im Angebot. Für größere Projekte, zum Beispiel einen Wissensassistenten, und für die KI-Betreuung nennen wir hier keinen Betrag: Es kommt darauf an, wie viele Schritte und Programme beteiligt sind, wie Ihre Unterlagen vorliegen und wie viel geprüft werden muss. Nach dem kostenlosen Erstgespräch haben Sie Umfang und Festpreis schriftlich, bevor etwas beginnt. Anfragen gern an info@jenaisystems.com oder über das Kontaktformular."
     },
     {
       "id": "ki-potenzialanalyse",
@@ -411,7 +405,7 @@
         "kann",
         "kannst"
       ],
-      "answer": "Mit der KI-Potenzialanalyse finden wir heraus, wo KI Ihnen Arbeit abnimmt und wo nicht. In einem Gespräch bis 60 Minuten sehen wir uns höchstens drei Abläufe in Ihrer Firma an. Sie bekommen eine schriftliche Prioritätenliste mit Aufwand, Nutzen und Datenschutz-Punkten. Die Analyse kostet {{preis:ki_check}} einmalig (ohne Umsatzsteuer, Kleinunternehmer nach § 19 UStG). Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Für Website-Assistent und laufende Betreuung gilt die Anrechnung nicht. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt. Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular."
+      "answer": "Die KI-Potenzialanalyse ist sinnvoll, wenn Sie noch nicht wissen, womit Sie anfangen sollen. In einem Gespräch bis 60 Minuten gehen wir höchstens drei Arbeitsabläufe durch. Danach bekommen Sie einen schriftlichen Bericht mit Aufwand, Nutzen und Datenschutz-Punkten. Sie kostet {{preis:ki_check}} einmalig (ohne Umsatzsteuer, Kleinunternehmer nach § 19 UStG). Die {{preis:ki_check}} werden 6 Monate lang auf eine anschließende Umsetzung angerechnet. Umsetzung heißt hier: Eingangsrechnungen, Anfragen und Angebote oder ein größeres Projekt. Für KI-Assistent und laufende Betreuung gilt die Anrechnung nicht. Die Anfahrt ist bis 30 km ab Jena enthalten, darüber wird der Betrag vorab genannt. Anfragen per E-Mail an info@jenaisystems.com oder über das Kontaktformular."
     },
     {
       "id": "anfahrt-ki",
@@ -586,7 +580,7 @@
         "check*",
         "rabatt*"
       ],
-      "answer": "Drei erste Schritte sind kostenlos: Website-Check, Demo oder Erstgespräch. Website Start baut eine einfache Seite; Basis übernimmt nach kurzer Vorprüfung Hosting, technische Pflege und eine kleine Änderung bis 10 Minuten im Monat für eine technisch passende Bestandsseite. Rundum betreut hält Website und Google-Profil mit zwei kurzen Beiträgen, abgestimmten Bewertungsantworten und Monatsübersicht aktuell. Sichtbar wachsen ergänzt Werbung, vier kurze Beiträge und den Betrieb des Website-Assistenten; Werbebudget und eine optionale Assistenteneinrichtung ab {{preis:ki_website_einrichtung}} einmalig kommen hinzu. Der Assistent beantwortet häufige Fragen mit freigegebenen Angaben und verweist bei Unklarem an Sie."
+      "answer": "Wir haben drei Bereiche. Website: eine neue Website mit Website Start, laufende Betreuung (Basis oder Rundum betreut), Google-Profil einrichten und als Zusatz ein KI-Assistent, der häufige Fragen beantwortet. Büroarbeit mit KI: E-Rechnung einrichten, Eingangsrechnungen sowie Anfragen und Angebote vorbereiten, größere Projekte in Stufen. Schulung: eine KI-Schulung für bis zu zehn Personen. Kostenlos beginnen Sie mit dem Erstgespräch, dem Website-Check oder der Demo."
     },
     {
       "id": "mensch-oder-ki",
@@ -711,7 +705,7 @@
         "team"
       ],
       "block": [],
-      "answer": "Hallo! Ich bin der KI-Assistent von JenAiSystems – eine KI, kein Mensch. Fragen Sie mich gern zu Websites, KI für Unternehmen, Preisen oder dem Ablauf."
+      "answer": "Hallo! Ich bin der KI-Assistent von JenAiSystems, eine KI, kein Mensch. Fragen Sie mich gern zu Websites, Büroarbeit mit KI, Schulung, Preisen oder dem Ablauf."
     }
   ]
 }

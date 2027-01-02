@@ -16,7 +16,9 @@
 .th>.th-u{bottom:0;height:calc(5.373*var(--u));background-image:var(--e);background-position:0 100%}
 .th>.fig{z-index:0;right:auto;left:calc(50% + (var(--x) - 2)*var(--u));bottom:calc(.514*var(--u));width:calc(4*var(--u));height:calc(4.074*var(--u))}
 .th-s{position:absolute;top:calc(4.66*var(--u));left:0;right:0;height:calc(1*var(--u));display:grid;place-items:center;margin:0;font-size:calc(.56*var(--u));letter-spacing:-.012em;line-height:1;color:#ffe3b0;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.drei{grid-row:span 4;grid-template-rows:subgrid}
+.th-s.lang{font-size:calc(.49*var(--u))}
+.th .paketname{display:block;margin:0 0 4px;font-size:1.28rem;line-height:1.22;letter-spacing:-.012em;color:#ffe3b0}
+.drei{grid-row:span 4;grid-template-rows:subgrid}.drei>.tf{grid-row:3}
 .th p,.th li{line-height:1.4}
 .th .h-pr{margin:0;font-size:1.16rem;font-weight:600;line-height:1.3}
 .th .h-ein{margin:0;padding-top:11px;font-size:1.02rem}
@@ -49,7 +51,7 @@
 /* Breites Haus */
 .breit{grid-template-columns:calc(7.7*var(--u)) minmax(0,1fr);column-gap:calc(1*var(--u));align-items:start;padding:calc(5*var(--u)) calc(1*var(--u)) calc(4.95*var(--u)) calc(.55*var(--u))}
 .breit>.th-t{grid-column:2;grid-row:1}.breit>.tf{grid-column:1;grid-row:1;margin:calc(4.5*var(--u)) 0 0}.breit>.th-s{right:auto;left:calc(1.25*var(--u));width:calc(6.3*var(--u))}
-.breit .th-t{font-size:1.06rem}.th-t p{margin:0 0 10px}.th-t .ticks{margin:0 0 12px!important}
+.breit .th-t{font-size:1.06rem}.th-t p{margin:0 0 10px}.th-t .ticks{margin:0 0 12px!important}.th .th-t .p-nutz{margin:0 0 10px;min-height:0}
 .umset{grid-template-columns:repeat(3,minmax(0,1fr));padding:calc(9.62*var(--u)) calc(.95*var(--u)) calc(4.78*var(--u));column-gap:calc(1.2*var(--u))}
 .umset{align-content:space-between}.umset>.tf.tf{grid-row:auto}.umset>.th-s{left:0;right:0;width:auto}
 .um-k{grid-column:1/-1;order:0;margin-bottom:calc(.3*var(--u))}.um-k p{margin:0}.um-k .unterzeile{margin-bottom:4px}
@@ -83,11 +85,11 @@
  .th-c{width:100vw;--v:calc(100cqw/8.96)}.th-c.land.land{margin-top:0}.th-c.land.saale{margin-top:28px}.th-c.land::before,.th-c::after,.th-reihe::before,.th-zwei::before{display:none}
  .th-reihe,.th-zwei,.saale .th-zwei{grid-template-columns:calc(8*var(--u));justify-content:center;gap:0}
  .th{padding:calc(9.62*var(--u)) calc(.55*var(--u)) calc(4.78*var(--u))}
- .drei{grid-row:auto;grid-template-rows:none}.eins{background:#1a2744}
+ .drei{grid-row:auto;grid-template-rows:none}.drei>.tf{grid-row:auto}.eins{background:#1a2744}
  .land .th{margin-top:calc(7.7*var(--u));--l:var(--tal)}
  .land .th.th::before{content:"";position:absolute;z-index:-3;top:calc(-8*var(--u));left:calc(-.48*var(--u));width:100cqw;bottom:0;background:var(--i-weg) 50% 100%/calc(24*var(--u)) calc(3.41*var(--u)) repeat-x,var(--l) 0 0/100% auto no-repeat,linear-gradient(transparent 300px,var(--hang2) 420px,var(--hang3) calc(100% - 160px),var(--hang4))}
  .huegel{--tal:var(--i-tal-huegel-m2)}.saale{--tal:var(--i-tal-saale-m2)}.daecher{--tal:var(--i-tal-daecher-m2)}.wiese{--tal:var(--i-tal-wiese-m2)}
- .land .th.wweb{--l:var(--i-tal-jena-m1)}.land .th.wchat{--l:var(--i-tal-jena-m2)}.land .th.wki{--l:var(--i-tal-jena-m3)}
+ .land .th.wweb{--l:var(--i-tal-jena-m1)}.land .th.wki{--l:var(--i-tal-jena-m2)}.land .th.wchat{--l:var(--i-tal-jena-m3)}
  .breit{grid-template-columns:minmax(0,1fr)}.breit>.th-s{left:0;right:0;width:auto}.breit>.tf{order:3;margin:calc(.06*var(--u)) calc(-.4*var(--u)) 0}.tf{margin-inline:calc(-.4*var(--u))}
  .breit>.th-t,.breit>.tf.tf{grid-column:1;grid-row:auto}
  .um-k{order:0;margin:0 0 12px}.fo{order:1;margin-bottom:10px}
@@ -177,7 +179,7 @@ html:not(.winter) .jena .leine.zwei{display:none}
 @media (min-width:901px){.th-c.jena{clip-path:inset(-60vw -100vw -1px)}}
 @media (min-width:2480px){.th-c.land{width:54.4vw}}
 /* Feinschliff aus der Schlusskontrolle: Abstand nach den Häusern, Schilder überall gleich, Musterbericht ohne Sandfläche, Link bündig, Straße läuft am Handy weich aus */
-.thx+.papier.dicht,.thx.dicht+#faq{padding-top:var(--luft)}
+.thx+.papier.dicht,.thx.dicht+#faq{padding-top:var(--luft)}.thx.dicht>.wrap>h2{padding-top:.16em}
 .sub-th .th-s{color:#ffe3b0;font-weight:600}.th .muster picture{padding:0;background:none}.tb .mehr-l{padding-left:0;margin-left:0}
 @media (max-width:900px){.tb.mittel>.th-u{-webkit-mask:linear-gradient(#000 84%,transparent 99%);mask:linear-gradient(#000 84%,transparent 99%)}}
 /* Hang zwischen Tal und Straße: Farben unter dem Talbild je Jahreszeit */
@@ -193,6 +195,7 @@ html:not(.winter) .jena .leine.zwei{display:none}
 .t-betreu{--b:8;--d:var(--i-d-betreu);--w:var(--i-w-pflaume);--e:var(--i-e-pflaume)}
 .t-assi{--b:18.6;--d:var(--i-d-assi);--w:var(--i-w-blau2);--e:var(--i-e-blau2)}
 .t-umset{--b:18.6;--d:var(--i-d-umset);--w:var(--i-w-petrol2);--e:var(--i-e-petrol2)}
+.t-umsetn{--b:8;--d:var(--i-d-umsetn);--w:var(--i-w-petrol);--e:var(--i-e-petrol)}
 .t-schul{--b:18.6;--d:var(--i-d-schul);--w:var(--i-w-honig2);--e:var(--i-e-honig2)}
 .t-startb{--b:18.6;--d:var(--i-d-startb);--w:var(--i-w-rot2);--e:var(--i-e-rot2)}
 .t-potenb{--b:18.6;--d:var(--i-d-potenb);--w:var(--i-w-gruen2);--e:var(--i-e-gruen2)}

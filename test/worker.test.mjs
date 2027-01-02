@@ -202,7 +202,7 @@ test('Tagesgrenze GLOBAL_DAILY_CAP schützt das Gratis-Kontingent', async () => 
 
 test('Prompt JenAiSystems: Kontakt, Preise, § 19, keine Datensammlung; Demo als erfunden markiert', () => {
   const p = CLIENTS.jenaisystems.chat.systemPrompt;
-  for (const re of [/info@jenaisystems\.com/, /\+49 157 34425980/, /1\.090 €/, /1\.290 €/, /ab 299 € einmalig und ab 149 € pro Monat/, /ab 479 € einmalig und ab 499 € pro Monat/, /§ 19 UStG/, /Website-Check/, /keine personenbezogenen Daten/, /Keine Rechts-, Steuer-/, /„Sie“/]) assert.match(p, re);
+  for (const re of [/info@jenaisystems\.com/, /\+49 157 34425980/, /1\.090 €/, /1\.290 €/, /ab 299 € einmalig und ab 149 € pro Monat/, /ab 590 € einmalig und Betrieb ab 49 € pro Monat/, /ab 249 € einmalig/, /ab 390 € einmalig/, /ab 2\.490 € einmalig/, /ab 2\.990 € einmalig/, /§ 19 UStG/, /Website-Check/, /keine personenbezogenen Daten/, /Keine Rechts-, Steuer-/, /„Sie“/]) assert.match(p, re);
   assert.match(CLIENTS.beispiel.chat.systemPrompt, /ERFUNDEN/);
 });
 

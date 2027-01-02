@@ -32,8 +32,8 @@
       var b=el('a','btn btn-amber',e.angebot==='check'?'Kostenlos anfordern':e.angebot==='gespraech'?'Erstgespräch vereinbaren':'Unverbindlich anfragen');b.href='#kontakt';b.dataset.thema=k.dataset.t;
       b.addEventListener('click',function(){notiz('Empfehlung aus dem Angebotsberater: '+name.replace(/\u2011/g,'-')+'\n'+L.weg(a).map(function(q){var f=L.FRAGEN[q];return f[0]+' '+f[1].filter(function(o){return o[0]===a[q]})[0][1]}).join('\n'))});
       var link=$('a',k),bt=el('div','btns');link.className='mehr-l';bt.append(b,link);k.append(bt);box.append(k,w);
-      if(e.danach){var d=karte(e.danach),z=el('p','be-d');z.append(el('b','',e.danach==='projekt'||e.danach==='check'||e.danach==='gespraech'||e.danach==='analyse'?'Auch möglich: ':'Danach vielleicht: '));var l=$('a',d);l.className='';l.textContent=$('h3',d).textContent;z.append(l,' (',$('.pr',d).textContent.replace(/^Kostenlos$/,'kostenlos').replace(/^Individuell/,'individuell').replace(/^Einrichtung/,'Einrichtung'),')');w.append(z)}
-      if(e.angebot!=='gespraech'&&e.angebot!=='check')w.append(el('p','be-d','Unsicher? Das Erstgespräch ist kostenlos und verpflichtet zu nichts.'));
+      if(e.danach){var d=karte(e.danach),z=el('p','be-d');z.append(el('b','',/^(betreut|basis|assistent|schulung)$/.test(e.danach)?'Später möglich: ':'Auch möglich: '));var l=$('a',d);l.className='';l.textContent=$('h3',d).textContent;z.append(l,' (',$('.pr',d).textContent.replace(/^Kostenlos$/,'kostenlos').replace(/^Individuell/,'individuell').replace(/^Einrichtung/,'Einrichtung'),')');w.append(z)}
+      if(e.angebot!=='gespraech'&&e.angebot!=='check')w.append(el('p','be-d','Wenn Sie unsicher sind, hilft das kostenlose Erstgespräch.'));
       leg(inh,box);kopf(5,'Unsere Empfehlung');$('#be-sag').textContent='Empfehlung: '+name;h.focus({preventScroll:true});auf(inh);sicht()}
     $('#be-z').addEventListener('click',function(){if(i>0){i--;frage(true)}});
     $('#be-neu').addEventListener('click',function(){a={};i=0;$('#be-sag').textContent='';frage(true)});
@@ -72,7 +72,7 @@
       if(h){var c=el('label','ok-c'),k=el('input');k.type='checkbox';c.append(k,' Geprüft');d.append(c);k.addEventListener('change',function(){d.classList.toggle('klar',k.checked);stand()})}
       return d}
     function offen(){return $$('#re-felder .pruef:not(.klar)').length}
-    function stand(){var o=offen();los.disabled=o>0;sag.textContent=o?(o===1?'Eine Stelle':'Zwei Stellen')+' bitte prüfen. Erst danach lässt sich die Rechnung freigeben.':'Alles geprüft. Jetzt entscheiden Sie.'}
+    function stand(){var o=offen();los.disabled=o>0;sag.textContent=o?(o===1?'Eine Stelle':'Zwei Stellen')+' bitte prüfen. Erst danach lässt sich die Rechnung freigeben.':'Alles geprüft. Sie können die Rechnung freigeben.'}
     los.addEventListener('click',function(){
       if(frei){halt('re');$$('#re-felder input').forEach(function(x){x.disabled=true});sag.textContent='Freigegeben. In einem echten Ablauf läge die Rechnung jetzt bei der Buchhaltung.';los.textContent='Noch einmal ansehen';frei=null;return}
       if(frei===null){waehle(r.id);return}
@@ -93,7 +93,7 @@
       function ent(){li.dataset.f=s.value;y.textContent=L.ANTWORT[s.value];x.hidden=!L.ANTWORT[s.value]}
       s.addEventListener('change',function(){ent();g.textContent=s.value===e.fach?warum(e):'Von Ihnen geändert.';sag.textContent='Nachricht von '+p.von+': '+NAME[s.value]});ent();d.append(l,s,g,x);li.append(d);auf(d)}
     los.addEventListener('click',function(){if(los.dataset.fertig){delete los.dataset.fertig;roh();return}los.disabled=true;los.textContent='Sortiert …';
-      folge('po',L.POST.length,380,function(n){vorschlag(L.POST[n],liste.children[n])},function(){los.disabled=false;los.dataset.fertig=1;los.textContent='Zurücksetzen';sag.textContent='Fünf Vorschläge stehen bereit. Eine Nachricht ist nicht eindeutig, die liest besser ein Mensch.'})});
+      folge('po',L.POST.length,380,function(n){vorschlag(L.POST[n],liste.children[n])},function(){los.disabled=false;los.dataset.fertig=1;los.textContent='Zurücksetzen';sag.textContent='Fünf Vorschläge stehen bereit. Eine Nachricht ist nicht eindeutig, die muss ein Mensch lesen.'})});
     $('#po-form').addEventListener('submit',function(e){e.preventDefault();var t=$('#po-text').value.trim(),a=$('#po-ant');if(!t){a.textContent='Bitte schreiben Sie zuerst einen Satz.';$('#po-text').focus();return}var r=L.sortiere(t);a.textContent='Vorschlag: '+r.name+'. '+warum(r)+(r.fach==='unklar'?' Diese einfache Demo kennt nur wenige Wörter.':'')});
     roh();
   })();
@@ -104,7 +104,7 @@
     Object.keys(D).forEach(function(n){var x=el('details');x.dataset.d=n;x.append(el('summary','',n));D[n].forEach(function(u){var p=el('p');p.dataset.s=u.s;p.append(el('small','','Seite '+u.s),el('span','',u.t));x.append(p)});akten.append(x)});
     function frag(q){
       $$('.fund',akten).forEach(function(p){p.classList.remove('fund')});var r=L.suche(q),f=el('p','fr',q);
-      if(!r){leg(ant,f,el('p','an-t nichts','Dazu steht nichts in den drei Unterlagen.'),el('p','qu','Eine gute Suche rät nicht. Hier müsste jemand aus dem Team antworten.'));$$('details',akten).forEach(function(x){x.open=false});auf(ant);return}
+      if(!r){leg(ant,f,el('p','an-t nichts','Dazu steht nichts in den drei Unterlagen.'),el('p','qu','Hier müsste jemand aus dem Team antworten.'));$$('details',akten).forEach(function(x){x.open=false});auf(ant);return}
       $$('details',akten).forEach(function(x){x.open=x.dataset.d===r.quelle;if(x.open)$('[data-s="'+r.seite+'"]',x).classList.add('fund')});var z=el('p','qu');z.append('Quelle: ',el('b','',r.quelle+', Seite '+r.seite));leg(ant,f,el('p','an-t',r.text),z);auf(ant)}
     wahl($('#su-wahl'),['Wie oft wird der Filter gewechselt?','Was bedeutet die Meldung E4?','Wer darf an die Säge?','Wie viel Urlaub gibt es?'].map(function(q){return[q,q]}),frag);
     $('#su-form').addEventListener('submit',function(e){e.preventDefault();var q=$('#su-text').value.trim();$$('#su-wahl button').forEach(function(b){b.setAttribute('aria-pressed','false')});if(!q){leg(ant,el('p','leer','Bitte schreiben Sie zuerst eine Frage.'));$('#su-text').focus();return}frag(q)});
@@ -120,7 +120,7 @@
       $('#an-z').textContent=x.fertig?zahl(m,1):'…';$('#an-qh').textContent=x.fertig?'':m!==m?'Bitte eine Zahl eintragen, zum Beispiel 62.':'Bitte zwischen 5 und 1.000 m² eintragen.';q.setAttribute('aria-invalid',!x.fertig);
       if(x.fertig){var u=el('ul','bl-p');x.pos.forEach(function(p){var l=el('li'),s=el('span','',p[0]);s.append(el('small','',p[2]==='pauschal'?'pauschal':zahl(p[1],1)+' m² × '+euro(p[3],1)));l.append(s,el('span','',euro(p[4],1)));u.append(l)});
         var s=el('div','bl-s');[['Netto',x.netto],['Umsatzsteuer 19 %',x.steuer],['Gesamt',x.brutto]].forEach(function(z,i){var d=el('div',i===2?'ge':'');d.append(el(i===2?'b':'span','',z[0]),el('span','',euro(z[1],1)));s.append(d)});K.push(u,s)}
-      else K.push(el('p','leer','Ohne Fläche gibt es keinen Preis. Die KI erfindet keine.'));
+      else K.push(el('p','leer','Ohne Fläche wird kein Preis berechnet.'));
       if(x.offen.length){var o=el('div','bl-o'),l=el('ul');x.offen.forEach(function(z){l.append(el('li','',z))});o.append(el('b','','Vor dem Abschicken klären'),l);K.push(o)}
       var k=el('button','btn btn-amber',frei?'Freigabe zurücknehmen':'Entwurf freigeben'),n=el('p','sag',frei?'Freigegeben. Hier in der Demo wird nichts verschickt.':'Preise aus einer erfundenen Preisliste. Freigeben kann nur ein Mensch.');k.type='button';k.disabled=!x.fertig;
       k.addEventListener('click',function(){frei=!frei;male();$('button',b).focus()});b.classList.toggle('frei',frei);K.push(k,n);leg.apply(null,[b].concat(K))}
@@ -142,10 +142,10 @@
       if(r.mitKosten){Z.push(['Laufende Kosten','12 × '+euro(v.monatlich),euro(-r.laufend)],['Kosten einmalig','nur im ersten Jahr',euro(-v.einmalig)],['Bleibt im ersten Jahr','',euro(r.erst),1],['Bleibt in jedem weiteren Jahr','',euro(r.folge),1])}
       var u={klein:'Weniger als eine Stunde pro Woche. Dafür lohnt sich eine eigene KI-Lösung selten. Oft reicht eine gute Vorlage.',
         ohne:'Das entspricht etwa '+euro(r.wert)+' im Jahr, noch ohne Kosten. Tragen Sie Kosten ein, sobald Sie ein Angebot haben.',
-        nie:'So rechnet es sich nicht: Die laufenden Kosten sind so hoch wie der Nutzen oder höher.',
-        lang:'Die Kosten wären erst nach '+monate(r.monate)+' wieder drin. Das ist lang. Wir würden kleiner anfangen oder es lassen.',
+        nie:'Das lohnt sich nicht. Die laufenden Kosten sind so hoch wie der Nutzen oder höher.',
+        lang:'Die Kosten wären erst nach '+monate(r.monate)+' wieder drin. Das ist lang. Wir raten, kleiner anzufangen oder es zu lassen.',
         mittel:'Die Kosten wären nach etwa '+monate(r.monate)+' wieder drin. Ein Probelauf zeigt, ob der Anteil stimmt.',
-        gut:v.einmalig?'Die Kosten wären nach etwa '+monate(r.monate)+' wieder drin. Vorausgesetzt, der Anteil bestätigt sich im Test.':'Nach Abzug der laufenden Kosten bleiben etwa '+euro(r.folge)+' im Jahr.'}[r.urteil];
+        gut:v.einmalig?'Die Kosten wären nach etwa '+monate(r.monate)+' wieder drin, wenn sich der Anteil im Test bestätigt.':'Nach Abzug der laufenden Kosten bleiben etwa '+euro(r.folge)+' im Jahr.'}[r.urteil];
       f.dataset.u=r.urteil;$('#rn-urteil').textContent=u;
       leg.apply(null,[$('#rn-weg')].concat(Z.map(function(z){var d=el('div',z[3]?'su':''),t=el('dt','',z[0]);if(z[1])t.append(el('small','',z[1]));d.append(t,el('dd','',z[2]));return d})));
       text='Zahlen aus dem Einsparungsrechner (unverbindliche Schätzung): '+h+' Stunden pro Woche, '+euro(v.satz,v.satz%1!==0)+' pro Stunde, '+v.anteil+' % davon vorbereitbar. Ergebnis: etwa '+zahl(r.jahr,0)+' Stunden im Jahr, Wert etwa '+euro(r.wert)+'.'+(r.mitKosten?' Eingetragene Kosten: '+euro(v.einmalig)+' einmalig, '+euro(v.monatlich)+' pro Monat.':'');text=text.replace(/\u00a0/g,' ')}

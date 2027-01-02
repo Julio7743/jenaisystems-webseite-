@@ -214,8 +214,8 @@ html:not(.js) .jena > noscript > .v4-tal { left:50%; width:100vw; margin-left:-5
   html:not(.js) .jena .th .v4-tal { display:block; top:calc(-2.75*var(--u)); bottom:0; left:50%; width:100vw; margin-left:-50vw; background-position:50% 100%; background-size:auto 128%; }
   html:not(.js) .jena .th:first-child .v4-tal { top:calc(-6.4*var(--u)); background-position:50% 0; background-size:cover; }
   html:not(.js) .jena .th[data-h="web"] .v4-tal { background-image:url(img/stadt-v4/wiese-m1-tag.avif?v=1); }
-  html:not(.js) .jena .th[data-h="chat"] .v4-tal { background-image:url(img/stadt-v4/wiese-m2-tag.avif?v=1); }
-  html:not(.js) .jena .th[data-h="ki"] .v4-tal { background-image:url(img/stadt-v4/wiese-m3-tag.avif?v=1); }
+  html:not(.js) .jena .th[data-h="chat"] .v4-tal { background-image:url(img/stadt-v4/wiese-m3-tag.avif?v=1); }
+  html:not(.js) .jena .th[data-h="ki"] .v4-tal { background-image:url(img/stadt-v4/wiese-m2-tag.avif?v=1); }
 }
 @media (max-width:700px) {
   html:not(.js) #angebote .th[data-h="web"] .v4-haus { border-image-source:url(img/stadt-v4/haus-web-390-tag.avif?v=1); }

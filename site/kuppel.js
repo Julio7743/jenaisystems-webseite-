@@ -43,6 +43,10 @@ window.Kuppel=(function(){
       [150,59,1],[126,46],[102,41],[78,42,-1],[77,118],[104,116],[131,124],[150,137,1],
       [171,124],[196,116],[222,118,-1],[221,42],[196,41],[171,46],[95,65],[114,66],[131,74],[171,96],[189,88],[206,87]
     ],[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,0],[0,7],[14,15,16],[17,18,19]]],
+    stift:['Stift',[
+      [88,138,1],[92,129],[101,110],[138,76],[176,42,-1],[191,29],[207,46,1],[192,60],[154,94],[117,128,-1],[97,135],
+      [109,119],[184,51],[134,139],[156,133],[178,139],[206,134,-1]
+    ],[[0,1,2,3,4,5,6,7,8,9,10,0],[1,10],[2,11,9],[11,12],[4,12,7],[13,14,15,16]]],
     kran:['Kran',[
       [91,138],[108,138,1],[109,61],[119,29,-1],[129,61],[130,138],[149,138],[75,61,1],[77,46],[119,43],
       [176,51],[222,61,-1],[197,61],[197,108],[202,119],[197,127,1],[188,126],[184,119],[109,110],[129,86]
@@ -69,37 +73,45 @@ window.Kuppel=(function(){
     return normal(mitte.map(function(v,i){return v+rechts[i]*x+oben[i]*y}));
   }
 
-  /* ---- Selbsttest: vier Fragen, ehrliche Empfehlung ---- */
+  /* ---- Selbsttest: vier Fragen, eine Empfehlung ---- */
   var F={
-    wo:['Was kostet Sie gerade die meisten Nerven?',[['web','Online findet uns kaum jemand'],['auto','Im Büro wiederholt sich dauernd dasselbe'],['wissen','Wissen steckt in Ordnern und Köpfen'],['chat','Kundschaft fragt immer das Gleiche'],['neu','Nichts Bestimmtes, ich bin neugierig']]],
+    wo:['Wobei brauchen Sie Hilfe?',[['web','Website: Online findet uns kaum jemand'],['chat','Website: Kundschaft stellt oft dieselben Fragen'],['auto','Büroarbeit mit KI: Im Büro wiederholt sich viel Arbeit'],['team','Schulung: Unser Team soll KI sicher nutzen'],['neu','Das weiß ich noch nicht']]],
     seite:['Haben Sie schon eine Website?',[['ja','Ja'],['alt','Ja, aber sie ist alt'],['nein','Nein']]],
+    profil:['Wie steht es um Ihr Google-Profil?',[['gut','Es ist vollständig und aktuell'],['alt','Es ist unvollständig oder veraltet'],['nein','Wir haben keins oder wissen es nicht']]],
+    aufgabe:['Um welche Arbeit geht es vor allem?',[['erechnung','E-Rechnungen ausstellen und empfangen'],['eingang','Eingangsrechnungen erfassen'],['angebot','Anfragen beantworten und Angebote schreiben'],['suche','In eigenen Unterlagen suchen'],['offen','Etwas anderes oder noch offen']]],
     oft:['Wie oft kommt das vor?',[['tag','Jeden Tag'],['woche','Ein paar Mal pro Woche'],['selten','Eher selten']]],
     team:['Wie viele Leute arbeiten bei Ihnen?',[['klein','1 bis 4'],['mittel','5 bis 20'],['gross','Mehr als 20']]],
-    ki:['Arbeitet Ihr Team schon mit KI?',[['ja','Ja, regelmäßig'],['probiert','Ausprobiert, mehr nicht'],['nein','Noch gar nicht']]]
+    ki:['Arbeitet Ihr Team schon mit KI?',[['ja','Ja, regelmäßig'],['probiert','Einzelne haben es ausprobiert'],['nein','Noch gar nicht']]]
   };
-  var T={erst:'Kostenloses Erstgespräch',check:'KI-Potenzialanalyse',wcheck:'Kostenloser Website-Check',web:'Neue Website',schul:'KI-Schulung fürs Team',chat:'KI-Assistent für die Website'};
-  function wegF(a){return a.wo==='web'?['wo','seite','team','ki']:a.wo==='neu'?['wo','team','ki']:['wo','oft','team','ki']}
+  var T={erst:'Kostenloses Erstgespräch',check:'KI-Potenzialanalyse',wcheck:'Kostenloser Website-Check',web:'Neue Website',schul:'KI-Schulung fürs Team',chat:'KI-Assistent für die Website',google:'Google-Profil einrichten',erech:'E-Rechnung einrichten',eing:'Eingangsrechnungen',anfr:'Anfragen und Angebote',proj:'Größeres Projekt in Stufen'};
+  function wegF(a){return a.wo==='web'?['wo','seite','profil','team']:a.wo==='neu'||a.wo==='team'?['wo','team','ki']:a.wo==='auto'?['wo','aufgabe','oft','team']:['wo','oft','team','ki']}
   // [Überschrift, Begründung, Knopf, Thema, Link, Linktext]
   function rat(a){
     if(a.wo==='web')return a.seite==='nein'
-      ?['Erst die Website, dann der Rest.','Solange Sie online niemand findet, hilft auch der beste KI-Assistent nicht. Mit einer kleinen, schnellen Seite und einem gepflegten Google-Profil fangen Sie an der richtigen Stelle an. Das erste Gespräch dazu ist kostenlos.','Website anfragen',T.web,'#preise','Was dabei ist']
-      :['Lassen Sie uns erst draufschauen.','Vielleicht brauchen Sie gar keine neue Website, sondern fünf Verbesserungen an der alten. Nach dem kostenlosen Website-Check wissen Sie, woran es liegt.','Kostenlos anfordern',T.wcheck,'#check','Was wir uns ansehen'];
+      ?['Beginnen Sie mit einer Website','Auf bis zu drei einfachen Seiten ist Platz für Leistungen, Kontakt und Angaben zu Ihrem Betrieb. Google-Profil und KI-Assistent können später dazukommen.','Website anfragen',T.web,'#preise','Was dabei ist']
+      :a.seite==='ja'&&a.profil!=='gut'
+      ?['Google-Profil einrichten','Ihre Website steht schon, beim Google-Profil fehlt etwas. Wir bringen Adresse, Öffnungszeiten, Leistungen und Fotos dort in Ordnung.','Google-Profil anfragen',T.google,'#google-profil','Was dabei ist']
+      :['Kostenloser Website-Check','Wir sehen uns Ihre Website und Ihren Google-Eintrag an und schicken Ihnen die fünf wichtigsten Verbesserungen. Vielleicht brauchen Sie keine neue Seite.','Kostenlos anfordern',T.wcheck,'#check','Was wir uns ansehen'];
+    if(a.wo==='team')return['KI-Schulung für Ihr Team',(a.ki==='ja'?'Ihr Team nutzt KI schon. Dann geht es vor allem um Datenschutz und das Prüfen der Ergebnisse.':'Ihr Team übt vier Stunden an Aufgaben aus dem eigenen Alltag.')+(a.team==='gross'?' Mehr als zehn Personen teilen wir in Gruppen auf.':''),'Schulung anfragen',T.schul,'#schulung','Was geübt wird'];
     if(a.wo==='neu')return a.team==='klein'
-      ?['Kaufen Sie erst mal nichts.','Ohne konkrete Aufgabe lohnt sich KI eher nicht. Erzählen Sie uns am Telefon, wie Ihr Tag aussieht. Fällt uns dabei nichts ein, war es ein nettes Gespräch.','Erstgespräch vereinbaren',T.erst,'#faq','Häufige Fragen']
-      :a.ki==='ja'?['Ein Blick auf Ihre Abläufe.','Ihr Team kann schon mit KI umgehen, es fehlt die passende Aufgabe. Genau dafür ist die KI\u2011Potenzial\u00adanalyse da: bis zu drei Abläufe, danach eine Liste mit Prioritäten.','KI\u2011Potenzial\u00adanalyse anfragen',T.check,'#ki-potenzialanalyse','Was Sie bekommen']
-      :['Fangen Sie mit den Leuten an.','Bevor Sie Technik kaufen, sollte Ihr Team wissen, was KI kann und was nicht. An einem halben Tag üben alle an eigenen Aufgaben. Oft kommen die besten Ideen dabei von selbst.','Schulung anfragen',T.schul,'#schulung','Was geübt wird'];
-    if(a.oft==='selten')return['KI lohnt sich hier eher nicht.','Was nur selten vorkommt, rechtfertigt keine eigene Lösung. Eine gute Vorlage oder eine Checkliste bringt Ihnen mehr und kostet fast nichts. Wenn Sie unsicher sind, fragen Sie uns trotzdem.','Kurz nachfragen',T.erst,'#faq','Häufige Fragen',1];
+      ?['Kostenloses Erstgespräch','Ohne konkrete Aufgabe lohnt sich KI eher nicht. Erzählen Sie uns am Telefon, welche Arbeit bei Ihnen anfällt. Wir sagen Ihnen, ob wir helfen können.','Erstgespräch vereinbaren',T.erst,'#faq','Häufige Fragen']
+      :a.ki==='ja'?['KI\u2011Potenzial\u00adanalyse','Ihr Team nutzt KI schon, es fehlt noch die passende Aufgabe. Wir gehen mit Ihnen bis zu drei Arbeitsabläufe durch. Danach bekommen Sie einen schriftlichen Bericht.','KI\u2011Potenzial\u00adanalyse anfragen',T.check,'#ki-potenzialanalyse','Was Sie bekommen']
+      :['Beginnen Sie mit einer Schulung','Ihr Team übt vier Stunden an Aufgaben aus dem eigenen Alltag. Danach lässt sich besser entscheiden, wofür Sie KI einsetzen möchten.','Schulung anfragen',T.schul,'#schulung','Was geübt wird'];
+    if(a.aufgabe==='erechnung')return['E-Rechnung einrichten','Wir richten Ihr Rechnungsprogramm so ein, dass es E-Rechnungen ausstellt, und testen das mit Ihnen. Ob Ihr Programm das kann, klären wir vorher im kostenlosen Erstgespräch.','E-Rechnung anfragen',T.erech,'#e-rechnung','Was dabei ist'];
+    if(a.oft==='selten')return['KI lohnt sich hier eher nicht','Für Arbeit, die selten vorkommt, reicht oft eine gute Vorlage oder eine Checkliste. Wenn Sie unsicher sind, fragen Sie uns.','Kurz nachfragen',T.erst,'#faq','Häufige Fragen',1];
     if(a.wo==='chat')return a.oft==='tag'
-      ?['Ein KI-Assistent für Ihre Website.','Fragen, die täglich kommen, kann er mit Ihren freigegebenen Angaben beantworten. Alles andere leitet er an Sie weiter. Ihre Website muss dafür nicht neu gebaut werden.','Assistent anfragen',T.chat,'#demo','Demo ausprobieren']
-      :['Schreiben Sie die Antworten erst auf.','Bei ein paar Fragen pro Woche reicht oft eine gute Fragen-Seite auf Ihrer Website. Wir schauen uns kostenlos an, was dort fehlt. Den Assistenten können Sie später immer noch ergänzen.','Kostenlos anfordern',T.wcheck,'#demo','Assistent trotzdem testen'];
-    if(a.wo==='wissen')return a.team==='klein'
-      ?['Räumen Sie zuerst den Ordner auf.','Bei bis zu vier Leuten ist ein eigener Wissensassistent meistens zu viel. Eine klare Ablage bringt mehr. Wenn es dann noch hakt, reden wir.','Erstgespräch vereinbaren',T.erst,'ki-fuer-unternehmen.html#wissensassistent','So arbeitet der Assistent',1]
-      :['Erst prüfen, dann bauen.','Ein Wissensassistent könnte passen. Ob Ihre Unterlagen dafür taugen, zeigt die KI\u2011Potenzial\u00adanalyse. Ihr Preis wird 6 Monate lang auf die Umsetzung angerechnet.','KI\u2011Potenzial\u00adanalyse anfragen',T.check,'ki-fuer-unternehmen.html#wissensassistent','Mehr zum Wissensassistenten'];
+      ?['Ein KI-Assistent für Ihre Website','Der Chat beantwortet häufige Fragen mit Angaben, die Sie freigeben. Weiß er etwas nicht, sagt er das und nennt Ihre Kontaktdaten.','Assistent anfragen',T.chat,'#demo','Demo ausprobieren']
+      :['Kostenloser Website-Check','Bei ein paar Fragen pro Woche reicht es oft, wenn die Antworten gut sichtbar auf Ihrer Website stehen. Wir sehen uns kostenlos an, was dort fehlt.','Kostenlos anfordern',T.wcheck,'#demo','Assistent trotzdem testen'];
+    if(a.aufgabe==='eingang')return['Eingangsrechnungen','Die KI liest Lieferfirma, Nummer, Datum und Betrag aus. Ihre Leute prüfen und geben frei. Bei einfachen Rechnungen reicht oft fertige Software, dann sagen wir Ihnen das.','Eingangsrechnungen anfragen',T.eing,'#eingangsrechnungen','Was dabei ist'];
+    if(a.aufgabe==='angebot')return['Anfragen und Angebote','Die KI stellt die Angaben aus einer Anfrage zusammen und bereitet einen Entwurf nach Ihrer Vorlage vor. Preise legen Sie fest, verschickt wird erst nach Ihrer Freigabe.','Aufgabe besprechen',T.anfr,'#anfragen-angebote','Was dabei ist'];
+    if(a.aufgabe==='suche')return a.team==='klein'
+      ?['Beginnen Sie mit einer klaren Ablage','Bei bis zu vier Leuten ist eine eigene Suche mit KI meistens zu viel. Wenn die Suche trotz guter Ablage zu lange dauert, sprechen Sie uns an.','Erstgespräch vereinbaren',T.erst,'ki-fuer-unternehmen.html#wissensassistent','So arbeitet die Suche',1]
+      :['Größeres Projekt in Stufen','Ihr Team fragt, die KI sucht die Antwort in Ihren Unterlagen und nennt die Fundstelle. Wir beginnen mit einer kleinen Stufe, danach entscheiden Sie, ob es weitergeht.','Projekt besprechen',T.proj,'ki-fuer-unternehmen.html#wissensassistent','So arbeitet die Suche'];
     return a.team==='klein'
-      ?['Erst telefonieren, dann rechnen.','Bei kleinen Teams reicht manchmal eine Einstellung in Programmen, die Sie schon haben. Das finden wir am Telefon heraus. Die KI\u2011Potenzial\u00adanalyse empfehlen wir nur, wenn mehr dahintersteckt.','Erstgespräch vereinbaren',T.erst,'#ki-potenzialanalyse','Was Sie bekommen']
-      :['Die KI\u2011Potenzial\u00adanalyse passt.','Wiederkehrende Arbeit in einem Team Ihrer Größe ist genau der Fall, den wir uns ansehen. Sie bekommen schriftlich, was sich lohnt und was Sie besser lassen.'+(a.ki==='nein'?' Eine kurze Schulung vorher kann helfen, damit alle mitreden.':''),'KI\u2011Potenzial\u00adanalyse anfragen',T.check,'#ki-potenzialanalyse','Was Sie bekommen'];
+      ?['Kostenloses Erstgespräch','Bei kleinen Teams reicht manchmal eine Einstellung in Programmen, die Sie schon haben. Das klären wir am Telefon. Die KI\u2011Potenzial\u00adanalyse empfehlen wir erst, wenn das nicht reicht.','Erstgespräch vereinbaren',T.erst,'#ki-potenzialanalyse','Was Sie bekommen']
+      :['KI\u2011Potenzial\u00adanalyse','Wir gehen mit Ihnen und Ihren Leuten bis zu drei Arbeitsabläufe durch. Danach steht in einem schriftlichen Bericht, was sich lohnt und wovon wir abraten.','KI\u2011Potenzial\u00adanalyse anfragen',T.check,'#ki-potenzialanalyse','Was Sie bekommen'];
   }
-  var ZIEL={};ZIEL[T.erst]='tasse';ZIEL[T.check]='lupe';ZIEL[T.wcheck]='rohr';ZIEL[T.web]='haus';ZIEL[T.schul]='hut';ZIEL[T.chat]='blase';
+  var ZIEL={};ZIEL[T.erst]='tasse';ZIEL[T.check]='lupe';ZIEL[T.wcheck]='rohr';ZIEL[T.web]='haus';ZIEL[T.schul]='hut';ZIEL[T.chat]='blase';ZIEL[T.google]='keimling';ZIEL[T.erech]='brief';ZIEL[T.eing]='buch';ZIEL[T.anfr]='stift';ZIEL[T.proj]='kran';
 
   /* ---- Zeichnen ---- */
   var KOPF='#version 300 es\nprecision highp float;\n',PROJ='uniform vec3 auge;uniform mat3 dreh;uniform vec2 opt,versatz;vec4 pr(vec3 p){vec3 q=dreh*p;return vec4(q.xy*opt-q.z*versatz,-q.z*.5,-q.z);}\n';
@@ -202,8 +214,9 @@ window.Kuppel=(function(){
     var fu=fuss=el('div','ku-fuss'),l=el('button','ku-pfeil'),t=el('button','btn btn-line ku-frage','Welcher Einstieg passt?'),r=el('button','ku-pfeil');[l,t,r].forEach(function(b){b.type='button';fu.appendChild(b)});
     [[l,'Vorheriges Sternbild','M15 5l-7 7 7 7',-1],[r,'Nächstes Sternbild','M9 5l7 7-7 7',1]].forEach(function(x){x[0].setAttribute('aria-label',x[1]);x[0].innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+x[2]+'"/></svg>';x[0].addEventListener('click',function(){waehle(((wahl<0?naechstes(x[3]):wahl+x[3])+SB.length)%SB.length)})});
     t.addEventListener('click',function(){frage(true)});D.appendChild(fu);
-    [].forEach.call(document.getElementById('kuppel-daten').content.querySelectorAll('li'),function(li,i){
-      var f=FORM[li.dataset.b],s={form:li.dataset.b,f:f,az:i*30,h:[37,24,43,30][i%4],li:li,z:0,k:.3,name:li.querySelector('b').textContent};
+    var liste_=document.getElementById('kuppel-daten').content.querySelectorAll('li'),anzahl=liste_.length;
+    [].forEach.call(liste_,function(li,i){
+      var f=FORM[li.dataset.b],s={form:li.dataset.b,f:f,az:i*360/anzahl,h:[37,24,43,30][i%4],li:li,z:0,k:.3,name:li.querySelector('b').textContent};
       var b=el('button','ku-name');b.type='button';b.appendChild(el('b','',s.name));b.appendChild(el('small','',f[0]));b.addEventListener('click',function(){if(!gezogen)waehle(i)});b.addEventListener('focus',function(){if(B&&b.matches(':focus-visible')&&wahl<0){eigen=false;drehe(s.az,s.h-8)}});liste.appendChild(b);s.b=b;SB.push(s)});
     document.body.appendChild(D);
     D.addEventListener('click',function(e){

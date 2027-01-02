@@ -75,12 +75,12 @@ test('JenAiSystems selbst: gültig, nur Angaben von der Website, nur die freigeg
   const { fehler } = pruefeAntworten(katalog, jenaisystems);
   assert.deepEqual(fehler, []);
   const w = baueWissen(jenaisystems);
-  for (const re of [/ab 1\.090 € einmalig/, /ab 1\.290 € einmalig/, /ab 299 € einmalig und ab 149 € pro Monat/, /ab 479 € einmalig und ab 499 € pro Monat/, /Einrichtung ab 1\.490 € einmalig, Betrieb ab 149 € pro Monat/, /§ 19 UStG/, /info@jenaisystems\.com/, /\+49 157 34425980/, /Österreich und der Schweiz/, /Drohnenaufnahmen.*auf Anfrage/, /Website-Check/, /Feste Öffnungszeiten: keine/]) assert.match(w, re);
+  for (const re of [/ab 1\.090 € einmalig/, /ab 1\.290 € einmalig/, /ab 299 € einmalig und ab 149 € pro Monat/, /ab 249 € einmalig/, /Einrichtung ab 590 € einmalig, Betrieb ab 49 € pro Monat/, /E-Rechnung einrichten[\s\S]*ab 390 € einmalig/, /Eingangsrechnungen vorbereiten[\s\S]*ab 2\.490 € einmalig/, /Anfragen und Angebote vorbereiten[\s\S]*ab 2\.990 € einmalig/, /§ 19 UStG/, /info@jenaisystems\.com/, /\+49 157 34425980/, /Österreich und der Schweiz/, /Drohnenaufnahmen.*auf Anfrage/, /Website-Check/, /Feste Öffnungszeiten: keine/]) assert.match(w, re);
   assert.doesNotMatch(w, /Montag/, 'keine erfundenen Öffnungszeiten');
   assert.equal((w.match(/\+49 ?\d[\d ]+/g) || []).filter((t) => t.trim() !== '+49 157 34425980').length, 0, 'nur die von Julian freigegebene Telefonnummer');
   const p = baueChatPrompt(jenaisystems, w);
   assert.match(p, /KI, kein Mensch/);
-  assert.match(p, /einladen: zum kostenlosen Erstgespräch, bei Websites zum kostenlosen Website-Check, bei KI im Unternehmen zum kostenlosen Erstgespräch und danach zur KI-Potenzialanalyse/);
+  assert.match(p, /einladen: zum kostenlosen Erstgespräch, bei Websites zum kostenlosen Website-Check, bei Büroarbeit mit KI und Schulung zum kostenlosen Erstgespräch/);
   assert.match(p, /bitte direkt anfragen/i);
   assert.match(p, /Nenne keine andere Telefonnummer/);
   const c = baueKundenConfig(jenaisystems, p, '');
